@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T09:31:53.974307+00:00",
+  "generatedAt": "2026-11-28T16:56:52.199089+00:00",
   "teams": [
     "Al Jazira Club",
     "Al Ain FC",
@@ -17,6 +17,17 @@
     "Baniyas SC"
   ],
   "standings": [
+    {
+      "team": "Al Wasl",
+      "played": 9,
+      "won": 6,
+      "drawn": 1,
+      "lost": 2,
+      "gf": 24,
+      "ga": 11,
+      "gd": 13,
+      "points": 19
+    },
     {
       "team": "Sharjah FC",
       "played": 8,
@@ -49,17 +60,6 @@
       "ga": 8,
       "gd": 6,
       "points": 17
-    },
-    {
-      "team": "Al Wasl",
-      "played": 8,
-      "won": 5,
-      "drawn": 1,
-      "lost": 2,
-      "gf": 20,
-      "ga": 9,
-      "gd": 11,
-      "points": 16
     },
     {
       "team": "Shabab Al Ahli Club",
@@ -140,13 +140,13 @@
     },
     {
       "team": "Al Dhafra",
-      "played": 8,
+      "played": 9,
       "won": 2,
       "drawn": 0,
-      "lost": 6,
-      "gf": 7,
-      "ga": 15,
-      "gd": -8,
+      "lost": 7,
+      "gf": 9,
+      "ga": 19,
+      "gd": -10,
       "points": 6
     },
     {
@@ -173,12 +173,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Al Wasl",
-      "away": "Al Dhafra",
-      "start": "2026-11-28T19:15:00+05:00",
-      "tbc": true
-    },
     {
       "home": "Al Wahda",
       "away": "Al Wasl",
@@ -1061,6 +1055,14 @@
       "start": "2026-11-21T20:25:00+05:00",
       "homeScore": 1,
       "awayScore": 1,
+      "finished": true
+    },
+    {
+      "home": "Al Wasl",
+      "away": "Al Dhafra",
+      "start": "2026-11-28T19:15:00+05:00",
+      "homeScore": 4,
+      "awayScore": 2,
       "finished": true
     }
   ],
