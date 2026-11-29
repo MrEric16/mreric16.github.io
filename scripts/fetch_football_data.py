@@ -125,11 +125,13 @@ def process_league_matches(all_matches):
     fixtures = []
     if by_matchday:
         current_matchday = None
-        for md in sorted(by_matchday.keys()):
-            matches_this_md = by_matchday[md]
-            if any(m.get("status") != "FINISHED" for m in matches_this_md):
-                current_matchday = md
-                break
+        # Current gameweek = matchday of the SOONEST unplayed match. Lowest unfinished matchday
+        # number is wrong when a postponed game is rescheduled weeks ahead (it keeps its old
+        # matchday and froze La Liga on matchday 8 while everyone else moved on).
+        pending = [m for m in all_matches
+                   if m.get("matchday") is not None and m.get("status") not in ("FINISHED", "POSTPONED", "CANCELLED")]
+        if pending:
+            current_matchday = min(pending, key=lambda m: m.get("utcDate") or "").get("matchday")
         if current_matchday is not None:
             fixtures = sorted(
                 [m for m in by_matchday[current_matchday] if m.get("status") != "FINISHED"],

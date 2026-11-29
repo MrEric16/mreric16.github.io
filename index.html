@@ -22615,11 +22615,14 @@ function gameweekView(code){
   if(!all.length) return null;
   const off = r => r.status === 'POSTPONED' || r.status === 'CANCELLED' || r.status === 'AWAITING';
   const days = [...new Set(all.map(r => r.matchday))].sort((a,b) => a - b);
-  const cur = days.find(d => all.some(r => r.matchday === d && !r.finished && !off(r)));
+  // Current gameweek = matchday of the soonest unplayed match. (Lowest matchday number would be
+  // wrong: a postponed game rescheduled weeks ahead keeps an old matchday and froze the view.)
+  const nextRow = all.filter(r => !r.finished && !off(r)).sort((a,b) => new Date(a.start) - new Date(b.start))[0];
+  const cur = nextRow ? nextRow.matchday : null;
   const fixtures = cur == null ? [] : all.filter(r => r.matchday === cur && !r.finished && !off(r)).sort((a,b) => new Date(a.start) - new Date(b.start));
-  const finishedDays = days.filter(d => all.some(r => r.matchday === d && r.finished));
-  const last = finishedDays.length ? finishedDays[finishedDays.length - 1] : null;
-  const results = last == null ? [] : all.filter(r => r.matchday === last && r.finished).sort((a,b) => new Date(b.start) - new Date(a.start));
+  // Results = the 10 most recently played matches, regardless of matchday, so the list is
+  // always full: this gameweek's finished games on top, backfilled by the previous gameweek.
+  const results = all.filter(r => r.finished).sort((a,b) => new Date(b.start) - new Date(a.start)).slice(0, 10);
   return { fixtures, results };
 }
 function khlTablesHtml(teams, showTrophy, hl){
@@ -22689,6 +22692,9 @@ function leagueDetailBodyHtml(code){
   }
   const gw = gameweekView(code);
   if(gw){ fixtures = gw.fixtures; results = gw.results; }
+  // Every league: never more than 10 of each. Fixtures = soonest first, results = latest first.
+  fixtures = [...fixtures].sort((a,b) => new Date(a.start) - new Date(b.start)).slice(0, 10);
+  results = [...results].sort((a,b) => new Date(b.start) - new Date(a.start)).slice(0, 10);
   return `
     ${staleBanner}
     <details class="domain-group">
