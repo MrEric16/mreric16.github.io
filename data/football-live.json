@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-28T21:22:44.130635Z",
+  "generatedAt": "2026-11-29T02:27:53.887599Z",
   "standings": {
     "PL": [
       {
@@ -230,8 +230,8 @@
         "w": 11,
         "d": 0,
         "l": 3,
-        "gf": 33,
-        "ga": 12,
+        "gf": 34,
+        "ga": 13,
         "pts": 33
       },
       {
@@ -280,8 +280,8 @@
         "w": 5,
         "d": 4,
         "l": 5,
-        "gf": 19,
-        "ga": 18,
+        "gf": 20,
+        "ga": 19,
         "pts": 19
       },
       {
@@ -811,16 +811,6 @@
         "pts": 23
       },
       {
-        "name": "Lille",
-        "pld": 12,
-        "w": 6,
-        "d": 4,
-        "l": 2,
-        "gf": 15,
-        "ga": 9,
-        "pts": 22
-      },
-      {
         "name": "Brest",
         "pld": 12,
         "w": 6,
@@ -828,6 +818,16 @@
         "l": 3,
         "gf": 20,
         "ga": 12,
+        "pts": 21
+      },
+      {
+        "name": "Lille",
+        "pld": 12,
+        "w": 6,
+        "d": 3,
+        "l": 3,
+        "gf": 15,
+        "ga": 10,
         "pts": 21
       },
       {
@@ -911,24 +911,24 @@
         "pts": 14
       },
       {
+        "name": "Le Mans",
+        "pld": 12,
+        "w": 3,
+        "d": 5,
+        "l": 4,
+        "gf": 17,
+        "ga": 22,
+        "pts": 14
+      },
+      {
         "name": "Strasbourg",
         "pld": 12,
         "w": 4,
         "d": 1,
         "l": 7,
-        "gf": 20,
-        "ga": 23,
+        "gf": 21,
+        "ga": 24,
         "pts": 13
-      },
-      {
-        "name": "Le Mans",
-        "pld": 12,
-        "w": 2,
-        "d": 6,
-        "l": 4,
-        "gf": 16,
-        "ga": 22,
-        "pts": 12
       },
       {
         "name": "Auxerre",
@@ -966,8 +966,8 @@
         "w": 0,
         "d": 2,
         "l": 10,
-        "gf": 10,
-        "ga": 27,
+        "gf": 11,
+        "ga": 28,
         "pts": 2
       }
     ],
@@ -2028,6 +2028,37 @@
       ],
       "results": [
         {
+          "utcDate": "2026-11-28T20:00:00Z",
+          "status": "FINISHED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 86,
+            "name": "Real Madrid CF",
+            "shortName": "Real Madrid"
+          },
+          "awayTeam": {
+            "id": 263,
+            "name": "Deportivo Alavés",
+            "shortName": "Alavés"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 2
+            },
+            "halfTime": {
+              "home": 0,
+              "away": 1
+            }
+          },
+          "competition": {
+            "name": "Primera Division"
+          },
+          "venue": null
+        },
+        {
           "utcDate": "2026-11-28T17:30:00Z",
           "status": "FINISHED",
           "matchday": 14,
@@ -2454,37 +2485,6 @@
             "halfTime": {
               "home": 0,
               "away": 0
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-08T20:00:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "homeTeam": {
-            "id": 78,
-            "name": "Club Atlético de Madrid",
-            "shortName": "Atleti"
-          },
-          "awayTeam": {
-            "id": 81,
-            "name": "FC Barcelona",
-            "shortName": "Barça"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 2
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 1
             }
           },
           "competition": {
@@ -3061,37 +3061,6 @@
     "SA": {
       "fixtures": [
         {
-          "utcDate": "2026-11-28T19:45:00Z",
-          "status": "IN_PLAY",
-          "matchday": 13,
-          "homeTeam": {
-            "id": 108,
-            "name": "FC Internazionale Milano",
-            "shortName": "Inter"
-          },
-          "awayTeam": {
-            "id": 107,
-            "name": "Genoa CFC",
-            "shortName": "Genoa"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 4,
-              "away": 0
-            },
-            "halfTime": {
-              "home": 3,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
           "utcDate": "2026-11-29T11:30:00Z",
           "status": "TIMED",
           "matchday": 13,
@@ -3279,6 +3248,37 @@
         }
       ],
       "results": [
+        {
+          "utcDate": "2026-11-28T19:45:00Z",
+          "status": "FINISHED",
+          "matchday": 13,
+          "homeTeam": {
+            "id": 108,
+            "name": "FC Internazionale Milano",
+            "shortName": "Inter"
+          },
+          "awayTeam": {
+            "id": 107,
+            "name": "Genoa CFC",
+            "shortName": "Genoa"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 4,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 3,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-11-28T17:00:00Z",
           "status": "FINISHED",
@@ -3712,166 +3712,11 @@
             "name": "Serie A"
           },
           "venue": null
-        },
-        {
-          "utcDate": "2026-11-08T17:00:00Z",
-          "status": "FINISHED",
-          "matchday": 11,
-          "homeTeam": {
-            "id": 108,
-            "name": "FC Internazionale Milano",
-            "shortName": "Inter"
-          },
-          "awayTeam": {
-            "id": 7397,
-            "name": "Como 1907",
-            "shortName": "Como 1907"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 0
-            },
-            "halfTime": {
-              "home": 2,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
         }
       ]
     },
     "FL1": {
       "fixtures": [
-        {
-          "utcDate": "2026-11-28T19:45:00Z",
-          "status": "IN_PLAY",
-          "matchday": 12,
-          "homeTeam": {
-            "id": 535,
-            "name": "Le Mans FC",
-            "shortName": "Le Mans"
-          },
-          "awayTeam": {
-            "id": 521,
-            "name": "Lille OSC",
-            "shortName": "Lille"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Ligue 1"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-28T19:45:00Z",
-          "status": "IN_PLAY",
-          "matchday": 12,
-          "homeTeam": {
-            "id": 522,
-            "name": "OGC Nice",
-            "shortName": "Nice"
-          },
-          "awayTeam": {
-            "id": 531,
-            "name": "ES Troyes AC",
-            "shortName": "Troyes"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 4,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 2,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Ligue 1"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-28T19:45:00Z",
-          "status": "IN_PLAY",
-          "matchday": 12,
-          "homeTeam": {
-            "id": 533,
-            "name": "Le Havre AC",
-            "shortName": "Le Havre"
-          },
-          "awayTeam": {
-            "id": 576,
-            "name": "RC Strasbourg Alsace",
-            "shortName": "Strasbourg"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 0,
-              "away": 2
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Ligue 1"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-28T19:45:00Z",
-          "status": "IN_PLAY",
-          "matchday": 12,
-          "homeTeam": {
-            "id": 524,
-            "name": "Paris Saint-Germain FC",
-            "shortName": "PSG"
-          },
-          "awayTeam": {
-            "id": 525,
-            "name": "FC Lorient",
-            "shortName": "Lorient"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 0
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Ligue 1"
-          },
-          "venue": null
-        },
         {
           "utcDate": "2026-11-29T14:00:00Z",
           "status": "TIMED",
@@ -3967,6 +3812,130 @@
         }
       ],
       "results": [
+        {
+          "utcDate": "2026-11-28T19:45:00Z",
+          "status": "FINISHED",
+          "matchday": 12,
+          "homeTeam": {
+            "id": 535,
+            "name": "Le Mans FC",
+            "shortName": "Le Mans"
+          },
+          "awayTeam": {
+            "id": 521,
+            "name": "Lille OSC",
+            "shortName": "Lille"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 2,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-11-28T19:45:00Z",
+          "status": "FINISHED",
+          "matchday": 12,
+          "homeTeam": {
+            "id": 522,
+            "name": "OGC Nice",
+            "shortName": "Nice"
+          },
+          "awayTeam": {
+            "id": 531,
+            "name": "ES Troyes AC",
+            "shortName": "Troyes"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 4,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 2,
+              "away": 1
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-11-28T19:45:00Z",
+          "status": "FINISHED",
+          "matchday": 12,
+          "homeTeam": {
+            "id": 533,
+            "name": "Le Havre AC",
+            "shortName": "Le Havre"
+          },
+          "awayTeam": {
+            "id": 576,
+            "name": "RC Strasbourg Alsace",
+            "shortName": "Strasbourg"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 3
+            },
+            "halfTime": {
+              "home": 0,
+              "away": 1
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-11-28T19:45:00Z",
+          "status": "FINISHED",
+          "matchday": 12,
+          "homeTeam": {
+            "id": 524,
+            "name": "Paris Saint-Germain FC",
+            "shortName": "PSG"
+          },
+          "awayTeam": {
+            "id": 525,
+            "name": "FC Lorient",
+            "shortName": "Lorient"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 2,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-11-28T16:15:00Z",
           "status": "FINISHED",
@@ -4300,130 +4269,6 @@
             },
             "halfTime": {
               "home": 1,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Ligue 1"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-08T19:45:00Z",
-          "status": "FINISHED",
-          "matchday": 10,
-          "homeTeam": {
-            "id": 546,
-            "name": "Racing Club de Lens",
-            "shortName": "RC Lens"
-          },
-          "awayTeam": {
-            "id": 516,
-            "name": "Olympique de Marseille",
-            "shortName": "Marseille"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 2
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Ligue 1"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-08T16:15:00Z",
-          "status": "FINISHED",
-          "matchday": 10,
-          "homeTeam": {
-            "id": 535,
-            "name": "Le Mans FC",
-            "shortName": "Le Mans"
-          },
-          "awayTeam": {
-            "id": 548,
-            "name": "AS Monaco FC",
-            "shortName": "Monaco"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Ligue 1"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-08T16:15:00Z",
-          "status": "FINISHED",
-          "matchday": 10,
-          "homeTeam": {
-            "id": 512,
-            "name": "Stade Brestois 29",
-            "shortName": "Brest"
-          },
-          "awayTeam": {
-            "id": 523,
-            "name": "Olympique Lyonnais",
-            "shortName": "Olympique Lyon"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 0
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Ligue 1"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-08T16:15:00Z",
-          "status": "FINISHED",
-          "matchday": 10,
-          "homeTeam": {
-            "id": 533,
-            "name": "Le Havre AC",
-            "shortName": "Le Havre"
-          },
-          "awayTeam": {
-            "id": 525,
-            "name": "FC Lorient",
-            "shortName": "Lorient"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 0,
-              "away": 2
-            },
-            "halfTime": {
-              "home": 0,
               "away": 1
             }
           },
@@ -6316,25 +6161,25 @@
         "venue": null
       },
       "lastResult": {
-        "utcDate": "2026-11-24T20:00:00Z",
+        "utcDate": "2026-11-28T20:00:00Z",
         "status": "FINISHED",
-        "matchday": 5,
+        "matchday": 14,
         "homeTeam": {
           "id": 86,
           "name": "Real Madrid CF",
           "shortName": "Real Madrid"
         },
         "awayTeam": {
-          "id": 674,
-          "name": "PSV",
-          "shortName": "PSV"
+          "id": 263,
+          "name": "Deportivo Alavés",
+          "shortName": "Alavés"
         },
         "score": {
-          "winner": "HOME_TEAM",
+          "winner": "AWAY_TEAM",
           "duration": "REGULAR",
           "fullTime": {
-            "home": 5,
-            "away": 1
+            "home": 1,
+            "away": 2
           },
           "halfTime": {
             "home": 0,
@@ -6342,7 +6187,7 @@
           }
         },
         "competition": {
-          "name": "UEFA Champions League"
+          "name": "Primera Division"
         },
         "venue": null
       }
@@ -6444,33 +6289,33 @@
         "venue": null
       },
       "lastResult": {
-        "utcDate": "2026-11-25T20:00:00Z",
+        "utcDate": "2026-11-28T19:45:00Z",
         "status": "FINISHED",
-        "matchday": 5,
+        "matchday": 12,
         "homeTeam": {
           "id": 524,
           "name": "Paris Saint-Germain FC",
           "shortName": "PSG"
         },
         "awayTeam": {
-          "id": 100,
-          "name": "AS Roma",
-          "shortName": "Roma"
+          "id": 525,
+          "name": "FC Lorient",
+          "shortName": "Lorient"
         },
         "score": {
-          "winner": "DRAW",
+          "winner": "HOME_TEAM",
           "duration": "REGULAR",
           "fullTime": {
             "home": 2,
-            "away": 2
+            "away": 0
           },
           "halfTime": {
             "home": 1,
-            "away": 1
+            "away": 0
           }
         },
         "competition": {
-          "name": "UEFA Champions League"
+          "name": "Ligue 1"
         },
         "venue": null
       }
