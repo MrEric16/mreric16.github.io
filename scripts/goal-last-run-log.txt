@@ -1,21 +1,27 @@
 [goal-scraper] Run started.
-[goal-scraper] [PL] Found 4 finished-match links
-[goal-scraper] [PD] Found 5 finished-match links
-[goal-scraper] WARNING: Malaga scored 3 but only 2 scorer(s) were parsed for https://www.goal.com/en/match/malaga-vs-athletic-bilbao/2mgKW70U7duktDlZqmH87
-[goal-scraper] [PD] SCORER PARSE FAILED 3 times, giving up and committing WITH INCOMPLETE SCORER DATA (page structure likely changed) for Malaga 3-4 Athletic Bilbao: https://www.goal.com/en/match/malaga-vs-athletic-bilbao/2mgKW70U7duktDlZqmH87
-[goal-scraper] [PD] Added: Malaga 3-4 Athletic Bilbao
-[goal-scraper] [BL1] Found 6 finished-match links
-[goal-scraper] [SA] Found 4 finished-match links
-[goal-scraper] WARNING: Inter scored 4 but only 3 scorer(s) were parsed for https://www.goal.com/en/match/inter-vs-genoa/7Fnr2XucE6RQO9E0DDdAY
-[goal-scraper] [SA] SCORER PARSE FAILED 3 times, giving up and committing WITH INCOMPLETE SCORER DATA (page structure likely changed) for Inter 4-0 Genoa: https://www.goal.com/en/match/inter-vs-genoa/7Fnr2XucE6RQO9E0DDdAY
-[goal-scraper] [SA] Added: Inter 4-0 Genoa
-[goal-scraper] [FL1] Found 6 finished-match links
-[goal-scraper] WARNING: Angers scored 2 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/angers-vs-lens/zc7U5HSRHsnbhwmy2nYXa
-[goal-scraper] WARNING: Lens scored 5 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/angers-vs-lens/zc7U5HSRHsnbhwmy2nYXa
-[goal-scraper] [FL1] SCORER PARSE FAILED 3 times, giving up and committing WITH INCOMPLETE SCORER DATA (page structure likely changed) for Angers 2-5 Lens: https://www.goal.com/en/match/angers-vs-lens/zc7U5HSRHsnbhwmy2nYXa
-[goal-scraper] [FL1] Added: Angers 2-5 Lens
+[goal-scraper] [PL] Found 9 finished-match links
+[goal-scraper] [PL] Added: Everton 1-1 Liverpool
+[goal-scraper] WARNING: Tottenham Hotspur scored 2 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/sunderland-vs-tottenham-hotspur/6biMTFxUR2DofJdiQJN08
+[goal-scraper] [PL] SCORER PARSE FAILED (attempt 1/3) for Sunderland 0-2 Tottenham Hotspur -- NOT committing, will retry next run: https://www.goal.com/en/match/sunderland-vs-tottenham-hotspur/6biMTFxUR2DofJdiQJN08
+[goal-scraper] [PL] Added: Crystal Palace 2-3 Hull City
+[goal-scraper] [PL] Added: Fulham 1-2 Afc Bournemouth
+[goal-scraper] [PL] Added: Brighton And Hove Albion 0-1 Newcastle United
+[goal-scraper] [PD] Found 7 finished-match links
+[goal-scraper] [PD] Added: Valencia 1-1 Osasuna
+[goal-scraper] WARNING: Barcelona scored 5 but only 3 scorer(s) were parsed for https://www.goal.com/en/match/deportivo-de-a-coruna-vs-barcelona/KgIveFOYqCkHCp6BOcfeW
+[goal-scraper] [PD] SCORER PARSE FAILED (attempt 1/3) for Deportivo De A Coruna 1-5 Barcelona -- NOT committing, will retry next run: https://www.goal.com/en/match/deportivo-de-a-coruna-vs-barcelona/KgIveFOYqCkHCp6BOcfeW
+[goal-scraper] [BL1] Found 7 finished-match links
+[goal-scraper] [BL1] Added: Freiburg 2-2 Rb Leipzig
+[goal-scraper] [SA] Found 6 finished-match links
+[goal-scraper] [SA] Added: Udinese 1-0 Fiorentina
+[goal-scraper] [SA] Added: Sassuolo 0-0 Ssc Napoli
+[goal-scraper] [FL1] Found 8 finished-match links
 [goal-scraper] WARNING: Nice scored 4 but only 2 scorer(s) were parsed for https://www.goal.com/en/match/nice-vs-troyes/2DFVI6VnrgVXfE3Ao_kGM
-[goal-scraper] [FL1] SCORER PARSE FAILED (attempt 2/3) for Nice 4-1 Troyes -- NOT committing, will retry next run: https://www.goal.com/en/match/nice-vs-troyes/2DFVI6VnrgVXfE3Ao_kGM
+[goal-scraper] [FL1] SCORER PARSE FAILED 3 times, giving up and committing WITH INCOMPLETE SCORER DATA (page structure likely changed) for Nice 4-1 Troyes: https://www.goal.com/en/match/nice-vs-troyes/2DFVI6VnrgVXfE3Ao_kGM
+[goal-scraper] [FL1] Added: Nice 4-1 Troyes
+[goal-scraper] [FL1] Added: Auxerre 0-2 Marseille
+[goal-scraper] WARNING: Rennes scored 2 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/toulouse-vs-rennes/OwhRjp8_O5U0slCJSMeIW
+[goal-scraper] [FL1] SCORER PARSE FAILED (attempt 1/3) for Toulouse 3-2 Rennes -- NOT committing, will retry next run: https://www.goal.com/en/match/toulouse-vs-rennes/OwhRjp8_O5U0slCJSMeIW
 [goal-scraper] [CL] Found 0 finished-match links
 [goal-scraper] [real-madrid] Found 32 finished-match links
 [goal-scraper] WARNING: Tottenham Hotspur scored 1 but 0 scorers were parsed for https://www.goal.com/en/match/real-madrid-vs-tottenham-hotspur/xdLKWe_FxdSoHo2tVKBzZ
@@ -39,7 +45,7 @@
 [goal-scraper] WARNING: Real Madrid scored 4 but only 2 scorer(s) were parsed for https://www.goal.com/en/match/real-madrid-vs-real-sociedad/6CIWiSQDT6uECz-OQirsn
 [goal-scraper] [real-madrid] Skipping stale match (older than 45 days): Real Madrid vs Real Sociedad on 2026-08-26
 [goal-scraper] [real-madrid] Skipping stale match (older than 45 days): Real Madrid vs Malaga on 2026-08-30
-[goal-scraper] [barcelona] Found 24 finished-match links
+[goal-scraper] [barcelona] Found 25 finished-match links
 [goal-scraper] WARNING: Barcelona scored 4 but 0 scorers were parsed for https://www.goal.com/en/match/barcelona-vs-ce-europa/_ALaHuWMS8DB2jd-OZGrF
 [goal-scraper] WARNING: Ce Europa scored 1 but 0 scorers were parsed for https://www.goal.com/en/match/barcelona-vs-ce-europa/_ALaHuWMS8DB2jd-OZGrF
 [goal-scraper] [barcelona] Skipping stale match (older than 45 days): Barcelona vs Ce Europa on 2026-07-24
@@ -57,7 +63,9 @@
 [goal-scraper] WARNING: Rayo Vallecano scored 2 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/barcelona-vs-rayo-vallecano/WYyZot_4M5sWl5vpAePKz
 [goal-scraper] [barcelona] Skipping stale match (older than 45 days): Barcelona vs Rayo Vallecano on 2026-08-31
 [goal-scraper] WARNING: Barcelona scored 5 but only 4 scorer(s) were parsed for https://www.goal.com/en/match/valencia-vs-barcelona/PaKiQNegncrhyWNwvOsBO
-[goal-scraper] [barcelona] SCORER PARSE FAILED (attempt 1/3) for Valencia 0-5 Barcelona -- NOT committing, will retry next run: https://www.goal.com/en/match/valencia-vs-barcelona/PaKiQNegncrhyWNwvOsBO
+[goal-scraper] [barcelona] SCORER PARSE FAILED (attempt 2/3) for Valencia 0-5 Barcelona -- NOT committing, will retry next run: https://www.goal.com/en/match/valencia-vs-barcelona/PaKiQNegncrhyWNwvOsBO
+[goal-scraper] WARNING: Barcelona scored 5 but only 3 scorer(s) were parsed for https://www.goal.com/en/match/deportivo-de-a-coruna-vs-barcelona/KgIveFOYqCkHCp6BOcfeW
+[goal-scraper] [barcelona] SCORER PARSE FAILED (attempt 2/3) for Deportivo De A Coruna 1-5 Barcelona -- NOT committing, will retry next run: https://www.goal.com/en/match/deportivo-de-a-coruna-vs-barcelona/KgIveFOYqCkHCp6BOcfeW
 [goal-scraper] [bayern-munich] Found 33 finished-match links
 [goal-scraper] WARNING: Bayern Munich scored 6 but 0 scorers were parsed for https://www.goal.com/en/match/bayern-munich-vs-fenerbahce/ZCL4D3f-5GWp7UCPC24C5
 [goal-scraper] WARNING: Fenerbahce scored 1 but 0 scorers were parsed for https://www.goal.com/en/match/bayern-munich-vs-fenerbahce/ZCL4D3f-5GWp7UCPC24C5
@@ -98,8 +106,7 @@
 [goal-scraper] [inter-milan] Skipping stale match (older than 45 days): Inter vs Monza on 2026-08-22
 [goal-scraper] [inter-milan] Skipping stale match (older than 45 days): Cagliari vs Inter on 2026-08-30
 [goal-scraper] WARNING: Inter scored 3 but only 2 scorer(s) were parsed for https://www.goal.com/en/match/inter-vs-ssc-napoli/vS679Egd_NblTPcjWU5E6
-[goal-scraper] [inter-milan] SCORER PARSE FAILED (attempt 1/3) for Inter 3-2 Ssc Napoli -- NOT committing, will retry next run: https://www.goal.com/en/match/inter-vs-ssc-napoli/vS679Egd_NblTPcjWU5E6
-[goal-scraper] [inter-milan] Added: Inter 2-1 Fiorentina
+[goal-scraper] [inter-milan] SCORER PARSE FAILED (attempt 2/3) for Inter 3-2 Ssc Napoli -- NOT committing, will retry next run: https://www.goal.com/en/match/inter-vs-ssc-napoli/vS679Egd_NblTPcjWU5E6
 [goal-scraper] [ac-milan] Found 21 finished-match links
 [goal-scraper] WARNING: Ac Milan scored 2 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/celtic-vs-ac-milan/AeYRZaZp8UbukBDDTNSA2
 [goal-scraper] [ac-milan] Skipping stale match (older than 45 days): Celtic vs Ac Milan on 2026-07-25
@@ -108,7 +115,6 @@
 [goal-scraper] [ac-milan] Skipping stale match (older than 45 days): Manchester United vs Ac Milan on 2026-08-15
 [goal-scraper] [ac-milan] Skipping stale match (older than 45 days): Torino vs Ac Milan on 2026-08-23
 [goal-scraper] [ac-milan] Skipping stale match (older than 45 days): Ac Milan vs Venezia on 2026-08-28
-[goal-scraper] [ac-milan] Added: Juventus 1-1 Ac Milan
 [goal-scraper] [psg] Found 28 finished-match links
 [goal-scraper] [psg] Skipping stale match (older than 45 days): Paris Saint Germain vs Atletico Madrid on 2025-06-15
 [goal-scraper] [psg] Skipping stale match (older than 45 days): Paris Saint Germain vs Botafogo Rj on 2025-06-19
@@ -124,7 +130,7 @@
 [goal-scraper] WARNING: Paris Saint Germain scored 2 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/rennes-vs-paris-saint-germain/n1px-CIQndBw5p3N1QVaq
 [goal-scraper] [psg] Skipping stale match (older than 45 days): Rennes vs Paris Saint Germain on 2026-08-23
 [goal-scraper] [psg] Skipping stale match (older than 45 days): Lille vs Paris Saint Germain on 2026-08-28
-[goal-scraper] [marseille] Found 22 finished-match links
+[goal-scraper] [marseille] Found 23 finished-match links
 [goal-scraper] [marseille] Skipping stale match (older than 45 days): Yamoussoukro Fc vs Marseille on 2026-07-17
 [goal-scraper] WARNING: Nice scored 3 but only 2 scorer(s) were parsed for https://www.goal.com/en/match/marseille-vs-nice/rKsspmsP3I5GhhajiY7Yd
 [goal-scraper] [marseille] Skipping stale match (older than 45 days): Marseille vs Nice on 2026-07-25
@@ -139,7 +145,7 @@
 [goal-scraper] [marseille] Skipping stale match (older than 45 days): Monaco vs Marseille on 2026-08-30
 [goal-scraper] WARNING: Marseille scored 2 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/marseille-vs-paris-fc/mU8lJYkkbtdxRQtTw_Ln_
 [goal-scraper] WARNING: Paris Fc scored 3 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/marseille-vs-paris-fc/mU8lJYkkbtdxRQtTw_Ln_
-[goal-scraper] [marseille] SCORER PARSE FAILED (attempt 1/3) for Marseille 2-3 Paris Fc -- NOT committing, will retry next run: https://www.goal.com/en/match/marseille-vs-paris-fc/mU8lJYkkbtdxRQtTw_Ln_
+[goal-scraper] [marseille] SCORER PARSE FAILED (attempt 2/3) for Marseille 2-3 Paris Fc -- NOT committing, will retry next run: https://www.goal.com/en/match/marseille-vs-paris-fc/mU8lJYkkbtdxRQtTw_Ln_
 [goal-scraper] [dortmund] Found 29 finished-match links
 [goal-scraper] [dortmund] Skipping stale match (older than 45 days): Fluminense vs Borussia Dortmund on 2025-06-17
 [goal-scraper] [dortmund] Skipping stale match (older than 45 days): Mamelodi Sundowns Fc vs Borussia Dortmund on 2025-06-21
@@ -171,7 +177,8 @@
 [goal-scraper] [roma] Skipping stale match (older than 45 days): Lecce vs Roma on 2026-08-31
 [goal-scraper] WARNING: Ssc Napoli scored 3 but only 2 scorer(s) were parsed for https://www.goal.com/en/match/ssc-napoli-vs-roma/TACyea846HCacriKaxZkz
 [goal-scraper] WARNING: Roma scored 3 but only 2 scorer(s) were parsed for https://www.goal.com/en/match/ssc-napoli-vs-roma/TACyea846HCacriKaxZkz
-[goal-scraper] [roma] SCORER PARSE FAILED (attempt 2/3) for Ssc Napoli 3-3 Roma -- NOT committing, will retry next run: https://www.goal.com/en/match/ssc-napoli-vs-roma/TACyea846HCacriKaxZkz
+[goal-scraper] [roma] SCORER PARSE FAILED 3 times, giving up and committing WITH INCOMPLETE SCORER DATA (page structure likely changed) for Ssc Napoli 3-3 Roma: https://www.goal.com/en/match/ssc-napoli-vs-roma/TACyea846HCacriKaxZkz
+[goal-scraper] [roma] Added: Ssc Napoli 3-3 Roma
 [goal-scraper] [juventus] Found 28 finished-match links
 [goal-scraper] WARNING: Juventus scored 5 but only 3 scorer(s) were parsed for https://www.goal.com/en/match/al-ain-vs-juventus/hZXoigptTekk6p6Awa3MU
 [goal-scraper] [juventus] Skipping stale match (older than 45 days): Al Ain vs Juventus on 2025-06-18
@@ -186,6 +193,6 @@
 [goal-scraper] [juventus] Skipping stale match (older than 45 days): Frosinone vs Juventus on 2026-08-23
 [goal-scraper] [juventus] Skipping stale match (older than 45 days): Juventus vs Parma Calcio 1913 on 2026-08-29
 [goal-scraper] [arsenal-friendlies] Found 1 finished-match links
-[goal-scraper] TOTAL new results added this run: 5
-[goal-scraper] Matches still awaiting a clean scorer parse (not yet committed): ['https://www.goal.com/en/match/slavia-prague-vs-lens/8tl536s9YeGCuVkrI5O7Y', 'https://www.goal.com/en/match/rennes-vs-auxerre/mrXeYVYV4qVm1todbHugv', 'https://www.goal.com/en/match/atalanta-vs-venezia/D6SItOz3__eVw7lzXZiUb', 'https://www.goal.com/en/match/lask-vs-liverpool/SA2Ap_qyrRuYa-BsWEfUD', 'https://www.goal.com/en/match/aston-villa-vs-fenerbahce/j71KODI3KJUFm7RV67bNo', 'https://www.goal.com/en/match/monza-vs-cagliari/-VOvvOVTEln5FokA87RUr', 'https://www.goal.com/en/match/parma-calcio-1913-vs-torino/xYOYBIdruGCkq7QDFovuK', 'https://www.goal.com/en/match/como-vs-manchester-united/vW89Y-GHAwsfeP6Z8UcX9', 'https://www.goal.com/en/match/lille-vs-galatasaray/c7Eb4s-qgwokd3PDDjo7v', 'https://www.goal.com/en/match/levante-vs-athletic-bilbao/pvx6upy1SQWmrnGgH2FLy', 'https://www.goal.com/en/match/sporting-cp-vs-lask/ZPXSGPMonJRjQ_z3hUXrI', 'https://www.goal.com/en/match/frosinone-vs-lecce/8B1mqGavmRU4YdGGbzdeR', 'https://www.goal.com/en/match/sassuolo-vs-fiorentina/HnJ0bvgsUasA_NBcHKlX3', 'https://www.goal.com/en/match/lens-vs-como/F7i74dCLsNCctObWukKfL', 'https://www.goal.com/en/match/viking-vs-sabah-fk/a5xaUNSM4EHSkupE7PA5S', 'https://www.goal.com/en/match/augsburg-vs-mainz-05/MIWvJPsfrqCn0yu1O5E4D', 'https://www.goal.com/en/match/werder-bremen-vs-hamburger-sv/JBLhzQ1vcfRItSMBEbxFH', 'https://www.goal.com/en/match/nice-vs-troyes/2DFVI6VnrgVXfE3Ao_kGM', 'https://www.goal.com/en/match/ssc-napoli-vs-roma/TACyea846HCacriKaxZkz', 'https://www.goal.com/en/match/valencia-vs-barcelona/PaKiQNegncrhyWNwvOsBO', 'https://www.goal.com/en/match/inter-vs-ssc-napoli/vS679Egd_NblTPcjWU5E6', 'https://www.goal.com/en/match/marseille-vs-paris-fc/mU8lJYkkbtdxRQtTw_Ln_']
+[goal-scraper] TOTAL new results added this run: 11
+[goal-scraper] Matches still awaiting a clean scorer parse (not yet committed): ['https://www.goal.com/en/match/slavia-prague-vs-lens/8tl536s9YeGCuVkrI5O7Y', 'https://www.goal.com/en/match/rennes-vs-auxerre/mrXeYVYV4qVm1todbHugv', 'https://www.goal.com/en/match/atalanta-vs-venezia/D6SItOz3__eVw7lzXZiUb', 'https://www.goal.com/en/match/lask-vs-liverpool/SA2Ap_qyrRuYa-BsWEfUD', 'https://www.goal.com/en/match/aston-villa-vs-fenerbahce/j71KODI3KJUFm7RV67bNo', 'https://www.goal.com/en/match/monza-vs-cagliari/-VOvvOVTEln5FokA87RUr', 'https://www.goal.com/en/match/parma-calcio-1913-vs-torino/xYOYBIdruGCkq7QDFovuK', 'https://www.goal.com/en/match/como-vs-manchester-united/vW89Y-GHAwsfeP6Z8UcX9', 'https://www.goal.com/en/match/lille-vs-galatasaray/c7Eb4s-qgwokd3PDDjo7v', 'https://www.goal.com/en/match/levante-vs-athletic-bilbao/pvx6upy1SQWmrnGgH2FLy', 'https://www.goal.com/en/match/sporting-cp-vs-lask/ZPXSGPMonJRjQ_z3hUXrI', 'https://www.goal.com/en/match/frosinone-vs-lecce/8B1mqGavmRU4YdGGbzdeR', 'https://www.goal.com/en/match/sassuolo-vs-fiorentina/HnJ0bvgsUasA_NBcHKlX3', 'https://www.goal.com/en/match/lens-vs-como/F7i74dCLsNCctObWukKfL', 'https://www.goal.com/en/match/viking-vs-sabah-fk/a5xaUNSM4EHSkupE7PA5S', 'https://www.goal.com/en/match/augsburg-vs-mainz-05/MIWvJPsfrqCn0yu1O5E4D', 'https://www.goal.com/en/match/werder-bremen-vs-hamburger-sv/JBLhzQ1vcfRItSMBEbxFH', 'https://www.goal.com/en/match/valencia-vs-barcelona/PaKiQNegncrhyWNwvOsBO', 'https://www.goal.com/en/match/inter-vs-ssc-napoli/vS679Egd_NblTPcjWU5E6', 'https://www.goal.com/en/match/marseille-vs-paris-fc/mU8lJYkkbtdxRQtTw_Ln_', 'https://www.goal.com/en/match/sunderland-vs-tottenham-hotspur/6biMTFxUR2DofJdiQJN08', 'https://www.goal.com/en/match/deportivo-de-a-coruna-vs-barcelona/KgIveFOYqCkHCp6BOcfeW', 'https://www.goal.com/en/match/toulouse-vs-rennes/OwhRjp8_O5U0slCJSMeIW']
 [goal-scraper] Wrote data/goal-results.json
