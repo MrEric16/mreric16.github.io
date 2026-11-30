@@ -22,8 +22,8 @@
 [scrape]   'Выставка Зураба Церетели «Больше, чем жизнь»': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   DROP DIAG https://www.afisha.uz/ru/concerts/2026/10/12/linda-26 title='Концерт Линды' title_hits=[] text_hits=["'2000-х' ...'али символом поп-музыки рубежа 1990-х и\\xa02000-х.\\nпродолжительность\\xa0— 1 час. возра'"]
 [scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/11/27/theme-nights title='Тематические вечера в Cultura Gastrobar' title_hits=[] text_hits=["'dj-сет' ...'ре петербургской квартиры.\\nв\\xa0программе:\\ndj-сеты с\\xa0треками петербургских групп;\\nс'", "'коктейл' ...'реками петербургских групп;\\nспециальный коктейль от\\xa0шеф-бармена;\\nпитерские пышки'"]
-[scrape]   DROP DIAG https://www.afisha.uz/ru/theatres/2026/07/16/lebedinoe-ozero-4-dekabrya title='Балет «Лебединое озеро»' title_hits=[] text_hits=["'кино' ...'ля 2026\\n·\\n1\\xa0123\\nво\\xa0дворце национального киноискусства (панорама) покажут балет «'"]
-[scrape]   DROP DIAG https://www.afisha.uz/ru/theatres/2026/07/16/shchelkunchik-5-dekabrya title='Балет «Щелкунчик»' title_hits=[] text_hits=["'кино' ...'июля 2026\\n·\\n982\\nво\\xa0дворце национального киноискусства (панорама) покажут балет «'"]
+[scrape]   DROP DIAG https://www.afisha.uz/ru/theatres/2026/07/16/lebedinoe-ozero-4-dekabrya title='Балет «Лебединое озеро»' title_hits=[] text_hits=["'кино' ...'ля 2026\\n·\\n1\\xa0158\\nво\\xa0дворце национального киноискусства (панорама) покажут балет «'"]
+[scrape]   DROP DIAG https://www.afisha.uz/ru/theatres/2026/07/16/shchelkunchik-5-dekabrya title='Балет «Щелкунчик»' title_hits=[] text_hits=["'кино' ...'ля 2026\\n·\\n1\\xa0047\\nво\\xa0дворце национального киноискусства (панорама) покажут балет «'"]
 [scrape]   'Бухарская биеннале 2027 объявила тему второго сезона и первых участников': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'В Ташкенте проходит выставка «Кто мы?», посвященная 30-летию работы Британского совета': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   '«По женской линии»: в пространстве Zanmakon открылась выставка Робии Кадыровой': no dates found in window (no schedule/date-range parsed) -- kept 0 events
@@ -42,4 +42,4 @@
 [scrape]   DEDUP: 0 target entries survived Pass 2 (final)
 [scrape] TOTAL before dedup: 112  |  after dedup: 111
 [scrape] Wrote data/events-tashkent.json
-[scrape] translation cache: 336 titles
+[scrape] translation cache: 337 titles
