@@ -162,6 +162,10 @@ ADVS = [
     A(['fpc'], ['for two years by next June'], ['for two years by the following June', 'for two years by the next June'], ok=['fpc'], need='dur', shift=True),
     A(['fpc'], ['for a week by tomorrow'], ['for a week by the next day', 'for a week by the following day'], ok=['fpc'], need='dur', shift=True),
     A(['fpc'], ['for a month by next Friday'], ['for a month by the following Friday', 'for a month by the next Friday'], ok=['fpc'], need='dur', shift=True),
+    A(['fpc'], ['for an hour by noon'], ['for an hour by noon'], ok=['fpc'], need='dur'),
+    A(['fpc'], ['for a week by Friday'], ['for a week by Friday'], ok=['fpc'], need='dur'),
+    A(['fpc'], ['for a year by May'], ['for a year by May'], ok=['fpc'], need='dur'),
+    A(['fpc'], ['for two hours by six'], ['for two hours by six'], ok=['fpc'], need='dur'),
     A(['fpc'], ['for ten years by 2030'], ['for ten years by 2030'], ok=['fpc'], need='dur'),
     A(['fpc'], ['for three hours by six o\'clock'], ['for three hours by six o\'clock'], ok=['fpc'], need='dur'),
     A(['fp'], ['by Friday'], ['by Friday'], ok=['fp'], need='tel'), A(['fp'], ['by the end of the month'], ['by the end of the month'], ok=['fp'], need='tel'),
@@ -577,7 +581,7 @@ def gen_spec(level, tense, kind=None, shift_only=False, allow_compound=True):
         advs = []
         if cands:
             roll = RNG.random()
-            want = 1 if roll < (.55 if level == 'easy' else .8) else 0
+            want = 1 if roll < (.3 if level == 'easy' else .5) else 0
             if shift_only:
                 want = 1
             if level == 'hard' and tense in ('pp', 'pap') and RNG.random() < .3:
@@ -633,7 +637,7 @@ def gen_spec(level, tense, kind=None, shift_only=False, allow_compound=True):
         if third and isinstance(sp['A'], dict) and third['n'] == sp['A']['n']:
             continue
         # compound (hard): affirmative + negative, same subject, same tense
-        if level == 'hard' and allow_compound and kd == 's' and RNG.random() < .22 and not advs and tense in ('ps', 'pas', 'pc', 'pac', 'fs', 'fc', 'pp', 'pap'):
+        if level == 'hard' and allow_compound and kd == 's' and RNG.random() < .08 and not advs and tense in ('ps', 'pas', 'pc', 'pac', 'fs', 'fc', 'pp', 'pap'):
             pr2 = RNG.choice(PREDS + BE)
             if pr2['v'] != pr['v'] and pred_ok(pr2, tense, level, False) and not pr2['sh'] and not pr['sh'] and bool(pr2.get('be')) == bool(pr.get('be')):
                 sp['pol'] = 'aff'
@@ -1204,20 +1208,29 @@ def item_mod(sp, direction):
 
 
 # ---------------------------------------------------------------- assembling the topics
-def uniq(items, n):
+def alen(it):
+    return len(it['a'][0][0].split())
+
+
+def uniq(items, n, short=True):
+    """De-duplicate, then keep only the shorter ~55% of candidates (less to type) and sample n of them."""
     seen, out = set(), []
     for it in items:
         if it is None or it['q'] in seen:
             continue
         seen.add(it['q'])
         out.append(it)
+    if short and len(out) > n * 1.3:
+        out.sort(key=alen)
+        out = out[:max(int(len(out) * .55), int(n * 1.15))]
+        RNG.shuffle(out)
     return out[:n]
 
 
 def pool_for(level, tenses, mode, cmds=0.0, kinds=None, shift_only=False, fixes=True, n=PER_LEVEL, mods=0.0, only_mods=False):
     items = []
     tries = 0
-    while len(items) < n * 2 and tries < n * 40:
+    while len(items) < n * 3 and tries < n * 60:
         tries += 1
         r = RNG.random()
         d = mode if mode in ('d2r', 'r2d') else RNG.choice(['d2r', 'r2d'])
@@ -1291,7 +1304,7 @@ def build_topic(tid, name, kw):
             # questions only: alternate yes/no and wh
             items = []
             tries = 0
-            while len(items) < PER_LEVEL * 2 and tries < PER_LEVEL * 40:
+            while len(items) < PER_LEVEL * 3 and tries < PER_LEVEL * 60:
                 tries += 1
                 k = ('yn', 'aff') if (lv == 'easy' or RNG.random() < .45) else ('wh', 'aff')
                 if lv != 'easy' and k[0] == 'wh' and RNG.random() < .2:

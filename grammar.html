@@ -208,7 +208,7 @@ function hexToRgba(hex, a){ var h = hex.replace('#',''); return 'rgba(' + parseI
 function ggKey(topic, level){ return 'ggs_' + topic + '_' + level; }
 function ggLoad(topic, level){ try{ var raw = localStorage.getItem(ggKey(topic, level)); if(raw) return JSON.parse(raw); }catch(e){} return null; }
 function ggSave(topic, level, st){ st.t = Date.now(); try{ localStorage.setItem(ggKey(topic, level), JSON.stringify(st)); }catch(e){} }
-var DATA_V = '5be3742d48';
+var DATA_V = '5c640acb4b';
 function getJson(u){ return fetch(u + '?v=' + DATA_V).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 var INDEX_P = null, TOPIC_P = {};
 function loadIndex(){ if(!INDEX_P) INDEX_P = getJson('data/grammar/index.json').then(function(ix){ ix.topics.forEach(function(t){ if(t.parent) GG_PAR[t.id] = t.parent; }); return ix; }).catch(function(e){ INDEX_P = null; throw e; }); return INDEX_P; }
@@ -243,6 +243,20 @@ const GG_VOCAB = { movie:'film', movies:'films', soccer:'football', apartment:'f
   trash:'rubbish', pants:'trousers', mom:'mum', moms:'mums', gray:'grey', jewelry:'jewellery', pajamas:'pyjamas', aluminum:'aluminium',
   practise:'practice', practised:'practiced', practising:'practicing', license:'licence', defense:'defence', offense:'offence', catalog:'catalogue',
   dialog:'dialogue', plow:'plough', mold:'mould', cozy:'cosy', donut:'doughnut', color:'colour' };
+// number words and digits count the same: "three" = "3", "twenty one" = "21" (applied to typed and key alike)
+const GG_NUM = { zero:0, one:1, two:2, three:3, four:4, five:5, six:6, seven:7, eight:8, nine:9, ten:10, eleven:11, twelve:12, thirteen:13, fourteen:14, fifteen:15, sixteen:16, seventeen:17, eighteen:18, nineteen:19 };
+const GG_TENS = { twenty:20, thirty:30, forty:40, fourty:40, fifty:50, sixty:60, seventy:70, eighty:80, ninety:90 };
+function ggNums(s){
+  const w = s.split(' '), out = [];
+  for(let i = 0; i < w.length; i++){
+    const t = w[i];
+    if(GG_TENS[t] != null){
+      if(GG_NUM[w[i + 1]] >= 1 && GG_NUM[w[i + 1]] <= 9){ out.push(String(GG_TENS[t] + GG_NUM[w[i + 1]])); i++; } else out.push(String(GG_TENS[t]));
+    } else if(GG_NUM[t] != null) out.push(String(GG_NUM[t]));
+    else out.push(t);
+  }
+  return out.join(' ');
+}
 function ggCanon(s){
   s = String(s == null ? '' : s).toLowerCase().replace(/[‘’ʼ´`]/g, "'");
   s = s.replace(/\bwon't\b/g, 'will not').replace(/\bcan't\b/g, 'cannot').replace(/\bshan't\b/g, 'shall not')
@@ -264,12 +278,18 @@ function ggCanon(s){
   s = s.replace(/\b(burn|spill|learn|dream|smell|spell|lean|leap)t\b/g, '$1ed');
   s = s.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
   s = s.replace(/\b[a-z]+\b/g, w => GG_VOCAB[w] || w);
-  return s;
+  return ggNums(s);
+}
+// Extra forgiveness: a leading "that" is optional and whether = if (applied to typed and key alike).
+function ggLoose(c){
+  return c.replace(/\bwhether\b/g, 'if').replace(/^that /, '').trim();
 }
 function ggBlankOk(typed, accepted){
   const t = ggCanon(typed);
   if(!t) return false;
   for(let i = 0; i < accepted.length; i++){ if(ggCanon(accepted[i]) === t) return true; }
+  const tl = ggLoose(t);
+  for(let i = 0; i < accepted.length; i++){ if(ggLoose(ggCanon(accepted[i])) === tl) return true; }
   return false;
 }
 
