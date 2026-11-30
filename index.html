@@ -2,6 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+// Black-screen self-heal: if nothing has rendered 8 s after load (stale service worker, half-cached files,
+// a failed script), drop the service worker and caches and reload once per session.
+(function(){
+  var KEY='blackHeal';
+  function ok(){ var a=document.getElementById('app'); return !!(a && a.children.length > 1); }
+  function heal(){
+    try{ if(sessionStorage.getItem(KEY)) return; sessionStorage.setItem(KEY,'1'); }catch(e){ return; }
+    var jobs=[];
+    try{ if(navigator.serviceWorker) jobs.push(navigator.serviceWorker.getRegistrations().then(function(r){ return Promise.all(r.map(function(x){ return x.unregister(); })); })); }catch(e){}
+    try{ if(window.caches) jobs.push(caches.keys().then(function(k){ return Promise.all(k.map(function(n){ return caches.delete(n); })); })); }catch(e){}
+    Promise.all(jobs).catch(function(){}).then(function(){ location.reload(); });
+  }
+  setTimeout(function(){ if(!ok()) heal(); }, 8000);
+  window.addEventListener('error', function(){ setTimeout(function(){ if(!ok()) heal(); }, 2500); });
+})();
+</script>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mr Eric's Lounge</title>
 <meta name="app-build" content="20261124170633">

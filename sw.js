@@ -7,7 +7,7 @@
 // win on the first load after a change. Network-first means you always get the latest push
 // immediately when there's a connection; the cache only kicks in when there's genuinely none.
 
-const CACHE_NAME = 'erics-lounge-v231';
+const CACHE_NAME = 'erics-lounge-v232';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -84,7 +84,13 @@ const SHELL_FILES = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(SHELL_FILES))
+    caches.open(CACHE_NAME).then((cache) => {
+      // Heavy files (books, pdf.js, sounds) are cached in the background so a phone on mobile data is not
+      // choked by a multi-MB install while it is still downloading the page itself.
+      const heavy = (f) => /^\.\/(books|lib\/pdfjs|sounds)\//.test(f);
+      SHELL_FILES.filter(heavy).forEach((f) => { cache.add(f).catch(() => {}); });
+      return Promise.all(SHELL_FILES.filter((f) => !heavy(f)).map((f) => cache.add(f).catch(() => {})));
+    })
   );
   self.skipWaiting();
 });
