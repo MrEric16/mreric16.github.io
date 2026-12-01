@@ -41438,7 +41438,7 @@ const COMPLIMENTS = [
     const backdrop = document.createElement('div');
     backdrop.className = 'theme-picker-backdrop';
     // National Day is now a permanent palette option - no date filter needed here.
-    const available = THEME_SWATCHES;
+    const available = (typeof window.__uaeChoose === 'function') ? [{ key:'uae', label:'UAE', c1:'#00732F', c2:'#FF0000' }].concat(THEME_SWATCHES) : THEME_SWATCHES;
     backdrop.innerHTML = `
       <div class="theme-picker-sheet" role="dialog" aria-label="Choose a theme">
         <p class="theme-picker-title">Choose a theme</p>
@@ -41457,7 +41457,9 @@ const COMPLIMENTS = [
     });
     backdrop.querySelectorAll('[data-theme-key]').forEach(btn => {
       btn.addEventListener('click', ()=>{
-        applyThemeWithFade(btn.dataset.themeKey);
+        const k = btn.dataset.themeKey;
+        if(k === 'uae'){ if(window.__uaeChoose) window.__uaeChoose(true); }
+        else { if(window.__uaeChoose) window.__uaeChoose(false); applyThemeWithFade(k); }
         closeThemePicker();
       });
     });
@@ -41466,7 +41468,7 @@ const COMPLIMENTS = [
   }
   function refreshThemePickerActiveState(){
     if(!themePickerBackdrop) return;
-    const currentKey = (()=>{ try{ return localStorage.getItem('themeChoice'); }catch(e){ return null; } })() || (firstVisit ? 'dihl' : 'default');
+    const currentKey = (window.__uaeOn && window.__uaeOn()) ? 'uae' : ((()=>{ try{ return localStorage.getItem('themeChoice'); }catch(e){ return null; } })() || (firstVisit ? 'dihl' : 'default'));
     themePickerBackdrop.querySelectorAll('[data-theme-key]').forEach(btn => {
       btn.classList.toggle('active', btn.dataset.themeKey === currentKey);
     });
@@ -44815,7 +44817,8 @@ if(Date.now()>=END){['uaeBg','uaeSky','uaeSadu','uaeEm','uaeDunes','uaeRibbon','
 var sim=null,picked=false;
 function now(){return sim!==null?sim:Date.now();}
 function state(){var t=now();if(t>=F_START&&t<END)return 'forced';if(t>=START&&t<END)return 'optional';return 'off';}
-function on(){var s=state();return s==='forced'||(s==='optional'&&picked);}
+function choice(){try{return localStorage.getItem('uaeChoice');}catch(e){return null;}}
+function on(){var s=state();return (s==='forced'&&choice()!=='other')||(s==='optional'&&picked);}
 
 /* place flag as first child of header, ribbon right after header */
 var hdr=document.querySelector('header');
@@ -45047,6 +45050,8 @@ var UF=[["UAE", "The UAE was formed on 2 December 1971 by six emirates."], ["UAE
   var c=0;
   setInterval(function(){if(document.hidden)return;put(c%tiles.length,true);c++;},2600);
 })();
+window.__uaeOn=on;
+window.__uaeChoose=function(v){try{localStorage.setItem('uaeChoice',v?'uae':'other');}catch(e){} if(!v)window.__uaeWas=0; apply();};
 apply();
 
 setInterval(function(){subtitle();ribbon();},30000);
