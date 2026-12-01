@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-11-30T15:20:29.656355+00:00",
+  "generatedAt": "2026-12-01T05:56:57.697225+00:00",
   "standings": [
     {
       "team": "CSKA",
-      "played": 46,
-      "won": 30,
+      "played": 47,
+      "won": 31,
       "otWon": 19,
       "soWon": 1,
       "soLost": 2,
       "otLost": 1,
       "lost": 0,
-      "gf": 99,
-      "points": 103
+      "gf": 103,
+      "points": 105
     },
     {
       "team": "Metallurg Mg",
@@ -64,14 +64,14 @@
     {
       "team": "Torpedo",
       "played": 39,
-      "won": 30,
+      "won": 31,
       "otWon": 15,
       "soWon": 0,
       "soLost": 3,
       "otLost": 1,
       "lost": 0,
-      "gf": 78,
-      "points": 94
+      "gf": 79,
+      "points": 96
     },
     {
       "team": "Neftekhimik",
@@ -84,6 +84,18 @@
       "lost": 0,
       "gf": 91,
       "points": 100
+    },
+    {
+      "team": "Dynamo Msk",
+      "played": 37,
+      "won": 32,
+      "otWon": 10,
+      "soWon": 3,
+      "soLost": 3,
+      "otLost": 2,
+      "lost": 0,
+      "gf": 74,
+      "points": 95
     },
     {
       "team": "Traktor",
@@ -108,18 +120,6 @@
       "lost": 0,
       "gf": 81,
       "points": 97
-    },
-    {
-      "team": "Dynamo Msk",
-      "played": 35,
-      "won": 31,
-      "otWon": 9,
-      "soWon": 3,
-      "soLost": 3,
-      "otLost": 2,
-      "lost": 0,
-      "gf": 72,
-      "points": 91
     },
     {
       "team": "Amur",
@@ -156,6 +156,18 @@
       "lost": 0,
       "gf": 101,
       "points": 95
+    },
+    {
+      "team": "Dragons",
+      "played": 33,
+      "won": 30,
+      "otWon": 11,
+      "soWon": 3,
+      "soLost": 1,
+      "otLost": 1,
+      "lost": 0,
+      "gf": 81,
+      "points": 90
     },
     {
       "team": "Salavat Yulaev",
@@ -206,18 +218,6 @@
       "points": 91
     },
     {
-      "team": "Dragons",
-      "played": 31,
-      "won": 29,
-      "otWon": 11,
-      "soWon": 2,
-      "soLost": 1,
-      "otLost": 1,
-      "lost": 0,
-      "gf": 76,
-      "points": 86
-    },
-    {
       "team": "Sibir",
       "played": 30,
       "won": 33,
@@ -231,27 +231,27 @@
     },
     {
       "team": "Admiral",
-      "played": 26,
-      "won": 29,
-      "otWon": 8,
+      "played": 28,
+      "won": 30,
+      "otWon": 9,
       "soWon": 2,
       "soLost": 1,
       "otLost": 4,
       "lost": 0,
-      "gf": 76,
-      "points": 83
+      "gf": 80,
+      "points": 87
     },
     {
       "team": "HC Sochi",
       "played": 20,
-      "won": 31,
+      "won": 32,
       "otWon": 6,
       "soWon": 3,
       "soLost": 0,
       "otLost": 0,
       "lost": 0,
-      "gf": 56,
-      "points": 80
+      "gf": 57,
+      "points": 82
     },
     {
       "team": "Lada",
@@ -267,24 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "HC Sochi",
-      "away": "Admiral",
-      "start": "2026-11-30T15:00:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "Dynamo Msk",
-      "away": "Torpedo",
-      "start": "2026-11-30T15:00:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "CSKA",
-      "away": "Dragons",
-      "start": "2026-11-30T16:30:00+05:00",
-      "tbc": true
-    },
     {
       "home": "Avtomobilist",
       "away": "Barys",
@@ -454,6 +436,18 @@
       "tbc": true
     },
     {
+      "home": "Sibir",
+      "away": "SKA",
+      "start": "2026-12-15T15:00:00+05:00",
+      "tbc": true
+    },
+    {
+      "home": "Avangard",
+      "away": "Barys",
+      "start": "2026-12-15T15:00:00+05:00",
+      "tbc": true
+    },
+    {
       "home": "HC Sochi",
       "away": "Metallurg Mg",
       "start": "2026-12-15T15:00:00+05:00",
@@ -466,12 +460,6 @@
       "tbc": true
     },
     {
-      "home": "Sibir",
-      "away": "SKA",
-      "start": "2026-12-15T15:00:00+05:00",
-      "tbc": true
-    },
-    {
       "home": "Dragons",
       "away": "Lokomotiv",
       "start": "2026-12-15T15:00:00+05:00",
@@ -480,12 +468,6 @@
     {
       "home": "Torpedo",
       "away": "Lada",
-      "start": "2026-12-15T15:00:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "Avangard",
-      "away": "Barys",
       "start": "2026-12-15T15:00:00+05:00",
       "tbc": true
     },
@@ -2705,6 +2687,33 @@
     }
   ],
   "results": [
+    {
+      "home": "HC Sochi",
+      "away": "Admiral",
+      "start": "2026-11-30T15:00:00+05:00",
+      "homeScore": 1,
+      "awayScore": 4,
+      "finished": true,
+      "tbc": true
+    },
+    {
+      "home": "Dynamo Msk",
+      "away": "Torpedo",
+      "start": "2026-11-30T15:00:00+05:00",
+      "homeScore": 2,
+      "awayScore": 1,
+      "finished": true,
+      "tbc": true
+    },
+    {
+      "home": "CSKA",
+      "away": "Dragons",
+      "start": "2026-11-30T16:30:00+05:00",
+      "homeScore": 4,
+      "awayScore": 5,
+      "finished": true,
+      "tbc": true
+    },
     {
       "home": "Sibir",
       "away": "Metallurg Mg",
