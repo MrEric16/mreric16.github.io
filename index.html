@@ -8361,8 +8361,11 @@ body.theme-uae .fac-tile::after, body.theme-uae .sport-hub-tile::after, body.the
 body.theme-uae .section-head h2{
   background:linear-gradient(100deg,#B8921F 0%,#F1D77A 35%,#FFF6CF 50%,#F1D77A 65%,#B8921F 100%) 0 0/250% 100%;
   -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent !important; color:transparent !important;
-  animation:uaeFoil 7s linear infinite; }
-@keyframes uaeFoil{ 0%{background-position:150% 0} 100%{background-position:-100% 0} }
+  animation:uaeFoil 9s ease-in-out infinite; }
+@keyframes uaeFoil{ 0%{background-position:150% 0} 22%{background-position:-100% 0} 100%{background-position:-100% 0} }
+body.uae-lite #uaeSky .lw, body.uae-lite #uaeSky .beacon, body.uae-lite .section-head h2, body.uae-lite .uae-smoke i{ animation:none !important; }
+body.uae-lite .section-head h2{ background-position:50% 0; }
+.uae-dhow{ will-change:transform; }
 /* dhow on the ribbon */
 .uae-ribbon{ position:relative; overflow:hidden; }
 .uae-ribbon span{ position:relative; z-index:2; }
@@ -8384,7 +8387,7 @@ body.theme-uae #uaeDunes{ display:block; }
 /* incense smoke, bottom-right (nowhere near the flag) */
 .uae-smoke{ position:fixed; right:70px; bottom:64px; width:30px; height:90px; z-index:90; pointer-events:none; display:none; }
 body.theme-uae .uae-smoke{ display:block; }
-.uae-smoke i{ position:absolute; bottom:0; left:50%; width:14px; height:14px; border-radius:50%; background:rgba(235,225,205,.38); filter:blur(5px); animation:uaeSmoke 5s ease-in infinite; opacity:0; }
+.uae-smoke i{ position:absolute; bottom:0; left:50%; width:22px; height:22px; border-radius:50%; background:radial-gradient(circle,rgba(235,225,205,.5),rgba(235,225,205,0) 70%); animation:uaeSmoke 5s ease-in infinite; opacity:0; }
 .uae-smoke i:nth-child(2){ animation-delay:1.6s } .uae-smoke i:nth-child(3){ animation-delay:3.2s }
 @keyframes uaeSmoke{ 0%{transform:translate(-50%,0) scale(.6);opacity:0} 20%{opacity:.7} 100%{transform:translate(-10%,-90px) scale(2.4);opacity:0} }
 .uae-smoke b{ position:absolute; bottom:-6px; left:50%; transform:translateX(-50%); font-size:18px; }
@@ -8420,15 +8423,14 @@ body.theme-uae .uae-emirates{ display:flex; }
 body.theme-uae #uaeSky{ display:block; }
 body.theme-uae #uaeDunes{ display:none; }
 #uaeSky svg{ width:100%; height:100%; display:block; }
-#uaeSky .lw{ fill:#FFE29A; stroke:none; opacity:.95; animation:uaeTwinkle 5s ease-in-out infinite; }
+#uaeSky .lw{ fill:#FFE29A; stroke:none; opacity:.95; animation:uaeTwinkle 5s steps(4,end) infinite; }
 #uaeSky .lw:nth-child(3n){ animation-delay:1.3s; } #uaeSky .lw:nth-child(4n+1){ animation-delay:2.7s; }
 @keyframes uaeTwinkle{ 0%,100%{opacity:.95} 50%{opacity:.4} }
 #uaeSky .cab{ fill:#FFF3CF; stroke:none; }
-#uaeSky .beacon{ fill:#FF2A2A; stroke:none; opacity:.15; animation:uaeBeacon 2.4s ease-in-out infinite; }
+#uaeSky .beacon{ fill:#FF2A2A; stroke:none; opacity:.15; animation:uaeBeacon 2.4s steps(1,end) infinite; }
 #uaeSky .beacon.glow{ fill:#FF2A2A; opacity:.12; }
 @keyframes uaeBeacon{ 0%,45%,100%{opacity:.12} 12%,28%{opacity:1} }
-#uaeSky svg > g{ animation:uaeGleam 6s ease-in-out infinite; }
-@keyframes uaeGleam{ 0%,100%{stroke:#FFF3CF} 50%{stroke:#FFFFFF} }
+#uaeSky{ contain:paint; will-change:transform; }
 
 
 #uaeBg{ position:fixed; left:0; top:0; width:100vw; height:100vh; z-index:-2; pointer-events:none; display:none; }
@@ -44851,7 +44853,7 @@ function enforce(){
   }
   guard=false;
 }
-setInterval(enforce,700);
+setInterval(enforce,1500);
 
 function ribbon(){
   var s=document.getElementById('uaeRib'),r=document.getElementById('uaeRibbon');
@@ -44879,16 +44881,17 @@ function apply(){
 
 /* fireworks (fixed overlay canvas, capped particles) */
 var cv=document.getElementById('uaeFx'),cx=cv.getContext('2d'),parts=[],raf=0,W=0,H=0;
-function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
-addEventListener('resize',size);size();
+var K=Math.min(1,1100/Math.max(innerWidth,innerHeight));
+function size(){var w=innerWidth,h=innerHeight;if(W===w&&H===h&&cv.width)return;W=w;H=h;cv.width=Math.round(W*K);cv.height=Math.round(H*K);cx.setTransform(K,0,0,K,0,0);}
+addEventListener('resize',size);size();cv.style.display='none';
 var COL=['#FF2B2B','#00A84F','#FFFFFF','#F1D77A','#F1D77A'];
 function hb(){var h=document.querySelector('header');var r=h?h.getBoundingClientRect().bottom:0;return Math.max(0,Math.min(r,H));}
 function burst(x,y,n,pw){if(parts.length>300)return;var c=COL[(Math.random()*COL.length)|0];
   for(var i=0;i<n;i++){var a=Math.PI*2*i/n,v=(.4+Math.random()*.6)*pw;parts.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:Math.random()<.2?'#F1D77A':c});}
-  if(!raf)raf=requestAnimationFrame(tick);}
+  if(!raf){cv.style.display='block';raf=requestAnimationFrame(tick);}}
 function tick(){cx.clearRect(0,0,W,H);cx.save();cx.beginPath();var _h=hb();cx.rect(0,_h,W,H-_h);cx.clip();parts=parts.filter(function(p){return p.l>0;});
   parts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.05;p.vx*=.985;p.l-=.013;cx.globalAlpha=Math.max(p.l,0);cx.fillStyle=p.c;cx.fillRect(p.x,p.y,3.4,3.4);});
-  cx.restore();cx.globalAlpha=1;raf=(parts.length&&!document.hidden)?requestAnimationFrame(tick):0;}
+  cx.restore();cx.globalAlpha=1;raf=(parts.length&&!document.hidden)?requestAnimationFrame(tick):0;if(!raf){cx.clearRect(0,0,W,H);cv.style.display='none';}}
 function small(){size();var _t=hb();burst(W*(.2+Math.random()*.6),_t+30+Math.random()*Math.max(40,(H-_t)*.3),18,2.4);}
 function show(n){size();var k=0;(function go(){var _t=hb();burst(W*(.1+Math.random()*.8),_t+30+Math.random()*Math.max(60,(H-_t)*.4),32,3.4);if(++k<n)setTimeout(go,280+Math.random()*260);})();}
 
@@ -44950,8 +44953,8 @@ addEventListener('resize',layoutSky);
 
 /* ===== skyline fireworks: Burj Khalifa (tip + cascading sides), Burj Al Arab, behind Ain Dubai ===== */
 var bg=document.getElementById('uaeBg'),bx=bg.getContext('2d'),bp=[],braf=0,BW=0,BH=0,overT=0,overEnd=0,ambT=0;
-function bsize(){BW=bg.width=innerWidth;BH=bg.height=innerHeight;}
-addEventListener('resize',bsize);bsize();
+function bsize(){var w=innerWidth,h=innerHeight;if(BW===w&&BH===h&&bg.width)return;BW=w;BH=h;bg.width=Math.round(BW*K);bg.height=Math.round(BH*K);bx.setTransform(K,0,0,K,0,0);}
+addEventListener('resize',bsize);bsize();bg.style.display='none';
 function geo(){
   var r=document.getElementById('uaeSky').getBoundingClientRect(),sc=Math.min(r.width/600,r.height/980);
   var ox=r.left+(r.width-600*sc)/2,oy=r.bottom-980*sc;
@@ -44959,10 +44962,10 @@ function geo(){
 }
 var BCOL=['#FFE08A','#FFF3CF','#FF3B3B','#2FD36B','#FFFFFF','#FFC24A'];
 function bpart(x,y,vx,vy,c,l,dec){if(bp.length>1100)return;bp.push({x:x,y:y,vx:vx,vy:vy,c:c,l:l||1,d:dec||.0075});}
-function bburst(P,n,pw,c){n=Math.round(n*2.5);var c1=c||BCOL[(Math.random()*BCOL.length)|0];for(var i=0;i<n;i++){var a=Math.PI*2*i/n+Math.random()*.1,v=(.5+Math.random()*.5)*pw;bpart(P[0],P[1],Math.cos(a)*v,Math.sin(a)*v,Math.random()<.25?'#FFE08A':c1);}kick();}
-function bspark(P,dir,n){n=Math.round(n*2.5);for(var i=0;i<n;i++){bpart(P[0],P[1],dir*(.4+Math.random()*1.1),-(.2+Math.random()*1.0),Math.random()<.5?'#FFC24A':'#FFF3CF',1,.006);}kick();}
+function bburst(P,n,pw,c){n=Math.round(n*(LITE?1.2:2.5));var c1=c||BCOL[(Math.random()*BCOL.length)|0];for(var i=0;i<n;i++){var a=Math.PI*2*i/n+Math.random()*.1,v=(.5+Math.random()*.5)*pw;bpart(P[0],P[1],Math.cos(a)*v,Math.sin(a)*v,Math.random()<.25?'#FFE08A':c1);}kick();}
+function bspark(P,dir,n){n=Math.round(n*(LITE?1.2:2.5));for(var i=0;i<n;i++){bpart(P[0],P[1],dir*(.4+Math.random()*1.1),-(.2+Math.random()*1.0),Math.random()<.5?'#FFC24A':'#FFF3CF',1,.006);}kick();}
 function hdrB(){var h=document.querySelector('header');var r=h?h.getBoundingClientRect().bottom:0;return Math.max(0,Math.min(r,BH));}
-function kick(){if(!braf)braf=requestAnimationFrame(btick);}
+function kick(){bg.style.display='block';if(!braf)braf=requestAnimationFrame(btick);}
 function btick(){
   bx.globalCompositeOperation='destination-out';bx.fillStyle='rgba(0,0,0,.28)';bx.fillRect(0,0,BW,BH);
   bx.globalCompositeOperation='source-over';
@@ -44970,7 +44973,7 @@ function btick(){
   bp=bp.filter(function(p){return p.l>0;});
   for(var i=0;i<bp.length;i++){var p=bp[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.04;p.vx*=.988;p.l-=p.d;bx.globalAlpha=Math.max(p.l,0);bx.fillStyle=p.c;bx.fillRect(p.x,p.y,2.6,2.6);}
   bx.restore();bx.globalAlpha=1;
-  if(bp.length&&!document.hidden){braf=requestAnimationFrame(btick);}else{braf=0;bx.clearRect(0,0,BW,BH);}
+  if(bp.length&&!document.hidden){braf=requestAnimationFrame(btick);}else{braf=0;bx.clearRect(0,0,BW,BH);bg.style.display='none';}
 }
 var LEDGE=[[22,34],[18,70],[14,108],[11,140],[8,172],[5,198]];
 function fkKhTop(P){var t=P(320,980-264*3.6);bburst(t,46,3.4);setTimeout(function(){bburst(P(320,980-264*3.6),26,2,'#FFF3CF');},220);}
@@ -44987,7 +44990,15 @@ function overload(){
 }
 function stopOver(){clearInterval(overT);overT=0;bg.classList.remove('over');}
 addEventListener('pointerdown',function(){if(overT)stopOver();},true);
-clearInterval(ambT);ambT=setInterval(function(){if(!overT&&bp.length<500){fire();if(Math.random()<.5)fire();}},1040);
+/* lite mode: big screens (smart board) or a slow frame rate switch off the always-on twinkle/shimmer and ambient fireworks */
+var LITE=false;
+function setLite(v){if(LITE===v)return;LITE=v;document.body.classList.toggle('uae-lite',v);}
+function probe(){if(LITE||document.hidden||!on())return;var n=0,last=0,ds=[];
+  function f(t){if(last)ds.push(t-last);last=t;if(++n<70){requestAnimationFrame(f);}else{ds.sort(function(a,b){return a-b;});if(ds[ds.length>>1]>26)setLite(true);}}
+  requestAnimationFrame(f);}
+if(innerWidth>=1800)setLite(true);
+setTimeout(probe,4000);setTimeout(probe,25000);
+clearInterval(ambT);ambT=setInterval(function(){if(!LITE&&!overT&&bp.length<300&&!document.hidden){fire();}},3500);
 
 var FIMG='uae-founders.png';
 var fw=document.querySelector('.uae-flagwrap'),si=0,lastUser=0,sx=null,sy=0,moved=false;
