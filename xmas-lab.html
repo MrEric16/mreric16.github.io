@@ -44919,6 +44919,8 @@ var prevT=Date.now(),XM=tk('2026-12-25T00:00');
 setInterval(function(){var t=Date.now();if(sim===null&&prevT<XM&&t>=XM&&on()){apply();fountain(innerWidth/2,innerHeight*.7,220,11);storm=Date.now()+8000;say('Merry Christmas!');}prevT=t;},1000);
 
 window.__xmasOn=on;
+window.__xmasIn=inWin;
+setInterval(kick,3000);
 window.__xmasChoose=function(v){try{localStorage.setItem(KEY,v?'xmas':'other');}catch(e){} if(!v)window.__xmasWas=0; apply();};
 apply();
 setInterval(function(){subtitle();ribbon();word();},30000);

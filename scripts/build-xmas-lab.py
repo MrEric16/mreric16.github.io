@@ -431,6 +431,11 @@ def patch_picker(src):
 if __name__ == '__main__':
     write_assets()
     src = (root / 'index.html').read_text(encoding='utf-8')
+    if 'XMAS-JS-START' in src:      # the real page already carries the live theme: start from the clean page
+        import importlib.util
+        sp = importlib.util.spec_from_file_location('xmaslive', root / 'scripts' / 'build-xmas-live.py')
+        lv = importlib.util.module_from_spec(sp); sp.loader.exec_module(lv)
+        src = lv.remove(src)
     out = strip_uae(src)
     out = patch_picker(out)
     out = sub(out, '<head>', '<head>\n<meta name="robots" content="noindex,nofollow">')
