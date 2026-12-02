@@ -120,7 +120,7 @@ def tree():
 
 # ---------------------------------------------------------------- tall fireplace (viewBox 120 x 240)
 def _stocking(x, y, body, cuff, uid, rot=0):
-    return ('<g transform="translate(%d %d) rotate(%d) scale(.8)"><defs><linearGradient id="%sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="%s"/><stop offset=".5" stop-color="%s" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>'
+    return ('<g transform="translate(%d %d) rotate(%d) scale(.8 .64)"><defs><linearGradient id="%sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="%s"/><stop offset=".5" stop-color="%s" stop-opacity=".85"/><stop offset="1" stop-color="#000" stop-opacity=".35"/></linearGradient></defs>'
             '<path d="M-7 0 H7 V26 C7 32 18 36 18 46 C18 54 12 58 5 58 H-4 C-12 58 -14 52 -12 46 L-7 30 Z" fill="%s"/><path d="M-7 0 H7 V26 C7 32 18 36 18 46 C18 54 12 58 5 58 H-4 C-12 58 -14 52 -12 46 L-7 30 Z" fill="url(#%sg)"/>'
             '<path d="M-12 46 C-14 52 -12 58 -4 58 H5 C12 58 18 54 18 46 C14 52 8 52 2 50 C-4 48 -8 48 -12 46Z" fill="#fff" opacity=".9"/>'
             '<rect x="-9" y="-3" width="18" height="10" rx="4" fill="%s"/><path d="M-8 -1 q3 4 6 0 q3 4 6 0 q3 4 6 0" fill="none" stroke="#d8d8d8" stroke-width="1"/>'
@@ -182,11 +182,11 @@ def window():
     # far hills, village, pines
     o.append('<path d="M40 190 C70 164 90 176 110 166 C130 156 148 172 160 168 V250 H40Z" fill="#9FB8DC" opacity=".75"/>')
     o.append('<path d="M40 204 C64 188 84 196 104 190 C128 184 146 196 160 192 V250 H40Z" fill="#DCE8F8"/>')
-    o.append(D.tashkent_tower(70, 212, 58))
     houses = [(50, 196, 26, 22), (86, 190, 24, 20), (122, 194, 28, 22)]
     for (x, y, w, h) in houses:
         o.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#2A3350"/><path d="M%d %d L%d %d L%d %d Z" fill="#1B2240"/><path d="M%d %d L%d %d L%d %d Q%d %d %d %d Z" fill="#F4F8FF"/>' % (x, y, w, h, x - 2, y, x + w / 2, y - 12, x + w + 2, y, x - 2, y, x + w / 2, y - 12, x + w + 2, y, x + w / 2, y - 6, x - 2, y))
         o.append('<rect class="lw" x="%d" y="%d" width="5" height="6" fill="#FFD25A"/><rect class="lw" x="%d" y="%d" width="5" height="6" fill="#FFC040"/>' % (x + 5, y + 7, x + w - 11, y + 8))
+    o.append(D.tashkent_tower(70, 224, 58))
     for (x, y, h) in [(44, 232, 36), (66, 238, 28), (138, 236, 30), (152, 230, 38), (104, 242, 22)]:
         o.append('<path d="M%d %d L%d %d H%d Z" fill="#0B3B21"/><path d="M%d %d L%d %d L%d %d Z" fill="#103F28"/><path d="M%d %d l-5 9 h10z" fill="#E8F0FA" opacity=".9"/>' % (x, y - h, x - h * .28, y, x + h * .28, x, y - h * .62, x - h * .22, y - h * .2, x + h * .22, y - h * .2, x, y - h))
     o.append('<path d="M40 238 C70 230 90 238 110 234 C130 230 148 238 160 234 V250 H40Z" fill="#fff"/>')

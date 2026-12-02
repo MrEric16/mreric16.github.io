@@ -11,10 +11,21 @@ def _shade(uid):
 
 
 def _bow(cx, cy, s, col, uid):
-    return ('<g transform="translate(%.1f %.1f) scale(%.2f)"><ellipse cx="-7" cy="-3" rx="8" ry="4.6" transform="rotate(-24 -7 -3)" fill="%s" stroke="#000" stroke-opacity=".25" stroke-width=".7"/>'
-            '<ellipse cx="7" cy="-3" rx="8" ry="4.6" transform="rotate(24 7 -3)" fill="%s" stroke="#000" stroke-opacity=".25" stroke-width=".7"/>'
-            '<ellipse cx="-7" cy="-3.6" rx="4" ry="1.6" transform="rotate(-24 -7 -3)" fill="#fff" fill-opacity=".4"/><ellipse cx="7" cy="-3.6" rx="4" ry="1.6" transform="rotate(24 7 -3)" fill="#fff" fill-opacity=".4"/>'
-            '<circle cx="0" cy="0" r="3.4" fill="%s" stroke="#000" stroke-opacity=".3" stroke-width=".7"/></g>') % (cx, cy, s, col, col, col)
+    """satin bow: two shaded loops with inner folds, notched tails, knot with highlight"""
+    return ('<g transform="translate(%.1f %.1f) scale(%.2f)" stroke-linejoin="round">'
+            # tails
+            '<path d="M-2 2 L-13 20 L-9 18.5 L-8.5 23 L1 4Z" fill="%s"/><path d="M2 2 L13 20 L9 18.5 L8.5 23 L-1 4Z" fill="%s"/>'
+            '<path d="M-2 2 L-13 20 L-9 18.5 L-8.5 23 L1 4Z" fill="url(#%ss)"/><path d="M2 2 L13 20 L9 18.5 L8.5 23 L-1 4Z" fill="url(#%ss)"/>'
+            # loops
+            '<path d="M-1 -1 C-5 -13 -20 -14 -21 -5 C-21 3 -9 4 -1 1Z" fill="%s" stroke="#000" stroke-opacity=".3" stroke-width=".6"/>'
+            '<path d="M1 -1 C5 -13 20 -14 21 -5 C21 3 9 4 1 1Z" fill="%s" stroke="#000" stroke-opacity=".3" stroke-width=".6"/>'
+            '<path d="M-1 -1 C-5 -13 -20 -14 -21 -5 C-21 3 -9 4 -1 1Z" fill="url(#%ss)"/><path d="M1 -1 C5 -13 20 -14 21 -5 C21 3 9 4 1 1Z" fill="url(#%ss)"/>'
+            # inner folds (darker) and satin highlights
+            '<path d="M-3 -1 C-6 -8 -14 -9 -15 -5 C-15 -1 -8 1 -3 0Z" fill="#000" fill-opacity=".28"/><path d="M3 -1 C6 -8 14 -9 15 -5 C15 -1 8 1 3 0Z" fill="#000" fill-opacity=".28"/>'
+            '<path d="M-6 -9 C-11 -11 -17 -10 -18 -6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/><path d="M6 -9 C11 -11 17 -10 18 -6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"/>'
+            # knot
+            '<rect x="-3.6" y="-4" width="7.2" height="8" rx="3" fill="%s" stroke="#000" stroke-opacity=".35" stroke-width=".6"/><rect x="-3.6" y="-4" width="7.2" height="8" rx="3" fill="url(#%ss)"/><path d="M-1.6 -2.6 V1.6" stroke="#fff" stroke-opacity=".7" stroke-width="1.1" stroke-linecap="round"/></g>') % (
+        cx, cy, s, col, col, uid, uid, col, col, uid, uid, col, uid)
 
 
 def gift(uid, x, y, w, h, body, lid, rib, kind='box', rot=0):
@@ -28,7 +39,7 @@ def gift(uid, x, y, w, h, body, lid, rib, kind='box', rot=0):
         o.append('<path d="%s" fill="%s"/><path d="%s" fill="url(#%ss)"/>' % (d, body, d, uid))
         o.append('<g clip-path="url(#%sc)"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="url(#%ss)"/></g>' % (uid, x, y + h * .5, w, h * .16, rib, x, y + h * .5, w, h * .16, uid))
         o.append('<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="%s" stroke="#000" stroke-opacity=".25" stroke-width=".7"/>' % (cx, y + ry, w / 2, ry, lid))
-        o.append(_bow(cx, y + ry - 1, w / 26.0, rib, uid))
+        o.append(_bow(cx, y + ry - 1, w / 28.0, rib, uid))
         o.append('</g>')
         return ''.join(o)
     by = y + lh * .8
@@ -48,7 +59,7 @@ def gift(uid, x, y, w, h, body, lid, rib, kind='box', rot=0):
     o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="1.2" fill="%s"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="1.2" fill="url(#%ss)"/>' % (x - w * .05, y, w * 1.1, lh, lid, x - w * .05, y, w * 1.1, lh, uid))
     o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - w * .09, y, w * .18, lh, rib))
     o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="1.2" fill="#000" fill-opacity=".25"/>' % (x - w * .05, y + lh - .6, w * 1.1))
-    o.append(_bow(cx, y + 1, max(.5, w / 24.0), rib, uid))
+    o.append(_bow(cx, y + 1, max(.5, w / 30.0), rib, uid))
     o.append('</g>')
     return ''.join(o)
 
@@ -181,34 +192,34 @@ def snowman(cx, base, s):
 
 
 def tashkent_tower(cx, base, top):
-    """Tashkent TV Tower: A-frame legs, concrete shaft, three-tier pod, lattice mast with red beacon. silhouette in the window."""
+    """Tashkent TV Tower at night, lit amber like the real one: glowing A-frame base, dark shaft studded with lights,
+    two glowing pods (small upper, large lower) and a lit lattice mast with a red beacon."""
     H = base - top
-    sh = base - H * .30       # shaft top / pod level
-    k = '#26345C'
-    o = ['<g>']
-    # A-frame legs
-    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s"/>' % (cx - 11, base, cx - 3.6, base - H * .2, cx + 3.6, base - H * .2, cx + 11, base, k))
-    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="#0E1730" opacity=".55"/>' % (cx - 5, base, cx - 2, base - H * .2, cx + 2, base - H * .2, cx + 5, base))
-    # shaft
-    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s"/><path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="#3E5391" opacity=".7"/>' % (
-        cx - 3.6, base - H * .2, cx + 3.6, base - H * .2, cx + 2.4, sh, cx - 2.4, sh, k, cx + .5, base - H * .2, cx + 3.6, base - H * .2, cx + 2.4, sh, cx + .5, sh))
-    # three-tier pod
-    py = sh - 12
-    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s"/>' % (cx - 9, py + 12, cx + 9, py + 12, cx + 5, py + 17, cx - 5, py + 17, k))
-    o.append('<rect x="%.1f" y="%.1f" width="22" height="6" rx="1" fill="%s"/><rect x="%.1f" y="%.1f" width="22" height="1.2" fill="#6F86C4" opacity=".7"/>' % (cx - 11, py + 6, k, cx - 11, py + 6))
-    o.append('<path d="M%.1f %.1f H%.1f L%.1f %.1f H%.1f Z" fill="%s"/>' % (cx - 8, py + 6, cx + 8, cx + 6, py, cx - 6, k))
-    o.append('<g fill="#FFD25A" class="lw">' + ''.join('<rect x="%.1f" y="%.1f" width="1.6" height="1.8"/>' % (cx - 9.5 + i * 3.4, py + 8) for i in range(6)) + '</g>')
-    o.append('<g fill="#FFC040" class="lw">' + ''.join('<rect x="%.1f" y="%.1f" width="1.4" height="1.4"/>' % (cx - 5.5 + i * 3.2, py + 2.4) for i in range(4)) + '</g>')
-    o.append('<rect x="%.1f" y="%.1f" width="22" height="1.4" fill="#0E1730" opacity=".5"/>' % (cx - 11, py + 11.4))
-    # lattice mast
-    my = py
-    o.append('<path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="1.1" fill="none"/>' % (cx - 2, my, cx - .5, top + 6, cx + 2, my, cx + .5, top + 6, k))
-    for i in range(1, 7):
-        yy = my - (my - top - 6) * i / 7.0
-        wd = 2 - 1.5 * i / 7.0
-        o.append('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width=".7"/>' % (cx - wd, yy, cx + wd, yy - 3, k))
-    o.append('<rect x="%.1f" y="%.1f" width="9" height="2.2" rx="1" fill="%s"/>' % (cx - 4.5, my - (my - top) * .46, k))
-    o.append('<path d="M%.1f %.1f V%.1f" stroke="%s" stroke-width=".9"/>' % (cx, top + 6, top, k))
-    o.append('<circle class="lw" cx="%.1f" cy="%.1f" r="1.5" fill="#FF3030"/><circle class="lw" cx="%.1f" cy="%.1f" r="4.5" fill="#FF3030" opacity=".3"/>' % (cx, top, cx, top))
-    o.append('</g>')
+    up, lo = top + H * .44, top + H * .78
+    A, A2, DK = '#FFB13B', '#FFE08A', '#2A3350'
+    o = ['<g><defs><linearGradient id="twL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#FFA52E"/><stop offset="1" stop-color="#C8541A"/></linearGradient>'
+         '<radialGradient id="twG"><stop offset="0" stop-color="#FFB13B" stop-opacity=".55"/><stop offset="1" stop-color="#FFB13B" stop-opacity="0"/></radialGradient></defs>']
+    # glow haloes
+    for (yy, r) in ((up, 14), (lo, 20), (base - H * .08, 22), (top + H * .2, 10)):
+        o.append('<circle cx="%.1f" cy="%.1f" r="%d" fill="url(#twG)"/>' % (cx, yy, r))
+    # lit A-frame base (triangle with open arch)
+    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="url(#twL)"/>' % (cx - 11, base, cx - 3, lo + 8, cx + 3, lo + 8, cx + 11, base))
+    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="#5A2A12"/><path d="M%.1f %.1f V%.1f" stroke="#FFE08A" stroke-width=".8" opacity=".8"/>' % (cx - 3.6, base, cx - 1.2, base - H * .1, cx + 1.2, base - H * .1, cx + 3.6, base, cx, base - 1, base - H * .1))
+    # shaft between the pods, with a string of lights
+    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s"/>' % (cx - 2.6, lo, cx + 2.6, lo, cx + 1.8, up, cx - 1.8, up, DK))
+    o.append('<g class="lw" fill="%s">' % A2 + ''.join('<circle cx="%.1f" cy="%.1f" r=".7"/>' % (cx + (-.9 if k % 2 else .9), up + 4 + k * (lo - up - 8) / 11.0) for k in range(12)) + '</g>')
+    # upper pod (small, glowing)
+    o.append('<ellipse cx="%.1f" cy="%.1f" rx="6.4" ry="2.6" fill="%s"/><path d="M%.1f %.1f H%.1f L%.1f %.1f H%.1f Z" fill="url(#twL)"/>' % (cx, up - 1, A2, cx - 6.4, up - 1, cx + 6.4, cx + 4, up + 4.5, cx - 4))
+    o.append('<path d="M%.1f %.1f H%.1f" stroke="#FFF3C0" stroke-width=".8"/>' % (cx - 5.5, up + 1, cx + 5.5))
+    # lower pod (large: wide deck, lit windows, tapering underside)
+    o.append('<ellipse cx="%.1f" cy="%.1f" rx="9.5" ry="3.4" fill="%s"/><rect x="%.1f" y="%.1f" width="19" height="6" fill="url(#twL)"/><path d="M%.1f %.1f H%.1f L%.1f %.1f H%.1f Z" fill="#E8812A"/>' % (cx, lo - 2, A2, cx - 9.5, lo - 2, cx - 9.5, lo + 4, cx + 9.5, cx + 5, lo + 9, cx - 5))
+    o.append('<g class="lw" fill="#FFF3C0">' + ''.join('<rect x="%.1f" y="%.1f" width="1.5" height="2.2"/>' % (cx - 8.6 + k * 2.9, lo - .6) for k in range(6)) + '</g>')
+    # lit lattice mast and beacon
+    o.append('<path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="1.2" fill="none"/>' % (cx - 1.8, up - 2, cx - .5, top + 5, cx + 1.8, up - 2, cx + .5, top + 5, A))
+    for k in range(1, 9):
+        yy = up - 2 - (up - top - 7) * k / 9.0
+        wd = 1.8 - 1.2 * k / 9.0
+        o.append('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width=".7"/>' % (cx - wd, yy, cx + wd, yy - 2.6, A2))
+    o.append('<path d="M%.1f %.1f V%.1f" stroke="%s" stroke-width=".9"/>' % (cx, top + 5, top, A))
+    o.append('<g class="lw"><circle cx="%.1f" cy="%.1f" r="1.5" fill="#FF3030"/><circle cx="%.1f" cy="%.1f" r="4.5" fill="#FF3030" opacity=".3"/></g></g>' % (cx, top, cx, top))
     return ''.join(o)
