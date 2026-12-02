@@ -1,0 +1,379 @@
+#!/usr/bin/env python3
+"""Builds xmas-lab.html: a copy of the real home page (index.html) with the Christmas theme injected and a
+floating time simulator. index.html is never modified. Any live UAE block is stripped from the copy so the two
+themes cannot fight in the lab. Pieces (CSS/SCENE/STRIP/HTML/JS) are reused by the live injector later."""
+import json, pathlib, re
+
+root = pathlib.Path(__file__).resolve().parent.parent
+WORDS = json.loads((root / 'scripts' / 'xmas' / 'words.json').read_text(encoding='utf-8'))['words']
+
+CSS = r'''
+<style id="xmas-css">
+/* ===== Christmas theme: classic red, green and gold ===== */
+body.theme-xmas{ background:#0B2A1A !important; }
+body.theme-xmas::before{ content:""; position:fixed; inset:0; z-index:0; pointer-events:none; opacity:.5;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='90'><g fill='%23ffffff' fill-opacity='.13'><circle cx='12' cy='14' r='1.6'/><circle cx='58' cy='40' r='1.2'/><circle cx='32' cy='72' r='1.4'/><circle cx='78' cy='8' r='1'/><circle cx='80' cy='78' r='1.6'/></g></svg>");
+  background-size:90px 90px; }
+body.theme-xmas .aurora-layer, body.theme-xmas .flag-emblem{ display:none !important; }
+body.theme-xmas header{ position:relative !important; overflow:hidden; background:linear-gradient(180deg,#7A0E1C,#4A0A13) !important;
+  border-bottom:4px solid #D4AF37 !important; box-shadow:none !important; }
+body.theme-xmas header::before, body.theme-xmas header::after{ content:none !important; }
+body.theme-xmas header > *:not(.xm-scene){ position:relative; z-index:1; }
+body.theme-xmas h1.title, body.theme-xmas h1.title *{ background:none !important; letter-spacing:.02em; }
+body.theme-xmas .subtitle{ color:#FFE9B8 !important; }
+body.theme-xmas .board{ background:linear-gradient(180deg,#0F3A22,#082013) !important; border:2px solid #D4AF37 !important; box-shadow:0 0 0 3px #082013,0 0 0 5px rgba(241,215,122,.55) !important; }
+body.theme-xmas .board *{ color:#FFF6DF !important; }
+
+/* header scene: cosy room, window with sleigh, fireplace, tree. Everything stepped or tiny, contain:paint. */
+.xm-scene{ display:none; position:relative; height:clamp(150px,22vw,176px); contain:paint; z-index:0; }
+body.theme-xmas .xm-scene{ display:block; }
+.xm-wall{ position:absolute; inset:0; background:
+  repeating-linear-gradient(90deg,rgba(212,175,55,.10) 0 2px,transparent 2px 24px),
+  linear-gradient(180deg,#6A0D1B,#480915); }
+.xm-floor{ position:absolute; left:0; right:0; bottom:0; height:7%; background:linear-gradient(180deg,#3A200F,#24120A); border-top:2px solid rgba(212,175,55,.6); }
+.xm-scene svg{ position:absolute; display:block; }
+.xm-fire{ left:2%; bottom:5%; height:84%; width:auto; max-width:31%; }
+.xm-win{ left:50%; transform:translateX(-50%); bottom:5%; height:92%; width:auto; max-width:34%; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.xm-tree{ right:2%; bottom:5%; height:88%; width:auto; max-width:31%; }
+.xm-flame path{ transform-box:fill-box; transform-origin:50% 100%; animation:xmFlame .8s steps(1) infinite; }
+.xm-flame path:nth-child(2){ animation-delay:-.3s; } .xm-flame path:nth-child(3){ animation-delay:-.55s; }
+@keyframes xmFlame{ 0%{transform:scale(1,1)} 25%{transform:scale(1.07,.9)} 50%{transform:scale(.94,1.1)} 75%{transform:scale(1.04,.96)} }
+.xm-glow{ animation:xmGlow 1.6s steps(1) infinite; }
+@keyframes xmGlow{ 0%{opacity:.8} 30%{opacity:1} 60%{opacity:.65} 80%{opacity:.95} }
+.xm-sleigh{ animation:xmFly 36s linear infinite; }
+@keyframes xmFly{ 0%{transform:translate(-80px,8px)} 46%{transform:translate(135px,-8px)} 100%{transform:translate(135px,-8px)} }
+.xm-stars circle{ animation:xmTw 3s steps(1) infinite; } .xm-stars circle:nth-child(2n){ animation-delay:-1s; } .xm-stars circle:nth-child(3n){ animation-delay:-2s; }
+.xm-star{ animation:xmTw 1.6s steps(1) infinite; }
+.xm-tree .l0{ animation:xmTw 2.4s steps(1) infinite; } .xm-tree .l1{ animation:xmTw 2.4s steps(1) -.8s infinite; } .xm-tree .l2{ animation:xmTw 2.4s steps(1) -1.6s infinite; }
+@keyframes xmTw{ 0%{opacity:1} 50%{opacity:.3} }
+.xm-win .lw{ animation:xmTw 5s steps(1) infinite; } .xm-win .lw:nth-child(2n){ animation-delay:-2s; }
+
+/* string lights along the top of the header */
+.xm-lights{ position:absolute; left:0; right:0; top:0; height:30px; z-index:2; pointer-events:none; }
+.xm-lights svg{ position:absolute; left:0; top:0; width:100%; height:100%; }
+.xm-lights svg path{ stroke:#0C3B1D; stroke-width:1.4; fill:none; vector-effect:non-scaling-stroke; }
+.xm-lights i{ position:absolute; width:8px; height:11px; margin-left:-4px; border-radius:50% 50% 50% 50%/45% 45% 55% 55%; background:currentColor; box-shadow:0 0 7px 1px currentColor; animation:xmTw 2.4s steps(1) infinite; }
+.xm-lights i.c0{ color:#FF3B3B; } .xm-lights i.c1{ color:#FFD84A; } .xm-lights i.c2{ color:#3DDC6E; } .xm-lights i.c3{ color:#FFFFFF; }
+.xm-lights i:nth-child(3n){ animation-delay:-.8s; } .xm-lights i:nth-child(3n+1){ animation-delay:-1.6s; }
+.xm-bub{ position:absolute; left:50%; bottom:10px; transform:translate(-50%,6px); max-width:78%; padding:7px 12px; border-radius:12px; background:#FFF4D6; color:#3A1A0E;
+  font:700 13px/1.3 system-ui,sans-serif; box-shadow:0 2px 0 rgba(0,0,0,.4); opacity:0; transition:opacity .25s,transform .25s; z-index:3; pointer-events:none; text-align:center; }
+.xm-bub.show{ opacity:1; transform:translate(-50%,0); }
+
+/* ribbon + word of the day + candy cane */
+.xm-strip{ display:none; position:relative; z-index:2; padding:10px 12px 0; }
+body.theme-xmas .xm-strip{ display:block; }
+.xm-ribbon{ text-align:center; }
+.xm-ribbon span{ display:inline-block; padding:6px 30px; color:#FFF6DF; font-weight:800; letter-spacing:.05em; font-size:15px;
+  background:linear-gradient(180deg,#D4122E,#8F0A1F); box-shadow:0 2px 0 rgba(0,0,0,.4); border-top:2px solid #E8C25C; border-bottom:2px solid #E8C25C;
+  clip-path:polygon(0 0,100% 0,calc(100% - 14px) 50%,100% 100%,0 100%,14px 50%); }
+.xm-word{ max-width:720px; margin:10px auto 0; padding:9px 14px; border:2px solid #D4AF37; border-radius:12px; background:linear-gradient(135deg,#0F4A2A,#0A3320);
+  color:#FFF6DF; box-shadow:0 3px 0 rgba(0,0,0,.4); font:14px/1.4 system-ui,sans-serif; }
+.xm-word small{ display:block; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:#E8C25C; margin-bottom:2px; }
+.xm-word b{ color:#F6D77A; font-size:17px; margin-right:6px; } .xm-word i{ opacity:.75; margin-right:6px; }
+.xm-cane{ height:8px; margin:12px -12px 0; background:repeating-linear-gradient(135deg,#C8102E 0 9px,#fff 9px 18px); border-top:2px solid #D4AF37; border-bottom:2px solid #D4AF37; }
+
+/* tiles = gift boxes: red and green, gold ribbon + bow on the right so text stays clear */
+body.theme-xmas .fac-tile, body.theme-xmas .sport-hub-tile, body.theme-xmas .random-tile, body.theme-xmas a[class$="-tile"]{
+  position:relative; overflow:hidden; border:2px solid #D4AF37 !important; border-radius:12px !important; box-shadow:0 4px 0 rgba(0,0,0,.45) !important;
+  background:linear-gradient(135deg,#B3001B,#7A0012) !important; }
+body.theme-xmas .fac-tile:nth-child(even), body.theme-xmas .random-tile:nth-child(even), body.theme-xmas a[class$="-tile"]:nth-child(even){ background:linear-gradient(135deg,#0E6B36,#08482A) !important; }
+body.theme-xmas .fac-tile::before, body.theme-xmas .sport-hub-tile::before, body.theme-xmas .random-tile::before, body.theme-xmas a[class$="-tile"]::before{
+  content:""; position:absolute; top:0; bottom:0; right:18px; width:12px; pointer-events:none; z-index:0; opacity:.5;
+  background:linear-gradient(90deg,#B8921F,#F6D77A 50%,#B8921F); }
+body.theme-xmas .fac-tile::after, body.theme-xmas .sport-hub-tile::after, body.theme-xmas .random-tile::after, body.theme-xmas a[class$="-tile"]::after{
+  content:""; position:absolute; right:6px; top:-3px; width:36px; height:22px; pointer-events:none; z-index:0; border:none; transform:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 22'><path d='M18 20 C6 22 0 12 6 5 C12 0 17 9 18 14 Z' fill='%23F6D77A' stroke='%23A8861C'/><path d='M18 20 C30 22 36 12 30 5 C24 0 19 9 18 14 Z' fill='%23F6D77A' stroke='%23A8861C'/><circle cx='18' cy='14' r='4' fill='%23D9B23A' stroke='%23A8861C'/></svg>") center/contain no-repeat; }
+body.theme-xmas .sport-hub-tile{ background:linear-gradient(135deg,#7A0E1C,#4A0A13) !important; }
+body.theme-xmas .fac-tile, body.theme-xmas .fac-tile *, body.theme-xmas .sport-hub-tile, body.theme-xmas .sport-hub-tile *, body.theme-xmas .random-tile, body.theme-xmas .random-tile *, body.theme-xmas a[class$="-tile"], body.theme-xmas a[class$="-tile"] *{ color:#FFF6DF !important; }
+
+/* headings: gold with a candy-cane rule; lists: tree / star bullets */
+body.theme-xmas .section-head h2{ color:#F6D77A !important; letter-spacing:.03em; }
+body.theme-xmas .section-head{ position:relative; padding-bottom:16px; }
+body.theme-xmas .section-head::after{ content:""; position:absolute; left:0; right:0; bottom:2px; height:6px; border-radius:3px; pointer-events:none;
+  background:repeating-linear-gradient(135deg,#C8102E 0 8px,#fff 8px 16px); box-shadow:0 0 0 1px #D4AF37; }
+body.theme-xmas #app ul:not([class]){ list-style:none; padding-left:4px; }
+body.theme-xmas #app ul:not([class]) > li{ position:relative; padding-left:28px; }
+body.theme-xmas #app ul:not([class]) > li::before{ content:"\1F384"; position:absolute; left:0; }
+body.theme-xmas #app ul:not([class]) > li:nth-child(2n)::before{ content:"\2B50"; }
+
+/* snow + snow globe */
+#xmSnow{ position:fixed; left:0; top:0; width:100vw; height:100vh; z-index:99990; pointer-events:none; display:none; }
+body.theme-xmas #xmSnow{ display:block; }
+#xmGlobe{ position:fixed; left:8px; bottom:70px; z-index:99990; display:none; width:54px; height:58px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+body.theme-xmas #xmGlobe{ display:block; }
+#xmGlobe.shake{ animation:xmShake .7s ease-in-out 1; }
+@keyframes xmShake{ 0%,100%{transform:rotate(0)} 15%{transform:rotate(-16deg)} 35%{transform:rotate(14deg)} 55%{transform:rotate(-10deg)} 75%{transform:rotate(7deg)} }
+
+/* ===== lab simulator (hidden in the live build) ===== */
+#xmLab{ position:fixed; left:8px; bottom:134px; z-index:99999; font:13px/1.35 system-ui,sans-serif; color:#eee; }
+#xmLab .pill{ padding:7px 12px; border-radius:99px; background:#111; border:2px solid #555; cursor:pointer; font-weight:700; color:#fff; }
+#xmLab .pill.on{ background:#0E6B36; border-color:#F6D77A; }
+#xmLab .panel{ display:none; margin-bottom:8px; width:min(300px,86vw); padding:10px; border-radius:12px; background:#111; border:2px solid #555; box-shadow:0 8px 24px rgba(0,0,0,.6); }
+#xmLab.open .panel{ display:block; }
+#xmLab select, #xmLab button.b{ width:100%; margin:4px 0; padding:8px; border-radius:8px; border:1px solid #666; background:#222; color:#fff; font:inherit; }
+#xmLab .n{ color:#aaa; font-size:11.5px; margin-top:4px; }
+</style>
+'''
+
+SCENE = r'''<div class="xm-scene" id="xmScene" aria-hidden="true">
+<div class="xm-wall"></div><div class="xm-floor"></div>
+<svg class="xm-fire" viewBox="0 0 120 150"><defs><radialGradient id="xmGl" cx=".5" cy=".72" r=".7"><stop offset="0" stop-color="#FFB347" stop-opacity=".6"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient></defs>
+<circle class="xm-glow" cx="60" cy="112" r="66" fill="url(#xmGl)"/>
+<rect x="8" y="34" width="104" height="116" rx="3" fill="#8A3A2E"/>
+<path d="M8 56H112M8 78H112M8 100H112M8 122H112M36 34V56M64 34V56M92 34V56M22 56V78M50 56V78M78 56V78M106 56V78M36 78V100M64 78V100M92 78V100" stroke="#5E2219" stroke-width="1.4" fill="none"/>
+<path d="M28 150V86A32 32 0 0 1 92 86V150Z" fill="#150A08"/>
+<rect x="36" y="138" width="48" height="8" rx="4" fill="#5A3519"/><rect x="42" y="132" width="38" height="7" rx="3.5" fill="#6B4120" transform="rotate(-8 60 135)"/>
+<g class="xm-flame"><path d="M46 138 Q38 118 52 104 Q50 118 58 112 Q56 100 66 90 Q66 108 74 112 Q84 122 76 138Z" fill="#FF6A1A"/><path d="M52 138 Q48 124 58 114 Q60 124 66 118 Q72 128 68 138Z" fill="#FFC23A"/><path d="M57 138 Q55 130 61 124 Q65 130 64 138Z" fill="#FFF3B0"/></g>
+<rect x="0" y="22" width="120" height="14" rx="3" fill="#4A2A14" stroke="#D4AF37" stroke-width="1.5"/>
+<path d="M3 24 Q20 38 40 27 Q60 36 80 27 Q100 38 117 24" fill="none" stroke="#1E7B3A" stroke-width="5" stroke-linecap="round"/>
+<g fill="#E4002B"><circle cx="22" cy="31" r="2.2"/><circle cx="48" cy="31" r="2.2"/><circle cx="74" cy="31" r="2.2"/><circle cx="98" cy="31" r="2.2"/></g>
+<path d="M14 36H30V56Q38 58 38 66Q38 74 30 74H22Q12 74 12 64Z" fill="#C8102E"/><rect x="13" y="36" width="18" height="7" rx="2" fill="#fff"/>
+<path d="M52 36H68V56Q76 58 76 66Q76 74 68 74H60Q50 74 50 64Z" fill="#1E7B3A"/><rect x="51" y="36" width="18" height="7" rx="2" fill="#fff"/>
+<path d="M90 36H106V56Q114 58 114 66Q114 74 106 74H98Q88 74 88 64Z" fill="#C8102E"/><rect x="89" y="36" width="18" height="7" rx="2" fill="#fff"/>
+</svg>
+<svg class="xm-win" id="xmWin" viewBox="0 0 120 160"><defs><linearGradient id="xmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06122B"/><stop offset="1" stop-color="#2A5594"/></linearGradient>
+<clipPath id="xmWc"><path d="M8 160V58A52 52 0 0 1 112 58V160Z"/></clipPath>
+<g id="xmDeer"><ellipse cx="40" cy="12" rx="6.5" ry="3.2"/><path d="M45 10 L49 6" stroke-width="2.2" fill="none"/><circle cx="51" cy="5.5" r="2.2"/><path d="M50 3.5 L49 -.5 M52 3.5 L54 -.5" stroke-width=".9" fill="none"/><path d="M35 14 L31 19 M37.5 15 L36 20 M43 15 L45.5 20 M45.5 14 L49.5 18" stroke-width="1.2" fill="none"/></g></defs>
+<path d="M8 160V58A52 52 0 0 1 112 58V160Z" fill="url(#xmSky)"/>
+<g clip-path="url(#xmWc)">
+<g class="xm-stars" fill="#fff"><circle cx="22" cy="40" r="1"/><circle cx="38" cy="22" r="1.2"/><circle cx="58" cy="30" r=".9"/><circle cx="96" cy="26" r="1.1"/><circle cx="104" cy="60" r="1"/><circle cx="20" cy="74" r=".9"/><circle cx="70" cy="14" r="1"/></g>
+<circle cx="82" cy="46" r="24" fill="#FFE9A8" opacity=".22"/><circle cx="82" cy="46" r="17" fill="#FFF6D6"/><circle cx="76" cy="42" r="3" fill="#EBD9A6"/><circle cx="87" cy="52" r="4" fill="#EBD9A6"/><circle cx="85" cy="40" r="2" fill="#EBD9A6"/>
+<g transform="translate(0,30)"><g class="xm-sleigh" fill="#1B0E14" stroke="#1B0E14">
+<path d="M2 14Q2 8 8 8H22L20 16Q19 18 16 18H5Q2 18 2 14Z"/><path d="M0 20H20Q26 20 26 15" fill="none" stroke-width="1.6" stroke-linecap="round"/>
+<circle cx="13" cy="5" r="3.2"/><path d="M10 4L13 -1.5L16 4Z" fill="#C8102E" stroke="none"/><circle cx="13" cy="-1.5" r="1.1" fill="#fff" stroke="none"/><circle cx="6" cy="8" r="3.4"/>
+<path d="M24 12H34M44 11H52" fill="none" stroke-width=".8"/><use href="#xmDeer"/><use href="#xmDeer" x="19" y="-1"/><circle cx="72" cy="4.5" r=".9" fill="#E4002B" stroke="none"/>
+</g></g>
+<path d="M0 160V132L14 120L28 132V124L44 110L60 124V132L74 118L90 132V126L106 114L120 128V160Z" fill="#0B1731"/>
+<path d="M14 120L8 126H20ZM44 110L36 118H52ZM74 118L67 125H81ZM106 114L99 121H113Z" fill="#E8F0FA"/>
+<g fill="#FFD25A"><rect class="lw" x="20" y="136" width="4" height="5"/><rect class="lw" x="50" y="132" width="4" height="5"/><rect class="lw" x="80" y="137" width="4" height="5"/><rect class="lw" x="100" y="134" width="4" height="5"/></g>
+</g>
+<path d="M8 160V58A52 52 0 0 1 112 58V160Z" fill="none" stroke="#D4AF37" stroke-width="5"/>
+<path d="M60 6V160M8 100H112" stroke="#D4AF37" stroke-width="3" fill="none"/>
+<rect x="2" y="152" width="116" height="8" rx="2" fill="#F4F7FA"/></svg>
+<svg class="xm-tree" viewBox="0 0 120 160">
+<path d="M60 18L90 66H30Z" fill="#0E6A34"/><path d="M60 44L98 108H22Z" fill="#0B5A2C"/><path d="M60 78L108 148H12Z" fill="#095026"/><rect x="54" y="146" width="12" height="10" fill="#5A3519"/>
+<path d="M42 62Q60 74 78 62M32 96Q60 114 88 96M22 136Q60 154 98 136" fill="none" stroke="#D4AF37" stroke-width="2.6" stroke-dasharray="1 5" stroke-linecap="round"/>
+<g><circle cx="50" cy="58" r="4" fill="#E4002B"/><circle cx="72" cy="72" r="4" fill="#F6D77A"/><circle cx="40" cy="94" r="4" fill="#F6D77A"/><circle cx="72" cy="100" r="4" fill="#E4002B"/><circle cx="88" cy="126" r="4" fill="#E4002B"/><circle cx="34" cy="128" r="4" fill="#F6D77A"/><circle cx="58" cy="130" r="4" fill="#E4002B"/></g>
+<g><circle class="l0" cx="60" cy="52" r="2.2" fill="#FF3B3B"/><circle class="l1" cx="48" cy="76" r="2.2" fill="#FFD84A"/><circle class="l2" cx="80" cy="88" r="2.2" fill="#3DDC6E"/><circle class="l0" cx="56" cy="110" r="2.2" fill="#FFFFFF"/><circle class="l1" cx="30" cy="112" r="2.2" fill="#FF3B3B"/><circle class="l2" cx="94" cy="110" r="2.2" fill="#FFD84A"/><circle class="l0" cx="76" cy="136" r="2.2" fill="#3DDC6E"/><circle class="l2" cx="46" cy="140" r="2.2" fill="#FFFFFF"/></g>
+<path class="xm-star" d="M60 2L63.5 12H73L65.5 18L68.2 28L60 22L51.8 28L54.5 18L47 12H56.5Z" fill="#FFD84A"/>
+<rect x="2" y="136" width="24" height="22" fill="#C8102E"/><path d="M14 136V158M2 147H26" stroke="#F6D77A" stroke-width="3"/><rect x="92" y="140" width="26" height="18" fill="#1E7B3A"/><path d="M105 140V158M92 149H118" stroke="#F6D77A" stroke-width="3"/>
+</svg>
+<div class="xm-bub" id="xmBub"></div>
+</div>'''
+
+STRIP = r'''<div class="xm-lights" id="xmLights" aria-hidden="true"></div>'''  # inserted into the scene by JS
+
+HTML = r'''
+<div class="xm-strip" id="xmStrip"><div class="xm-ribbon"><span id="xmRib">…</span></div><div class="xm-word" id="xmWord"></div><div class="xm-cane"></div></div>
+<canvas id="xmSnow"></canvas>
+<button id="xmGlobe" aria-label="Snow globe"><svg viewBox="0 0 54 58" width="54" height="58"><rect x="9" y="42" width="36" height="14" rx="4" fill="#7A0E1C" stroke="#D4AF37" stroke-width="2"/><circle cx="27" cy="25" r="22" fill="rgba(190,225,255,.25)" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M27 8L36 24H18Z" fill="#0E6A34"/><path d="M27 15L39 34H15Z" fill="#0B5A2C"/><rect x="25" y="34" width="4" height="6" fill="#5A3519"/><path d="M27 4L28.4 7.6H32L29.2 9.8L30.2 13.4L27 11.3L23.8 13.4L24.8 9.8L22 7.6H25.6Z" fill="#FFD84A"/><g fill="#fff"><circle cx="14" cy="22" r="1.4"/><circle cx="40" cy="20" r="1.4"/><circle cx="20" cy="36" r="1.2"/><circle cx="36" cy="38" r="1.4"/><circle cx="27" cy="29" r="1.1"/></g></svg></button>
+<div id="xmLab">
+  <div class="panel">
+    <b>Christmas theme lab</b>
+    <select id="xmSim">
+      <option value="">Real time</option>
+      <option value="2026-11-30T12:00">30 Nov (before window)</option>
+      <option value="2026-12-01T00:00">1 Dec 00:00 (opens)</option>
+      <option value="2026-12-12T12:00">12 Dec</option>
+      <option value="2026-12-24T12:00">24 Dec (Christmas Eve)</option>
+      <option value="2026-12-25T00:00">25 Dec 00:00</option>
+      <option value="2026-12-28T12:00">28 Dec</option>
+      <option value="2026-12-31T23:00">31 Dec 23:00</option>
+      <option value="2027-01-01T09:00">1 Jan</option>
+      <option value="2027-01-03T23:59">3 Jan 23:59 (last minute)</option>
+      <option value="2027-01-04T00:00">4 Jan 00:00 (ended, theme gone)</option>
+    </select>
+    <button class="b" id="xmPick">Turn Christmas theme off</button>
+    <button class="b" id="xmBurst">Snow burst</button>
+    <div class="n">Lab copy of the home page. Default for everyone 1 Dec to the end of 3 Jan (Tashkent time); students can switch to another theme from the theme picker. Your normal theme is never changed.</div>
+  </div>
+  <div class="pill" id="xmPill">Xmas lab</div>
+</div>
+'''
+
+JS = r'''
+<script id="xmas-js">
+(function(){
+'use strict';
+var KEY='xmasChoiceLab';
+var OFF=5*3600e3;
+function tk(s){var m=s.match(/(\d+)-(\d+)-(\d+)T(\d+):(\d+)/);return Date.UTC(+m[1],+m[2]-1,+m[3],+m[4],+m[5])-OFF;}
+var START=tk('2026-12-01T00:00'),END=tk('2027-01-04T00:00');
+var WORDS=__WORDS__;
+var sim=null;
+function now(){return sim!==null?sim:Date.now();}
+function inWin(){var t=now();return t>=START&&t<END;}
+function choice(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+function on(){return inWin()&&choice()!=='other';}
+
+var KILL=/(^|\s)(usertheme-[\w-]+|theme-nationalday)(?=\s|$)/g;
+var guard=false,saved=new Map();
+function enforce(){
+  if(guard)return;guard=true;
+  var b=document.body,want=on();
+  if(!want&&window.__xmasWas){location.reload();return;}
+  if(want)window.__xmasWas=1;
+  b.classList.toggle('theme-xmas',want);
+  if(want){
+    var c=b.className.replace(KILL,' ').replace(/\s+/g,' ').trim();
+    if(c!==b.className)b.className=c;
+    b.classList.add('theme-xmas','dark-mode');
+  }
+  var t=document.querySelector('h1.title');
+  if(t){
+    var els=[t].concat([].slice.call(t.querySelectorAll('*')));
+    els.forEach(function(e){
+      if(e.classList.contains('tittle-cycle'))return;
+      if(want){ if(!saved.has(e))saved.set(e,e.getAttribute('style')); e.style.setProperty('color','#FFE9B8','important'); e.style.setProperty('-webkit-text-fill-color','#FFE9B8','important'); }
+      else if(saved.has(e)){ var v=saved.get(e); if(v===null)e.removeAttribute('style');else e.setAttribute('style',v); saved.delete(e); }
+    });
+  }
+  guard=false;
+}
+setInterval(enforce,1500);
+
+/* string lights: bulbs along 6 swags, positions in % so it needs no resize handling */
+(function(){
+  var box=document.getElementById('xmLights');
+  if(!box){var sc=document.getElementById('xmScene');if(!sc)return;box=document.createElement('div');box.id='xmLights';box.className='xm-lights';sc.appendChild(box);}
+  var S=6,d='M0 2',h='';
+  for(var k=0;k<S;k++){var x0=100*k/S,xm=x0+100/S/2,x1=100*(k+1)/S;d+=' Q'+xm+' 13 '+x1+' 2';}
+  h='<svg viewBox="0 0 100 14" preserveAspectRatio="none"><path d="'+d+'"/></svg>';
+  var c=0,T=[.125,.375,.625,.875];
+  for(var k2=0;k2<S;k2++)T.forEach(function(t){var x=100*(k2+t)/S,y=(2+22*t*(1-t))*2-3;h+='<i class="c'+(c++%4)+'" style="left:'+x.toFixed(2)+'%;top:'+y.toFixed(1)+'px"></i>';});
+  box.innerHTML=h;
+})();
+
+/* day helpers (Tashkent) */
+function ld(){var d=new Date(now()+OFF);return {y:d.getUTCFullYear(),m:d.getUTCMonth(),d:d.getUTCDate()};}
+function daysTo(y,m,d){var a=ld();return Math.round((Date.UTC(y,m,d)-Date.UTC(a.y,a.m,a.d))/864e5);}
+function ribbon(){
+  var r=document.getElementById('xmRib');if(!r)return;var a=ld(),txt;
+  if(a.m===11&&a.d<24){var n=daysTo(a.y,11,25);txt=n+' days to Christmas';}
+  else if(a.m===11&&a.d===24)txt='Christmas Eve';
+  else if(a.m===11&&a.d===25)txt='Merry Christmas!';
+  else if(a.m===11&&a.d<31){var n2=daysTo(a.y+1,0,1);txt=n2+' days to New Year';}
+  else if(a.m===11)txt="New Year's Eve";
+  else txt='Happy New Year!';
+  if(a.m===10)txt=daysTo(a.y,11,25)+' days to Christmas';
+  r.textContent=txt;
+}
+var origSub=null;
+function subtitle(){
+  var el=document.getElementById('subtitleText');if(!el)return;
+  if(on()){if(origSub===null)origSub=el.textContent;var a=ld();el.textContent=(a.m===0)?'Happy New Year from Mr Eric':'Merry Christmas from Mr Eric';}
+  else if(origSub!==null){el.textContent=origSub;origSub=null;}
+}
+function word(){
+  var w=document.getElementById('xmWord');if(!w)return;
+  var a=ld(),i=Math.round((Date.UTC(a.y,a.m,a.d)-Date.UTC(a.m===0?a.y-1:a.y,11,1))/864e5);
+  i=((i%WORDS.length)+WORDS.length)%WORDS.length;var x=WORDS[i];
+  var key=x[0]+i;if(w.getAttribute('data-k')===key)return;w.setAttribute('data-k',key);
+  w.innerHTML='<small>Word of the day</small><b></b><i></i><span></span>';
+  w.children[1].textContent=x[0];w.children[2].textContent=x[1];w.children[3].textContent=x[2];
+}
+function apply(){
+  enforce();ribbon();subtitle();word();
+  var p=document.getElementById('xmPill'),pk=document.getElementById('xmPick');
+  p.className='pill'+(on()?' on':'');p.textContent=on()?'Xmas · on':(inWin()?'Xmas · off':'Xmas lab');
+  pk.style.display=inWin()?'block':'none';pk.textContent=on()?'Turn Christmas theme off':'Turn Christmas theme on';
+  kick();
+}
+
+/* snow: 40 flakes, 30 fps, sleeps after 60 s without a touch, wakes on any input */
+var cv=document.getElementById('xmSnow'),cx=cv.getContext('2d'),W=0,H=0,fl=[],bs=[],raf=0,lastF=0,idleT=Date.now(),asleep=false;
+var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+function size(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
+function seed(){fl=[];for(var i=0;i<40;i++)fl.push({x:Math.random()*W,y:Math.random()*H,r:1.2+Math.random()*2.2,v:.35+Math.random()*.7,p:Math.random()*6.28,s:.4+Math.random()*.8});}
+addEventListener('resize',function(){size();seed();});size();seed();
+function frame(ts){
+  raf=0;
+  if(!on()||document.hidden||asleep)return;
+  if(ts-lastF<33){raf=requestAnimationFrame(frame);return;}
+  lastF=ts;cx.clearRect(0,0,W,H);cx.fillStyle='#fff';cx.globalAlpha=.85;
+  for(var i=0;i<fl.length;i++){var f=fl[i];f.y+=f.v;f.p+=.02*f.s;f.x+=Math.sin(f.p)*.5;if(f.y>H+4){f.y=-4;f.x=Math.random()*W;}
+    cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();}
+  bs=bs.filter(function(p){return p.l>0;});
+  for(var j=0;j<bs.length;j++){var p=bs[j];p.x+=p.vx;p.y+=p.vy;p.vy+=.07;p.vx*=.99;p.l-=.012;cx.globalAlpha=Math.max(p.l,0);cx.beginPath();cx.arc(p.x,p.y,p.r,0,6.283);cx.fill();}
+  cx.globalAlpha=1;raf=requestAnimationFrame(frame);
+}
+function kick(){
+  if(!on()){if(cx)cx.clearRect(0,0,W,H);return;}
+  if(!raf&&!document.hidden&&!asleep&&!reduce)raf=requestAnimationFrame(frame);
+}
+function wake(){idleT=Date.now();if(asleep){asleep=false;}kick();}
+['pointerdown','keydown','touchstart'].forEach(function(n){addEventListener(n,wake,true);});
+addEventListener('scroll',wake,{capture:true,passive:true});
+document.addEventListener('visibilitychange',kick);
+setInterval(function(){if(!asleep&&Date.now()-idleT>60000)asleep=true;},5000);
+function burst(x,y,n){size();for(var i=0;i<n&&bs.length<160;i++){var a=Math.random()*Math.PI*2,v=1+Math.random()*3;bs.push({x:x,y:y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-2.2,r:1.2+Math.random()*2,l:1});}wake();}
+
+/* speech bubble + globe + window */
+var BUB=document.getElementById('xmBub'),bt=0,li=0;
+var LINES=['Ho ho ho!','Merry Christmas!','Have you done your homework?','Keep warm and keep learning.','Happy holidays!'];
+function say(t){if(!BUB)return;BUB.textContent=t||LINES[(li=(li+1)%LINES.length)];BUB.classList.add('show');clearTimeout(bt);bt=setTimeout(function(){BUB.classList.remove('show');},2600);}
+var wn=document.getElementById('xmWin');if(wn)wn.addEventListener('click',function(){say();});
+var gl=document.getElementById('xmGlobe');
+gl.addEventListener('click',function(){gl.classList.remove('shake');void gl.offsetWidth;gl.classList.add('shake');var r=gl.getBoundingClientRect();burst(r.left+27,r.top+22,90);say('Ho ho ho!');});
+
+/* lab controls */
+document.getElementById('xmPill').onclick=function(){document.getElementById('xmLab').classList.toggle('open');};
+document.getElementById('xmSim').onchange=function(e){sim=e.target.value?tk(e.target.value):null;apply();};
+document.getElementById('xmPick').onclick=function(){try{localStorage.setItem(KEY,on()?'other':'xmas');}catch(e){}if(!on())window.__xmasWas=0;apply();};
+document.getElementById('xmBurst').onclick=function(){burst(innerWidth/2,innerHeight/3,120);};
+
+/* the moment 25 Dec 00:00 (Tashkent) arrives while the app is open */
+var prevT=Date.now(),XM=tk('2026-12-25T00:00');
+setInterval(function(){var t=Date.now();if(sim===null&&prevT<XM&&t>=XM&&on()){apply();burst(innerWidth/2,innerHeight/3,140);say('Merry Christmas!');}prevT=t;},1000);
+
+window.__xmasOn=on;
+window.__xmasChoose=function(v){try{localStorage.setItem(KEY,v?'xmas':'other');}catch(e){} if(!v)window.__xmasWas=0; apply();};
+apply();
+setInterval(function(){subtitle();ribbon();word();},30000);
+})();
+</script>
+'''
+JS = JS.replace('__WORDS__', json.dumps(WORDS, ensure_ascii=False))
+
+
+def sub(s, old, new):
+    assert old in s, old[:70]
+    return s.replace(old, new, 1)
+
+
+def strip_uae(src):
+    """Remove a live UAE injection (CSS block + template + html + script) so the lab copy is clean."""
+    src = re.sub(r'<style id="uae-live-css">.*?</style>', '', src, count=1, flags=re.S)
+    a = src.find('<template id="uaeFlagTpl">')
+    if a >= 0:
+        j = src.find('id="uae-live-js"')
+        b = src.find('</script>', j) + len('</script>')
+        src = src[:a] + src[b:]
+    return src
+
+
+def patch_picker(src):
+    i = src.index('const available = (typeof window.__uaeChoose')
+    j = src.index('THEME_SWATCHES;', i) + len('THEME_SWATCHES;')
+    src = src[:i] + ("const available = (typeof window.__xmasChoose === 'function') ? "
+                     "[{ key:'xmas', label:'Christmas', c1:'#B3001B', c2:'#0B6B2F' }].concat(THEME_SWATCHES) : THEME_SWATCHES;") + src[j:]
+    src = sub(src, "if(k === 'uae'){ if(window.__uaeChoose) window.__uaeChoose(true); }\n        else { if(window.__uaeChoose) window.__uaeChoose(false); applyThemeWithFade(k); }",
+              "if(k === 'xmas'){ if(window.__xmasChoose) window.__xmasChoose(true); }\n        else { if(window.__xmasChoose) window.__xmasChoose(false); applyThemeWithFade(k); }")
+    src = sub(src, "(window.__uaeOn && window.__uaeOn()) ? 'uae' :", "(window.__xmasOn && window.__xmasOn()) ? 'xmas' :")
+    return src
+
+
+if __name__ == '__main__':
+    src = (root / 'index.html').read_text(encoding='utf-8')
+    out = strip_uae(src)
+    out = patch_picker(out)
+    out = sub(out, '<head>', '<head>\n<meta name="robots" content="noindex,nofollow">')
+    out = sub(out, '</head>', CSS + '</head>')
+    out = sub(out, '<header>\n  <div class="aurora-layer"', '<header>\n' + SCENE + '\n  <div class="aurora-layer"')
+    out = sub(out, '</header>', '</header>')  # exists once
+    out = sub(out, '<div class="wrap masthead">', '<div class="wrap masthead">')  # sanity: masthead untouched
+    # strip + canvas + globe + lab sit right after the header
+    out = sub(out, '</header>', '</header>\n' + HTML)
+    out = sub(out, '</body>', JS + '</body>')
+    (root / 'xmas-lab.html').write_text(out, encoding='utf-8')
+    print('xmas-lab.html', len(src), '->', len(out))
