@@ -48,17 +48,17 @@ def paper(n, base):
 
 
 TILES = ('/* tiles = wrapped presents: lidded box, patterned paper, satin ribbon at the right with a bow, vertically centred */\n'
-         + G() + '{ position:relative; overflow:hidden; border:2px solid #D4AF37 !important; border-radius:12px !important; padding-right:80px !important;'
+         + G() + '{ position:relative; overflow:hidden; border:2px solid #D4AF37 !important; border-radius:12px !important; padding-right:62px !important;'
          ' box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -16px 22px rgba(0,0,0,.32),0 4px 0 rgba(0,0,0,.5) !important; }\n'
-         + N('4n+1') + '{ ' + paper(1, RED) + ' }\n' + N('4n+2') + '{ ' + paper(2, GRN) + ' }\n'
-         + N('4n+3') + '{ ' + paper(3, RED) + ' }\n' + N('4n') + '{ ' + paper(4, GRN) + ' }\n'
-         + G('::before') + '{ content:""; position:absolute; top:0; bottom:0; right:22px; left:auto; width:18px; inset-inline-start:auto; pointer-events:none; z-index:0;'
-         ' background:linear-gradient(90deg,#8F6410,#E7C458 20%,#FFF3B8 46%,#E7C458 72%,#8F6410); box-shadow:-2px 0 3px rgba(0,0,0,.35),2px 0 3px rgba(0,0,0,.35); }\n'
-         + G('::after') + '{ content:""; position:absolute; right:0; left:auto; top:50%; bottom:auto; width:62px; height:46px; margin:-23px 0 0 0; border:none; transform:none;'
+         + N('5n+1') + '{ ' + paper(1, RED) + ' }\n' + N('5n+2') + '{ ' + paper(2, GRN) + ' }\n'
+         + N('5n+3') + '{ ' + paper(3, RED) + ' }\n' + N('5n+4') + '{ ' + paper(4, GRN) + ' }\n' + N('5n') + '{ ' + paper(2, GRN) + ' }\n'
+         + G('::before') + '{ content:""; position:absolute; top:0; bottom:0; right:26px; left:auto; width:10px; inset-inline-start:auto; pointer-events:none; z-index:0;'
+         ' background:linear-gradient(90deg,#8F6410,#E7C458 20%,#FFF3B8 46%,#E7C458 72%,#8F6410); box-shadow:-1px 0 2px rgba(0,0,0,.35),1px 0 2px rgba(0,0,0,.35); }\n'
+         + G('::after') + '{ content:""; position:absolute; right:7px; left:auto; top:50%; bottom:auto; width:48px; height:36px; margin:-18px 0 0 0; border:none; transform:none;'
          ' pointer-events:none; z-index:0; background:url(xmas/bow.svg) center/contain no-repeat; filter:drop-shadow(0 2px 2px rgba(0,0,0,.55)); }\n'
          + G(' > *') + '{ position:relative; z-index:1; }\n'
          + ', '.join('body.theme-xmas ' + t + ', body.theme-xmas ' + t + ' *' for t in T)
-         + '{ color:#FFF6DF !important; text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 4px rgba(0,0,0,.6); }\n\n')
+         + '{ color:#FFD863 !important; font-weight:800; text-shadow:0 0 3px #000,0 1px 2px #000,0 2px 6px rgba(0,0,0,.9); }\n\n')
 
 CSS = r'''
 <style id="xmas-css">
