@@ -63,8 +63,7 @@ TILES = ('/* tiles = wrapped presents: lidded box, patterned paper, satin ribbon
 CSS = r'''
 <style id="xmas-css">
 /* ===== Christmas theme: classic red, green and gold ===== */
-body.theme-xmas{ background:linear-gradient(180deg,#0A2216,#0D3321 55%,#0A2216) fixed #0B2A1A !important; --xm-band:clamp(200px,54vw,224px); }
-@media (min-width:720px){ body.theme-xmas{ --xm-band:260px; } }
+body.theme-xmas{ background:linear-gradient(180deg,#0A2216,#0D3321 55%,#0A2216) fixed #0B2A1A !important; --xm-band:clamp(190px,min(32vh,56vw),330px); }
 body.theme-xmas .aurora-layer, body.theme-xmas .flag-emblem{ display:none !important; }
 body.theme-xmas header{ position:relative !important; overflow:hidden; background:linear-gradient(180deg,#6A0D1B,#450813) !important;
   border-bottom:4px solid #D4AF37 !important; box-shadow:none !important; }
@@ -91,16 +90,18 @@ body.theme-xmas #xmBg{ display:block; }
 .xm-scene{ display:none; position:static; height:var(--xm-band); }
 body.theme-xmas .xm-scene{ display:block; }
 .xm-wall{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:0; background:
+  radial-gradient(ellipse 42% 140px at 50% calc(var(--xm-band) + 95px),rgba(24,2,8,.62),transparent),
   repeating-linear-gradient(90deg,rgba(212,175,55,.09) 0 2px,transparent 2px 26px),
   linear-gradient(180deg,#6A0D1B,#450813); }
 .xm-floor{ position:absolute; left:0; right:0; z-index:0; top:calc(var(--xm-band) - 8px); height:8px; background:linear-gradient(#3A200F,#24120A); border-top:2px solid rgba(212,175,55,.65); }
 .xm-scene svg{ position:absolute; z-index:0; display:block; }
 .xm-fire{ left:1%; top:0; height:var(--xm-band); width:auto; max-width:30%; }
 .xm-tree{ right:1%; top:0; height:var(--xm-band); width:auto; max-width:30%; }
-.xm-win{ left:50%; transform:translateX(-50%); top:4px; height:calc(var(--xm-band) - 8px); width:auto; max-width:46%; cursor:pointer; -webkit-tap-highlight-color:transparent; }
-@media (min-width:720px){
-  .xm-fire, .xm-tree{ height:100%; max-width:25%; }
-  .xm-win{ height:62%; max-width:34%; top:14px; }
+.xm-win{ left:50%; transform:translateX(-50%); top:4px; height:calc(var(--xm-band) - 8px); width:auto; max-width:46%; cursor:pointer; -webkit-tap-highlight-color:transparent;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent); }
+/* roomy screens (landscape tablets, laptops, boards): fireplace and tree run the full height of the header, leaving a clear centre column for window + title */
+@media (min-width:1000px){
+  .xm-fire, .xm-tree{ height:100%; max-width:min(25%,calc((100vw - 640px) / 2)); }
   .xm-floor{ top:auto; bottom:0; }
 }
 .xm-flame path{ transform-box:fill-box; transform-origin:50% 100%; animation:xmFlame .8s steps(1) infinite; }
