@@ -44866,7 +44866,8 @@ function ribbon(){
 var origSub=null;
 function subtitle(){
   var el=document.getElementById('subtitleText');if(!el)return;
-  if(on()){if(origSub===null)origSub=el.textContent;var a=ld();el.textContent=(a.m===0)?'Happy New Year from Mr Eric':'Merry Christmas from Mr Eric';}
+  var a=ld(),msg=!on()?null:(a.m===11&&a.d===25)?'Merry Christmas from Mr Eric':(a.m===0&&a.d===1)?'Happy New Year from Mr Eric':null;
+  if(msg){if(origSub===null)origSub=el.textContent;el.textContent=msg;}
   else if(origSub!==null){el.textContent=origSub;origSub=null;}
 }
 function word(){
