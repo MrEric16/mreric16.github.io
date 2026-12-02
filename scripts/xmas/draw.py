@@ -192,34 +192,38 @@ def snowman(cx, base, s):
 
 
 def tashkent_tower(cx, base, top):
-    """Tashkent TV Tower at night, lit amber like the real one: glowing A-frame base, dark shaft studded with lights,
-    two glowing pods (small upper, large lower) and a lit lattice mast with a red beacon."""
+    """Tashkent TV Tower floodlit in one amber colour: splayed legs with a lit lattice column, big lower drum, solid lit shaft,
+    smaller upper drum and a solid tapering spire with cross arms and a red beacon."""
     H = base - top
     up, lo = top + H * .44, top + H * .78
-    A, A2, DK = '#FFB13B', '#FFE08A', '#2A3350'
-    o = ['<g><defs><linearGradient id="twL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#FFA52E"/><stop offset="1" stop-color="#C8541A"/></linearGradient>'
-         '<radialGradient id="twG"><stop offset="0" stop-color="#FFB13B" stop-opacity=".55"/><stop offset="1" stop-color="#FFB13B" stop-opacity="0"/></radialGradient></defs>']
-    # glow haloes
-    for (yy, r) in ((up, 14), (lo, 20), (base - H * .08, 22), (top + H * .2, 10)):
-        o.append('<circle cx="%.1f" cy="%.1f" r="%d" fill="url(#twG)"/>' % (cx, yy, r))
-    # lit A-frame base (triangle with open arch)
-    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="url(#twL)"/>' % (cx - 11, base, cx - 3, lo + 8, cx + 3, lo + 8, cx + 11, base))
-    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="#5A2A12"/><path d="M%.1f %.1f V%.1f" stroke="#FFE08A" stroke-width=".8" opacity=".8"/>' % (cx - 3.6, base, cx - 1.2, base - H * .1, cx + 1.2, base - H * .1, cx + 3.6, base, cx, base - 1, base - H * .1))
-    # shaft between the pods, with a string of lights
-    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="%s"/>' % (cx - 2.6, lo, cx + 2.6, lo, cx + 1.8, up, cx - 1.8, up, DK))
-    o.append('<g class="lw" fill="%s">' % A2 + ''.join('<circle cx="%.1f" cy="%.1f" r=".7"/>' % (cx + (-.9 if k % 2 else .9), up + 4 + k * (lo - up - 8) / 11.0) for k in range(12)) + '</g>')
-    # upper pod (small, glowing)
-    o.append('<ellipse cx="%.1f" cy="%.1f" rx="6.4" ry="2.6" fill="%s"/><path d="M%.1f %.1f H%.1f L%.1f %.1f H%.1f Z" fill="url(#twL)"/>' % (cx, up - 1, A2, cx - 6.4, up - 1, cx + 6.4, cx + 4, up + 4.5, cx - 4))
-    o.append('<path d="M%.1f %.1f H%.1f" stroke="#FFF3C0" stroke-width=".8"/>' % (cx - 5.5, up + 1, cx + 5.5))
-    # lower pod (large: wide deck, lit windows, tapering underside)
-    o.append('<ellipse cx="%.1f" cy="%.1f" rx="9.5" ry="3.4" fill="%s"/><rect x="%.1f" y="%.1f" width="19" height="6" fill="url(#twL)"/><path d="M%.1f %.1f H%.1f L%.1f %.1f H%.1f Z" fill="#E8812A"/>' % (cx, lo - 2, A2, cx - 9.5, lo - 2, cx - 9.5, lo + 4, cx + 9.5, cx + 5, lo + 9, cx - 5))
-    o.append('<g class="lw" fill="#FFF3C0">' + ''.join('<rect x="%.1f" y="%.1f" width="1.5" height="2.2"/>' % (cx - 8.6 + k * 2.9, lo - .6) for k in range(6)) + '</g>')
-    # lit lattice mast and beacon
-    o.append('<path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="1.2" fill="none"/>' % (cx - 1.8, up - 2, cx - .5, top + 5, cx + 1.8, up - 2, cx + .5, top + 5, A))
-    for k in range(1, 9):
-        yy = up - 2 - (up - top - 7) * k / 9.0
-        wd = 1.8 - 1.2 * k / 9.0
-        o.append('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width=".7"/>' % (cx - wd, yy, cx + wd, yy - 2.6, A2))
-    o.append('<path d="M%.1f %.1f V%.1f" stroke="%s" stroke-width=".9"/>' % (cx, top + 5, top, A))
+    o = ['<g><defs><linearGradient id="twL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E88A22"/><stop offset=".45" stop-color="#FFD27A"/><stop offset="1" stop-color="#F29A2A"/></linearGradient>'
+         '<linearGradient id="twV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#F09A2C"/></linearGradient>'
+         '<radialGradient id="twG"><stop offset="0" stop-color="#FFB13B" stop-opacity=".5"/><stop offset="1" stop-color="#FFB13B" stop-opacity="0"/></radialGradient></defs>']
+    o.append('<ellipse cx="%.1f" cy="%.1f" rx="24" ry="%.1f" fill="url(#twG)"/>' % (cx, top + H * .55, H * .6))
+    # legs + lattice column
+    o.append('<rect x="%.1f" y="%.1f" width="6.4" height="%.1f" fill="url(#twL)"/>' % (cx - 3.2, lo + 8, base - lo - 8))
+    o.append('<path d="' + ' '.join('M%.1f %.1f l6.4 -4' % (cx - 3.2, lo + 12 + k * 5) for k in range(int((base - lo - 12) / 5))) + '" stroke="#B8651A" stroke-width=".6" fill="none"/>')
+    for sg in (-1, 1):
+        o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="url(#twL)"/>' % (cx + sg * 1.2, lo + 8, cx + sg * 5.2, lo + 9, cx + sg * 14.5, base, cx + sg * 11, base))
+        o.append('<path d="M%.1f %.1f L%.1f %.1f" stroke="#FFF0B8" stroke-opacity=".8" stroke-width=".8"/>' % (cx + sg * 2.6, lo + 9, cx + sg * 12, base))
+    # solid lit shaft with light strips
+    o.append('<rect x="%.1f" y="%.1f" width="6.4" height="%.1f" fill="url(#twL)"/>' % (cx - 3.2, up, lo - up))
+    o.append('<path d="M%.1f %.1f V%.1f M%.1f %.1f V%.1f M%.1f %.1f V%.1f" stroke="#FFF6D0" stroke-width=".7" stroke-dasharray="1 1.1"/>' % (cx - 1.6, up, lo, cx, up, lo, cx + 1.6, up, lo))
+    # lower drum
+    o.append('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f L%.1f %.1f L%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="url(#twL)"/>' % (
+        cx - 10, lo - 3, cx - 11, lo + 4, cx - 8, lo + 8, cx - 4.5, lo + 11, cx + 4.5, lo + 11, cx + 10, lo - 3, cx + 11, lo + 4, cx + 8, lo + 8, cx + 10, lo - 3))
+    o.append('<ellipse cx="%.1f" cy="%.1f" rx="10" ry="3" fill="#FFE49A"/><path d="M%.1f %.1f H%.1f" stroke="#FFF6D0" stroke-width="1.4" stroke-dasharray="1.1 1.1"/>' % (cx, lo - 3, cx - 9, lo + 1.6, cx + 9))
+    o.append('<path d="M%.1f %.1f H%.1f" stroke="#C8741E" stroke-width=".7"/>' % (cx - 9, lo + 4.6, cx + 9))
+    # upper drum
+    o.append('<path d="M%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f L%.1f %.1f C%.1f %.1f %.1f %.1f %.1f %.1f Z" fill="url(#twL)"/>' % (
+        cx - 6.4, up - 3, cx - 7, up + 1, cx - 5.5, up + 4, cx - 3, up + 5.5, cx + 3, up + 5.5, cx + 5.5, up + 4, cx + 7, up + 1, cx + 6.4, up - 3))
+    o.append('<ellipse cx="%.1f" cy="%.1f" rx="6.4" ry="2" fill="#FFE49A"/><path d="M%.1f %.1f H%.1f" stroke="#FFF6D0" stroke-width="1" stroke-dasharray="1 1"/>' % (cx, up - 3, cx - 5.6, up, cx + 5.6))
+    # solid spire with cross arms
+    o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="url(#twL)"/>' % (cx - 2.8, up - 3, cx - .8, top + 8, cx + .8, top + 8, cx + 2.8, up - 3))
+    mid = up - (up - top) * .5
+    for (yy, w) in ((up - (up - top) * .22, 9), (mid, 7)):
+        o.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="#FFD27A"/>' % (cx - w, yy - 2.2, cx - 1.6, yy, cx + 1.6, yy, cx + w, yy - 2.2))
+    o.append('<rect x="%.1f" y="%.1f" width="5" height="2.6" rx="1" fill="#FFE49A"/>' % (cx - 2.5, top + 8))
+    o.append('<path d="M%.1f %.1f V%.1f" stroke="#FFD27A" stroke-width="1"/>' % (cx, top + 8, top + 1))
     o.append('<g class="lw"><circle cx="%.1f" cy="%.1f" r="1.5" fill="#FF3030"/><circle cx="%.1f" cy="%.1f" r="4.5" fill="#FF3030" opacity=".3"/></g></g>' % (cx, top, cx, top))
     return ''.join(o)

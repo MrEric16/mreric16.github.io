@@ -140,10 +140,9 @@ def fireplace():
     # chimney breast
     o.append('<rect x="8" y="0" width="104" height="236" fill="url(#fpBrick)"/><rect x="8" y="0" width="104" height="236" fill="url(#fpShade)"/>')
     # framed winter painting
-    o.append('<rect x="24" y="22" width="72" height="62" rx="2" fill="url(#fpGold)"/><rect x="29" y="27" width="62" height="52" fill="url(#fpSky)"/>'
-             '<circle cx="74" cy="40" r="6" fill="#FFF3C8"/><path d="M29 68 C44 58 56 64 70 60 C80 58 86 62 91 60 V79 H29Z" fill="#E8F0FA"/><path d="M29 74 C44 68 62 72 91 68 V79 H29Z" fill="#C5D8EE"/>'
-             '<path d="M44 66 L50 50 L56 66Z M56 68 L63 46 L70 68Z" fill="#0F5A2C"/><path d="M50 50 l-3 7h6z M63 46 l-3.5 8h7z" fill="#fff"/>'
-             '<rect x="24" y="22" width="72" height="62" rx="2" fill="none" stroke="#6B4A0C" stroke-width="1"/>')
+    o.append('<rect x="17" y="20" width="86" height="64" rx="2" fill="url(#fpGold)"/><rect x="22" y="25" width="76" height="54" fill="#2A1A10"/>'
+             '<image href="xmas/van.jpg" x="22" y="25" width="76" height="54" preserveAspectRatio="xMidYMid slice"/>'
+             '<rect x="22" y="25" width="76" height="54" fill="none" stroke="#6B4A0C" stroke-width="1.2"/><rect x="17" y="20" width="86" height="64" rx="2" fill="none" stroke="#6B4A0C" stroke-width="1"/>')
     # mantel shelf with moulding
     o.append('<rect x="0" y="100" width="120" height="9" rx="2" fill="url(#fpWood)"/><rect x="3" y="109" width="114" height="6" fill="#4A2A14"/><rect x="0" y="100" width="120" height="2" fill="#B7864F" opacity=".7"/>')
     # candles, deer, bell on the mantel
