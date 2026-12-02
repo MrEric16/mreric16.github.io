@@ -40,14 +40,18 @@ body.theme-xmas .xm-scene{ display:block; }
 @keyframes xmFlame{ 0%{transform:scale(1,1)} 25%{transform:scale(1.07,.9)} 50%{transform:scale(.94,1.1)} 75%{transform:scale(1.04,.96)} }
 .xm-glow{ animation:xmGlow 1.6s steps(1) infinite; }
 @keyframes xmGlow{ 0%{opacity:.8} 30%{opacity:1} 60%{opacity:.65} 80%{opacity:.95} }
-.xm-sleigh{ animation:xmFly 36s linear infinite; }
-@keyframes xmFly{ 0%{transform:translate(-80px,8px)} 46%{transform:translate(135px,-8px)} 100%{transform:translate(135px,-8px)} }
 .xm-stars circle{ animation:xmTw 3s steps(1) infinite; } .xm-stars circle:nth-child(2n){ animation-delay:-1s; } .xm-stars circle:nth-child(3n){ animation-delay:-2s; }
 .xm-star{ animation:xmTw 1.6s steps(1) infinite; }
 .xm-tree .l0{ animation:xmTw 2.4s steps(1) infinite; } .xm-tree .l1{ animation:xmTw 2.4s steps(1) -.8s infinite; } .xm-tree .l2{ animation:xmTw 2.4s steps(1) -1.6s infinite; }
 @keyframes xmTw{ 0%{opacity:1} 50%{opacity:.3} }
 .xm-win .lw{ animation:xmTw 5s steps(1) infinite; } .xm-win .lw:nth-child(2n){ animation-delay:-2s; }
 
+/* Santa's sleigh: crosses the whole page (fixed layer above content), then rests ~35 s */
+.xm-fly{ display:none; position:fixed; left:0; top:15vh; width:clamp(120px,19vw,190px); z-index:99991; pointer-events:none; will-change:transform; animation:xmFly 50s linear 3s infinite both; }
+body.theme-xmas .xm-fly{ display:block; }
+.xm-fly svg{ display:block; width:100%; height:auto; overflow:visible; animation:xmBob 2.2s ease-in-out infinite; filter:drop-shadow(0 4px 5px rgba(0,0,0,.45)); }
+@keyframes xmFly{ 0%{transform:translateX(-220px)} 34%{transform:translateX(calc(100vw + 220px))} 100%{transform:translateX(calc(100vw + 220px))} }
+@keyframes xmBob{ 0%,100%{transform:translateY(0) rotate(-2deg)} 50%{transform:translateY(-14px) rotate(2deg)} }
 /* string lights along the top of the header */
 .xm-lights{ position:absolute; left:0; right:0; top:0; height:30px; z-index:2; pointer-events:none; }
 .xm-lights svg{ position:absolute; left:0; top:0; width:100%; height:100%; }
@@ -72,19 +76,25 @@ body.theme-xmas .xm-strip{ display:block; }
 .xm-word b{ color:#F6D77A; font-size:17px; margin-right:6px; } .xm-word i{ opacity:.75; margin-right:6px; }
 .xm-cane{ height:8px; margin:12px -12px 0; background:repeating-linear-gradient(135deg,#C8102E 0 9px,#fff 9px 18px); border-top:2px solid #D4AF37; border-bottom:2px solid #D4AF37; }
 
-/* tiles = gift boxes: red and green, gold ribbon + bow on the right so text stays clear */
-body.theme-xmas .fac-tile, body.theme-xmas .sport-hub-tile, body.theme-xmas .random-tile, body.theme-xmas a[class$="-tile"]{
-  position:relative; overflow:hidden; border:2px solid #D4AF37 !important; border-radius:12px !important; box-shadow:0 4px 0 rgba(0,0,0,.45) !important;
-  background:linear-gradient(135deg,#B3001B,#7A0012) !important; }
-body.theme-xmas .fac-tile:nth-child(even), body.theme-xmas .random-tile:nth-child(even), body.theme-xmas a[class$="-tile"]:nth-child(even){ background:linear-gradient(135deg,#0E6B36,#08482A) !important; }
-body.theme-xmas .fac-tile::before, body.theme-xmas .sport-hub-tile::before, body.theme-xmas .random-tile::before, body.theme-xmas a[class$="-tile"]::before{
-  content:""; position:absolute; top:0; bottom:0; right:18px; width:12px; pointer-events:none; z-index:0; opacity:.5;
-  background:linear-gradient(90deg,#B8921F,#F6D77A 50%,#B8921F); }
-body.theme-xmas .fac-tile::after, body.theme-xmas .sport-hub-tile::after, body.theme-xmas .random-tile::after, body.theme-xmas a[class$="-tile"]::after{
-  content:""; position:absolute; right:6px; top:-3px; width:36px; height:22px; pointer-events:none; z-index:0; border:none; transform:none;
-  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 22'><path d='M18 20 C6 22 0 12 6 5 C12 0 17 9 18 14 Z' fill='%23F6D77A' stroke='%23A8861C'/><path d='M18 20 C30 22 36 12 30 5 C24 0 19 9 18 14 Z' fill='%23F6D77A' stroke='%23A8861C'/><circle cx='18' cy='14' r='4' fill='%23D9B23A' stroke='%23A8861C'/></svg>") center/contain no-repeat; }
-body.theme-xmas .sport-hub-tile{ background:linear-gradient(135deg,#7A0E1C,#4A0A13) !important; }
-body.theme-xmas .fac-tile, body.theme-xmas .fac-tile *, body.theme-xmas .sport-hub-tile, body.theme-xmas .sport-hub-tile *, body.theme-xmas .random-tile, body.theme-xmas .random-tile *, body.theme-xmas a[class$="-tile"], body.theme-xmas a[class$="-tile"] *{ color:#FFF6DF !important; }
+/* tiles = wrapped presents: patterned paper, satin ribbon cross, bow dead centre */
+body.theme-xmas .fac-tile, body.theme-xmas .sport-hub-tile, body.theme-xmas .random-tile, body.theme-xmas a[class$="-tile"]{ position:relative; overflow:hidden; border:2px solid #D4AF37 !important; border-radius:12px !important; box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -14px 20px rgba(0,0,0,.30),0 4px 0 rgba(0,0,0,.5) !important; }
+body.theme-xmas .fac-tile:nth-child(4n+1), body.theme-xmas .sport-hub-tile:nth-child(4n+1), body.theme-xmas .random-tile:nth-child(4n+1), body.theme-xmas a[class$="-tile"]:nth-child(4n+1){ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34'><g fill='%23fff' fill-opacity='.30'><circle cx='8' cy='8' r='3'/><circle cx='25' cy='25' r='3'/></g><g fill='%23F6D77A' fill-opacity='.5'><circle cx='25' cy='8' r='1.6'/><circle cx='8' cy='25' r='1.6'/></g></svg>"),linear-gradient(135deg,#C2001E,#820013) !important; }
+body.theme-xmas .fac-tile:nth-child(4n+2), body.theme-xmas .sport-hub-tile:nth-child(4n+2), body.theme-xmas .random-tile:nth-child(4n+2), body.theme-xmas a[class$="-tile"]:nth-child(4n+2){ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='34' height='34'><g stroke='%23fff' stroke-opacity='.34' stroke-width='1.6' stroke-linecap='round'><path d='M9 4V14M4 9H14'/><path d='M26 21V31M21 26H31'/></g><g fill='%23F6D77A' fill-opacity='.5'><circle cx='26' cy='8' r='1.7'/><circle cx='8' cy='26' r='1.7'/></g></svg>"),linear-gradient(135deg,#0F7A3C,#07502A) !important; }
+body.theme-xmas .fac-tile:nth-child(4n+3), body.theme-xmas .sport-hub-tile:nth-child(4n+3), body.theme-xmas .random-tile:nth-child(4n+3), body.theme-xmas a[class$="-tile"]:nth-child(4n+3){ background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 6px,transparent 6px 15px),linear-gradient(135deg,#C2001E,#820013) !important; }
+body.theme-xmas .fac-tile:nth-child(4n), body.theme-xmas .sport-hub-tile:nth-child(4n), body.theme-xmas .random-tile:nth-child(4n), body.theme-xmas a[class$="-tile"]:nth-child(4n){ background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='36' height='36'><g fill='%23F6D77A' fill-opacity='.45'><path d='M9 2l2.1 5.2H16.5l-4.3 3.3 1.6 5.2L9 12.6 4.7 15.7l1.6-5.2L2 7.2h5.4Z'/><path d='M27 20l2.1 5.2h5.4l-4.3 3.3 1.6 5.2L27 30.6l-4.3 3.1 1.6-5.2L20 25.2h5.4Z'/></g></svg>"),linear-gradient(135deg,#0F7A3C,#07502A) !important; }
+body.theme-xmas .fac-tile::before, body.theme-xmas .sport-hub-tile::before, body.theme-xmas .random-tile::before, body.theme-xmas a[class$="-tile"]::before{ content:""; position:absolute; inset:0; pointer-events:none; z-index:0; background:linear-gradient(90deg,transparent calc(50% - 8px),#9A6F12 calc(50% - 8px),#E9C656 calc(50% - 4px),#FBEAA6 50%,#E4BC45 calc(50% + 4px),#9A6F12 calc(50% + 8px),transparent calc(50% + 8px)),linear-gradient(180deg,transparent calc(50% - 8px),#9A6F12 calc(50% - 8px),#E9C656 calc(50% - 4px),#FBEAA6 50%,#E4BC45 calc(50% + 4px),#9A6F12 calc(50% + 8px),transparent calc(50% + 8px)); }
+body.theme-xmas .fac-tile::after, body.theme-xmas .sport-hub-tile::after, body.theme-xmas .random-tile::after, body.theme-xmas a[class$="-tile"]::after{ content:""; position:absolute; left:50%; top:50%; width:52px; height:38px; margin:-30px 0 0 -26px; right:auto; bottom:auto; border:none; transform:none; pointer-events:none; z-index:0; filter:drop-shadow(0 2px 1px rgba(0,0,0,.5)); background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 46'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23FDF0B0'/><stop offset='.5' stop-color='%23E4BC45'/><stop offset='1' stop-color='%239A6F12'/></linearGradient></defs><path d='M30 24L13 42L22 44L30 33Z' fill='url(%23g)' stroke='%237A5508' stroke-width='1'/><path d='M34 24L51 42L42 44L34 33Z' fill='url(%23g)' stroke='%237A5508' stroke-width='1'/><path d='M32 23C24 3 3 1 3 14C3 25 20 27 32 23Z' fill='url(%23g)' stroke='%237A5508' stroke-width='1.3'/><path d='M32 23C40 3 61 1 61 14C61 25 44 27 32 23Z' fill='url(%23g)' stroke='%237A5508' stroke-width='1.3'/><path d='M30 21C22 11 12 9 9 13M34 21C42 11 52 9 55 13' fill='none' stroke='%23FFF6C8' stroke-opacity='.85' stroke-width='1.5' stroke-linecap='round'/><rect x='26.5' y='17' width='11' height='13' rx='4.5' fill='url(%23g)' stroke='%237A5508' stroke-width='1.3'/></svg>") center/contain no-repeat; }
+body.theme-xmas .fac-tile > *, body.theme-xmas .sport-hub-tile > *, body.theme-xmas .random-tile > *, body.theme-xmas a[class$="-tile"] > *{ position:relative; z-index:1; }
+body.theme-xmas .fac-tile, body.theme-xmas .fac-tile *, body.theme-xmas .sport-hub-tile, body.theme-xmas .sport-hub-tile *, body.theme-xmas .random-tile, body.theme-xmas .random-tile *, body.theme-xmas a[class$="-tile"], body.theme-xmas a[class$="-tile"] *{ color:#FFF6DF !important; text-shadow:0 0 3px #000,0 1px 2px #000,0 0 6px rgba(0,0,0,.7); }
+
+body.theme-xmas .fac-tile .name, body.theme-xmas .sport-hub-tile .name, body.theme-xmas .random-tile .name, body.theme-xmas a[class$="-tile"] .name{ display:inline-block; position:relative; top:15px; padding:3px 12px; border-radius:999px; background:rgba(28,8,12,.82); border:1px solid rgba(212,175,55,.75); text-shadow:none !important; box-shadow:0 2px 3px rgba(0,0,0,.5); }
+
+body.theme-xmas .fac-tile .name, body.theme-xmas .sport-hub-tile .name, body.theme-xmas .random-tile .name, body.theme-xmas a[class$="-tile"] .name{ display:inline-block; position:relative; top:15px; padding:3px 12px; border-radius:999px; background:rgba(28,8,12,.82); border:1px solid rgba(212,175,55,.75); text-shadow:none !important; box-shadow:0 2px 3px rgba(0,0,0,.5); }
+body.theme-xmas a.random-tile::before, body.theme-xmas .random-tile::before, body.theme-xmas a.fac-tile.all::before, body.theme-xmas .fac-tile.all::before{ background:linear-gradient(90deg,transparent calc(100% - 52px),#9A6F12 calc(100% - 52px),#E9C656 calc(100% - 48px),#FBEAA6 calc(100% - 44px),#E4BC45 calc(100% - 40px),#9A6F12 calc(100% - 36px),transparent calc(100% - 36px)); }
+body.theme-xmas a.random-tile::after, body.theme-xmas .random-tile::after, body.theme-xmas a.fac-tile.all::after, body.theme-xmas .fac-tile.all::after{ left:calc(100% - 44px); }
+body.theme-xmas a.random-tile .name, body.theme-xmas .random-tile .name, body.theme-xmas a.fac-tile.all .name, body.theme-xmas .fac-tile.all .name{ top:0; display:inline; padding:0; background:none; border:none; box-shadow:none; }
+body.theme-xmas .fac-tile .count, body.theme-xmas .sport-hub-tile .count, body.theme-xmas .random-tile .count, body.theme-xmas a[class$="-tile"] .count{ position:relative; top:15px; padding:1px 10px; border-radius:999px; background:rgba(28,8,12,.82); text-shadow:none !important; }
+body.theme-xmas a.random-tile .count, body.theme-xmas .random-tile .count, body.theme-xmas a.fac-tile.all .count, body.theme-xmas .fac-tile.all .count{ top:0; background:none; padding:0; }
 
 /* headings: gold with a candy-cane rule; lists: tree / star bullets */
 body.theme-xmas .section-head h2{ color:#F6D77A !important; letter-spacing:.03em; }
@@ -133,16 +143,11 @@ SCENE = r'''<div class="xm-scene" id="xmScene" aria-hidden="true">
 </svg>
 <svg class="xm-win" id="xmWin" viewBox="0 0 120 160"><defs><linearGradient id="xmSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06122B"/><stop offset="1" stop-color="#2A5594"/></linearGradient>
 <clipPath id="xmWc"><path d="M8 160V58A52 52 0 0 1 112 58V160Z"/></clipPath>
-<g id="xmDeer"><ellipse cx="40" cy="12" rx="6.5" ry="3.2"/><path d="M45 10 L49 6" stroke-width="2.2" fill="none"/><circle cx="51" cy="5.5" r="2.2"/><path d="M50 3.5 L49 -.5 M52 3.5 L54 -.5" stroke-width=".9" fill="none"/><path d="M35 14 L31 19 M37.5 15 L36 20 M43 15 L45.5 20 M45.5 14 L49.5 18" stroke-width="1.2" fill="none"/></g></defs>
+</defs>
 <path d="M8 160V58A52 52 0 0 1 112 58V160Z" fill="url(#xmSky)"/>
 <g clip-path="url(#xmWc)">
 <g class="xm-stars" fill="#fff"><circle cx="22" cy="40" r="1"/><circle cx="38" cy="22" r="1.2"/><circle cx="58" cy="30" r=".9"/><circle cx="96" cy="26" r="1.1"/><circle cx="104" cy="60" r="1"/><circle cx="20" cy="74" r=".9"/><circle cx="70" cy="14" r="1"/></g>
 <circle cx="82" cy="46" r="24" fill="#FFE9A8" opacity=".22"/><circle cx="82" cy="46" r="17" fill="#FFF6D6"/><circle cx="76" cy="42" r="3" fill="#EBD9A6"/><circle cx="87" cy="52" r="4" fill="#EBD9A6"/><circle cx="85" cy="40" r="2" fill="#EBD9A6"/>
-<g transform="translate(0,30)"><g class="xm-sleigh" fill="#1B0E14" stroke="#1B0E14">
-<path d="M2 14Q2 8 8 8H22L20 16Q19 18 16 18H5Q2 18 2 14Z"/><path d="M0 20H20Q26 20 26 15" fill="none" stroke-width="1.6" stroke-linecap="round"/>
-<circle cx="13" cy="5" r="3.2"/><path d="M10 4L13 -1.5L16 4Z" fill="#C8102E" stroke="none"/><circle cx="13" cy="-1.5" r="1.1" fill="#fff" stroke="none"/><circle cx="6" cy="8" r="3.4"/>
-<path d="M24 12H34M44 11H52" fill="none" stroke-width=".8"/><use href="#xmDeer"/><use href="#xmDeer" x="19" y="-1"/><circle cx="72" cy="4.5" r=".9" fill="#E4002B" stroke="none"/>
-</g></g>
 <path d="M0 160V132L14 120L28 132V124L44 110L60 124V132L74 118L90 132V126L106 114L120 128V160Z" fill="#0B1731"/>
 <path d="M14 120L8 126H20ZM44 110L36 118H52ZM74 118L67 125H81ZM106 114L99 121H113Z" fill="#E8F0FA"/>
 <g fill="#FFD25A"><rect class="lw" x="20" y="136" width="4" height="5"/><rect class="lw" x="50" y="132" width="4" height="5"/><rect class="lw" x="80" y="137" width="4" height="5"/><rect class="lw" x="100" y="134" width="4" height="5"/></g>
@@ -165,6 +170,10 @@ STRIP = r'''<div class="xm-lights" id="xmLights" aria-hidden="true"></div>'''  #
 
 HTML = r'''
 <div class="xm-strip" id="xmStrip"><div class="xm-ribbon"><span id="xmRib">…</span></div><div class="xm-word" id="xmWord"></div><div class="xm-cane"></div></div>
+<div class="xm-fly" id="xmFly" aria-hidden="true"><svg viewBox="0 0 150 54"><defs><g id="xmD"><ellipse cx="40" cy="30" rx="12" ry="6.5" fill="#8B5A2B"/><ellipse cx="40" cy="33" rx="9" ry="3" fill="#C99B63"/><path d="M50 27L58 18" stroke="#8B5A2B" stroke-width="5" stroke-linecap="round" fill="none"/><ellipse cx="61" cy="16" rx="5" ry="4" fill="#8B5A2B"/><path d="M59 12L56 4M56 8L52 6M63 12L66 4M66 8L70 6" stroke="#E8D8B0" stroke-width="1.6" stroke-linecap="round" fill="none"/><path d="M30 34L25 48M35 35L33 49M45 35L48 49M50 33L57 46" stroke="#6B4220" stroke-width="2.6" stroke-linecap="round" fill="none"/></g></defs>
+<path d="M6 46H44Q54 46 54 36" fill="none" stroke="#D4AF37" stroke-width="3" stroke-linecap="round"/><path d="M8 24Q8 14 20 14H48L44 38Q42 42 36 42H14Q8 42 8 34Z" fill="#C8102E" stroke="#D4AF37" stroke-width="2"/><path d="M12 28H46" stroke="#D4AF37" stroke-width="1.6"/>
+<circle cx="15" cy="16" r="7" fill="#7A4A21"/><circle cx="31" cy="9" r="5.5" fill="#F2C9A0"/><path d="M26 11Q31 21 36 11Q31 14 26 11Z" fill="#fff"/><path d="M25 8L31 -3L38 8Z" fill="#C8102E"/><rect x="24" y="6" width="15" height="3.5" rx="1.7" fill="#fff"/><circle cx="31" cy="-3" r="2.4" fill="#fff"/><rect x="26" y="12" width="12" height="9" rx="3" fill="#C8102E"/>
+<path d="M54 32H64M84 31H94" stroke="#D4AF37" stroke-width="1.4" fill="none"/><use href="#xmD" x="18" y="0"/><use href="#xmD" x="52" y="-1"/><circle cx="131" cy="15.5" r="2.4" fill="#FF2A2A"/><circle cx="131" cy="15.5" r="5" fill="#FF2A2A" opacity=".28"/></svg></div>
 <canvas id="xmSnow"></canvas>
 <button id="xmGlobe" aria-label="Snow globe"><svg viewBox="0 0 54 58" width="54" height="58"><rect x="9" y="42" width="36" height="14" rx="4" fill="#7A0E1C" stroke="#D4AF37" stroke-width="2"/><circle cx="27" cy="25" r="22" fill="rgba(190,225,255,.25)" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><path d="M27 8L36 24H18Z" fill="#0E6A34"/><path d="M27 15L39 34H15Z" fill="#0B5A2C"/><rect x="25" y="34" width="4" height="6" fill="#5A3519"/><path d="M27 4L28.4 7.6H32L29.2 9.8L30.2 13.4L27 11.3L23.8 13.4L24.8 9.8L22 7.6H25.6Z" fill="#FFD84A"/><g fill="#fff"><circle cx="14" cy="22" r="1.4"/><circle cx="40" cy="20" r="1.4"/><circle cx="20" cy="36" r="1.2"/><circle cx="36" cy="38" r="1.4"/><circle cx="27" cy="29" r="1.1"/></g></svg></button>
 <div id="xmLab">
@@ -314,7 +323,7 @@ var LINES=['Ho ho ho!','Merry Christmas!','Have you done your homework?','Keep w
 function say(t){if(!BUB)return;BUB.textContent=t||LINES[(li=(li+1)%LINES.length)];BUB.classList.add('show');clearTimeout(bt);bt=setTimeout(function(){BUB.classList.remove('show');},2600);}
 var wn=document.getElementById('xmWin');if(wn)wn.addEventListener('click',function(){say();});
 var gl=document.getElementById('xmGlobe');
-gl.addEventListener('click',function(){gl.classList.remove('shake');void gl.offsetWidth;gl.classList.add('shake');var r=gl.getBoundingClientRect();burst(r.left+27,r.top+22,90);say('Ho ho ho!');});
+gl.addEventListener('click',function(){gl.classList.remove('shake');void gl.offsetWidth;gl.classList.add('shake');var r=gl.getBoundingClientRect();burst(r.left+27,r.top+22,90);say('Ho ho ho!');var fy=document.getElementById('xmFly');if(fy){fy.style.animation='none';void fy.offsetWidth;fy.style.animation='xmFly 16s linear 0s 1 both';setTimeout(function(){fy.style.animation='';},16200);}});
 
 /* lab controls */
 document.getElementById('xmPill').onclick=function(){document.getElementById('xmLab').classList.toggle('open');};
