@@ -3,6 +3,9 @@ plus procedurally generated snowflakes, holly, stars, bows, pines. Everything re
 import json, math, pathlib, re, random
 
 HERE = pathlib.Path(__file__).resolve().parent
+import sys
+sys.path.insert(0, str(HERE))
+import draw as D
 NOTO = json.loads((HERE / 'noto-subset.json').read_text())['icons']
 
 
@@ -28,14 +31,14 @@ def sleigh():
     o = ['<svg viewBox="0 0 350 124" overflow="visible"><defs>'
          '<linearGradient id="slR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8283E"/><stop offset=".55" stop-color="#C8102E"/><stop offset="1" stop-color="#8E0A1F"/></linearGradient>'
          '<linearGradient id="slG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9A0"/><stop offset=".5" stop-color="#E0B53E"/><stop offset="1" stop-color="#9A6F12"/></linearGradient></defs>']
-    o.append(put('sparkles', 'sp', -46, 22, 34, style='opacity:.9'))
+    o.append('<g opacity=".95">' + D.sparkle(-34, 34, 9) + D.sparkle(-18, 20, 5) + D.sparkle(-24, 52, 4) + '</g>')
     # runners and struts
     o.append('<path d="M2 108 H98 C118 108 128 96 122 78" fill="none" stroke="url(#slG)" stroke-width="5" stroke-linecap="round"/>')
     o.append('<path d="M30 100 V84 M76 100 V84" stroke="url(#slG)" stroke-width="3.5" stroke-linecap="round"/>')
     # gifts at the back and Santa
-    o.append(put('wrapped-gift', 'g1', 4, 14, 44, rot=-8))
-    o.append(put('wrapped-gift', 'g2', 36, 26, 34, rot=7, style='filter:hue-rotate(110deg) saturate(1.1)'))
-    o.append(put('santa-claus', 'sa', 56, -6, 66))
+    o.append(D.gift('sg1', 6, 16, 28, 34, *D.GIFTS[0][:3], kind='cross', rot=-6))
+    o.append(D.gift('sg2', 30, 30, 22, 24, *D.GIFTS[2][:3], kind='stripe', rot=6))
+    o.append('<g transform="translate(58 -6)">' + D.santa('sa') + '</g>')
     # sleigh body: tall scrolled back, scooped curved front
     o.append('<path d="M6 60 C2 36 12 22 28 22 C38 22 42 30 36 36 C32 40 26 36 28 32 C20 34 16 46 22 56 L98 56 C108 56 116 50 122 40 C128 38 132 42 130 50 C128 72 112 88 92 90 H24 C12 90 8 76 6 60 Z" fill="url(#slR)" stroke="#7A0A1B" stroke-width="1.2"/>')
     o.append('<path d="M10 66 C40 74 90 76 124 52" fill="none" stroke="url(#slG)" stroke-width="2.4" stroke-linecap="round"/>')
@@ -45,10 +48,10 @@ def sleigh():
     o.append('<g fill="none" stroke="#8A5A2B" stroke-width="1.3" stroke-linecap="round"><path d="M126 52 C150 50 170 56 188 62"/><path d="M126 52 C170 46 222 52 240 62"/><path d="M126 52 C190 42 262 48 292 62"/></g>')
     cols = [(156, 0.0), (208, 0.25), (260, 0.5)]
     for i, (x, dl) in enumerate(cols):
-        o.append('<g class="xm-deer d%d" style="animation-delay:-%.2fs">%s</g>' % (i % 2, dl, put('deer', 'db%d' % i, x + 10, 4, 62, flip=True, style='filter:brightness(.76)')))
+        o.append('<g class="xm-deer d%d" style="animation-delay:-%.2fs">%s</g>' % (i % 2, dl, D.put_deer('db%d' % i, x + 10, 6, 62, bright=.7)))
     for i, (x, dl) in enumerate(cols):
-        o.append('<g class="xm-deer d%d" style="animation-delay:-%.2fs">%s</g>' % ((i + 1) % 2, dl + .3, put('deer', 'df%d' % i, x, 18, 72, flip=True)))
-    o.append('<circle cx="315" cy="44" r="3.4" fill="#FF3030"/><circle cx="315" cy="44" r="8.5" fill="#FF2A2A" opacity=".32"/>')
+        o.append('<g class="xm-deer d%d" style="animation-delay:-%.2fs">%s</g>' % ((i + 1) % 2, dl + .3, D.put_deer('df%d' % i, x, 20, 72)))
+    o.append('<circle cx="329" cy="33" r="3.4" fill="#FF3030"/><circle cx="329" cy="33" r="8.5" fill="#FF2A2A" opacity=".32"/>')
     o.append('</svg>')
     return ''.join(o)
 
@@ -105,11 +108,12 @@ def tree():
     for i, (x, y) in enumerate(lights):
         o.append('<circle class="l%d" cx="%d" cy="%d" r="2.1" fill="%s"/><circle class="l%d" cx="%d" cy="%d" r="4.6" fill="%s" opacity=".28"/>' % (i % 3, x, y, cols[i % 4], i % 3, x, y, cols[i % 4]))
     # star on top
-    o.append(put('glowing-star', 'ts', 43, 0, 34, cls='xm-star'))
+    o.append('<g class="xm-star">' + D.star5('ts', 60, 19, 17) + '</g>')
     # presents pile
-    gifts = [(2, 204, 42, 0, -4), (30, 208, 36, 120, 3), (62, 206, 40, 260, -2), (88, 200, 34, 200, 5), (14, 190, 26, 60, -6), (74, 190, 26, 330, 4), (50, 196, 22, 20, 0)]
-    for (x, y, w, hue, rot) in gifts:
-        o.append(put('wrapped-gift', 'tg%d' % x, x, y, w, rot=rot, style='filter:hue-rotate(%ddeg)' % hue if hue else ''))
+    gifts = [(16, 196, 24, 28, 3, -3), (74, 194, 24, 30, 2, 4), (46, 200, 22, 24, 5, 0), (0, 212, 34, 26, 0, -3), (36, 216, 26, 22, 1, 2), (62, 212, 30, 26, 4, -2), (92, 208, 26, 30, 6, 4)]
+    for (x, y, w, h, k, rot) in gifts:
+        b, l, rb, kd = D.GIFTS[k]
+        o.append(D.gift('tg%d' % x, x, y, w, h, b, l, rb, kd, rot))
     o.append('</svg>')
     return ''.join(o)
 
@@ -143,7 +147,7 @@ def fireplace():
     # mantel shelf with moulding
     o.append('<rect x="0" y="100" width="120" height="9" rx="2" fill="url(#fpWood)"/><rect x="3" y="109" width="114" height="6" fill="#4A2A14"/><rect x="0" y="100" width="120" height="2" fill="#B7864F" opacity=".7"/>')
     # candles, deer, bell on the mantel
-    o.append(put('candle', 'mc', 8, 74, 26) + put('candle', 'mc2', 86, 74, 26) + put('deer', 'md', 48, 70, 28, flip=True) + put('bell', 'mb', 30, 82, 16))
+    o.append(D.candle(14, 100, 22, 9) + D.candle(106, 100, 22, 9) + '<g transform="translate(46 78) scale(.36)">' + D.deer('md') + '</g>' + D.bell('mb', 34, 99, 16))
     # garland along the mantel front with berries and lights
     o.append('<path d="M2 112 Q30 128 60 114 Q90 128 118 112" fill="none" stroke="#14793A" stroke-width="7" stroke-linecap="round"/><path d="M2 112 Q30 128 60 114 Q90 128 118 112" fill="none" stroke="#2DB866" stroke-width="2" stroke-dasharray="3 5" stroke-linecap="round"/>')
     for i, (x, y) in enumerate([(16, 119), (36, 124), (60, 114), (84, 124), (104, 119)]):
@@ -174,10 +178,11 @@ def window():
     o.append('<path d="%s" fill="url(#wSky)"/><g clip-path="url(#wGl)">' % GL)
     o.append('<ellipse cx="90" cy="70" rx="70" ry="22" fill="url(#wAur)" transform="rotate(-12 90 70)"/>')
     o.append('<g class="xm-stars" fill="#fff">' + ''.join('<circle cx="%d" cy="%d" r="%.1f"/>' % (random.randint(48, 152), random.randint(36, 150), .7 + random.random() * .9) for _ in range(26)) + '</g>')
-    o.append(put('full-moon', 'wm', 112, 84, 38))
+    o.append(D.moon('wm', 132, 104, 19))
     # far hills, village, pines
     o.append('<path d="M40 190 C70 164 90 176 110 166 C130 156 148 172 160 168 V250 H40Z" fill="#9FB8DC" opacity=".75"/>')
     o.append('<path d="M40 204 C64 188 84 196 104 190 C128 184 146 196 160 192 V250 H40Z" fill="#DCE8F8"/>')
+    o.append(D.tashkent_tower(70, 212, 58))
     houses = [(50, 196, 26, 22), (86, 190, 24, 20), (122, 194, 28, 22)]
     for (x, y, w, h) in houses:
         o.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#2A3350"/><path d="M%d %d L%d %d L%d %d Z" fill="#1B2240"/><path d="M%d %d L%d %d L%d %d Q%d %d %d %d Z" fill="#F4F8FF"/>' % (x, y, w, h, x - 2, y, x + w / 2, y - 12, x + w + 2, y, x - 2, y, x + w / 2, y - 12, x + w + 2, y, x + w / 2, y - 6, x - 2, y))
@@ -300,27 +305,55 @@ def wrap(n):
 
 
 def paper():
-    """400 x 400 seamless wallpaper from Noto motifs, desaturated and faint"""
+    """400 x 400 seamless wallpaper: hand-drawn motifs, each with a faint tint of its own"""
     random.seed(3)
-    names = ['snowflake', 'snowflake', 'snowflake', 'snowflake', 'star', 'glowing-star', 'sparkles', 'bell', 'evergreen-tree', 'candle', 'wrapped-gift', 'snowman', 'socks', 'deer', 'snowflake', 'star', 'sparkles', 'evergreen-tree', 'bell', 'snowflake', 'christmas-tree', 'snowflake']
-    defs = ''.join('<symbol id="m_%s" viewBox="0 0 128 128">%s</symbol>' % (n, icon_body(n, 'w' + n[:3])) for n in sorted(set(names)))
-    uses = []
-    cols, rows = 5, 5
-    cell = 400 / cols
-    i = 0
+    TINT = ['#F4F8FF', '#9CC8F0', '#C9A8F0', '#F2A6B8', '#9DE0C0', '#F6D77A', '#FFB48A']
+    def tinted(kind, tint, k):
+        u = 'm%d' % k
+        if kind == 'flake':
+            return D_flake(tint)
+        if kind == 'star':
+            return D.star5(u, 64, 64, 56)
+        if kind == 'sock':
+            return _stocking(60, 22, tint, '#fff', u, 0).replace('scale(.8)', 'scale(1.6)')
+        if kind == 'bell':
+            return D.bell(u, 64, 96, 80)
+        if kind == 'tree':
+            return D.mini_pine(64, 120, 110, 80, fill=tint, snow=True)
+        if kind == 'gift':
+            b, l, rb, kd = D.GIFTS[k % 7]
+            return D.gift(u, 24, 24, 80, 84, b, l, rb, kd)
+        if kind == 'deer':
+            return '<g transform="translate(14 36) scale(1.3)">' + D.deer(u) + '</g>'
+        if kind == 'holly':
+            return holly(64, 64, 3.2, 0)
+        if kind == 'cane':
+            return cane(40, 78, 2.4, 0)
+        if kind == 'sparkle':
+            return D.sparkle(64, 64, 52, tint)
+        if kind == 'snowman':
+            return D.snowman(64, 118, 6.5)
+    def D_flake(t):
+        return snowflake(64, 64, 58, 0, stroke=t, op=1, w=4.2)
+    kinds = ['flake', 'star', 'flake', 'sock', 'flake', 'bell', 'tree', 'flake', 'gift', 'sparkle', 'flake', 'holly', 'deer', 'flake', 'cane', 'snowman', 'flake', 'star', 'sock', 'tree', 'flake', 'gift', 'bell', 'flake', 'sparkle']
+    # tint = soft colour per motif; the whole sheet stays faint
+    tints = [TINT[(n * 3 + 1) % len(TINT)] for n in range(len(kinds))]
+    symbols, uses = [], []
+    cols, rows, cell, i = 5, 5, 80, 0
     for r in range(rows):
         for c in range(cols):
-            n = names[i % len(names)]; i += 1
-            size = random.choice([40, 46, 52, 58]) if n != 'snowflake' else random.choice([44, 56, 68])
-            x = c * cell + (cell - size) / 2 + random.uniform(-10, 10) + (cell / 2 if r % 2 else 0)
-            y = r * cell + (cell - size) / 2 + random.uniform(-10, 10)
-            rot = random.choice([-24, -12, 0, 12, 24]) if n != 'snowflake' else random.choice([0, 15, 30, 45])
-            for dx in (0, -400, 400):          # wrap horizontally so the tile is seamless
+            kd = kinds[i]; tn = tints[i]
+            symbols.append('<symbol id="s%d" viewBox="0 0 128 128" overflow="visible">%s</symbol>' % (i, tinted(kd, tn, i)))
+            size = random.choice([46, 54, 62]) if kd != 'flake' else random.choice([52, 64, 76])
+            x = c * cell + (cell - size) / 2 + random.uniform(-8, 8) + (cell / 2 if r % 2 else 0)
+            y = r * cell + (cell - size) / 2 + random.uniform(-8, 8)
+            rot = random.choice([-24, -12, 0, 12, 24]) if kd not in ('flake', 'star') else random.choice([0, 15, 30, 45])
+            for dx in (0, -400, 400):
                 xx = x + dx
                 if -size < xx < 400:
-                    uses.append('<use href="#m_%s" x="%.1f" y="%.1f" width="%d" height="%d" transform="rotate(%d %.1f %.1f)"/>' % (n, xx, y, size, size, rot, xx + size / 2, y + size / 2))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><defs><filter id="ds"><feColorMatrix type="saturate" values=".45"/></filter>%s</defs>'
-            '<g filter="url(#ds)" opacity=".15">%s</g></svg>') % (defs, ''.join(uses))
+                    uses.append('<use href="#s%d" x="%.1f" y="%.1f" width="%d" height="%d" transform="rotate(%d %.1f %.1f)"/>' % (i, xx, y, size, size, rot, xx + size / 2, y + size / 2))
+            i += 1
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><defs>%s</defs><g opacity=".2">%s</g></svg>') % (''.join(symbols), ''.join(uses))
 
 
 # ---------------------------------------------------------------- pine forest strip (360 x 130)
@@ -363,9 +396,9 @@ def globe():
     # glass interior
     o.append('<circle cx="38" cy="36" r="31" fill="url(#gIn)"/><g clip-path="url(#gC)">')
     o.append('<g fill="#FFF3B8"><circle cx="22" cy="14" r=".9"/><circle cx="52" cy="12" r=".8"/><circle cx="58" cy="26" r=".7"/><circle cx="16" cy="28" r=".7"/></g>')
-    o.append(put('full-moon', 'gm', 44, 8, 14))
+    o.append(D.moon('gm', 51, 15, 7))
     o.append('<path d="M5 58 C18 48 30 54 40 50 C52 46 62 52 72 48 V70 H5Z" fill="#fff"/><path d="M5 62 C20 56 34 60 46 57 C56 55 64 58 72 56 V70 H5Z" fill="#DCE8F8"/>')
-    o.append(put('evergreen-tree', 'g1', 12, 28, 22) + put('evergreen-tree', 'g2', 28, 24, 28) + put('snowman-without-snow', 'g3', 44, 34, 22))
+    o.append(D.mini_pine(21, 52, 22, 14) + D.mini_pine(34, 54, 30, 18) + D.snowman(53, 55, 1.15))
     # flakes inside (swirl on shake)
     fl = [(18, 20), (30, 12), (46, 18), (56, 30), (24, 38), (40, 28), (52, 44), (14, 46), (34, 44), (60, 18)]
     o.append('<g class="gfl" fill="#fff">' + ''.join('<circle cx="%d" cy="%d" r="%.1f"/>' % (x, y, 1 + (i % 3) * .4) for i, (x, y) in enumerate(fl)) + '</g>')

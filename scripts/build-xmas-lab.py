@@ -70,7 +70,7 @@ body.theme-xmas header{ position:relative !important; overflow:hidden; backgroun
   border-bottom:4px solid #D4AF37 !important; box-shadow:none !important; }
 body.theme-xmas header::before, body.theme-xmas header::after{ content:none !important; }
 body.theme-xmas header > *:not(.xm-scene){ position:relative; z-index:1; }
-body.theme-xmas h1.title, body.theme-xmas h1.title *{ background:none !important; letter-spacing:.02em; }
+body.theme-xmas h1.title, body.theme-xmas h1.title *{ background:none !important; letter-spacing:.02em; text-shadow:0 0 5px #000,0 0 10px rgba(0,0,0,.8),0 2px 3px #000; }
 body.theme-xmas .subtitle{ color:#FFE9B8 !important; }
 body.theme-xmas .board{ background:linear-gradient(180deg,#0F3A22,#082013) !important; border:2px solid #D4AF37 !important; box-shadow:0 0 0 3px #082013,0 0 0 5px rgba(241,215,122,.55) !important; }
 body.theme-xmas .board *{ color:#FFF6DF !important; }
