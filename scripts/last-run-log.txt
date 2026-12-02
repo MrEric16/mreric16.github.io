@@ -1,36 +1,35 @@
-[scrape] Run started. Today (Tashkent): 2026-12-01  Window end: 2026-12-15
+[scrape] Run started. Today (Tashkent): 2026-12-02  Window end: 2026-12-16
 [scrape] NOTE: switched from per-category listing pages to afisha.uz's calendar view (one real day at a time, via Playwright) -- the old approach could only ever see whatever was on the current front page of each category, missing anything pushed down by newer posts. The calendar view asks for each specific date directly instead.
-[scrape] calendar 2026-12-01: 18 new event URLs discovered
-[scrape] calendar 2026-12-02: 4 new event URLs discovered
+[scrape] calendar 2026-12-02: 16 new event URLs discovered
 [scrape] calendar 2026-12-03: 2 new event URLs discovered
 [scrape] calendar 2026-12-04: 6 new event URLs discovered
-[scrape] calendar 2026-12-05: 9 new event URLs discovered
-[scrape] calendar 2026-12-06: 4 new event URLs discovered
+[scrape] calendar 2026-12-05: 12 new event URLs discovered
+[scrape] calendar 2026-12-06: 8 new event URLs discovered
 [scrape] calendar 2026-12-07: 2 new event URLs discovered
-[scrape] calendar 2026-12-08: 4 new event URLs discovered
-[scrape] calendar 2026-12-09: 4 new event URLs discovered
+[scrape] calendar 2026-12-08: 5 new event URLs discovered
+[scrape] calendar 2026-12-09: 5 new event URLs discovered
 [scrape] calendar 2026-12-10: 4 new event URLs discovered
+[scrape] calendar 2026-12-11: 5 new event URLs discovered
 [scrape] exhibitions listing page (supplementary): 8 new event URLs discovered, 20 total exhibition links seen on page
 [scrape]   TARGET CHECK 'our-heritage': NOT FOUND in any href on the rendered page
 [scrape]   TARGET CHECK 'photo-chronicle-xx': NOT FOUND in any href on the rendered page
-[scrape] calendar discovery complete: 65 unique event URLs to check
-[scrape]   DROP DIAG https://www.afisha.uz/ru/concerts/2026/10/12/linda-26 title='Концерт Линды' title_hits=[] text_hits=["'2000-х' ...'али символом поп-музыки рубежа 1990-х и\\xa02000-х.\\nпродолжительность\\xa0— 1 час. возра'"]
+[scrape] calendar discovery complete: 73 unique event URLs to check
 [scrape]   DROP DIAG https://www.afisha.uz/ru/exhibitions/2026/10/22/savitskys-diaries title='Мультимедийная выставка «Дневники Савицкого. Старое и новое»' title_hits=[] text_hits=["'скидк' ...'ход свободный, в\\xa0порядке живой очереди.\\nскидки:\\nшкольникам, студентам и\\xa0пенсионе'"]
 [scrape]   'Выставочный проект San’at Up в Гёте-Институте': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Выставка Interflows в галерее ARTepa': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Выставка «Ялт-Юлт» в музее ICHKARI': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Выставка Hikmah в CCA Tashkent': no dates found in window (no schedule/date-range parsed) -- kept 0 events
-[scrape]   'Выставка Зураба Церетели «Больше, чем жизнь»': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/11/27/theme-nights title='Тематические вечера в Cultura Gastrobar' title_hits=[] text_hits=["'dj-сет' ...'ре петербургской квартиры.\\nв\\xa0программе:\\ndj-сеты с\\xa0треками петербургских групп;\\nс'", "'коктейл' ...'реками петербургских групп;\\nспециальный коктейль от\\xa0шеф-бармена;\\nпитерские пышки'"]
-[scrape]   DROP DIAG https://www.afisha.uz/ru/theatres/2026/07/16/lebedinoe-ozero-4-dekabrya title='Балет «Лебединое озеро»' title_hits=[] text_hits=["'кино' ...'ля 2026\\n·\\n1\\xa0208\\nво\\xa0дворце национального киноискусства (панорама) покажут балет «'"]
-[scrape]   DROP DIAG https://www.afisha.uz/ru/theatres/2026/07/16/shchelkunchik-5-dekabrya title='Балет «Щелкунчик»' title_hits=[] text_hits=["'кино' ...'ля 2026\\n·\\n1\\xa0096\\nво\\xa0дворце национального киноискусства (панорама) покажут балет «'"]
+[scrape]   DROP DIAG https://www.afisha.uz/ru/theatres/2026/07/16/lebedinoe-ozero-4-dekabrya title='Балет «Лебединое озеро»' title_hits=[] text_hits=["'кино' ...'ля 2026\\n·\\n1\\xa0275\\nво\\xa0дворце национального киноискусства (панорама) покажут балет «'"]
+[scrape]   DROP DIAG https://www.afisha.uz/ru/theatres/2026/07/16/shchelkunchik-5-dekabrya title='Балет «Щелкунчик»' title_hits=[] text_hits=["'кино' ...'ля 2026\\n·\\n1\\xa0185\\nво\\xa0дворце национального киноискусства (панорама) покажут балет «'"]
+[scrape]   DROP DIAG https://www.afisha.uz/ru/theatres/2026/07/13/gala-koncert title='Гала-концерт «Лучшее из мирового балета»' title_hits=[] text_hits=["'кино' ...'июля 2026\\n·\\n716\\nво\\xa0дворце национального киноискусства узбекистана пройдет гала-к'"]
 [scrape]   'Бухарская биеннале 2027 объявила тему второго сезона и первых участников': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'В Ташкенте проходит выставка «Кто мы?», посвященная 30-летию работы Британского совета': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   '«По женской линии»: в пространстве Zanmakon открылась выставка Робии Кадыровой': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Бесплатно в музей: в Узбекистане стартовала Неделя музеев': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Узбекистан представит современное ремесло на Homo Faber 2026 в Венеции': no dates found in window (no schedule/date-range parsed) -- kept 0 events
-[scrape] calendar detail pass complete: 193 events kept from 65 pages checked
-[scrape] calendar detail pass drops: {'checked': 65, 'no_title': 0, 'excluded_or_banned': 9}
+[scrape] calendar detail pass complete: 199 events kept from 73 pages checked
+[scrape] calendar detail pass drops: {'checked': 73, 'no_title': 0, 'excluded_or_banned': 9}
 [scrape] special-tracked: FAILED to fetch or failed content check for https://www.afisha.uz/ru/cinema/2026/07/16/kinoprazdnik-v-sredu
 [scrape] iticket.uz cat=concert: 0 events kept
 [scrape] iticket.uz cat=theatre: 0 events kept
@@ -40,6 +39,6 @@
 [scrape] eventbrite.com: 0 events found (dates NOT yet parsed -- see note in script)
 [scrape]   DEDUP: 0 target entries survived Pass 1
 [scrape]   DEDUP: 0 target entries survived Pass 2 (final)
-[scrape] TOTAL before dedup: 193  |  after dedup: 123
+[scrape] TOTAL before dedup: 199  |  after dedup: 129
 [scrape] Wrote data/events-tashkent.json
-[scrape] translation cache: 342 titles
+[scrape] translation cache: 351 titles
