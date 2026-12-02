@@ -7,7 +7,7 @@ import json, pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root / 'scripts' / 'xmas'))
-import art
+import art, art2
 
 WORDS = json.loads((root / 'scripts' / 'xmas' / 'words.json').read_text(encoding='utf-8'))['words']
 
@@ -194,7 +194,7 @@ CSS = CSS.replace('__STARS__', STARS).replace('__BOKEH__', BOKEH).replace('__TIL
 
 # ------------------------------------------------------------------ markup
 SCENE = ('<div class="xm-scene" id="xmScene" aria-hidden="true"><div class="xm-wall"></div><div class="xm-floor"></div>'
-         + art.fireplace() + art.window() + art.tree() + '<div class="xm-bub" id="xmBub"></div></div>')
+         + art2.fireplace() + art.window() + art2.tree() + '<div class="xm-bub" id="xmBub"></div></div>')
 
 BGHTML = ('<div id="xmBg" aria-hidden="true"><div class="xb-aurora"></div><div class="xb-stars"></div><div class="xb-paper"></div><div class="xb-bokeh"></div>'
           '<div class="xb-hills"><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path d="M0 14C14 6 28 8 42 13S72 20 100 8V30H0Z" fill="#DCEBFF" fill-opacity=".07"/>'

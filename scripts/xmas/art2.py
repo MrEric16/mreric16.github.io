@@ -1,0 +1,317 @@
+"""Richer fireplace and Christmas tree (replaces the first, simpler drawings). Everything is static vector art:
+generated brick, bark, needles, knit and wood grain; glass baubles with reflections; brass candlesticks; marble surround."""
+import math, random, sys, pathlib
+HERE = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import art, draw as D
+
+
+def _f(v):
+    return ('%.1f' % v).rstrip('0').rstrip('.')
+
+
+# ====================================================================== TREE (viewBox 120 x 240)
+TIERS = [(60, 26, 70, 22), (60, 48, 100, 31), (60, 76, 130, 40), (60, 106, 158, 49), (60, 136, 188, 59)]
+NEEDLE = ['#0E5A2B', '#157A3A', '#1D9549', '#2DAF5C', '#0A4524', '#3FC070']
+
+
+def _needles(rnd):
+    groups = {c: [] for c in NEEDLE}
+    frost = []
+    for ti, (cx, y0, y1, w) in enumerate(TIERS):
+        rows = 4 + ti
+        for r in range(rows):
+            fy = (r + .6) / rows
+            y = y0 + (y1 - y0) * (.14 + .82 * fy)
+            hw = w * (.18 + .82 * fy) * .96
+            for sd in (-1, 1):
+                drop = hw * .26
+                n = int(hw / 1.5)
+                for k in range(n):
+                    t = .06 + .94 * k / max(1, n - 1)
+                    bx = cx + sd * hw * t
+                    by = y + drop * t ** 1.3
+                    for _ in range(2):
+                        a = math.radians(rnd.uniform(22, 78))
+                        L = rnd.uniform(4.5, 8.5) * (.7 + .5 * (ti / 4.0))
+                        dx, dy = sd * math.cos(a) * L, math.sin(a) * L
+                        # brightness: upper surface of a tier lit, under-edge dark; left side catches the fire's warm light
+                        lit = (1 - fy) * .55 + (.25 if sd < 0 else 0) + rnd.uniform(-.2, .25)
+                        idx = max(0, min(5, int(lit * 6)))
+                        c = [4, 0, 1, 2, 3, 5][idx]
+                        groups[NEEDLE[c]].append('M%s %sl%s %s' % (_f(bx), _f(by), _f(dx), _f(dy)))
+                        if fy < .45 and rnd.random() < .22:
+                            frost.append((bx + dx * .8, by + dy * .5))
+    return groups, frost
+
+
+def _ball(uid, x, y, r, col):
+    """glass bauble: base colour, window reflection, rim light, gold cap and loop"""
+    c1, c2, c3 = col
+    return ('<defs><radialGradient id="%s" cx=".35" cy=".32" r=".85"><stop offset="0" stop-color="%s"/><stop offset=".55" stop-color="%s"/><stop offset="1" stop-color="%s"/></radialGradient></defs>'
+            '<circle cx="%s" cy="%s" r="%s" fill="url(#%s)"/>'
+            '<path d="M%s %s a%s %s 0 0 0 %s %s" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width=".7"/>'
+            '<ellipse cx="%s" cy="%s" rx="%s" ry="%s" fill="#fff" fill-opacity=".85" transform="rotate(-30 %s %s)"/>'
+            '<circle cx="%s" cy="%s" r="%s" fill="#fff" fill-opacity=".35"/>'
+            '<rect x="%s" y="%s" width="%s" height="%s" rx=".5" fill="#D9B13C"/><path d="M%s %s a1.1 1.1 0 1 1 1.4 0" fill="none" stroke="#D9B13C" stroke-width=".5"/>') % (
+        uid, c1, c2, c3, _f(x), _f(y), _f(r), uid,
+        _f(x - r * .7), _f(y + r * .55), _f(r * .9), _f(r * .9), _f(r * 1.3), _f(r * .1),
+        _f(x - r * .38), _f(y - r * .42), _f(r * .26), _f(r * .14), _f(x - r * .38), _f(y - r * .42),
+        _f(x + r * .35), _f(y + r * .4), _f(r * .12),
+        _f(x - r * .28), _f(y - r - 1.4), _f(r * .56), '1.5', _f(x - .7), _f(y - r - 1.2))
+
+
+BALLS = {'ruby': ('#FF8A8A', '#D4122E', '#6A0816'), 'gold': ('#FFF3B0', '#E2B73C', '#7A5410'), 'sapph': ('#B5DCFF', '#2F7BD6', '#10346A'),
+         'silver': ('#FFFFFF', '#C9D1DE', '#6A7384'), 'emer': ('#9AF0B8', '#18A24E', '#0A4A24'), 'plum': ('#E6B5FF', '#9A48D0', '#40176A')}
+
+
+def _swag(x0, y0, x1, y1, sag):
+    return 'M%s %s Q%s %s %s %s' % (_f(x0), _f(y0), _f((x0 + x1) / 2), _f((y0 + y1) / 2 + sag), _f(x1), _f(y1))
+
+
+def tree():
+    rnd = random.Random(21)
+    o = ['<svg class="xm-tree" viewBox="0 0 120 240" preserveAspectRatio="xMidYMax meet"><defs>'
+         '<linearGradient id="t2Base" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0C4E27"/><stop offset=".5" stop-color="#0A3E20"/><stop offset="1" stop-color="#062A15"/></linearGradient>'
+         '<linearGradient id="t2Under" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".7" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#021208" stop-opacity=".55"/></linearGradient>'
+         '<linearGradient id="t2Warm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF9A3C" stop-opacity=".28"/><stop offset=".45" stop-color="#FF9A3C" stop-opacity="0"/></linearGradient>'
+         '<radialGradient id="t2Lh"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset=".25" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+         '<linearGradient id="t2Fur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#D5D9E4"/></linearGradient></defs>']
+    # trunk + skirt
+    o.append('<rect x="53" y="176" width="14" height="30" fill="#4A2C14"/>')
+    # silhouette tiers, dark base then needle texture
+    for (cx, y0, y1, w) in reversed(TIERS):
+        n = int(w / 7) + 2
+        d = art._tier(cx, y0, y1 + 2, w, n, 't')
+        o.append('<path d="%s" fill="url(#t2Base)" stroke="#031A0C" stroke-width="1"/>' % d)
+        o.append('<path d="%s" fill="url(#t2Under)"/>' % d)
+        g, fr = None, None
+    groups, frost = _needles(rnd)
+    for c in NEEDLE:
+        o.append('<path d="%s" stroke="%s" stroke-width=".9" stroke-linecap="round" fill="none"/>' % (''.join(groups[c]), c))
+    o.append('<g fill="#fff" fill-opacity=".7">' + ''.join('<circle cx="%s" cy="%s" r=".55"/>' % (_f(x), _f(y)) for (x, y) in frost[:140]) + '</g>')
+    # warm fire-light on the left side
+    for (cx, y0, y1, w) in TIERS:
+        o.append('<path d="%s" fill="url(#t2Warm)"/>' % art._tier(cx, y0, y1 + 2, w, int(w / 7) + 2, 't'))
+    # tinsel garlands: gold rope with glints, two strands
+    for k, (cx, y0, y1, w) in enumerate(TIERS):
+        yy = y1 - 7
+        x0, x1 = 60 - w * .88, 60 + w * .88
+        yo = yy - 20 * (w / 58)
+        d = _swag(x0, yo, x1, yo, 30 * (w / 58) + 8)
+        o.append('<path d="%s" fill="none" stroke="#7A5410" stroke-width="3.4" stroke-linecap="round" opacity=".55" transform="translate(0 .9)"/>' % d)
+        o.append('<path d="%s" fill="none" stroke="#E6C050" stroke-width="2.6" stroke-linecap="round"/>' % d)
+        o.append('<path d="%s" fill="none" stroke="#FFF6C8" stroke-width=".9" stroke-dasharray="1 2.6" stroke-linecap="round"/>' % d)
+    # ribbon bows and candy canes
+    o.append('<defs>' + D._shade('t2b') + '</defs>')
+    for (x, y, s) in [(60, 52, .5), (36, 112, .6), (84, 138, .6), (46, 170, .6)]:
+        o.append(D._bow(x, y, s, '#C8102E', 't2b'))
+    for (x, y, rot) in [(78, 86, 12), (42, 140, -10), (70, 166, 8)]:
+        o.append(art.cane(x, y, .3, rot))
+    # glass baubles
+    place = [(52, 66, 'ruby', 4.4), (70, 70, 'gold', 4), (44, 96, 'sapph', 4.8), (76, 100, 'ruby', 4.8), (58, 116, 'silver', 4.6), (34, 126, 'gold', 5), (84, 128, 'plum', 5),
+             (60, 144, 'ruby', 5.2), (28, 158, 'silver', 5), (92, 160, 'sapph', 5.2), (46, 176, 'emer', 5), (74, 178, 'gold', 5.2), (62, 94, 'emer', 4), (52, 146, 'sapph', 4.4), (40, 84, 'plum', 3.6), (68, 124, 'sapph', 4)]
+    for i, (x, y, c, r) in enumerate(place):
+        o.append(_ball('t2k%d' % i, x, y, r, BALLS[c]))
+    # lights: bulbs with halos
+    cols = ['#FF5A4A', '#FFD84A', '#5CE08A', '#FFF0B0', '#6AB4FF']
+    for i in range(30):
+        ti = rnd.randrange(5)
+        cx, y0, y1, w = TIERS[ti]
+        fy = rnd.uniform(.35, .95)
+        y = y0 + (y1 - y0) * fy
+        x = cx + rnd.uniform(-1, 1) * w * (.1 + .85 * fy)
+        c = cols[i % 5]
+        o.append('<g class="l%d"><circle cx="%s" cy="%s" r="4" fill="%s" opacity=".26"/><circle cx="%s" cy="%s" r="2" fill="%s"/><circle cx="%s" cy="%s" r=".8" fill="#fff"/></g>' % (
+            i % 3, _f(x), _f(y), c, _f(x), _f(y), c, _f(x - .5), _f(y - .5)))
+    # tree topper: faceted gold star with rays
+    rays = ''.join('<path d="M60 19 L%s %s" stroke="#FFF3B0" stroke-opacity=".7" stroke-width=".8"/>' % (_f(60 + 24 * math.cos(math.radians(a))), _f(19 + 24 * math.sin(math.radians(a)))) for a in range(-165, -10, 30))
+    o.append('<g class="xm-star">' + rays + D.star5('t2s', 60, 19, 16) + '</g>')
+    # tree skirt (white fur, red trim) and the presents
+    o.append('<ellipse cx="60" cy="208" rx="58" ry="12" fill="#7A0A1B"/><ellipse cx="60" cy="206" rx="56" ry="10.5" fill="url(#t2Fur)"/><ellipse cx="60" cy="206" rx="40" ry="6.5" fill="#C8102E" opacity=".35"/>')
+    gifts = [(16, 196, 24, 28, 3, -3), (74, 194, 24, 30, 2, 4), (46, 200, 22, 24, 5, 0), (0, 212, 34, 26, 0, -3), (36, 216, 26, 22, 1, 2), (62, 212, 30, 26, 4, -2), (92, 208, 26, 30, 6, 4)]
+    for (x, y, w, h, k, rot) in gifts:
+        b, l, rb, kd = D.GIFTS[k]
+        o.append(D.gift('t2g%d' % x, x, y, w, h, b, l, rb, kd, rot))
+    o.append('</svg>')
+    return ''.join(o)
+
+
+# ====================================================================== FIREPLACE (viewBox 120 x 240)
+def _bricks(rnd, x0, x1, y0, y1, bw=20, bh=9, gap=1.2, pal=None, uidshade=True):
+    pal = pal or ['#8E3B2B', '#9B4431', '#A24C37', '#873828', '#94402F', '#A85540', '#7F3426', '#B05A42']
+    r, hi, sh = [], [], []
+    row = 0
+    y = y0
+    while y < y1:
+        off = (bw / 2.0) if row % 2 else 0
+        x = x0 - off
+        while x < x1:
+            xa, xb = max(x, x0), min(x + bw - gap, x1)
+            if xb - xa > 2:
+                r.append('<rect x="%s" y="%s" width="%s" height="%s" rx=".8" fill="%s"/>' % (_f(xa), _f(y), _f(xb - xa), _f(bh), rnd.choice(pal)))
+                hi.append('M%s %sH%s' % (_f(xa + .6), _f(y + .5), _f(xb - .6)))
+                sh.append('M%s %sH%s' % (_f(xa + .6), _f(y + bh - .4), _f(xb - .6)))
+            x += bw
+        y += bh + gap
+        row += 1
+    return ''.join(r) + '<path d="%s" stroke="#fff" stroke-opacity=".16" stroke-width=".8" fill="none"/><path d="%s" stroke="#000" stroke-opacity=".3" stroke-width=".9" fill="none"/>' % (''.join(hi), ''.join(sh))
+
+
+def _stocking(uid, x, y, body, trim, rot=0):
+    sock = 'M-7 0 H7 V26 C7 32 18 36 18 46 C18 54 12 58 5 58 H-4 C-12 58 -14 52 -12 46 L-7 30 Z'
+    ribs = ''.join('<path d="M%d -2 V60" stroke="#000" stroke-opacity=".16" stroke-width=".9"/>' % i for i in range(-8, 19, 3))
+    return ('<g transform="translate(%s %s) rotate(%s) scale(.8 .64)"><defs><clipPath id="%sc"><path d="%s"/></clipPath>'
+            '<linearGradient id="%sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>'
+            '<linearGradient id="%sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#D2D6E2"/></linearGradient></defs>'
+            '<path d="%s" fill="%s"/><g clip-path="url(#%sc)">%s<path d="M7 30 C14 33 19 38 19 48 C14 44 10 42 7 42Z" fill="%s"/><path d="M-13 44 C-8 48 -4 48 2 50 C8 52 14 52 19 46 V60 H-13Z" fill="%s"/>'
+            '<path d="M-10 52 H14" stroke="#000" stroke-opacity=".15" stroke-width=".8" stroke-dasharray="2 2"/></g><path d="%s" fill="url(#%sg)"/>'
+            '<path d="M-10 -3 H10 V6 q-2 3.4 -4 0 q-2 3.4 -4 0 q-2 3.4 -4 0 q-2 3.4 -4 0 q-2 3.4 -4 0 Z" fill="url(#%sf)" stroke="#B8BCCB" stroke-width=".6"/>'
+            '<path d="M-8 1 q2 -2 4 0 M0 1 q2 -2 4 0" stroke="#B8BCCB" stroke-width=".6" fill="none"/>'
+            '<path d="M-7 -3 q0 -6 4 -6" stroke="#D9B13C" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>') % (
+        x, y, rot, uid, sock, uid, uid, sock, body, uid, ribs, trim, trim, sock, uid, uid)
+
+
+def _candlestick(uid, cx, base, ph):
+    """brass candlestick with an ivory candle (drips) and a glowing flame; ph = candle height"""
+    b = base
+    top = b - 13 - ph            # candle top
+    fl = top - 3                 # flame base
+    return (f'<defs><linearGradient id="{uid}b" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8F6410"/><stop offset=".35" stop-color="#FFE9A0"/><stop offset=".7" stop-color="#C79A26"/><stop offset="1" stop-color="#7A5410"/></linearGradient>'
+            f'<linearGradient id="{uid}w" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#F4EBD3"/><stop offset="1" stop-color="#B9AE92"/></linearGradient>'
+            f'<radialGradient id="{uid}h"><stop offset="0" stop-color="#FFC060" stop-opacity=".7"/><stop offset="1" stop-color="#FFC060" stop-opacity="0"/></radialGradient></defs>'
+            f'<ellipse cx="{cx}" cy="{b-1}" rx="6.5" ry="1.8" fill="url(#{uid}b)"/>'
+            f'<path d="M{cx-2.6} {b-2} C{cx-1} {b-6} {cx-3} {b-8} {cx-1.4} {b-13} H{cx+1.4} C{cx+3} {b-8} {cx+1} {b-6} {cx+2.6} {b-2}Z" fill="url(#{uid}b)"/>'
+            f'<ellipse cx="{cx}" cy="{b-8.4}" rx="2.6" ry="1" fill="url(#{uid}b)"/><ellipse cx="{cx}" cy="{b-5.2}" rx="2.2" ry=".9" fill="url(#{uid}b)"/><ellipse cx="{cx}" cy="{b-13}" rx="4.4" ry="1.4" fill="url(#{uid}b)"/>'
+            f'<rect x="{cx-3}" y="{top}" width="6" height="{ph}" rx="1" fill="url(#{uid}w)"/>'
+            f'<path d="M{cx-1.6} {top} q1.2 4 0 6 q-1.2 -1 0 -6z M{cx+1.4} {top} q.9 3 0 4.5 q-.9 -1 0 -4.5z" fill="#fff" fill-opacity=".9"/>'
+            f'<path d="M{cx} {top} V{fl}" stroke="#3A2A20" stroke-width=".8"/>'
+            f'<g class="{ph_cls(uid)}"><circle cx="{cx}" cy="{fl-5}" r="10" fill="url(#{uid}h)"/>'
+            f'<path d="M{cx} {fl-11} Q{cx-3.4} {fl-5} {cx} {fl-.6} Q{cx+3.4} {fl-5} {cx} {fl-11}Z" fill="#FF9A1E"/>'
+            f'<path d="M{cx} {fl-7} Q{cx-1.6} {fl-3.6} {cx} {fl-1.4} Q{cx+1.6} {fl-3.6} {cx} {fl-7}Z" fill="#FFF0A0"/></g>')
+
+
+def ph_cls(uid):
+    return 'l1' if uid.endswith('1') else 'l2'
+
+
+def _bell(uid, cx, base):
+    return ('<defs><linearGradient id="%sb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7A5410"/><stop offset=".3" stop-color="#FFF0B0"/><stop offset=".55" stop-color="#D9AE38"/><stop offset="1" stop-color="#6B4A0C"/></linearGradient></defs>'
+            '<g transform="translate(%s %s)"><path d="M-9 0 C-9 -2 -8 -3 -7 -4 C-6 -10 -5 -19 0 -19 C5 -19 6 -10 7 -4 C8 -3 9 -2 9 0 Z" fill="url(#%sb)" stroke="#5A3E08" stroke-width=".6"/>'
+            '<path d="M-7.4 -5.4 C-3 -3.8 3 -3.8 7.4 -5.4 M-6.6 -9.6 C-2.4 -8 2.4 -8 6.6 -9.6" fill="none" stroke="#5A3E08" stroke-opacity=".5" stroke-width=".6"/>'
+            '<path d="M-4.6 -16 C-5.4 -11 -5.4 -6 -6.2 -3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linecap="round"/>'
+            '<ellipse cx="0" cy=".2" rx="9" ry="1.5" fill="#E2B73C" stroke="#5A3E08" stroke-width=".5"/><circle cx="0" cy="-19.4" r="1.6" fill="none" stroke="#D9AE38" stroke-width="1"/></g>') % (uid, _f(cx), _f(base), uid)
+
+
+def _deer_figure(uid, x, base):
+    """porcelain reindeer ornament with gold antlers, standing, facing right (~24 x 28)"""
+    return ('<defs><linearGradient id="%sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E4E7F0"/><stop offset="1" stop-color="#A9AEC0"/></linearGradient>'
+            '<linearGradient id="%sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".5" stop-color="#D9AE38"/><stop offset="1" stop-color="#8F6410"/></linearGradient></defs>'
+            '<g transform="translate(%s %s)"><ellipse cx="2" cy="1" rx="11" ry="2" fill="url(#%sg)"/>'
+            '<path d="M-5 -9 L-5.6 0 M-2 -8 L-2.2 0 M5 -8 L5.4 0 M8 -9 L8.8 0" stroke="url(#%sp)" stroke-width="1.8" stroke-linecap="round" fill="none"/>'
+            '<path d="M-5.6 -.6 h1.8 M-2.2 -.6 h1.8 M5.4 -.6 h1.8 M8.8 -.6 h1.8" stroke="url(#%sg)" stroke-width="1.4" stroke-linecap="round"/>'
+            '<path d="M-8 -14 C-8 -19 -2 -20 4 -20 C10 -20 12 -17 11 -13 C10 -9 4 -8 -2 -8 C-6 -8 -8 -10 -8 -14Z" fill="url(#%sp)"/>'
+            '<path d="M8 -16 C10 -21 11 -25 13 -29 L17.4 -27 C16 -24 15.4 -20 13 -14Z" fill="url(#%sp)"/>'
+            '<path d="M12.4 -29 C13 -32 17 -32.6 19 -30.6 L23 -28.6 C23.6 -27.6 22.6 -26.4 21 -26.8 L17.6 -27 Z" fill="url(#%sp)"/>'
+            '<circle cx="22.8" cy="-28.2" r="1.1" fill="#D4122E"/><circle cx="16.8" cy="-30" r=".6" fill="#222"/>'
+            '<path d="M-8 -17 C-10.4 -17.6 -10.8 -14 -8.6 -13.4" fill="#fff"/>'
+            '<path d="M14.4 -31 C13 -35 14 -38 16 -40 M15 -34 C17 -35 19 -37 19.6 -39 M14 -32.6 C11.6 -34 10.6 -36 11 -38.6" fill="none" stroke="url(#%sg)" stroke-width="1.2" stroke-linecap="round"/>'
+            '<path d="M-5 -18 C0 -20 6 -20 9.6 -18" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/>'
+            '<path d="M-4 -13 C0 -11 6 -11 9 -13" fill="none" stroke="url(#%sg)" stroke-width=".7" stroke-dasharray="1 1.4"/></g>') % (uid, uid, _f(x), _f(base), uid, uid, uid, uid, uid, uid, uid, uid)
+
+
+def fireplace():
+    rnd = random.Random(5)
+    o = ['<svg class="xm-fire" viewBox="0 0 120 240" preserveAspectRatio="xMidYMax meet"><defs>'
+         '<filter id="f2N" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="4"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 -.18"/></filter>'
+         '<linearGradient id="f2Gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9A0"/><stop offset=".5" stop-color="#D9AE38"/><stop offset="1" stop-color="#8F6410"/></linearGradient>'
+         '<linearGradient id="f2Wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A06A38"/><stop offset=".45" stop-color="#6E4222"/><stop offset="1" stop-color="#3A2110"/></linearGradient>'
+         '<linearGradient id="f2Stone" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#C9BDA4"/><stop offset=".3" stop-color="#F2EAD8"/><stop offset=".7" stop-color="#E4DAC4"/><stop offset="1" stop-color="#B3A78E"/></linearGradient>'
+         '<linearGradient id="f2Shade" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".4"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>'
+         '<linearGradient id="f2Top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".45"/><stop offset=".25" stop-color="#000" stop-opacity="0"/></linearGradient>'
+         '<radialGradient id="f2Fire" cx=".5" cy=".9" r=".8"><stop offset="0" stop-color="#FFB347" stop-opacity=".85"/><stop offset="1" stop-color="#FFB347" stop-opacity="0"/></radialGradient>'
+         '<radialGradient id="f2Cone" cx=".5" cy=".0" r="1"><stop offset="0" stop-color="#FFE6A8" stop-opacity=".35"/><stop offset="1" stop-color="#FFE6A8" stop-opacity="0"/></radialGradient>'
+         '<linearGradient id="f2Bark" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C5230"/><stop offset=".5" stop-color="#4A2C16"/><stop offset="1" stop-color="#241208"/></linearGradient>'
+         '<linearGradient id="f2Flame1" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#E8300A"/><stop offset=".5" stop-color="#FF7A18"/><stop offset="1" stop-color="#FFB02E"/></linearGradient>'
+         '<linearGradient id="f2Flame2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF7A18"/><stop offset="1" stop-color="#FFD84A"/></linearGradient>'
+         '<linearGradient id="f2Iron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1A1A1E"/><stop offset=".4" stop-color="#5A5A66"/><stop offset="1" stop-color="#101014"/></linearGradient>'
+         '<clipPath id="f2Op"><path d="M30 232 V174 A30 30 0 0 1 90 174 V232Z"/></clipPath><clipPath id="f2Wall"><rect x="8" y="0" width="104" height="238"/></clipPath>'
+         '<pattern id="f2Back" width="12" height="6" patternUnits="userSpaceOnUse"><rect width="12" height="6" fill="#2A120C"/><path d="M0 .5H12M0 3.5H12M6 .5V3.5M0 3.5V6M12 3.5V6" stroke="#0E0504" stroke-width=".8"/></pattern></defs>']
+    # chimney breast: running-bond brick with mortar, noise and shading
+    o.append('<g clip-path="url(#f2Wall)"><rect x="8" y="0" width="104" height="238" fill="#3E231B"/>' + _bricks(rnd, 8, 112, 0, 238) + '<rect x="8" y="0" width="104" height="238" filter="url(#f2N)" opacity=".5"/>'
+             '<rect x="8" y="0" width="104" height="238" fill="url(#f2Shade)"/><rect x="8" y="0" width="104" height="238" fill="url(#f2Top)"/></g>')
+    # picture: ornate gold frame, the van image, brass picture light
+    o.append('<rect x="22" y="22" width="76" height="60" rx="2" fill="url(#f2Gold)"/><rect x="25" y="25" width="70" height="54" rx="1" fill="#6B4A0C"/><rect x="27" y="27" width="66" height="50" fill="#1A0F08"/>'
+             '<image href="xmas/van.jpg" x="27" y="27" width="66" height="50" preserveAspectRatio="xMidYMid slice"/>'
+             '<rect x="27" y="27" width="66" height="50" fill="none" stroke="#000" stroke-opacity=".5" stroke-width="1.2"/>'
+             '<path d="M24 24 H96 M24 80 H96" stroke="#FFF3B0" stroke-opacity=".7" stroke-width=".6"/>'
+             '<path d="M60 22 V16 M48 16 H72" stroke="url(#f2Gold)" stroke-width="2" stroke-linecap="round"/><rect x="46" y="11" width="28" height="5" rx="2.5" fill="url(#f2Gold)"/><path d="M46 16 L36 38 H84 L74 16Z" fill="url(#f2Cone)"/>')
+    # mantel: top surface, front board with moulding, dentils, inlay
+    o.append('<path d="M-2 102 L6 95 H114 L122 102Z" fill="#B27B45"/><path d="M-2 102 L6 95 H114 L122 102Z" fill="#fff" opacity=".12"/>'
+             '<rect x="-2" y="102" width="124" height="11" fill="url(#f2Wood)"/><path d="M0 105 C30 103 60 107 120 104 M0 109 C40 111 80 107 120 110" stroke="#2A160A" stroke-opacity=".35" stroke-width=".7" fill="none"/>'
+             '<path d="M0 107 H120" stroke="url(#f2Gold)" stroke-width="1"/><rect x="2" y="113" width="116" height="4" fill="#4A2A14"/><rect x="2" y="113" width="116" height="1" fill="#B88A55" opacity=".6"/>'
+             + ''.join('<rect x="%d" y="117" width="3.2" height="2.6" fill="#8A5A31"/>' % x for x in range(3, 116, 6)) + '<rect x="2" y="120" width="116" height="1.4" fill="#000" opacity=".4"/>')
+    # stone surround, pilasters, capitals, keystone
+    o.append('<rect x="12" y="121" width="96" height="111" fill="url(#f2Stone)"/><rect x="12" y="121" width="96" height="111" filter="url(#f2N)" opacity=".18"/>')
+    for sx in (14, 94):
+        o.append('<rect x="%d" y="123" width="12" height="100" fill="#000" opacity=".06"/>' % sx)
+        for fl in (17, 20.5, 24):
+            o.append('<path d="M%s 125 V222" stroke="#8E8368" stroke-opacity=".55" stroke-width="1.2"/><path d="M%s 125 V222" stroke="#fff" stroke-opacity=".6" stroke-width=".6"/>' % (_f(fl + (80 if sx == 94 else 0)), _f(fl + .9 + (80 if sx == 94 else 0))))
+        o.append('<rect x="%d" y="121" width="16" height="4.5" rx="1" fill="#E4DAC4" stroke="#8E8368" stroke-width=".5"/><rect x="%d" y="222" width="16" height="6" rx="1" fill="#D9CFB8" stroke="#8E8368" stroke-width=".5"/>' % (sx - 2, sx - 2))
+    o.append('<path d="M52 140 H68 L66 152 H54Z" fill="#EFE6D2" stroke="#8E8368" stroke-width=".7"/><path d="M58 142 q2 -2 4 0 M58 146 q2 -2 4 0" stroke="#B8AB8E" stroke-width=".6" fill="none"/>')
+    # firebox: interior brick back, glow, andirons, logs, embers, flames, sparks
+    o.append('<path d="M30 232 V174 A30 30 0 0 1 90 174 V232Z" fill="#120806"/><g clip-path="url(#f2Op)"><rect x="30" y="140" width="60" height="92" fill="url(#f2Back)"/>'
+             '<rect x="30" y="140" width="60" height="92" fill="url(#f2Shade)" opacity=".9"/><ellipse class="xm-glow" cx="60" cy="214" rx="42" ry="40" fill="url(#f2Fire)"/>')
+    o.append('<ellipse cx="60" cy="226" rx="26" ry="3.4" fill="#FF6A14" opacity=".8"/>')
+    # logs
+    o.append('<rect x="38" y="214" width="46" height="11" rx="5" fill="url(#f2Bark)"/><path d="M40 218 H82 M41 221 H80" stroke="#000" stroke-opacity=".35" stroke-width=".7"/><ellipse cx="84" cy="219.5" rx="2.6" ry="5.4" fill="#C9965A"/><ellipse cx="84" cy="219.5" rx="1.3" ry="3" fill="none" stroke="#7A4E26" stroke-width=".5"/>'
+             '<rect x="42" y="205" width="40" height="10" rx="4.5" fill="url(#f2Bark)" transform="rotate(-7 62 210)"/><rect x="46" y="197" width="34" height="9" rx="4" fill="#3C2412" transform="rotate(6 62 201)"/>'
+             '<path d="M42 213 H80 M50 205 H78" stroke="#FF6A14" stroke-opacity=".55" stroke-width=".8"/>')
+    o.append('<path d="M34 228 V206 M86 228 V206" stroke="url(#f2Iron)" stroke-width="2.4" stroke-linecap="round"/><circle cx="34" cy="204.6" r="2.4" fill="url(#f2Iron)"/><circle cx="86" cy="204.6" r="2.4" fill="url(#f2Iron)"/><path d="M31 228 h6 M83 228 h6" stroke="#2A2A30" stroke-width="2" stroke-linecap="round"/>')
+    # flames (animated: children of .xm-flame)
+    o.append('<g class="xm-flame"><path d="M40 224 Q30 196 49 176 Q47 196 57 190 Q52 170 66 150 Q66 178 78 188 Q92 202 82 224Z" fill="url(#f2Flame1)"/>'
+             '<path d="M46 224 Q39 200 54 184 Q55 198 63 192 Q61 178 70 166 Q72 186 80 194 Q86 206 78 224Z" fill="url(#f2Flame2)"/>'
+             '<path d="M52 224 Q48 208 58 198 Q64 208 70 204 Q76 212 72 224Z" fill="#FFE27A"/><path d="M57 224 Q55 214 62 208 Q67 216 65 224Z" fill="#FFFBE0"/></g>')
+    o.append('<g fill="#FFB347">' + ''.join('<circle class="l%d" cx="%s" cy="%s" r=".7"/>' % (i % 3, _f(x), _f(y)) for i, (x, y) in enumerate([(50, 160), (70, 150), (62, 142), (80, 168), (44, 172), (74, 160)])) + '</g>')
+    o.append('</g>')
+    o.append('<path d="M30 232 V174 A30 30 0 0 1 90 174 V232" fill="none" stroke="url(#f2Gold)" stroke-width="2.4"/><path d="M27.6 232 V174 A32.4 32.4 0 0 1 92.4 174 V232" fill="none" stroke="#8E8368" stroke-width=".7"/>')
+    # hearth slab with the fire reflected in the marble
+    o.append('<path d="M2 233 L8 228 H112 L118 233Z" fill="#CFCAD6"/><rect x="2" y="233" width="116" height="7" fill="#8F8A9A"/><rect x="2" y="233" width="116" height="1.4" fill="#fff" opacity=".55"/><ellipse class="xm-glow" cx="60" cy="230" rx="32" ry="2.6" fill="#FFB347" opacity=".6"/>')
+    # evergreen garland along the mantel with berries, cones and warm lights
+    gp = 'M0 121 Q30 140 60 124 Q90 140 120 121'
+    o.append('<path d="%s" fill="none" stroke="#0A3A1E" stroke-width="9" stroke-linecap="round"/>' % gp)
+    gr = {c: [] for c in NEEDLE}
+    for seg in ((0, 121, 30, 130.5, 60, 124), (60, 124, 90, 130.5, 120, 121)):
+        for k in range(46):
+            t = k / 45.0
+            x = (1 - t) ** 2 * seg[0] + 2 * (1 - t) * t * seg[2] + t * t * seg[4]
+            y = (1 - t) ** 2 * seg[1] + 2 * (1 - t) * t * seg[3] + t * t * seg[5]
+            y += 5 * math.sin(math.pi * t) * .0
+            for _ in range(3):
+                a = rnd.uniform(0, 6.28)
+                L = rnd.uniform(3, 6.5)
+                c = rnd.choice(NEEDLE)
+                gr[c].append('M%s %sl%s %s' % (_f(x), _f(y), _f(math.cos(a) * L), _f(math.sin(a) * L)))
+    for c in NEEDLE:
+        o.append('<path d="%s" stroke="%s" stroke-width=".9" stroke-linecap="round" fill="none"/>' % (''.join(gr[c]), c))
+    for i, (x, y) in enumerate([(12, 128), (28, 134), (44, 133), (76, 133), (92, 134), (108, 128)]):
+        o.append('<circle cx="%d" cy="%d" r="2.2" fill="#D4122E"/><circle cx="%s" cy="%s" r=".7" fill="#fff" opacity=".85"/>' % (x, y, _f(x - .7), _f(y - .7)))
+        o.append('<g class="l%d"><circle cx="%d" cy="%d" r="4.4" fill="#FFD27A" opacity=".35"/><circle cx="%d" cy="%d" r="1.5" fill="#FFF0B0"/></g>' % (i % 3, x + 5, y - 2, x + 5, y - 2))
+    for (x, y, rot) in [(20, 131, -20), (60, 126, 0), (100, 131, 20)]:
+        o.append('<g transform="translate(%d %d) rotate(%d)"><ellipse cx="0" cy="0" rx="2.6" ry="4" fill="#6B3E1C"/><path d="M-2.4 -1 l2.4 1.4 l2.4 -1.4 M-2.4 1.6 l2.4 1.4 l2.4 -1.4 M-1.6 -2.8 l1.6 1 l1.6 -1" stroke="#3A2010" stroke-width=".6" fill="none"/></g>' % (x, y, rot))
+    o.append('<defs>' + D._shade('f2b') + '</defs>' + D._bow(60, 122, .7, '#D4122E', 'f2b'))
+    # mantel decor: brass candlesticks, brass bell with bow and holly, porcelain reindeer
+    o.append(_candlestick('f2c1', 12, 96, 22) + _candlestick('f2c2', 108, 96, 22))
+    o.append(_bell('f2bl', 36, 96) + '<defs>' + D._shade('f2bb') + '</defs>' + D._bow(36, 78, .42, '#C8102E', 'f2bb') + art.holly(40, 94, .5, 20))
+    o.append(_deer_figure('f2d', 76, 96) + '<defs>' + D._shade('f2db') + '</defs>')
+    # stockings (hang from brass hooks)
+    for (x, y, b, t, r) in [(28, 121, '#C8102E', '#fff', 4), (60, 126, '#1E8A44', '#F2CE62', -3), (92, 121, '#C8102E', '#fff', -4)]:
+        o.append('<circle cx="%d" cy="%d" r="1.6" fill="url(#f2Gold)"/>' % (x - 5, y - 2) + _stocking('f2s%d' % x, x, y, b, t, r))
+    o.append('</svg>')
+    return ''.join(o)
+
+
+if __name__ == '__main__':
+    out = HERE.parent.parent / 'xmas'
+    for n, f in (('fire', fireplace), ('tree', tree)):
+        (out / ('_prev_%s.svg' % n)).write_text(f().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
