@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T12:13:56.621832Z",
+  "generatedAt": "2026-12-02T10:57:22.809441Z",
   "standings": {
     "PL": [
       {
@@ -133,6 +133,16 @@
         "pts": 15
       },
       {
+        "name": "Coventry City",
+        "pld": 13,
+        "w": 5,
+        "d": 0,
+        "l": 8,
+        "gf": 15,
+        "ga": 24,
+        "pts": 15
+      },
+      {
         "name": "Nottingham",
         "pld": 12,
         "w": 3,
@@ -144,22 +154,12 @@
       },
       {
         "name": "Ipswich Town",
-        "pld": 12,
+        "pld": 13,
         "w": 3,
         "d": 3,
-        "l": 6,
+        "l": 7,
         "gf": 17,
-        "ga": 24,
-        "pts": 12
-      },
-      {
-        "name": "Coventry City",
-        "pld": 12,
-        "w": 4,
-        "d": 0,
-        "l": 8,
-        "gf": 13,
-        "ga": 24,
+        "ga": 26,
         "pts": 12
       },
       {
@@ -1338,37 +1338,6 @@
     "PL": {
       "fixtures": [
         {
-          "utcDate": "2026-12-01T20:00:00Z",
-          "status": "TIMED",
-          "matchday": 13,
-          "homeTeam": {
-            "id": 1076,
-            "name": "Coventry City FC",
-            "shortName": "Coventry City"
-          },
-          "awayTeam": {
-            "id": 349,
-            "name": "Ipswich Town FC",
-            "shortName": "Ipswich Town"
-          },
-          "score": {
-            "winner": null,
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": null,
-              "away": null
-            },
-            "halfTime": {
-              "home": null,
-              "away": null
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
           "utcDate": "2026-12-02T19:30:00Z",
           "status": "TIMED",
           "matchday": 13,
@@ -1649,6 +1618,37 @@
         }
       ],
       "results": [
+        {
+          "utcDate": "2026-12-01T20:00:00Z",
+          "status": "FINISHED",
+          "matchday": 13,
+          "homeTeam": {
+            "id": 1076,
+            "name": "Coventry City FC",
+            "shortName": "Coventry City"
+          },
+          "awayTeam": {
+            "id": 349,
+            "name": "Ipswich Town FC",
+            "shortName": "Ipswich Town"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 2,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-11-29T16:30:00Z",
           "status": "FINISHED",
@@ -2075,37 +2075,6 @@
             },
             "halfTime": {
               "home": 0,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-21T15:00:00Z",
-          "status": "FINISHED",
-          "matchday": 11,
-          "homeTeam": {
-            "id": 61,
-            "name": "Chelsea FC",
-            "shortName": "Chelsea"
-          },
-          "awayTeam": {
-            "id": 341,
-            "name": "Leeds United FC",
-            "shortName": "Leeds United"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 4
-            },
-            "halfTime": {
-              "home": 1,
               "away": 1
             }
           },
