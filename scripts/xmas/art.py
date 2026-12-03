@@ -182,7 +182,7 @@ def window():
     o.append('<ellipse cx="90" cy="70" rx="70" ry="22" fill="url(#wAur)" transform="rotate(-12 90 70)"/>')
     o.append('<g class="xm-stars" fill="#fff">' + ''.join('<circle cx="%d" cy="%d" r="%.1f"/>' % (random.randint(48, 152), random.randint(36, 150), .7 + random.random() * .9) for _ in range(26)) + '</g>')
     o.append(D.moon('wm', 132, 104, 19))
-    o.append('<g class="xm-wfly" id="xmWFly">' + sleigh('w_', 'x="-92" y="52" width="84" height="30"') + '</g>')
+    o.append('<g class="xm-wfly" id="xmWFly">' + sleigh('w_', 'x="-112" y="50" width="100" height="36"') + '</g>')
     # far hills, village, pines
     o.append('<path d="M40 190 C70 164 90 176 110 166 C130 156 148 172 160 168 V250 H40Z" fill="#9FB8DC" opacity=".75"/>')
     o.append('<path d="M40 204 C64 188 84 196 104 190 C128 184 146 196 160 192 V250 H40Z" fill="#DCE8F8"/>')
