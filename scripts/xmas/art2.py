@@ -126,7 +126,9 @@ def tree():
             i % 3, _f(x), _f(y), c, _f(x), _f(y), c, _f(x - .5), _f(y - .5)))
     # tree topper: faceted gold star with rays
     rays = ''.join('<path d="M60 19 L%s %s" stroke="#FFF3B0" stroke-opacity=".7" stroke-width=".8"/>' % (_f(60 + 24 * math.cos(math.radians(a))), _f(19 + 24 * math.sin(math.radians(a)))) for a in range(-165, -10, 30))
-    o.append('<g class="xm-star">' + rays + D.star5('t2s', 60, 19, 16) + '</g>')
+    halo = ('<defs><radialGradient id="t2Halo"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFF1B0" stop-opacity=".85"/><stop offset="1" stop-color="#FFD54A" stop-opacity="0"/></radialGradient></defs>'
+            '<circle cx="60" cy="19" r="34" fill="url(#t2Halo)"/>')
+    o.append('<g class="xm-star">' + halo + rays + D.star5('t2s', 60, 19, 16) + '<circle cx="60" cy="19" r="9" fill="#FFFFFF" opacity=".95"/></g>')
     # tree skirt (white fur, red trim) and the presents
     o.append('<ellipse cx="60" cy="208" rx="58" ry="12" fill="#7A0A1B"/><ellipse cx="60" cy="206" rx="56" ry="10.5" fill="url(#t2Fur)"/><ellipse cx="60" cy="206" rx="40" ry="6.5" fill="#C8102E" opacity=".35"/>')
     gifts = [(16, 196, 24, 28, 3, -3), (74, 194, 24, 30, 2, 4), (46, 200, 22, 24, 5, 0), (0, 212, 34, 26, 0, -3), (36, 216, 26, 22, 1, 2), (62, 212, 30, 26, 4, -2), (92, 208, 26, 30, 6, 4)]

@@ -30,7 +30,7 @@ def write_assets():
 MORSE = {'A': '.-', 'E': '.', 'I': '..', 'L': '.-..', 'O': '---', 'U': '..-', 'V': '...-', 'Y': '-.--'}
 
 
-def morse_css(text='I LOVE YOU ALL', unit=0.22, pause=14):
+def morse_css(text='I LOVE YOU ALL', unit=0.24, pause=14):
     """Tree-star keyframes: ITU timing (dot 1, dash 3, gap 1, letter gap 3, word gap 7 units), then a long rest."""
     seq = []   # (is_on, units)
     for wi, word in enumerate(text.split(' ')):
@@ -47,7 +47,7 @@ def morse_css(text='I LOVE YOU ALL', unit=0.22, pause=14):
     total = sum(u for _, u in seq)
     t, kf = 0, []
     for on, u in seq:
-        kf.append('%.3f%%{opacity:%s}' % (t / total * 100, '1' if on else '.1'))
+        kf.append('%.3f%%{opacity:%s}' % (t / total * 100, '1' if on else '0'))
         t += u
     return total * unit, '@keyframes xmMorse{ ' + ' '.join(kf) + ' }'
 
