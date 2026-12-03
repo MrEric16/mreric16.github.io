@@ -212,11 +212,23 @@ def window():
     o.append(D.tashkent_tower(64, 214, 58))   # background landmark: stands on the snowy rise, legs visible, behind the village
     o.append('<g class="xm-wfly" id="xmWFly">' + ''.join(
         sleigh('w%s_' % k, 'class="xv xv-%s" x="-112" y="50" width="100" height="36"' % k, k[0] == 'v', k[1] == 'l') for k in ('sr', 'sl', 'vr', 'vl')) + '</g>')
-    houses = [(92, 196, 24, 20), (124, 194, 28, 22)]
-    for (x, y, w, h) in houses:
-        o.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#2A3350"/><path d="M%d %d L%d %d L%d %d Z" fill="#1B2240"/><path d="M%d %d L%d %d L%d %d Q%d %d %d %d Z" fill="#F4F8FF"/>' % (x, y, w, h, x - 2, y, x + w / 2, y - 12, x + w + 2, y, x - 2, y, x + w / 2, y - 12, x + w + 2, y, x + w / 2, y - 6, x - 2, y))
-        o.append('<rect class="lw" x="%d" y="%d" width="5" height="6" fill="#FFD25A"/><rect class="lw" x="%d" y="%d" width="5" height="6" fill="#FFC040"/>' % (x + 5, y + 7, x + w - 11, y + 8))
-    for (x, y, h) in [(138, 236, 30), (152, 230, 38), (112, 242, 22)]:
+    # Tashkent State Circus: wide turquoise bowl dome (77 m across) on a low drum with lit panjara-style windows and exterior pylons
+    o.append('<defs><linearGradient id="wCirD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#53E0DC"/><stop offset=".55" stop-color="#16A9B4"/><stop offset="1" stop-color="#0A6978"/></linearGradient></defs>')
+    o.append('<g id="xmCircus" transform="translate(-3 0)"><rect x="82" y="213" width="44" height="14" fill="#2A3350"/><rect x="82" y="213" width="44" height="2" fill="#16A9B4" opacity=".7"/>'
+             + ''.join('<rect x="%d" y="212" width="1.6" height="15" fill="#1B2240"/>' % x for x in range(82, 127, 6))
+             + ''.join('<path class="lw" d="M%s 226 V219.4 a1.8 1.8 0 0 1 3.6 0 V226Z" fill="#FFD25A"/>' % (x + 1) for x in range(85, 124, 6))
+             + '<path d="M78 214 C82 203 92 198 104 198 C116 198 126 203 130 214 Z" fill="url(#wCirD)"/>'
+             '<path d="M84 207 C90 201 98 199 104 199" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/>'
+             '<path d="M79.4 211.6 C83 203 92 198.4 104 198.4 C116 198.4 125 203 128.6 211.6 C126 208.6 124 209.4 121.6 207.4 C119 209.6 116 205.6 113 206.6 C110 205.6 106 208.4 103 205.8 C99 208.6 96 205.8 92.6 207.4 C90 209 87 208 84.8 209.6 C82.6 209.6 81 211 79.4 211.6Z" fill="#fff"/>'
+             '<path d="M78 214 H130" stroke="#0A6978" stroke-width="1.6"/></g>')
+    # Amir Timur monument: bronze rider on a walking horse, tall granite plinth, snow on cap and back
+    o.append('<g id="xmTimur" transform="translate(-6 0)"><rect x="140" y="229.4" width="12" height="3" fill="#7C8499"/><rect x="142" y="220.6" width="8" height="9" fill="#9AA2B6"/><rect x="141" y="218.6" width="10" height="2.4" fill="#B9C0D2"/><path d="M141 218.6 C143 216.8 146 217.6 148 216.8 C149.6 217.6 150.6 217.8 151 218.6Z" fill="#fff"/>'
+             '<g transform="translate(146 217.6)" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#33423A" stroke-width="1.5"><path d="M-5 -7 L-5.4 0 M-3 -7 L-2.6 0 M4 -7 L4.2 0 M6 -7 L8 -4 L7 -2.4"/><path d="M-8 -10 C-11 -9 -11.6 -5 -10.6 -3" stroke-width="1.2"/></g>'
+             '<ellipse cx="0" cy="-9" rx="8" ry="3.6" fill="#3C4C42"/><path d="M5 -11 C7 -15 9 -16.6 10.6 -16 L12.8 -13.6 L11.6 -12.4 C10 -13 9 -12.4 8 -10.2Z" fill="#3C4C42"/>'
+             '<path d="M-2.4 -16.4 C-6 -15 -6.6 -11.6 -5.6 -10 L-2.2 -12Z" fill="#2C3A33"/><rect x="-2.4" y="-17" width="3.4" height="5.6" rx="1.2" fill="#46584D"/><circle cx="-.8" cy="-19.4" r="1.8" fill="#4E6155"/>'
+             '<path d="M-2.8 -20.4 L-2 -22.6 L-.8 -21.2 L.4 -22.8 L1.2 -20.4Z" fill="#C9A646"/><path d="M.6 -15.6 L3.8 -13.4" stroke="#46584D" stroke-width="1" fill="none"/>'
+             '<path d="M-6 -12.4 C-3 -13.8 3 -13.8 6 -12.4" fill="none" stroke="#fff" stroke-width="1.1" opacity=".95"/><path d="M-1.6 -22.6 q1 -1 2 0" fill="none" stroke="#fff" stroke-width="1"/></g></g>')
+    for (x, y, h) in [(86, 244, 18), (121, 246, 15), (156, 242, 26)]:
         o.append('<path d="M%d %d L%d %d H%d Z" fill="#0B3B21"/><path d="M%d %d L%d %d L%d %d Z" fill="#103F28"/><path d="M%d %d l-5 9 h10z" fill="#E8F0FA" opacity=".9"/>' % (x, y - h, x - h * .28, y, x + h * .28, x, y - h * .62, x - h * .22, y - h * .2, x + h * .22, y - h * .2, x, y - h))
     o.append('<path d="M40 238 C70 230 90 238 110 234 C130 230 148 238 160 234 V250 H40Z" fill="#fff"/>')
     o.append('</g>')
