@@ -245,15 +245,15 @@ def _deer_figure(uid, x, base):
             '</g>') % dict(u=uid, x=_f(x), y=_f(base), b=body)
 
 
-def _nutcracker(uid, x, base):
+def _nutcracker(uid, x, base, sc=1):
     """ballet-style nutcracker soldier: tall black shako, red coat with gold braid, white moustache and beard, black boots (~22 x 48)"""
-    d = dict(u=uid, x=_f(x), y=_f(base))
+    d = dict(u=uid, x=_f(x), y=_f(base), sc=_f(sc))
     return ('<defs><linearGradient id="%(u)sr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0384E"/><stop offset=".45" stop-color="#D4122E"/><stop offset="1" stop-color="#7E0818"/></linearGradient>'
             '<linearGradient id="%(u)sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".5" stop-color="#D9AE38"/><stop offset="1" stop-color="#8F6410"/></linearGradient>'
             '<linearGradient id="%(u)sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F1F1F6"/><stop offset="1" stop-color="#B9BDD0"/></linearGradient>'
             '<linearGradient id="%(u)sb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A4A5A"/><stop offset=".4" stop-color="#1B1B24"/><stop offset="1" stop-color="#0A0A10"/></linearGradient>'
             '<linearGradient id="%(u)sf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD9B8"/><stop offset="1" stop-color="#E9A87E"/></linearGradient></defs>'
-            '<g transform="translate(%(x)s %(y)s)" stroke-linejoin="round">'
+            '<g transform="translate(%(x)s %(y)s) scale(%(sc)s)" stroke-linejoin="round">'
             # plinth
             '<ellipse cx="0" cy="3" rx="13" ry="2.4" fill="#8F6410"/><path d="M-13 1.4 V3 A13 2.4 0 0 0 13 3 V1.4Z" fill="url(#%(u)sg)"/><ellipse cx="0" cy="1.4" rx="13" ry="2.4" fill="url(#%(u)sg)"/><ellipse cx="0" cy="1" rx="10.6" ry="1.7" fill="#F6E7B8" opacity=".5"/>'
             # boots
@@ -457,10 +457,11 @@ def fireplace():
     for (x, y, rot) in [(20, 131, -20), (60, 126, 0), (100, 131, 20)]:
         o.append('<g transform="translate(%d %d) rotate(%d)"><ellipse cx="0" cy="0" rx="2.6" ry="4" fill="#6B3E1C"/><path d="M-2.4 -1 l2.4 1.4 l2.4 -1.4 M-2.4 1.6 l2.4 1.4 l2.4 -1.4 M-1.6 -2.8 l1.6 1 l1.6 -1" stroke="#3A2010" stroke-width=".6" fill="none"/></g>' % (x, y, rot))
     o.append('<defs>' + D._shade('f2b') + '</defs>' + D._bow(60, 122, .7, '#D4122E', 'f2b'))
-    # mantel decor: brass candlesticks, brass bell with bow and holly, nutcracker soldier
+    # mantel decor: brass candlesticks, brass bell with bow and holly, porcelain reindeer; two nutcrackers stand on the portal pillars
     o.append(_candlestick('f2c1', 12, 96, 22) + _candlestick('f2c2', 108, 96, 22))
     o.append(_bell('f2bl', 36, 96) + '<defs>' + D._shade('f2bb') + '</defs>' + D._bow(36, 78, .42, '#C8102E', 'f2bb') + art.holly(40, 94, .5, 20))
-    o.append(_nutcracker('f2n', 76, 96))
+    o.append(_deer_figure('f2d', 76, 96) + '<defs>' + D._shade('f2db') + '</defs>')
+    o.append(_nutcracker('f2nL', 19, 221, .55) + _nutcracker('f2nR', 101, 221, .55))
     # four small stockings in a row along the top of the portal: red, green, green, red
     for (x, y, b, f) in [(20, 128, '#C8102E', -1), (42, 128, '#1E8A44', -1), (78, 128, '#1E8A44', 1), (100, 128, '#C8102E', 1)]:
         o.append('<circle cx="%d" cy="%d" r="1.3" fill="url(#f2Gold)"/>' % (x, y - 2) + _stocking('f2s%d_%d' % (x, y), x, y, b, '#F2CE62', 0, .3 * f, .3))
