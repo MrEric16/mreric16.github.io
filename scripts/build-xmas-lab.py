@@ -131,7 +131,9 @@ body.theme-xmas .xm-scene{ display:block; }
   .xm-fire, .xm-tree{ height:100%; max-width:min(25%,calc((100vw - 640px) / 2)); }
   .xm-floor{ top:auto; bottom:0; }
 }
-.xm-flame path{ transform-box:fill-box; transform-origin:50% 100%; animation:xmFlame 1.3s ease-in-out infinite alternate; }
+.xm-flame path{ transform-box:fill-box; transform-origin:50% 100%; animation:xmFlame .7s ease-in-out infinite alternate; }
+.xm-flame path:nth-child(3n){animation-duration:.52s}
+.xm-flame path:nth-child(3n+1){animation-duration:.86s;animation-name:xmFlame2}
 .xm-em{ animation:xmEm 2.4s steps(1) infinite; } .xm-em.e1{ animation-delay:-.6s; } .xm-em.e2{ animation-delay:-1.2s; } .xm-em.e3{ animation-delay:-1.8s; }
 .xm-crk{ animation:xmEm 3.2s steps(1) infinite; } .xm-crk.c1{ animation-delay:-1s; } .xm-crk.c2{ animation-delay:-2s; }
 @keyframes xmEm{ 0%{opacity:1} 30%{opacity:.55} 55%{opacity:.85} 80%{opacity:.5} }
@@ -141,7 +143,8 @@ body.theme-xmas .xm-scene{ display:block; }
 .xm-boots.go .lg1{ animation:xmKick .5s steps(1) 7 both; } .xm-boots.go .lg2{ animation:xmKick .5s steps(1) 7 .25s both; }
 @keyframes xmBootsIn{ 0%{transform:translateY(-60px)} 14%{transform:translateY(0)} 84%{transform:translateY(0)} 100%{transform:translateY(-60px)} }
 @keyframes xmKick{ 0%{transform:rotate(-15deg)} 50%{transform:rotate(15deg)} }
-@keyframes xmFlame{ 0%{transform:rotate(-3deg) scale(1,1)} 100%{transform:rotate(3deg) scale(.93,1.1)} }
+@keyframes xmFlame{ 0%{transform:scale(.96,.88) skewX(3deg)} 100%{transform:scale(1.04,1.12) skewX(-3deg)} }
+@keyframes xmFlame2{ 0%{transform:scale(1.03,1.1) skewX(-2deg)} 100%{transform:scale(.95,.86) skewX(2deg)} }
 .xm-glow{ animation:xmGlow 1.6s steps(1) infinite; }
 @keyframes xmGlow{ 0%{opacity:.8} 30%{opacity:1} 60%{opacity:.65} 80%{opacity:.95} }
 .xm-stars circle{ animation:xmTw 3s steps(1) infinite; } .xm-stars circle:nth-child(2n){ animation-delay:-1s; } .xm-stars circle:nth-child(3n){ animation-delay:-2s; }

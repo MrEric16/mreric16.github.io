@@ -297,7 +297,7 @@ def _flames():
     """Layered, slender tongues: white-hot at the base, orange body, tips fading to nothing; each tongue flickers on its own beat."""
     rnd = random.Random(8)
     base = 222
-    tongues = [(60, 54, 11, -8), (50, 39, 8.5, -10), (70, 43, 9, 9), (41, 25, 6.5, -8), (79, 28, 6.5, 9), (55, 45, 7, 7), (65, 47, 7, -6), (46, 31, 6, 8), (74, 33, 6, -8), (35, 14, 5, -5), (85, 15, 5, 5)]
+    tongues = [(60, 54, 10, -4), (50, 39, 8, -5), (70, 43, 8.5, 5), (41, 25, 6, -4), (79, 28, 6, 5), (55, 45, 6.5, 4), (65, 47, 6.5, -3), (46, 31, 5.5, 4), (74, 33, 5.5, -4), (35, 14, 4.6, -3), (85, 15, 4.6, 3)]
     o = ['<defs><linearGradient id="f2FlA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".3" stop-color="#FF9B26"/><stop offset=".7" stop-color="#E8420E"/><stop offset="1" stop-color="#B21E08" stop-opacity="0"/></linearGradient>'
          '<linearGradient id="f2FlB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".35" stop-color="#FFD25A"/><stop offset=".8" stop-color="#FF8C1E" stop-opacity=".6"/><stop offset="1" stop-color="#FF8C1E" stop-opacity="0"/></linearGradient></defs><g class="xm-flame">']
     def tongue(cx, h, w, lean, grad, op, i):
@@ -406,8 +406,8 @@ def fireplace():
     o.append(_candlestick('f2c1', 12, 96, 22) + _candlestick('f2c2', 108, 96, 22))
     o.append(_bell('f2bl', 36, 96) + '<defs>' + D._shade('f2bb') + '</defs>' + D._bow(36, 78, .42, '#C8102E', 'f2bb') + art.holly(40, 94, .5, 20))
     o.append(_deer_figure('f2d', 76, 96) + '<defs>' + D._shade('f2db') + '</defs>')
-    # four small stockings on the portal pillars (two each side), clear of the firebox
-    for (x, y, b, f) in [(20, 130, '#C8102E', -1), (20, 172, '#1E8A44', -1), (100, 130, '#1E8A44', 1), (100, 172, '#C8102E', 1)]:
+    # four small stockings in a row along the top of the portal: red, green, green, red
+    for (x, y, b, f) in [(20, 128, '#C8102E', -1), (42, 128, '#1E8A44', -1), (78, 128, '#1E8A44', 1), (100, 128, '#C8102E', 1)]:
         o.append('<circle cx="%d" cy="%d" r="1.3" fill="url(#f2Gold)"/>' % (x, y - 2) + _stocking('f2s%d_%d' % (x, y), x, y, b, '#F2CE62', 0, .3 * f, .3))
     o.append('</svg>')
     return ''.join(o)
