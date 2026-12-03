@@ -289,6 +289,16 @@ def _flames():
     return ''.join(o)
 
 
+def _boots():
+    """Santa stuck in the flue: two kicking legs that drop into the firebox now and then."""
+    def leg(x, k):
+        return ('<g class="xm-leg lg%d"><rect x="%s" y="140" width="9" height="23" rx="3" fill="#C8102E"/><rect x="%s" y="140" width="3" height="23" rx="1.5" fill="#fff" opacity=".22"/>'
+                '<rect x="%s" y="160" width="10.5" height="6" rx="3" fill="#fff"/>'
+                '<path d="M%s 165 H%s V173 C%s 175 %s 175.5 %s 178.5 C%s 181 %s 181 %s 179Z" fill="#1C1410"/><path d="M%s 178.6 H%s" stroke="#5A3A22" stroke-width="1.2" stroke-linecap="round"/><path d="M%s 166 V172" stroke="#fff" stroke-opacity=".25" stroke-width="1.2"/></g>') % (
+            k, x, x, x - .8, x, x + 9, x + 9, x + 14, x + 15, x + 15, x + 8, x, x, x + 14, x + 2)
+    return '<g class="xm-boots">' + leg(52, 1) + leg(65, 2) + '</g>'
+
+
 def fireplace():
     rnd = random.Random(5)
     o = ['<svg class="xm-fire" viewBox="0 0 120 240" preserveAspectRatio="xMidYMax meet"><defs>'
@@ -332,7 +342,7 @@ def fireplace():
     o.append('<path d="M30 232 V174 A30 30 0 0 1 90 174 V232Z" fill="#120806"/><g clip-path="url(#f2Op)"><rect x="30" y="140" width="60" height="92" fill="url(#f2Back)"/>'
              '<rect x="30" y="140" width="60" height="92" fill="url(#f2Shade)" opacity=".9"/><ellipse class="xm-glow" cx="60" cy="214" rx="42" ry="40" fill="url(#f2Fire)"/>')
     o.append('<ellipse cx="60" cy="226" rx="26" ry="3.4" fill="#FF6A14" opacity=".8"/>')
-    o.append(_coals())
+    o.append(_coals() + _boots())
     o.append('<path d="M34 228 V206 M86 228 V206" stroke="url(#f2Iron)" stroke-width="2.4" stroke-linecap="round"/><circle cx="34" cy="204.6" r="2.4" fill="url(#f2Iron)"/><circle cx="86" cy="204.6" r="2.4" fill="url(#f2Iron)"/><path d="M31 228 h6 M83 228 h6" stroke="#2A2A30" stroke-width="2" stroke-linecap="round"/>')
     # flames (animated: children of .xm-flame)
     o.append(_flames())

@@ -225,6 +225,19 @@ def window():
     o.append('<path d="M100 92 L52 52 M100 92 L74 38 M100 92 L126 38 M100 92 L148 52" stroke="#F1E6CC" stroke-width="2.6" fill="none"/>')
     # sill with snow
     o.append('<rect x="30" y="248" width="140" height="10" rx="2" fill="#E9DFC6"/><path d="M30 248 q10 -8 20 -2 q10 -8 22 -1 q10 -9 22 -1 q10 -8 22 0 q12 -9 22 -1 q12 -6 32 3 V250 H30Z" fill="#fff"/>')
+    # sill: cookies and a glass of milk for Santa (bites and the milk level change after each flight)
+    gx = 66
+    ck = ['<g id="xmCookies"><defs><clipPath id="ckGl"><path d="M%d 233 L%s 249 H%s L%d 233Z"/></clipPath>' % (gx + 1, gx + 2.6, gx + 13.4, gx + 15),
+          '<radialGradient id="ckCk" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="#E8B56E"/><stop offset=".7" stop-color="#C98A46"/><stop offset="1" stop-color="#9A6028"/></radialGradient>']
+    for k, (cx_, cy_, r_, bites) in {'A': (106, 242, 8, [(111, 237.4, 3.5), (113.4, 242.4, 3.2), (109.4, 247.6, 3.2)]), 'B': (124, 243.5, 7.4, [(128.8, 239.8, 3.3), (130.6, 244.6, 3), (126.4, 249, 3)])}.items():
+        ck.append('<mask id="ckM%s"><rect x="%d" y="228" width="34" height="30" fill="#fff"/>%s</mask>' % (k, cx_ - 14, ''.join('<circle id="ck%s%d" cx="%s" cy="%s" r="%s" fill="#000" style="opacity:0"/>' % (k, i + 1, b[0], b[1], b[2]) for i, b in enumerate(bites))))
+    ck.append('</defs><ellipse cx="116" cy="250" rx="27" ry="4.4" fill="#000" opacity=".25"/><ellipse cx="116" cy="248.4" rx="26" ry="4.4" fill="#F5F2EA" stroke="#9DB6D8" stroke-width="1"/><ellipse cx="116" cy="248.2" rx="19" ry="3" fill="#E4E0D3"/>')
+    for k, (cx_, cy_, r_) in {'A': (106, 242, 8), 'B': (124, 243.5, 7.4)}.items():
+        chips = ''.join('<ellipse cx="%s" cy="%s" rx="1.3" ry=".9" fill="#3A2012"/>' % (cx_ + dx * r_, cy_ + dy * r_) for dx, dy in ((-.35, -.3), (.25, -.45), (.4, .15), (-.1, .25), (-.5, .35), (.05, -.05)))
+        ck.append('<g mask="url(#ckM%s)"><circle cx="%s" cy="%s" r="%s" fill="url(#ckCk)" stroke="#7E4A1E" stroke-width=".6"/>%s</g>' % (k, cx_, cy_, r_, chips))
+    ck.append('<path d="M%d 232 L%d 250 H%d L%d 232Z" fill="#BFD2EE" fill-opacity=".35" stroke="#6F86AA" stroke-opacity=".95" stroke-width="1.1" stroke-linejoin="round"/>' % (gx, gx + 2, gx + 14, gx + 16))
+    ck.append('<g clip-path="url(#ckGl)"><rect id="ckMilk" x="%d" y="233" width="18" height="16" fill="#FDFDF8"/><rect x="%d" y="233" width="3" height="16" fill="#fff" opacity=".6"/></g><path d="M%d 234 L%d 247" stroke="#fff" stroke-width="1.2" opacity=".5" stroke-linecap="round"/></g>' % (gx, gx + 2, gx + 2.5, gx + 3.4))
+    o.append(''.join(ck))
     # snow cap on the arch
     o.append('<path d="M38 94 A62 62 0 0 1 162 94" fill="none" stroke="#fff" stroke-width="3.2" stroke-dasharray="10 6" stroke-linecap="round" opacity=".9" transform="translate(0 -4)"/>')
     # curtains (left drawn, right mirrored)
