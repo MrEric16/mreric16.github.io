@@ -27,25 +27,28 @@ def put(name, uid, x, y, w, flip=False, rot=0, style='', cls=''):
 
 
 # ---------------------------------------------------------------- sleigh with six reindeer
-def sleigh(pfx='', attrs=''):
+def sleigh(pfx='', attrs='', van=False):
     o = ['<svg ' + (attrs + ' ' if attrs else '') + 'viewBox="0 0 350 124" overflow="visible"><defs>'
          '<linearGradient id="slR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8283E"/><stop offset=".55" stop-color="#C8102E"/><stop offset="1" stop-color="#8E0A1F"/></linearGradient>'
          '<linearGradient id="slG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9A0"/><stop offset=".5" stop-color="#E0B53E"/><stop offset="1" stop-color="#9A6F12"/></linearGradient></defs>']
     o.append('<g opacity=".95">' + D.sparkle(-34, 34, 9) + D.sparkle(-18, 20, 5) + D.sparkle(-24, 52, 4) + '</g>')
-    # runners and struts
-    o.append('<path d="M2 108 H98 C118 108 128 96 122 78" fill="none" stroke="url(#slG)" stroke-width="5" stroke-linecap="round"/>')
-    o.append('<path d="M30 100 V84 M76 100 V84" stroke="url(#slG)" stroke-width="3.5" stroke-linecap="round"/>')
-    # gifts at the back and Santa
-    o.append(D.gift('sg1', 6, 16, 28, 34, *D.GIFTS[0][:3], kind='cross', rot=-6))
-    o.append(D.gift('sg2', 30, 30, 22, 24, *D.GIFTS[2][:3], kind='stripe', rot=6))
-    o.append('<g transform="translate(58 -6)">' + D.santa('sa') + '</g>')
-    # sleigh body: tall scrolled back, scooped curved front
-    o.append('<path d="M6 60 C2 36 12 22 28 22 C38 22 42 30 36 36 C32 40 26 36 28 32 C20 34 16 46 22 56 L98 56 C108 56 116 50 122 40 C128 38 132 42 130 50 C128 72 112 88 92 90 H24 C12 90 8 76 6 60 Z" fill="url(#slR)" stroke="#7A0A1B" stroke-width="1.2"/>')
-    o.append('<path d="M10 66 C40 74 90 76 124 52" fill="none" stroke="url(#slG)" stroke-width="2.4" stroke-linecap="round"/>')
-    o.append('<path d="M22 56 H98 C108 56 116 50 122 40" fill="none" stroke="url(#slG)" stroke-width="3" stroke-linecap="round"/>')
-    o.append('<path d="M8 78 C30 88 70 90 108 76" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>')
+    if van:
+        o.append('<image href="xmas/vanfly.webp" x="22" y="12" width="152" height="101"/>')
+    else:
+        # runners and struts
+        o.append('<path d="M2 108 H98 C118 108 128 96 122 78" fill="none" stroke="url(#slG)" stroke-width="5" stroke-linecap="round"/>')
+        o.append('<path d="M30 100 V84 M76 100 V84" stroke="url(#slG)" stroke-width="3.5" stroke-linecap="round"/>')
+        # gifts at the back and Santa
+        o.append(D.gift('sg1', 6, 16, 28, 34, *D.GIFTS[0][:3], kind='cross', rot=-6))
+        o.append(D.gift('sg2', 30, 30, 22, 24, *D.GIFTS[2][:3], kind='stripe', rot=6))
+        o.append('<g transform="translate(58 -6)">' + D.santa('sa') + '</g>')
+        # sleigh body: tall scrolled back, scooped curved front
+        o.append('<path d="M6 60 C2 36 12 22 28 22 C38 22 42 30 36 36 C32 40 26 36 28 32 C20 34 16 46 22 56 L98 56 C108 56 116 50 122 40 C128 38 132 42 130 50 C128 72 112 88 92 90 H24 C12 90 8 76 6 60 Z" fill="url(#slR)" stroke="#7A0A1B" stroke-width="1.2"/>')
+        o.append('<path d="M10 66 C40 74 90 76 124 52" fill="none" stroke="url(#slG)" stroke-width="2.4" stroke-linecap="round"/>')
+        o.append('<path d="M22 56 H98 C108 56 116 50 122 40" fill="none" stroke="url(#slG)" stroke-width="3" stroke-linecap="round"/>')
+        o.append('<path d="M8 78 C30 88 70 90 108 76" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>')
     # reins to each pair
-    o.append('<g fill="none" stroke="#8A5A2B" stroke-width="1.3" stroke-linecap="round"><path d="M126 52 C150 50 170 56 188 62"/><path d="M126 52 C170 46 222 52 240 62"/><path d="M126 52 C190 42 262 48 292 62"/></g>')
+    o.append('<g fill="none" stroke="#8A5A2B" stroke-width="1.3" stroke-linecap="round"><path d="M%d 52 C150 50 170 56 188 62"/><path d="M%d 52 C170 46 222 52 240 62"/><path d="M%d 52 C190 42 262 48 292 62"/></g>' % ((168,)*3 if van else (126,)*3) + '')
     cols = [(156, 0.0), (208, 0.25), (260, 0.5)]
     for i, (x, dl) in enumerate(cols):
         o.append('<g class="xm-deer d%d" style="animation-delay:-%.2fs">%s</g>' % (i % 2, dl, D.put_deer('db%d' % i, x + 10, 6, 62, bright=.7)))
