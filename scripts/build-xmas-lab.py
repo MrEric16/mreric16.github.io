@@ -117,11 +117,15 @@ body.theme-xmas .xm-scene{ display:block; }
 .xm-win .lw{ animation:xmTw 5s steps(1) infinite; } .xm-win .lw:nth-child(2n){ animation-delay:-2s; }
 
 /* Santa's sleigh: crosses the whole page (fixed layer above content), then rests ~30 s. The layer is composited: only transforms animate. */
-.xm-fly{ display:none; position:fixed; left:0; top:12vh; width:clamp(250px,36vw,440px); z-index:99991; pointer-events:none; will-change:transform; animation:xmFly 48s linear 3s infinite both; }
-body.theme-xmas .xm-fly{ display:block; }
+.xm-fly{ display:none; position:fixed; left:0; top:12vh; width:clamp(250px,36vw,440px); z-index:99991; pointer-events:none; will-change:transform; }
+.xm-fly.go{ animation:xmFly 18s linear 0s 1 both; }
+.xm-wfly{ display:none; }
+.xm-wfly.go{ display:inline; animation:xmWf 9s linear 0s 1 both; }
+@keyframes xmWf{ 0%{transform:translate(0,6px)} 100%{transform:translate(340px,-14px)} }
+body.theme-xmas .xm-fly.go{ display:block; }
 .xm-flyb{ will-change:transform; animation:xmBob 2.4s ease-in-out infinite; }
 .xm-flyb svg{ position:static; display:block; width:100%; height:auto; overflow:visible; }
-@keyframes xmFly{ 0%{transform:translateX(-480px)} 40%{transform:translateX(calc(100vw + 480px))} 100%{transform:translateX(calc(100vw + 480px))} }
+@keyframes xmFly{ 0%{transform:translateX(-480px)} 100%{transform:translateX(calc(100vw + 480px))} }
 @keyframes xmBob{ 0%,100%{transform:translateY(0) rotate(-1.5deg)} 50%{transform:translateY(-16px) rotate(1.5deg)} }
 
 /* string lights along the top of the header */
@@ -375,9 +379,20 @@ gl.addEventListener('click',function(){
   setTimeout(function(){fountain(x,y,110,8);},560);
   storm=Math.max(storm,Date.now())+7000;
   say('Ho ho ho!');
-  var fy=document.getElementById('xmFly');
-  if(fy&&!fy.getAttribute('data-go')){fy.setAttribute('data-go','1');fy.style.animation='none';void fy.offsetWidth;fy.style.animation='xmFly 18s linear 0s 1 both';setTimeout(function(){fy.style.animation='';fy.removeAttribute('data-go');},18200);}
+  flyPage(true);
 });
+
+/* sleigh: window flight and page flight, strictly one at a time */
+var fBusy=null,fNext=Date.now()+6000,fTurn='win',fT=0;
+function fEl(k){return document.getElementById(k==='win'?'xmWFly':'xmFly');}
+function fStop(){var a=fEl('win'),b=fEl('page');if(a)a.classList.remove('go');if(b)b.classList.remove('go');clearTimeout(fT);fBusy=null;}
+function fGo(k,ms){var e=fEl(k);if(!e)return;fStop();void e.getBoundingClientRect();e.classList.add('go');fBusy=k;fT=setTimeout(function(){e.classList.remove('go');fBusy=null;fNext=Date.now()+12000+Math.random()*8000;},ms);}
+function flyPage(force){if(fBusy==='page')return;if(fBusy==='win')fStop();fGo('page',18200);fTurn='win';}
+setInterval(function(){
+  if(!on()){if(fBusy)fStop();return;}
+  if(document.hidden||reduce||fBusy||Date.now()<fNext)return;
+  if(fTurn==='win'){fTurn='page';fGo('win',9200);}else{fTurn='win';fGo('page',18200);}
+},1000);
 
 /* lab controls */
 document.getElementById('xmPill').onclick=function(){document.getElementById('xmLab').classList.toggle('open');};

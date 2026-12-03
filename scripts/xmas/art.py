@@ -27,8 +27,8 @@ def put(name, uid, x, y, w, flip=False, rot=0, style='', cls=''):
 
 
 # ---------------------------------------------------------------- sleigh with six reindeer
-def sleigh():
-    o = ['<svg viewBox="0 0 350 124" overflow="visible"><defs>'
+def sleigh(pfx='', attrs=''):
+    o = ['<svg ' + (attrs + ' ' if attrs else '') + 'viewBox="0 0 350 124" overflow="visible"><defs>'
          '<linearGradient id="slR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8283E"/><stop offset=".55" stop-color="#C8102E"/><stop offset="1" stop-color="#8E0A1F"/></linearGradient>'
          '<linearGradient id="slG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9A0"/><stop offset=".5" stop-color="#E0B53E"/><stop offset="1" stop-color="#9A6F12"/></linearGradient></defs>']
     o.append('<g opacity=".95">' + D.sparkle(-34, 34, 9) + D.sparkle(-18, 20, 5) + D.sparkle(-24, 52, 4) + '</g>')
@@ -53,7 +53,11 @@ def sleigh():
         o.append('<g class="xm-deer d%d" style="animation-delay:-%.2fs">%s</g>' % ((i + 1) % 2, dl + .3, D.put_deer('df%d' % i, x, 20, 72)))
     o.append('<circle cx="329" cy="33" r="3.4" fill="#FF3030"/><circle cx="329" cy="33" r="8.5" fill="#FF2A2A" opacity=".32"/>')
     o.append('</svg>')
-    return ''.join(o)
+    out = ''.join(o)
+    if pfx:   # unique ids so a second inline copy never collides
+        for i in set(re.findall(r'id="([^"]+)"', out)):
+            out = out.replace('id="%s"' % i, 'id="%s%s"' % (pfx, i)).replace('url(#%s)' % i, 'url(#%s%s)' % (pfx, i))
+    return out
 
 
 # ---------------------------------------------------------------- tall Christmas tree with presents (viewBox 120 x 240)
@@ -178,6 +182,7 @@ def window():
     o.append('<ellipse cx="90" cy="70" rx="70" ry="22" fill="url(#wAur)" transform="rotate(-12 90 70)"/>')
     o.append('<g class="xm-stars" fill="#fff">' + ''.join('<circle cx="%d" cy="%d" r="%.1f"/>' % (random.randint(48, 152), random.randint(36, 150), .7 + random.random() * .9) for _ in range(26)) + '</g>')
     o.append(D.moon('wm', 132, 104, 19))
+    o.append('<g class="xm-wfly" id="xmWFly">' + sleigh('w_', 'x="-92" y="52" width="84" height="30"') + '</g>')
     # far hills, village, pines
     o.append('<path d="M40 190 C70 164 90 176 110 166 C130 156 148 172 160 168 V250 H40Z" fill="#9FB8DC" opacity=".75"/>')
     o.append('<path d="M40 204 C64 188 84 196 104 190 C128 184 146 196 160 192 V250 H40Z" fill="#DCE8F8"/>')
