@@ -27,6 +27,31 @@ def write_assets():
         (d / name).write_text(fn(), encoding='utf-8')
 
 
+MORSE = {'A': '.-', 'E': '.', 'I': '..', 'L': '.-..', 'O': '---', 'U': '..-', 'V': '...-', 'Y': '-.--'}
+
+
+def morse_css(text='I LOVE YOU ALL', unit=0.22, pause=14):
+    """Tree-star keyframes: ITU timing (dot 1, dash 3, gap 1, letter gap 3, word gap 7 units), then a long rest."""
+    seq = []   # (is_on, units)
+    for wi, word in enumerate(text.split(' ')):
+        if wi:
+            seq.append((False, 7))
+        for li, ch in enumerate(word):
+            if li:
+                seq.append((False, 3))
+            for si, sym in enumerate(MORSE[ch]):
+                if si:
+                    seq.append((False, 1))
+                seq.append((True, 1 if sym == '.' else 3))
+    seq.append((False, pause))
+    total = sum(u for _, u in seq)
+    t, kf = 0, []
+    for on, u in seq:
+        kf.append('%.3f%%{opacity:%s}' % (t / total * 100, '1' if on else '.1'))
+        t += u
+    return total * unit, '@keyframes xmMorse{ ' + ' '.join(kf) + ' }'
+
+
 # ------------------------------------------------------------------ CSS
 T = ['.fac-tile', '.sport-hub-tile', '.random-tile', 'a[class$="-tile"]']
 
@@ -112,7 +137,8 @@ body.theme-xmas .xm-scene{ display:block; }
 .xm-glow{ animation:xmGlow 1.6s steps(1) infinite; }
 @keyframes xmGlow{ 0%{opacity:.8} 30%{opacity:1} 60%{opacity:.65} 80%{opacity:.95} }
 .xm-stars circle{ animation:xmTw 3s steps(1) infinite; } .xm-stars circle:nth-child(2n){ animation-delay:-1s; } .xm-stars circle:nth-child(3n){ animation-delay:-2s; }
-.xm-star{ animation:xmTw 1.6s steps(1) infinite; }
+.xm-star{ animation:xmMorse __MORSET__s steps(1) infinite; }
+__MORSEKF__
 .xm-tree .l0{ animation:xmTw 2.4s steps(1) infinite; } .xm-tree .l1{ animation:xmTw 2.4s steps(1) -.8s infinite; } .xm-tree .l2{ animation:xmTw 2.4s steps(1) -1.6s infinite; }
 .xm-fire .l0{ animation:xmTw 2.4s steps(1) infinite; } .xm-fire .l1{ animation:xmTw 2.4s steps(1) -.8s infinite; } .xm-fire .l2{ animation:xmTw 2.4s steps(1) -1.6s infinite; }
 @keyframes xmTw{ 0%{opacity:1} 50%{opacity:.3} }
@@ -206,7 +232,8 @@ BOK = [(12, 18, '255,70,70', .16, 7), (34, 10, '246,215,122', .14, 9), (58, 24, 
        (28, 58, '60,200,120', .11, 10), (52, 50, '255,70,70', .10, 7), (74, 62, '246,215,122', .11, 9), (94, 70, '60,200,120', .11, 8), (16, 78, '255,70,70', .10, 9), (44, 74, '255,255,255', .08, 6),
        (68, 84, '60,200,120', .10, 8), (88, 88, '246,215,122', .10, 7)]
 BOKEH = ', '.join('radial-gradient(circle %dvmin at %d%% %d%%,rgba(%s,%s),transparent 100%%)' % (r, x, y, c, a) for x, y, c, a, r in BOK)
-CSS = CSS.replace('__STARS__', STARS).replace('__BOKEH__', BOKEH).replace('__TILES__', TILES)
+_mt, _mk = morse_css()
+CSS = CSS.replace('__MORSET__', '%.2f' % _mt).replace('__MORSEKF__', _mk).replace('__STARS__', STARS).replace('__BOKEH__', BOKEH).replace('__TILES__', TILES)
 
 # ------------------------------------------------------------------ markup
 SCENE = ('<div class="xm-scene" id="xmScene" aria-hidden="true"><div class="xm-wall"></div><div class="xm-floor"></div>'
