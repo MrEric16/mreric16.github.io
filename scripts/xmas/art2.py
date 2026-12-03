@@ -160,10 +160,10 @@ def _bricks(rnd, x0, x1, y0, y1, bw=20, bh=9, gap=1.2, pal=None, uidshade=True):
     return ''.join(r) + '<path d="%s" stroke="#fff" stroke-opacity=".16" stroke-width=".8" fill="none"/><path d="%s" stroke="#000" stroke-opacity=".3" stroke-width=".9" fill="none"/>' % (''.join(hi), ''.join(sh))
 
 
-def _stocking(uid, x, y, body, trim, rot=0):
+def _stocking(uid, x, y, body, trim, rot=0, sx=.8, sy=.64):
     sock = 'M-7 0 H7 V26 C7 32 18 36 18 46 C18 54 12 58 5 58 H-4 C-12 58 -14 52 -12 46 L-7 30 Z'
     ribs = ''.join('<path d="M%d -2 V60" stroke="#000" stroke-opacity=".16" stroke-width=".9"/>' % i for i in range(-8, 19, 3))
-    return ('<g transform="translate(%s %s) rotate(%s) scale(.8 .64)"><defs><clipPath id="%sc"><path d="%s"/></clipPath>'
+    return ('<g transform="translate(%s %s) rotate(%s) scale(%s %s)"><defs><clipPath id="%sc"><path d="%s"/></clipPath>'
             '<linearGradient id="%sg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/></linearGradient>'
             '<linearGradient id="%sf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#D2D6E2"/></linearGradient></defs>'
             '<path d="%s" fill="%s"/><g clip-path="url(#%sc)">%s<path d="M7 30 C14 33 19 38 19 48 C14 44 10 42 7 42Z" fill="%s"/><path d="M-13 44 C-8 48 -4 48 2 50 C8 52 14 52 19 46 V60 H-13Z" fill="%s"/>'
@@ -171,7 +171,7 @@ def _stocking(uid, x, y, body, trim, rot=0):
             '<path d="M-10 -3 H10 V6 q-2 3.4 -4 0 q-2 3.4 -4 0 q-2 3.4 -4 0 q-2 3.4 -4 0 q-2 3.4 -4 0 Z" fill="url(#%sf)" stroke="#B8BCCB" stroke-width=".6"/>'
             '<path d="M-8 1 q2 -2 4 0 M0 1 q2 -2 4 0" stroke="#B8BCCB" stroke-width=".6" fill="none"/>'
             '<path d="M-7 -3 q0 -6 4 -6" stroke="#D9B13C" stroke-width="1.4" fill="none" stroke-linecap="round"/></g>') % (
-        x, y, rot, uid, sock, uid, uid, sock, body, uid, ribs, trim, trim, sock, uid, uid)
+        x, y, rot, sx, sy, uid, sock, uid, uid, sock, body, uid, ribs, trim, trim, sock, uid, uid)
 
 
 def _candlestick(uid, cx, base, ph):
@@ -297,13 +297,17 @@ def _flames():
     """Layered, slender tongues: white-hot at the base, orange body, tips fading to nothing; each tongue flickers on its own beat."""
     rnd = random.Random(8)
     base = 222
-    tongues = [(60, 54, 12, -2), (49, 38, 8.5, -6), (71, 43, 9, 5), (41, 24, 6.5, -5), (79, 27, 6.5, 6), (55, 46, 7.5, 3), (65, 49, 7.5, -3), (46, 31, 6, 4), (74, 33, 6, -4)]
+    tongues = [(60, 54, 11, -8), (50, 39, 8.5, -10), (70, 43, 9, 9), (41, 25, 6.5, -8), (79, 28, 6.5, 9), (55, 45, 7, 7), (65, 47, 7, -6), (46, 31, 6, 8), (74, 33, 6, -8), (35, 14, 5, -5), (85, 15, 5, 5)]
     o = ['<defs><linearGradient id="f2FlA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".3" stop-color="#FF9B26"/><stop offset=".7" stop-color="#E8420E"/><stop offset="1" stop-color="#B21E08" stop-opacity="0"/></linearGradient>'
          '<linearGradient id="f2FlB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".35" stop-color="#FFD25A"/><stop offset=".8" stop-color="#FF8C1E" stop-opacity=".6"/><stop offset="1" stop-color="#FF8C1E" stop-opacity="0"/></linearGradient></defs><g class="xm-flame">']
     def tongue(cx, h, w, lean, grad, op, i):
-        return ('<path d="M%s %s C%s %s %s %s %s %s C%s %s %s %s %s %sZ" fill="url(#%s)" opacity="%s" style="animation-delay:-%.2fs"/>' % (
-            _f(cx - w), base, _f(cx - w * .95), _f(base - h * .38), _f(cx - w * .25 + lean * .3), _f(base - h * .72), _f(cx + lean), _f(base - h),
-            _f(cx + w * .15 + lean * .5), _f(base - h * .62), _f(cx + w * .95), _f(base - h * .3), _f(cx + w), base, grad, op, (i * .23) % .8))
+        P = lambda dx, fy: (_f(cx + dx), _f(base - h * fy))
+        pts = [P(-w, 0), P(-w * 1.55, .3), P(-w * .5, .55), P(lean * .5, .8), P(lean * .95, .93), P(lean * 1.35, .97), P(lean * 1.15, 1),
+               P(lean * .4, .9), P(w * .2 + lean * .2, .7), P(w * .7, .5), P(w * 1.45, .3), P(w * 1.25, .12), P(w, 0)]
+        d = 'M%s %s' % pts[0]
+        for k in range(1, 13, 3):
+            d += ' C%s %s %s %s %s %s' % (pts[k] + pts[k + 1] + pts[k + 2])
+        return '<path d="%sZ" fill="url(#%s)" opacity="%s" style="animation-delay:-%.2fs"/>' % (d, grad, op, (i * .23) % .8)
     for i, (cx, h, w, lean) in enumerate(tongues):
         o.append(tongue(cx, h, w, lean, 'f2FlA', '.92', i))
     for i, (cx, h, w, lean) in enumerate(tongues):
@@ -402,9 +406,9 @@ def fireplace():
     o.append(_candlestick('f2c1', 12, 96, 22) + _candlestick('f2c2', 108, 96, 22))
     o.append(_bell('f2bl', 36, 96) + '<defs>' + D._shade('f2bb') + '</defs>' + D._bow(36, 78, .42, '#C8102E', 'f2bb') + art.holly(40, 94, .5, 20))
     o.append(_deer_figure('f2d', 76, 96) + '<defs>' + D._shade('f2db') + '</defs>')
-    # stockings (hang from brass hooks)
-    for (x, y, b, t, r) in [(28, 121, '#C8102E', '#fff', 4), (60, 126, '#1E8A44', '#F2CE62', -3), (92, 121, '#C8102E', '#fff', -4)]:
-        o.append('<circle cx="%d" cy="%d" r="1.6" fill="url(#f2Gold)"/>' % (x - 5, y - 2) + _stocking('f2s%d' % x, x, y, b, t, r))
+    # four small stockings on the portal pillars (two each side), clear of the firebox
+    for (x, y, b, f) in [(20, 130, '#C8102E', -1), (20, 172, '#1E8A44', -1), (100, 130, '#1E8A44', 1), (100, 172, '#C8102E', 1)]:
+        o.append('<circle cx="%d" cy="%d" r="1.3" fill="url(#f2Gold)"/>' % (x, y - 2) + _stocking('f2s%d_%d' % (x, y), x, y, b, '#F2CE62', 0, .3 * f, .3))
     o.append('</svg>')
     return ''.join(o)
 
