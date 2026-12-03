@@ -27,13 +27,18 @@ def put(name, uid, x, y, w, flip=False, rot=0, style='', cls=''):
 
 
 # ---------------------------------------------------------------- sleigh with six reindeer
-def sleigh(pfx='', attrs='', van=False):
+def sleigh(pfx='', attrs='', van=False, left=False):
     o = ['<svg ' + (attrs + ' ' if attrs else '') + 'viewBox="0 0 350 124" overflow="visible"><defs>'
          '<linearGradient id="slR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8283E"/><stop offset=".55" stop-color="#C8102E"/><stop offset="1" stop-color="#8E0A1F"/></linearGradient>'
          '<linearGradient id="slG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9A0"/><stop offset=".5" stop-color="#E0B53E"/><stop offset="1" stop-color="#9A6F12"/></linearGradient></defs>']
     o.append('<g opacity=".95">' + D.sparkle(-34, 34, 9) + D.sparkle(-18, 20, 5) + D.sparkle(-24, 52, 4) + '</g>')
-    if van:
+    img = ''
+    if van and not left:
         o.append('<image href="xmas/vanfly.webp" x="22" y="12" width="152" height="101"/>')
+    elif van:
+        img = '<image href="xmas/vanflyL.webp" x="176" y="12" width="152" height="101"/>'
+    if van:
+        pass
     else:
         # runners and struts
         o.append('<path d="M2 108 H98 C118 108 128 96 122 78" fill="none" stroke="url(#slG)" stroke-width="5" stroke-linecap="round"/>')
@@ -55,6 +60,8 @@ def sleigh(pfx='', attrs='', van=False):
     for i, (x, dl) in enumerate(cols):
         o.append('<g class="xm-deer d%d" style="animation-delay:-%.2fs">%s</g>' % ((i + 1) % 2, dl + .3, D.put_deer('df%d' % i, x, 20, 72)))
     o.append('<circle cx="329" cy="33" r="3.4" fill="#FF3030"/><circle cx="329" cy="33" r="8.5" fill="#FF2A2A" opacity=".32"/>')
+    if left:   # mirrored: sleigh/deer face left; the van photo is the pre-flipped left-facing one
+        o = [o[0], img, '<g transform="translate(350 0) scale(-1 1)">'] + o[1:] + ['</g>']
     o.append('</svg>')
     out = ''.join(o)
     if pfx:   # unique ids so a second inline copy never collides
@@ -185,15 +192,16 @@ def window():
     o.append('<ellipse cx="90" cy="70" rx="70" ry="22" fill="url(#wAur)" transform="rotate(-12 90 70)"/>')
     o.append('<g class="xm-stars" fill="#fff">' + ''.join('<circle cx="%d" cy="%d" r="%.1f"/>' % (random.randint(48, 152), random.randint(36, 150), .7 + random.random() * .9) for _ in range(26)) + '</g>')
     o.append(D.moon('wm', 132, 104, 19))
-    o.append('<g class="xm-wfly" id="xmWFly">' + sleigh('w_', 'x="-112" y="50" width="100" height="36"') + '</g>')
+    o.append(D.tashkent_tower(70, 224, 58))   # far background: its base disappears behind the hills
+    o.append('<g class="xm-wfly" id="xmWFly">' + ''.join(
+        sleigh('w%s_' % k, 'class="xv xv-%s" x="-112" y="50" width="100" height="36"' % k, k[0] == 'v', k[1] == 'l') for k in ('sr', 'sl', 'vr', 'vl')) + '</g>')
     # far hills, village, pines
-    o.append('<path d="M40 190 C70 164 90 176 110 166 C130 156 148 172 160 168 V250 H40Z" fill="#9FB8DC" opacity=".75"/>')
+    o.append('<path d="M40 190 C70 164 90 176 110 166 C130 156 148 172 160 168 V250 H40Z" fill="#8EA9D3"/>')
     o.append('<path d="M40 204 C64 188 84 196 104 190 C128 184 146 196 160 192 V250 H40Z" fill="#DCE8F8"/>')
     houses = [(50, 196, 26, 22), (86, 190, 24, 20), (122, 194, 28, 22)]
     for (x, y, w, h) in houses:
         o.append('<rect x="%d" y="%d" width="%d" height="%d" fill="#2A3350"/><path d="M%d %d L%d %d L%d %d Z" fill="#1B2240"/><path d="M%d %d L%d %d L%d %d Q%d %d %d %d Z" fill="#F4F8FF"/>' % (x, y, w, h, x - 2, y, x + w / 2, y - 12, x + w + 2, y, x - 2, y, x + w / 2, y - 12, x + w + 2, y, x + w / 2, y - 6, x - 2, y))
         o.append('<rect class="lw" x="%d" y="%d" width="5" height="6" fill="#FFD25A"/><rect class="lw" x="%d" y="%d" width="5" height="6" fill="#FFC040"/>' % (x + 5, y + 7, x + w - 11, y + 8))
-    o.append(D.tashkent_tower(70, 224, 58))
     for (x, y, h) in [(44, 232, 36), (66, 238, 28), (138, 236, 30), (152, 230, 38), (104, 242, 22)]:
         o.append('<path d="M%d %d L%d %d H%d Z" fill="#0B3B21"/><path d="M%d %d L%d %d L%d %d Z" fill="#103F28"/><path d="M%d %d l-5 9 h10z" fill="#E8F0FA" opacity=".9"/>' % (x, y - h, x - h * .28, y, x + h * .28, x, y - h * .62, x - h * .22, y - h * .2, x + h * .22, y - h * .2, x, y - h))
     o.append('<path d="M40 238 C70 230 90 238 110 234 C130 230 148 238 160 234 V250 H40Z" fill="#fff"/>')

@@ -22,7 +22,7 @@ def write_assets():
     for f in d.glob('_prev_*.svg'):
         f.unlink()
     import shutil
-    shutil.copy(str(root / 'scripts' / 'xmas' / 'vanfly.webp'), str(d / 'vanfly.webp'))
+    [shutil.copy(str(root / 'scripts' / 'xmas' / n), str(d / n)) for n in ('vanfly.webp', 'vanflyL.webp')]
     for name, fn in ASSETS.items():
         (d / name).write_text(fn(), encoding='utf-8')
 
@@ -123,11 +123,19 @@ body.theme-xmas .xm-scene{ display:block; }
 .xm-fly.go{ animation:xmFly 18s linear 0s 1 both; }
 .xm-wfly{ display:none; }
 .xm-wfly.go{ display:inline; animation:xmWf 9s linear 0s 1 both; }
-@keyframes xmWf{ 0%{transform:translate(0,6px)} 100%{transform:translate(340px,-14px)} }
+.xm-wfly.go.l{ animation-name:xmWfL; }
+@keyframes xmWf{ 0%{transform:translate(0,var(--wy,6px))} 100%{transform:translate(340px,calc(var(--wy,6px) - 20px))} }
+@keyframes xmWfL{ 0%{transform:translate(330px,var(--wy,6px))} 100%{transform:translate(-10px,calc(var(--wy,6px) - 20px))} }
+.xm-fly.go.l{ animation-name:xmFlyL; }
+@keyframes xmFlyL{ 0%{transform:translateX(calc(100vw + 480px))} 100%{transform:translateX(-480px)} }
+.xm-wfly svg.xv{ display:none; } .xm-flyb svg.xv{ display:none; }
+.xm-fly[data-v=sr] .xv-sr, .xm-wfly[data-v=sr] .xv-sr{ display:block; }
+.xm-fly[data-v=sl] .xv-sl, .xm-wfly[data-v=sl] .xv-sl{ display:block; }
+.xm-fly[data-v=vr] .xv-vr, .xm-wfly[data-v=vr] .xv-vr{ display:block; }
+.xm-fly[data-v=vl] .xv-vl, .xm-wfly[data-v=vl] .xv-vl{ display:block; }
 body.theme-xmas .xm-fly.go{ display:block; }
 .xm-flyb{ will-change:transform; animation:xmBob 2.4s ease-in-out infinite; }
-.xm-vanv{ display:none !important; } .xm-fly.van .xm-vanv{ display:block !important; } .xm-fly.van .xm-flyb svg:first-child{ display:none !important; }
-.xm-flyb svg{ position:static; display:block; width:100%; height:auto; overflow:visible; }
+.xm-flyb svg{ position:static; width:100%; height:auto; overflow:visible; }
 @keyframes xmFly{ 0%{transform:translateX(-480px)} 100%{transform:translateX(calc(100vw + 480px))} }
 @keyframes xmBob{ 0%,100%{transform:translateY(0) rotate(-1.5deg)} 50%{transform:translateY(-16px) rotate(1.5deg)} }
 
@@ -209,7 +217,7 @@ BGHTML = ('<div id="xmBg" aria-hidden="true"><div class="xb-aurora"></div><div c
           '<path d="M0 22C18 14 34 18 52 21S84 24 100 16V30H0Z" fill="#DCEBFF" fill-opacity=".10"/></svg></div><div class="xb-forest"></div></div>\n')
 
 HTML = ('\n<div class="xm-strip" id="xmStrip"><div class="xm-ribbon"><span id="xmRib">…</span></div><div class="xm-word" id="xmWord"></div><div class="xm-cane"></div></div>\n'
-        '<div class="xm-fly" id="xmFly" aria-hidden="true"><div class="xm-flyb">' + art.sleigh() + art.sleigh('v_', '', True).replace('<svg ', '<svg class="xm-vanv" ', 1) + '</div></div>\n'
+        '<div class="xm-fly" id="xmFly" aria-hidden="true"><div class="xm-flyb">' + ''.join(art.sleigh('p%s_' % k, 'class="xv xv-%s"' % k, k[0] == 'v', k[1] == 'l') for k in ('sr', 'sl', 'vr', 'vl')) + '</div></div>\n'
         + BGHTML +
         '<canvas id="xmSnow"></canvas>\n'
         '<button id="xmGlobe" aria-label="Snow globe">' + art.globe() + '</button>\n'
@@ -389,8 +397,10 @@ gl.addEventListener('click',function(){
 var fBusy=null,fNext=Date.now()+6000,fTurn='win',fT=0;
 function fEl(k){return document.getElementById(k==='win'?'xmWFly':'xmFly');}
 function fStop(){var a=fEl('win'),b=fEl('page');if(a)a.classList.remove('go');if(b)b.classList.remove('go');clearTimeout(fT);fBusy=null;}
-var fVan=false;
-function fGo(k,ms){var e=fEl(k);if(!e)return;fStop();if(k==='page'){fVan=!fVan;e.classList.toggle('van',fVan);}void e.getBoundingClientRect();e.classList.add('go');fBusy=k;fT=setTimeout(function(){e.classList.remove('go');fBusy=null;fNext=Date.now()+12000+Math.random()*8000;},ms);}
+function fPick(){return (Math.random()<.5?'s':'v')+(Math.random()<.5?'r':'l');}
+function fGo(k,ms){var e=fEl(k);if(!e)return;fStop();var v=fPick();e.setAttribute('data-v',v);e.classList.toggle('l',v.charAt(1)==='l');
+  if(k==='page'){e.style.top=(8+Math.random()*68).toFixed(1)+'vh';}else{e.style.setProperty('--wy',(Math.round(-8+Math.random()*80))+'px');}
+  void e.getBoundingClientRect();e.classList.add('go');fBusy=k;fT=setTimeout(function(){e.classList.remove('go');fBusy=null;fNext=Date.now()+12000+Math.random()*8000;},ms);}
 function flyPage(force){if(fBusy==='page')return;if(fBusy==='win')fStop();fGo('page',18200);fTurn='win';}
 setInterval(function(){
   if(!on()){if(fBusy)fStop();return;}
