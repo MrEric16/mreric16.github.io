@@ -297,13 +297,15 @@ def _flames():
     """Layered, slender tongues: white-hot at the base, orange body, tips fading to nothing; each tongue flickers on its own beat."""
     rnd = random.Random(8)
     base = 222
-    tongues = [(60, 54, 10, -4), (50, 39, 8, -5), (70, 43, 8.5, 5), (41, 25, 6, -4), (79, 28, 6, 5), (55, 45, 6.5, 4), (65, 47, 6.5, -3), (46, 31, 5.5, 4), (74, 33, 5.5, -4), (35, 14, 4.6, -3), (85, 15, 4.6, 3)]
+    tongues = [(60, 50, 9, -7), (49, 38, 8, 7), (71, 41, 8, -7), (40, 26, 6.5, 6), (80, 28, 6.5, -6), (55, 42, 7, -6), (66, 44, 7, 7), (45, 30, 5.5, -5), (75, 32, 5.5, 5), (35, 15, 4.6, 4), (85, 16, 4.6, -4)]
     o = ['<defs><linearGradient id="f2FlA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".3" stop-color="#FF9B26"/><stop offset=".7" stop-color="#E8420E"/><stop offset="1" stop-color="#B21E08" stop-opacity="0"/></linearGradient>'
          '<linearGradient id="f2FlB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".35" stop-color="#FFD25A"/><stop offset=".8" stop-color="#FF8C1E" stop-opacity=".6"/><stop offset="1" stop-color="#FF8C1E" stop-opacity="0"/></linearGradient></defs><g class="xm-flame">']
     def tongue(cx, h, w, lean, grad, op, i):
         P = lambda dx, fy: (_f(cx + dx), _f(base - h * fy))
-        pts = [P(-w, 0), P(-w * 1.55, .3), P(-w * .5, .55), P(lean * .5, .8), P(lean * .95, .93), P(lean * 1.35, .97), P(lean * 1.15, 1),
-               P(lean * .4, .9), P(w * .2 + lean * .2, .7), P(w * .7, .5), P(w * 1.45, .3), P(w * 1.25, .12), P(w, 0)]
+        pts = [P(-w, 0), P(-w * 1.9, .24), P(-w * 1.3, .54), P(-w * .2 + lean * .4, .72),
+               P(lean * .6, .83), P(lean * .1, .9), P(lean * 1.7, 1),
+               P(lean * .8, .82), P(w * .9 + lean * .3, .72), P(w * 1.3, .5),
+               P(w * 2, .28), P(w * 1.4, .08), P(w, 0)]
         d = 'M%s %s' % pts[0]
         for k in range(1, 13, 3):
             d += ' C%s %s %s %s %s %s' % (pts[k] + pts[k + 1] + pts[k + 2])
