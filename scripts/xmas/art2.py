@@ -206,20 +206,43 @@ def _bell(uid, cx, base):
 
 
 def _deer_figure(uid, x, base):
-    """porcelain reindeer ornament with gold antlers, standing, facing right (~24 x 28)"""
-    return ('<defs><linearGradient id="%sp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#E4E7F0"/><stop offset="1" stop-color="#A9AEC0"/></linearGradient>'
-            '<linearGradient id="%sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".5" stop-color="#D9AE38"/><stop offset="1" stop-color="#8F6410"/></linearGradient></defs>'
-            '<g transform="translate(%s %s)"><ellipse cx="2" cy="1" rx="11" ry="2" fill="url(#%sg)"/>'
-            '<path d="M-5 -9 L-5.6 0 M-2 -8 L-2.2 0 M5 -8 L5.4 0 M8 -9 L8.8 0" stroke="url(#%sp)" stroke-width="1.8" stroke-linecap="round" fill="none"/>'
-            '<path d="M-5.6 -.6 h1.8 M-2.2 -.6 h1.8 M5.4 -.6 h1.8 M8.8 -.6 h1.8" stroke="url(#%sg)" stroke-width="1.4" stroke-linecap="round"/>'
-            '<path d="M-8 -14 C-8 -19 -2 -20 4 -20 C10 -20 12 -17 11 -13 C10 -9 4 -8 -2 -8 C-6 -8 -8 -10 -8 -14Z" fill="url(#%sp)"/>'
-            '<path d="M8 -16 C10 -21 11 -25 13 -29 L17.4 -27 C16 -24 15.4 -20 13 -14Z" fill="url(#%sp)"/>'
-            '<path d="M12.4 -29 C13 -32 17 -32.6 19 -30.6 L23 -28.6 C23.6 -27.6 22.6 -26.4 21 -26.8 L17.6 -27 Z" fill="url(#%sp)"/>'
-            '<circle cx="22.8" cy="-28.2" r="1.1" fill="#D4122E"/><circle cx="16.8" cy="-30" r=".6" fill="#222"/>'
-            '<path d="M-8 -17 C-10.4 -17.6 -10.8 -14 -8.6 -13.4" fill="#fff"/>'
-            '<path d="M14.4 -31 C13 -35 14 -38 16 -40 M15 -34 C17 -35 19 -37 19.6 -39 M14 -32.6 C11.6 -34 10.6 -36 11 -38.6" fill="none" stroke="url(#%sg)" stroke-width="1.2" stroke-linecap="round"/>'
-            '<path d="M-5 -18 C0 -20 6 -20 9.6 -18" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="1.3" stroke-linecap="round"/>'
-            '<path d="M-4 -13 C0 -11 6 -11 9 -13" fill="none" stroke="url(#%sg)" stroke-width=".7" stroke-dasharray="1 1.4"/></g>') % (uid, uid, _f(x), _f(base), uid, uid, uid, uid, uid, uid, uid, uid)
+    """porcelain reindeer figurine: one-piece silhouette, glaze shading, gold antlers/hooves/collar, plinth (~36 x 42)"""
+    body = ('M-12.5 -15.5 C-9 -18.2 -2 -17.8 3 -17.2 C5.6 -17 7 -19.4 8.4 -23 C9.4 -26 10.4 -28.4 12 -30 '
+            'C14 -31.8 17.2 -30.6 20 -28.6 C21.6 -27.6 22.2 -26.4 21 -25.7 C19.4 -24.9 17.4 -25.5 15.4 -25.1 '
+            'C13.4 -24.5 12.4 -22.4 11.8 -19.8 C11.2 -17.4 10.6 -15 10 -13 L10.5 -1.2 L10.7 0 L7.3 0 L7.2 -1.2 L6.9 -11.4 '
+            'C4.6 -11.8 1.8 -12 -1 -11.6 C-3 -11 -4.6 -7.6 -5.1 -4 L-5.2 0 L-8.3 0 L-8.1 -1.2 C-8.3 -3.6 -9.2 -6 -10.4 -8.4 C-12.6 -10.6 -14.2 -13 -12.5 -15.5 Z')
+    return ('<defs><linearGradient id="%(u)sp" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#EEF0F7"/><stop offset="1" stop-color="#B4B9CC"/></linearGradient>'
+            '<linearGradient id="%(u)sf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8E93AC" stop-opacity=".55"/><stop offset=".35" stop-color="#8E93AC" stop-opacity="0"/><stop offset=".8" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#8E93AC" stop-opacity=".35"/></linearGradient>'
+            '<linearGradient id="%(u)sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".5" stop-color="#D9AE38"/><stop offset="1" stop-color="#8F6410"/></linearGradient>'
+            '<radialGradient id="%(u)sn"><stop offset="0" stop-color="#FF6A6A"/><stop offset="1" stop-color="#C40F2A"/></radialGradient></defs>'
+            '<g transform="translate(%(x)s %(y)s)">'
+            # plinth
+            '<ellipse cx="0" cy="3.2" rx="16" ry="2.6" fill="#8F6410"/><path d="M-16 1.6 V3.2 A16 2.6 0 0 0 16 3.2 V1.6Z" fill="url(#%(u)sg)"/><ellipse cx="0" cy="1.6" rx="16" ry="2.6" fill="url(#%(u)sg)"/><ellipse cx="0" cy="1.2" rx="13.4" ry="1.9" fill="#F6E7B8" opacity=".5"/>'
+            # far legs
+            '<path d="M3.8 -12 L4 -1.2 M-1.2 -12 L-1.6 -1.2" stroke="#C9CDDC" stroke-width="2.7" stroke-linecap="round" fill="none"/>'
+            '<path d="M-14.4 -15.6 C-16.4 -16.6 -16.8 -14 -15.2 -13.2 C-14 -13 -13.2 -14 -12.8 -14.6Z" fill="#fff" stroke="#C9CDDC" stroke-width=".4"/>'
+            # body
+            '<path d="%(b)s" fill="url(#%(u)sp)"/><path d="%(b)s" fill="url(#%(u)sf)"/>'
+            '<path d="%(b)s" fill="none" stroke="#9CA2BA" stroke-width=".5" stroke-linejoin="round"/>'
+            # hooves
+            '<path d="M7.2 -1.6 H10.5 L10.7 0 H7.3Z M-8.3 -1.6 H-5.2 L-5.2 0 H-8.4Z" fill="url(#%(u)sg)"/>'
+            '<path d="M3.2 -2 H5 V-.3 H3.2Z M-2.4 -2 H-.7 V-.3 H-2.4Z" fill="#B8902C"/>'
+            # gold collar + dotted trim
+            '<path d="M8.8 -22.6 C10.6 -21.8 12.4 -22 13.6 -23" fill="none" stroke="url(#%(u)sg)" stroke-width="1.6" stroke-linecap="round"/>'
+            '<path d="M-9 -15.6 C-5 -17.2 0 -16.8 4 -16.4" fill="none" stroke="url(#%(u)sg)" stroke-width=".7" stroke-dasharray="1 1.3" stroke-linecap="round"/>'
+            # ear, cheek, eye, nose
+            '<path d="M11.6 -29.4 C9.6 -31.8 8.6 -32.4 8.2 -31.4 C8 -30 9.6 -28.6 11.4 -28.2Z" fill="#fff" stroke="#9CA2BA" stroke-width=".4"/><path d="M10.4 -29.4 C9.6 -30.4 9 -30.6 8.9 -30.2" stroke="#E9A8B4" stroke-width=".6" fill="none"/>'
+            '<ellipse cx="16.2" cy="-27" rx="1.5" ry="1" fill="#F4A9B6" opacity=".55"/>'
+            '<ellipse cx="15.6" cy="-28.4" rx=".75" ry=".9" fill="#1c1c28"/><circle cx="15.3" cy="-28.8" r=".25" fill="#fff"/>'
+            '<circle cx="21" cy="-26.3" r="1.35" fill="url(#%(u)sn)"/><circle cx="20.6" cy="-26.8" r=".4" fill="#fff" opacity=".8"/>'
+            # antlers
+            '<g fill="none" stroke="url(#%(u)sg)" stroke-linecap="round" stroke-width="1.15">'
+            '<path d="M13.2 -30.6 C11.6 -34 11.8 -37.4 14.2 -40.4 M12.6 -33.4 C10.6 -34.2 9.4 -35.8 9.2 -37.6 M13.2 -36.4 C15.2 -36.6 16.8 -37.8 17.4 -39.6 M14 -39 C12.8 -40 12.6 -41.4 13 -42.4"/>'
+            '<path d="M15.2 -30.8 C15 -34 16.6 -36.8 19 -38.4" stroke-width=".9" opacity=".75"/></g>'
+            # gloss
+            '<path d="M-8 -17 C-4 -18 0 -17.8 3 -17.4" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".9"/>'
+            '<path d="M9.4 -23.6 C10 -25.6 10.8 -27.4 11.8 -28.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".85"/>'
+            '</g>') % dict(u=uid, x=_f(x), y=_f(base), b=body)
 
 
 def _log(x1, y1, x2, y2, r, k):
