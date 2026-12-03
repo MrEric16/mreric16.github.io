@@ -132,7 +132,9 @@ body.theme-xmas .xm-scene{ display:block; }
   .xm-floor{ top:auto; bottom:0; }
 }
 .xm-flame path{ transform-box:fill-box; transform-origin:50% 100%; animation:xmFlame .8s steps(1) infinite; }
-.xm-flame path:nth-child(2){ animation-delay:-.3s; } .xm-flame path:nth-child(3){ animation-delay:-.55s; } .xm-flame path:nth-child(4){ animation-delay:-.2s; }
+.xm-em{ animation:xmEm 2.4s steps(1) infinite; } .xm-em.e1{ animation-delay:-.6s; } .xm-em.e2{ animation-delay:-1.2s; } .xm-em.e3{ animation-delay:-1.8s; }
+.xm-crk{ animation:xmEm 3.2s steps(1) infinite; } .xm-crk.c1{ animation-delay:-1s; } .xm-crk.c2{ animation-delay:-2s; }
+@keyframes xmEm{ 0%{opacity:1} 30%{opacity:.55} 55%{opacity:.85} 80%{opacity:.5} }
 @keyframes xmFlame{ 0%{transform:scale(1,1)} 25%{transform:scale(1.07,.9)} 50%{transform:scale(.94,1.1)} 75%{transform:scale(1.04,.96)} }
 .xm-glow{ animation:xmGlow 1.6s steps(1) infinite; }
 @keyframes xmGlow{ 0%{opacity:.8} 30%{opacity:1} 60%{opacity:.65} 80%{opacity:.95} }

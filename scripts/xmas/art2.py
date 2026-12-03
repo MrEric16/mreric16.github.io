@@ -220,6 +220,73 @@ def _deer_figure(uid, x, base):
             '<path d="M-4 -13 C0 -11 6 -11 9 -13" fill="none" stroke="url(#%sg)" stroke-width=".7" stroke-dasharray="1 1.4"/></g>') % (uid, uid, _f(x), _f(base), uid, uid, uid, uid, uid, uid, uid, uid)
 
 
+def _log(x1, y1, x2, y2, r, k):
+    """A split, charred, bark-textured log (side view, cut end with growth rings), lit from below by the coals."""
+    rnd = random.Random(ord(k) * 7)
+    L = math.hypot(x2 - x1, y2 - y1)
+    ang = math.degrees(math.atan2(y2 - y1, x2 - x1))
+    g = ['<g transform="translate(%s %s) rotate(%s)">' % (_f(x1), _f(y1), _f(ang))]
+    g.append('<rect x="0" y="%s" width="%s" height="%s" rx="%s" fill="url(#f2LogG)"/>' % (_f(-r), _f(L), _f(2 * r), _f(r * .85)))
+    g.append('<rect x="0" y="%s" width="%s" height="%s" rx="%s" fill="#000" filter="url(#f2Bk)" opacity=".75"/>' % (_f(-r), _f(L), _f(2 * r), _f(r * .85)))
+    for _ in range(9):   # bark fissures
+        x = rnd.uniform(2, L - 8); y = rnd.uniform(-r * .8, r * .8); ln = rnd.uniform(5, 13)
+        g.append('<path d="M%s %s q%s %s %s %s" stroke="#0E0704" stroke-width="%s" fill="none" stroke-linecap="round" opacity=".8"/>' % (_f(x), _f(y), _f(ln * .4), _f(rnd.uniform(-.8, .8)), _f(ln), _f(rnd.uniform(-1, 1)), _f(rnd.uniform(.4, .9))))
+    g.append('<rect x="0" y="%s" width="%s" height="%s" rx="%s" fill="url(#f2LogChar)"/>' % (_f(-r), _f(L), _f(2 * r), _f(r * .85)))
+    g.append('<rect x="0" y="%s" width="%s" height="%s" rx="%s" fill="url(#f2LogGlow)"/>' % (_f(-r), _f(L), _f(2 * r), _f(r * .85)))
+    for _ in range(3):   # glowing cracks in the char
+        x = rnd.uniform(4, L - 16); y = rnd.uniform(-r * .2, r * .7); ln = rnd.uniform(7, 15)
+        g.append('<path class="xm-crk c%d" d="M%s %s q%s %s %s %s" stroke="#FF7A1E" stroke-width=".7" fill="none" stroke-linecap="round"/>' % (_ % 3, _f(x), _f(y), _f(ln * .5), _f(rnd.uniform(-1, 1)), _f(ln), _f(rnd.uniform(-.8, .8))))
+    # cut end with growth rings and a charred rim
+    g.append('<ellipse cx="%s" cy="0" rx="%s" ry="%s" fill="#C79A5F" stroke="#2A160A" stroke-width=".9"/>' % (_f(L), _f(r * .42), _f(r)))
+    for q in (.78, .55, .32):
+        g.append('<ellipse cx="%s" cy="0" rx="%s" ry="%s" fill="none" stroke="#8A5A2C" stroke-width=".45"/>' % (_f(L), _f(r * .42 * q), _f(r * q)))
+    g.append('<ellipse cx="%s" cy="0" rx="%s" ry="%s" fill="#FF6A14" opacity=".18"/><path d="M%s %s L%s %s" stroke="#6E4520" stroke-width=".4"/>' % (_f(L), _f(r * .42), _f(r), _f(L - r * .4), _f(-r * .3), _f(L + r * .4), _f(r * .3)))
+    g.append('</g>')
+    return ''.join(g)
+
+
+def _coals():
+    return ('<defs><linearGradient id="f2LogG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A6234"/><stop offset=".35" stop-color="#63401F"/><stop offset=".75" stop-color="#2E1A0E"/><stop offset="1" stop-color="#150A05"/></linearGradient>'
+            '<linearGradient id="f2LogChar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#050302" stop-opacity=".7"/><stop offset=".18" stop-color="#050302" stop-opacity=".05"/><stop offset=".8" stop-color="#050302" stop-opacity=".1"/><stop offset="1" stop-color="#050302" stop-opacity=".55"/></linearGradient>'
+            '<linearGradient id="f2LogGlow" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#FF6A14" stop-opacity="0"/><stop offset="1" stop-color="#FF8A24" stop-opacity=".7"/></linearGradient>'
+            '<radialGradient id="f2Em"><stop offset="0" stop-color="#FFF2B0"/><stop offset=".35" stop-color="#FF9A2A"/><stop offset="1" stop-color="#E5380C" stop-opacity="0"/></radialGradient>'
+            '<filter id="f2Bk" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".035 .9" numOctaves="3" seed="4" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.6 0 0 0 -.25"/></filter></defs>'
+            '<ellipse cx="60" cy="226.5" rx="31" ry="5.5" fill="#1A0B06"/><ellipse cx="60" cy="226" rx="26" ry="3.6" fill="#E5380C" opacity=".55"/>')
+
+
+def _embers():
+    rnd = random.Random(21)
+    o = ['<g>']
+    for i in range(46):   # glowing coal chips lying in the bed and between the logs
+        x = rnd.uniform(34, 86); y = rnd.uniform(224.6, 228.2); w = rnd.uniform(1.4, 3.6); h = w * rnd.uniform(.55, .9)
+        col = rnd.choice(['#FF4A10', '#FF6A14', '#FF8A24', '#FFB347', '#E5380C'])
+        pts = [(x - w, y), (x - w * .4, y - h), (x + w * .5, y - h * .8), (x + w, y + h * .1), (x + w * .3, y + h * .7), (x - w * .6, y + h * .6)]
+        o.append('<g class="xm-em e%d"><circle cx="%s" cy="%s" r="%s" fill="url(#f2Em)" opacity=".75"/><polygon points="%s" fill="%s"/></g>' % (
+            i % 4, _f(x), _f(y), _f(w * 1.9), ' '.join('%s,%s' % (_f(a_), _f(b_)) for a_, b_ in pts), col))
+    o.append('</g>')
+    return ''.join(o)
+
+
+
+def _flames():
+    """Layered, slender tongues: white-hot at the base, orange body, tips fading to nothing; each tongue flickers on its own beat."""
+    rnd = random.Random(8)
+    base = 222
+    tongues = [(60, 54, 12, -2), (49, 38, 8.5, -6), (71, 43, 9, 5), (41, 24, 6.5, -5), (79, 27, 6.5, 6), (55, 46, 7.5, 3), (65, 49, 7.5, -3), (46, 31, 6, 4), (74, 33, 6, -4)]
+    o = ['<defs><linearGradient id="f2FlA" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE9A0"/><stop offset=".3" stop-color="#FF9B26"/><stop offset=".7" stop-color="#E8420E"/><stop offset="1" stop-color="#B21E08" stop-opacity="0"/></linearGradient>'
+         '<linearGradient id="f2FlB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFFBE6"/><stop offset=".35" stop-color="#FFD25A"/><stop offset=".8" stop-color="#FF8C1E" stop-opacity=".6"/><stop offset="1" stop-color="#FF8C1E" stop-opacity="0"/></linearGradient></defs><g class="xm-flame">']
+    def tongue(cx, h, w, lean, grad, op, i):
+        return ('<path d="M%s %s C%s %s %s %s %s %s C%s %s %s %s %s %sZ" fill="url(#%s)" opacity="%s" style="animation-delay:-%.2fs"/>' % (
+            _f(cx - w), base, _f(cx - w * .95), _f(base - h * .38), _f(cx - w * .25 + lean * .3), _f(base - h * .72), _f(cx + lean), _f(base - h),
+            _f(cx + w * .15 + lean * .5), _f(base - h * .62), _f(cx + w * .95), _f(base - h * .3), _f(cx + w), base, grad, op, (i * .23) % .8))
+    for i, (cx, h, w, lean) in enumerate(tongues):
+        o.append(tongue(cx, h, w, lean, 'f2FlA', '.92', i))
+    for i, (cx, h, w, lean) in enumerate(tongues):
+        o.append(tongue(cx + lean * .1, h * .66, w * .6, lean * .6, 'f2FlB', '.95', i + 3))
+    o.append('</g>')
+    return ''.join(o)
+
+
 def fireplace():
     rnd = random.Random(5)
     o = ['<svg class="xm-fire" viewBox="0 0 120 240" preserveAspectRatio="xMidYMax meet"><defs>'
@@ -263,15 +330,11 @@ def fireplace():
     o.append('<path d="M30 232 V174 A30 30 0 0 1 90 174 V232Z" fill="#120806"/><g clip-path="url(#f2Op)"><rect x="30" y="140" width="60" height="92" fill="url(#f2Back)"/>'
              '<rect x="30" y="140" width="60" height="92" fill="url(#f2Shade)" opacity=".9"/><ellipse class="xm-glow" cx="60" cy="214" rx="42" ry="40" fill="url(#f2Fire)"/>')
     o.append('<ellipse cx="60" cy="226" rx="26" ry="3.4" fill="#FF6A14" opacity=".8"/>')
-    # logs
-    o.append('<rect x="38" y="214" width="46" height="11" rx="5" fill="url(#f2Bark)"/><path d="M40 218 H82 M41 221 H80" stroke="#000" stroke-opacity=".35" stroke-width=".7"/><ellipse cx="84" cy="219.5" rx="2.6" ry="5.4" fill="#C9965A"/><ellipse cx="84" cy="219.5" rx="1.3" ry="3" fill="none" stroke="#7A4E26" stroke-width=".5"/>'
-             '<rect x="42" y="205" width="40" height="10" rx="4.5" fill="url(#f2Bark)" transform="rotate(-7 62 210)"/><rect x="46" y="197" width="34" height="9" rx="4" fill="#3C2412" transform="rotate(6 62 201)"/>'
-             '<path d="M42 213 H80 M50 205 H78" stroke="#FF6A14" stroke-opacity=".55" stroke-width=".8"/>')
+    o.append(_coals())
     o.append('<path d="M34 228 V206 M86 228 V206" stroke="url(#f2Iron)" stroke-width="2.4" stroke-linecap="round"/><circle cx="34" cy="204.6" r="2.4" fill="url(#f2Iron)"/><circle cx="86" cy="204.6" r="2.4" fill="url(#f2Iron)"/><path d="M31 228 h6 M83 228 h6" stroke="#2A2A30" stroke-width="2" stroke-linecap="round"/>')
     # flames (animated: children of .xm-flame)
-    o.append('<g class="xm-flame"><path d="M40 224 Q30 196 49 176 Q47 196 57 190 Q52 170 66 150 Q66 178 78 188 Q92 202 82 224Z" fill="url(#f2Flame1)"/>'
-             '<path d="M46 224 Q39 200 54 184 Q55 198 63 192 Q61 178 70 166 Q72 186 80 194 Q86 206 78 224Z" fill="url(#f2Flame2)"/>'
-             '<path d="M52 224 Q48 208 58 198 Q64 208 70 204 Q76 212 72 224Z" fill="#FFE27A"/><path d="M57 224 Q55 214 62 208 Q67 216 65 224Z" fill="#FFFBE0"/></g>')
+    o.append(_flames())
+    o.append(_log(35, 212, 86, 209, 6, 'a') + _log(38, 220, 82, 203, 5.2, 'b') + _log(31, 221, 72, 221.5, 6, 'c') + _log(50, 223.5, 91, 221.5, 5.4, 'd') + _embers())
     o.append('<g fill="#FFB347">' + ''.join('<circle class="l%d" cx="%s" cy="%s" r=".7"/>' % (i % 3, _f(x), _f(y)) for i, (x, y) in enumerate([(50, 160), (70, 150), (62, 142), (80, 168), (44, 172), (74, 160)])) + '</g>')
     o.append('</g>')
     o.append('<path d="M30 232 V174 A30 30 0 0 1 90 174 V232" fill="none" stroke="url(#f2Gold)" stroke-width="2.4"/><path d="M27.6 232 V174 A32.4 32.4 0 0 1 92.4 174 V232" fill="none" stroke="#8E8368" stroke-width=".7"/>')
