@@ -34,7 +34,7 @@ def _f(v):
 def sleigh(pfx='', attrs='', van=False, left=False):
     o = ['<svg ' + (attrs + ' ' if attrs else '') + 'viewBox="0 0 350 124" overflow="visible"><defs>'
          '<linearGradient id="slR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8283E"/><stop offset=".55" stop-color="#C8102E"/><stop offset="1" stop-color="#8E0A1F"/></linearGradient>'
-         '<linearGradient id="slG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9A0"/><stop offset=".5" stop-color="#E0B53E"/><stop offset="1" stop-color="#9A6F12"/></linearGradient></defs>']
+         '<pattern id="slC" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="9" height="9" fill="#FFFFFF"/><rect width="4.5" height="9" fill="#D4122E"/></pattern><linearGradient id="slG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBE9A0"/><stop offset=".5" stop-color="#E0B53E"/><stop offset="1" stop-color="#9A6F12"/></linearGradient></defs>']
     o.append('<g opacity=".95">' + D.sparkle(-34, 34, 9) + D.sparkle(-18, 20, 5) + D.sparkle(-24, 52, 4) + '</g>')
     img = ''
     if van and not left:
@@ -45,7 +45,8 @@ def sleigh(pfx='', attrs='', van=False, left=False):
         pass
     else:
         # runners and struts
-        o.append('<path d="M2 108 H98 C118 108 128 96 122 78" fill="none" stroke="url(#slG)" stroke-width="5" stroke-linecap="round"/>')
+        run = 'M2 108 H104 C128 108 142 97 139 82 C137 71 125 70 123 79'   # long runner curling up into a cane crook
+        o.append('<path d="%s" fill="none" stroke="#9A1024" stroke-width="8.4" stroke-linecap="round"/><path d="%s" fill="none" stroke="url(#slC)" stroke-width="6.4" stroke-linecap="round"/><path d="M4 105.6 H104 C122 105.6 134 99 136.5 88" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"/>' % (run, run))
         o.append('<path d="M30 100 V84 M76 100 V84" stroke="url(#slG)" stroke-width="3.5" stroke-linecap="round"/>')
         # gifts at the back and Santa
         o.append(D.gift('sg1', 6, 16, 28, 34, *D.GIFTS[0][:3], kind='cross', rot=-6))
