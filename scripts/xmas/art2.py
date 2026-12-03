@@ -245,6 +245,59 @@ def _deer_figure(uid, x, base):
             '</g>') % dict(u=uid, x=_f(x), y=_f(base), b=body)
 
 
+def _nutcracker(uid, x, base):
+    """ballet-style nutcracker soldier: tall black shako, red coat with gold braid, white moustache and beard, black boots (~22 x 48)"""
+    d = dict(u=uid, x=_f(x), y=_f(base))
+    return ('<defs><linearGradient id="%(u)sr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#F0384E"/><stop offset=".45" stop-color="#D4122E"/><stop offset="1" stop-color="#7E0818"/></linearGradient>'
+            '<linearGradient id="%(u)sg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF0B0"/><stop offset=".5" stop-color="#D9AE38"/><stop offset="1" stop-color="#8F6410"/></linearGradient>'
+            '<linearGradient id="%(u)sk" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F1F1F6"/><stop offset="1" stop-color="#B9BDD0"/></linearGradient>'
+            '<linearGradient id="%(u)sb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4A4A5A"/><stop offset=".4" stop-color="#1B1B24"/><stop offset="1" stop-color="#0A0A10"/></linearGradient>'
+            '<linearGradient id="%(u)sf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFD9B8"/><stop offset="1" stop-color="#E9A87E"/></linearGradient></defs>'
+            '<g transform="translate(%(x)s %(y)s)" stroke-linejoin="round">'
+            # plinth
+            '<ellipse cx="0" cy="3" rx="13" ry="2.4" fill="#8F6410"/><path d="M-13 1.4 V3 A13 2.4 0 0 0 13 3 V1.4Z" fill="url(#%(u)sg)"/><ellipse cx="0" cy="1.4" rx="13" ry="2.4" fill="url(#%(u)sg)"/><ellipse cx="0" cy="1" rx="10.6" ry="1.7" fill="#F6E7B8" opacity=".5"/>'
+            # boots
+            '<path d="M-6.2 -7 H-.6 V-1.6 C-.6 -.4 -.8 0 -2 0 H-7.2 C-7.8 0 -7.6 -1.4 -6.8 -2Z M.6 -7 H6.2 L6.8 -2 C7.6 -1.4 7.8 0 7.2 0 H2 C.8 0 .6 -.4 .6 -1.6Z" fill="url(#%(u)sb)"/>'
+            '<path d="M-6.2 -7 H-.6 V-5.6 H-6.2Z M.6 -7 H6.2 V-5.6 H.6Z" fill="url(#%(u)sg)"/>'
+            # white trousers
+            '<path d="M-6 -15 H6 L6.4 -7 H.5 V-12 H-.5 V-7 H-6.4Z" fill="url(#%(u)sk)" stroke="#AEB3C8" stroke-width=".4"/><path d="M-5 -14 V-8 M5 -14 V-8" stroke="url(#%(u)sg)" stroke-width=".7"/>'
+            # arms behind coat
+            '<path d="M-8.6 -28 C-10.6 -26 -10.6 -19 -9.6 -15.6 H-6.8 L-6.6 -27Z M8.6 -28 C10.6 -26 10.6 -19 9.6 -15.6 H6.8 L6.6 -27Z" fill="url(#%(u)sr)" stroke="#6A0A18" stroke-width=".4"/>'
+            '<circle cx="-8.3" cy="-14.4" r="1.9" fill="url(#%(u)sk)" stroke="#AEB3C8" stroke-width=".3"/><circle cx="8.3" cy="-14.4" r="1.9" fill="url(#%(u)sk)" stroke="#AEB3C8" stroke-width=".3"/>'
+            '<path d="M-10 -18 H-7.2 M7.2 -18 H10" stroke="url(#%(u)sg)" stroke-width=".9"/>'
+            # coat
+            '<path d="M-7 -28 C-8 -24 -7.4 -18 -7.2 -13.6 H7.2 C7.4 -18 8 -24 7 -28 C3 -29.4 -3 -29.4 -7 -28Z" fill="url(#%(u)sr)" stroke="#6A0A18" stroke-width=".4"/>'
+            '<path d="M-7.2 -15 H7.2 V-13.2 H-7.2Z" fill="#14141C"/><rect x="-1.9" y="-15.3" width="3.8" height="2.4" rx=".5" fill="url(#%(u)sg)"/><rect x="-1" y="-14.6" width="2" height="1" fill="#14141C"/>'
+            '<path d="M-5.6 -26.4 L-.8 -16.4 M5.6 -26.4 L.8 -16.4" stroke="url(#%(u)sg)" stroke-width=".8" stroke-linecap="round"/>'
+            '<circle cx="0" cy="-19" r=".9" fill="url(#%(u)sg)"/><circle cx="0" cy="-22" r=".9" fill="url(#%(u)sg)"/><circle cx="0" cy="-25" r=".9" fill="url(#%(u)sg)"/>'
+            '<path d="M-5 -22 H-3 M3 -22 H5 M-5.4 -19.4 H-3.4 M3.4 -19.4 H5.4" stroke="url(#%(u)sg)" stroke-width=".6" stroke-linecap="round"/>'
+            # epaulettes
+            '<path d="M-9.4 -28.6 C-9.4 -30.4 -5.6 -30.6 -5.2 -29 L-5.6 -27.6 H-9.2Z M9.4 -28.6 C9.4 -30.4 5.6 -30.6 5.2 -29 L5.6 -27.6 H9.2Z" fill="url(#%(u)sg)" stroke="#8F6410" stroke-width=".3"/>'
+            '<path d="M-9 -27.2 V-25.8 M-7.6 -27.2 V-25.8 M-6.2 -27.2 V-25.8 M9 -27.2 V-25.8 M7.6 -27.2 V-25.8 M6.2 -27.2 V-25.8" stroke="#D9AE38" stroke-width=".6" stroke-linecap="round"/>'
+            # collar
+            '<path d="M-4.4 -29.6 H4.4 V-27.4 H-4.4Z" fill="url(#%(u)sg)"/>'
+            # side hair
+            '<path d="M-5.4 -34.6 C-8.2 -35 -8.8 -31 -6.4 -30.4 C-5.4 -30.2 -5 -32 -5.4 -34.6Z M5.4 -34.6 C8.2 -35 8.8 -31 6.4 -30.4 C5.4 -30.2 5 -32 5.4 -34.6Z" fill="url(#%(u)sk)" stroke="#AEB3C8" stroke-width=".3"/>'
+            # head
+            '<ellipse cx="0" cy="-33.4" rx="5.3" ry="5.4" fill="url(#%(u)sf)" stroke="#B9744E" stroke-width=".35"/>'
+            '<circle cx="-3.2" cy="-32.2" r="1.1" fill="#F08A8A" opacity=".55"/><circle cx="3.2" cy="-32.2" r="1.1" fill="#F08A8A" opacity=".55"/>'
+            '<path d="M-3.8 -35.2 Q-2.4 -36.1 -1.2 -35.1 M1.2 -35.1 Q2.4 -36.1 3.8 -35.2" stroke="#fff" stroke-width=".9" fill="none" stroke-linecap="round"/>'
+            '<circle cx="-2.4" cy="-34.2" r=".7" fill="#16161E"/><circle cx="2.4" cy="-34.2" r=".7" fill="#16161E"/><circle cx="-2.2" cy="-34.45" r=".22" fill="#fff"/><circle cx="2.6" cy="-34.45" r=".22" fill="#fff"/>'
+            '<path d="M-.9 -33.4 Q0 -32.2 .9 -33.4" stroke="#C4805A" stroke-width=".5" fill="none"/>'
+            # moustache + beard + mouth
+            '<path d="M0 -31.7 C-1.6 -32.6 -4.6 -32.4 -5 -30.6 C-5 -29.6 -3.6 -29.8 -2.6 -30.4 C-1.6 -30.8 -.6 -30.4 0 -30.8 C.6 -30.4 1.6 -30.8 2.6 -30.4 C3.6 -29.8 5 -29.6 5 -30.6 C4.6 -32.4 1.6 -32.6 0 -31.7Z" fill="url(#%(u)sk)" stroke="#AEB3C8" stroke-width=".3"/>'
+            '<path d="M-3 -29.6 C-1.4 -28.6 1.4 -28.6 3 -29.6" stroke="#5A1A18" stroke-width=".8" fill="none" stroke-linecap="round"/>'
+            '<path d="M-3.4 -29 C-4.4 -26.8 -2.6 -25.4 0 -25.2 C2.6 -25.4 4.4 -26.8 3.4 -29 C1.6 -28 -1.6 -28 -3.4 -29Z" fill="url(#%(u)sk)" stroke="#AEB3C8" stroke-width=".3"/>'
+            # shako (tall black hat)
+            '<path d="M-5.8 -37.2 L-4.3 -47.6 H4.3 L5.8 -37.2 C2 -36.2 -2 -36.2 -5.8 -37.2Z" fill="url(#%(u)sb)" stroke="#000" stroke-width=".3"/>'
+            '<path d="M-5.9 -38.4 C-2 -37.4 2 -37.4 5.9 -38.4 L5.7 -36.9 C2 -35.9 -2 -35.9 -5.7 -36.9Z" fill="url(#%(u)sg)"/>'
+            '<path d="M-4.4 -46.4 H4.4" stroke="url(#%(u)sg)" stroke-width=".9"/><circle cx="0" cy="-42.2" r="2" fill="url(#%(u)sg)" stroke="#8F6410" stroke-width=".3"/>'
+            '<ellipse cx="0" cy="-47.6" rx="4.3" ry="1" fill="#2A2A34"/><path d="M0 -47.6 C-1 -50.4 1 -52 2.6 -51" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/><circle cx="2.8" cy="-50.8" r="1.5" fill="url(#%(u)sk)"/>'
+            # gloss
+            '<path d="M-3.4 -46.4 L-4.2 -38.8" stroke="#fff" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"/><path d="M-5.2 -27 C-5.8 -23 -5.6 -19 -5.4 -16" stroke="#fff" stroke-opacity=".4" stroke-width="1" stroke-linecap="round" fill="none"/>'
+            '</g>') % d
+
+
 def _log(x1, y1, x2, y2, r, k):
     """A split, charred, bark-textured log (side view, cut end with growth rings), lit from below by the coals."""
     rnd = random.Random(ord(k) * 7)
@@ -404,10 +457,10 @@ def fireplace():
     for (x, y, rot) in [(20, 131, -20), (60, 126, 0), (100, 131, 20)]:
         o.append('<g transform="translate(%d %d) rotate(%d)"><ellipse cx="0" cy="0" rx="2.6" ry="4" fill="#6B3E1C"/><path d="M-2.4 -1 l2.4 1.4 l2.4 -1.4 M-2.4 1.6 l2.4 1.4 l2.4 -1.4 M-1.6 -2.8 l1.6 1 l1.6 -1" stroke="#3A2010" stroke-width=".6" fill="none"/></g>' % (x, y, rot))
     o.append('<defs>' + D._shade('f2b') + '</defs>' + D._bow(60, 122, .7, '#D4122E', 'f2b'))
-    # mantel decor: brass candlesticks, brass bell with bow and holly, porcelain reindeer
+    # mantel decor: brass candlesticks, brass bell with bow and holly, nutcracker soldier
     o.append(_candlestick('f2c1', 12, 96, 22) + _candlestick('f2c2', 108, 96, 22))
     o.append(_bell('f2bl', 36, 96) + '<defs>' + D._shade('f2bb') + '</defs>' + D._bow(36, 78, .42, '#C8102E', 'f2bb') + art.holly(40, 94, .5, 20))
-    o.append(_deer_figure('f2d', 76, 96) + '<defs>' + D._shade('f2db') + '</defs>')
+    o.append(_nutcracker('f2n', 76, 96))
     # four small stockings in a row along the top of the portal: red, green, green, red
     for (x, y, b, f) in [(20, 128, '#C8102E', -1), (42, 128, '#1E8A44', -1), (78, 128, '#1E8A44', 1), (100, 128, '#C8102E', 1)]:
         o.append('<circle cx="%d" cy="%d" r="1.3" fill="url(#f2Gold)"/>' % (x, y - 2) + _stocking('f2s%d_%d' % (x, y), x, y, b, '#F2CE62', 0, .3 * f, .3))
