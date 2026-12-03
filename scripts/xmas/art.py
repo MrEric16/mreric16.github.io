@@ -212,22 +212,43 @@ def window():
     o.append(D.tashkent_tower(64, 214, 58))   # background landmark: stands on the snowy rise, legs visible, behind the village
     o.append('<g class="xm-wfly" id="xmWFly">' + ''.join(
         sleigh('w%s_' % k, 'class="xv xv-%s" x="-112" y="50" width="100" height="36"' % k, k[0] == 'v', k[1] == 'l') for k in ('sr', 'sl', 'vr', 'vl')) + '</g>')
-    # Tashkent State Circus: wide turquoise bowl dome (77 m across) on a low drum with lit panjara-style windows and exterior pylons
-    o.append('<defs><linearGradient id="wCirD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#53E0DC"/><stop offset=".55" stop-color="#16A9B4"/><stop offset="1" stop-color="#0A6978"/></linearGradient></defs>')
-    o.append('<g id="xmCircus" transform="translate(-3 0)"><rect x="82" y="213" width="44" height="14" fill="#2A3350"/><rect x="82" y="213" width="44" height="2" fill="#16A9B4" opacity=".7"/>'
-             + ''.join('<rect x="%d" y="212" width="1.6" height="15" fill="#1B2240"/>' % x for x in range(82, 127, 6))
-             + ''.join('<path class="lw" d="M%s 226 V219.4 a1.8 1.8 0 0 1 3.6 0 V226Z" fill="#FFD25A"/>' % (x + 1) for x in range(85, 124, 6))
-             + '<path d="M78 214 C82 203 92 198 104 198 C116 198 126 203 130 214 Z" fill="url(#wCirD)"/>'
-             '<path d="M84 207 C90 201 98 199 104 199" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.2" stroke-linecap="round"/>'
-             '<path d="M79.4 211.6 C83 203 92 198.4 104 198.4 C116 198.4 125 203 128.6 211.6 C126 208.6 124 209.4 121.6 207.4 C119 209.6 116 205.6 113 206.6 C110 205.6 106 208.4 103 205.8 C99 208.6 96 205.8 92.6 207.4 C90 209 87 208 84.8 209.6 C82.6 209.6 81 211 79.4 211.6Z" fill="#fff"/>'
-             '<path d="M78 214 H130" stroke="#0A6978" stroke-width="1.6"/></g>')
-    # Amir Timur monument: bronze rider on a walking horse, tall granite plinth, snow on cap and back
-    o.append('<g id="xmTimur" transform="translate(-6 0)"><rect x="140" y="229.4" width="12" height="3" fill="#7C8499"/><rect x="142" y="220.6" width="8" height="9" fill="#9AA2B6"/><rect x="141" y="218.6" width="10" height="2.4" fill="#B9C0D2"/><path d="M141 218.6 C143 216.8 146 217.6 148 216.8 C149.6 217.6 150.6 217.8 151 218.6Z" fill="#fff"/>'
-             '<g transform="translate(146 217.6)" stroke-linecap="round" stroke-linejoin="round"><g fill="none" stroke="#33423A" stroke-width="1.5"><path d="M-5 -7 L-5.4 0 M-3 -7 L-2.6 0 M4 -7 L4.2 0 M6 -7 L8 -4 L7 -2.4"/><path d="M-8 -10 C-11 -9 -11.6 -5 -10.6 -3" stroke-width="1.2"/></g>'
-             '<ellipse cx="0" cy="-9" rx="8" ry="3.6" fill="#3C4C42"/><path d="M5 -11 C7 -15 9 -16.6 10.6 -16 L12.8 -13.6 L11.6 -12.4 C10 -13 9 -12.4 8 -10.2Z" fill="#3C4C42"/>'
-             '<path d="M-2.4 -16.4 C-6 -15 -6.6 -11.6 -5.6 -10 L-2.2 -12Z" fill="#2C3A33"/><rect x="-2.4" y="-17" width="3.4" height="5.6" rx="1.2" fill="#46584D"/><circle cx="-.8" cy="-19.4" r="1.8" fill="#4E6155"/>'
-             '<path d="M-2.8 -20.4 L-2 -22.6 L-.8 -21.2 L.4 -22.8 L1.2 -20.4Z" fill="#C9A646"/><path d="M.6 -15.6 L3.8 -13.4" stroke="#46584D" stroke-width="1" fill="none"/>'
-             '<path d="M-6 -12.4 C-3 -13.8 3 -13.8 6 -12.4" fill="none" stroke="#fff" stroke-width="1.1" opacity=".95"/><path d="M-1.6 -22.6 q1 -1 2 0" fill="none" stroke="#fff" stroke-width="1"/></g></g>')
+    # Tashkent State Circus (after the photo): shallow turquoise ribbed dome, cream ring wall with tapered pylons, lattice windows, lit entrance
+    pyl = ''.join('<path d="M%s 26 H%s L%s 52 H%s Z" fill="#CFD6E6"/><path d="M%s 26 H%s V29 H%s Z" fill="#fff"/>' % (x - 2.6, x + 2.6, x + 3.6, x - 3.6, x - 2.6, x + 2.6, x - 2.6) for x in (9, 22, 35, 65, 78, 91))
+    lat = ''.join('<g class="lw"><rect x="%s" y="37" width="7" height="10" fill="#FFD25A"/><path d="M%s 37 V47 M%s 37 V47 M%s 42 H%s" stroke="#9A7A2A" stroke-width=".6"/></g>' % (x, x + 2.3, x + 4.6, x, x + 7) for x in (13, 26, 69, 82))
+    ribs = ''.join('<path d="M50 2 L%s 30" stroke="#0A6978" stroke-opacity=".55" stroke-width=".7"/>' % x for x in (10, 20, 30, 40, 50, 60, 70, 80, 90))
+    o.append('<defs><linearGradient id="wGran" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#A04A38"/><stop offset=".5" stop-color="#7E3326"/><stop offset="1" stop-color="#5E241A"/></linearGradient></defs>')
+    o.append('<defs><linearGradient id="wCirD" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#62E6E0"/><stop offset=".55" stop-color="#1AB0B8"/><stop offset="1" stop-color="#0A6B7A"/></linearGradient></defs>')
+    o.append('<g id="xmCircus" transform="translate(76 201) scale(.52)">'
+             '<rect x="3" y="30" width="94" height="22" fill="#A9B3CB"/><rect x="3" y="30" width="94" height="4" fill="#16A9B4"/>'
+             + pyl + lat +
+             '<rect x="40" y="36" width="20" height="16" fill="#2A3350"/><rect class="lw" x="42" y="38" width="16" height="9" fill="#9B3DB4"/><rect x="42" y="38" width="16" height="9" fill="none" stroke="#FFD25A" stroke-width=".8"/><rect class="lw" x="45" y="48" width="10" height="4" fill="#FFD25A"/>'
+             '<rect x="1" y="52" width="98" height="3.4" fill="#6F7A96"/>'
+             '<path d="M4 30 C12 9 34 2 50 2 C66 2 88 9 96 30 Z" fill="url(#wCirD)"/>' + ribs +
+             '<path d="M12 22 C20 12 32 7 46 5" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>'
+             '<path d="M4.6 28 C10 12 32 3.4 50 3.4 C68 3.4 90 12 95.4 28 C92 22 90 24 86 18 C82 24 80 14 74 14 C70 8 64 12 58 7 C54 11 48 6 42 9 C36 7 32 12 26 14 C20 15 18 22 14 22 C10 21 8 26 4.6 28Z" fill="#fff"/>'
+             '<path d="M4 30 H96" stroke="#0A6978" stroke-width="1.4"/></g>')
+    # Amir Timur monument (after the photo): bronze rider, arm outstretched, shield on the horse, left foreleg raised, tail out; wide red-granite plinth
+    br = '#4B4339'
+    o.append('<g id="xmTimur" transform="translate(127 210) scale(.26)" stroke-linejoin="round" stroke-linecap="round">'
+             '<path d="M8 78 L20 74 H88 L95 78 Z" fill="#3A332B"/><rect x="5" y="78" width="92" height="17" fill="url(#wGran)"/><rect x="1" y="94" width="100" height="6" fill="#5C241B"/><rect x="3" y="76.6" width="96" height="2.6" fill="#B66A57"/>'
+             '<path d="M3 76.6 C14 70 28 73 40 70 C54 73 70 69 82 72 C90 71 96 74 99 76.6Z" fill="#fff"/>'
+             '<path d="M80 44 C90 42 98 48 96 60 C95 66 92 68 90 66 C93 58 90 52 82 50Z" fill="%(b)s"/>'
+             '<path d="M80 44 C70 40 56 41 46 43 C41 38 37 28 33 23 L36 20 L38 25 L33.6 22 L26 26 C21 31 17 40 15 46 L19 49.4 C22 44 26 40 29 37 C32 44 34 50 38 56 L29 59 L30 63 L38 69.6 L40 66.4 L35 62 L42 62 L45 64 L44 74 L48 76.4 L52.6 76.4 L51 70 L52 64 C58 67 64 67 68 64 L70 66 L66 74 L68 76.4 L74.6 76.4 L74 70 L78 62 L84 70 L82 76.4 L88.6 76.4 L88 68 L86 58 C88 52 86 46 80 44Z" fill="%(b)s"/>'
+             '<path d="M45 43 C41 38 37 28 33 23" fill="none" stroke="#2C2620" stroke-width="3"/>'
+             '<path d="M52 44 C62 40 74 42 82 46" fill="none" stroke="#8A7C68" stroke-width="1.4" opacity=".8"/>'
+             '<path d="M30 33 L24 29" stroke="#C9B98E" stroke-width="1.2" fill="none"/><circle cx="27" cy="31" r="1" fill="#E8DCC0"/>'
+             '<path d="M24 36 C32 38 40 42 56 44" fill="none" stroke="#C9A646" stroke-width="1.2"/>'
+             '<circle cx="62" cy="48" r="8.4" fill="#6B5B3E"/><circle cx="62" cy="48" r="6.4" fill="#8A7650"/><circle cx="62" cy="48" r="3" fill="#6B5B3E"/><circle cx="62" cy="48" r="8.4" fill="none" stroke="#B89B5C" stroke-width="1"/>'
+             '<path d="M52 51 L74 51 L73 56 L53 56Z" fill="#33392E" opacity=".9"/>'
+             '<path d="M56 41 C54 34 54 28 57 22 L63 22 C65 28 66 34 66 41Z" fill="#3D4F44"/>'
+             '<path d="M57 23 C52 20 46 18 40 17" fill="none" stroke="#3D4F44" stroke-width="5"/><circle cx="38" cy="16.4" r="2.6" fill="#E2B58A"/>'
+             '<path d="M62 24 C70 22 78 25 82 30 C80 36 72 38 66 36Z" fill="#33423A"/>'
+             '<circle cx="62" cy="17" r="4.4" fill="#E2B58A"/><path d="M57.4 16 C57.4 10 66 10 66.6 15 Z" fill="#33423A"/><path d="M62 11 C62 6 64 3 68 2" stroke="#C9A646" stroke-width="1.6" fill="none"/>'
+             '<path d="M58 40 C56 47 54 52 56 56 L61 56 C62 50 64 46 66 42Z" fill="#33423A"/>'
+             '<path d="M33 25 C36 24 38 28 40 32" fill="none" stroke="#8A7C68" stroke-width="1.2" opacity=".8"/>'
+             '<path d="M18 49 L29 59" stroke="none"/>'
+             '<path d="M22 72 L-0 0" stroke="none"/>'
+             '</g>' % dict(b=br))
     for (x, y, h) in [(86, 244, 18), (121, 246, 15), (156, 242, 26)]:
         o.append('<path d="M%d %d L%d %d H%d Z" fill="#0B3B21"/><path d="M%d %d L%d %d L%d %d Z" fill="#103F28"/><path d="M%d %d l-5 9 h10z" fill="#E8F0FA" opacity=".9"/>' % (x, y - h, x - h * .28, y, x + h * .28, x, y - h * .62, x - h * .22, y - h * .2, x + h * .22, y - h * .2, x, y - h))
     o.append('<path d="M40 238 C70 230 90 238 110 234 C130 230 148 238 160 234 V250 H40Z" fill="#fff"/>')
