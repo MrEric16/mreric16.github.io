@@ -460,7 +460,6 @@ def fireplace():
     # mantel decor: brass candlesticks, brass bell with bow and holly, porcelain reindeer; two nutcrackers stand on the portal pillars
     o.append(_candlestick('f2c1', 12, 96, 22) + _candlestick('f2c2', 108, 96, 22))
     o.append(_bell('f2bl', 36, 96) + '<defs>' + D._shade('f2bb') + '</defs>' + D._bow(36, 78, .42, '#C8102E', 'f2bb') + art.holly(40, 94, .5, 20))
-    o.append(_deer_figure('f2d', 76, 96) + '<defs>' + D._shade('f2db') + '</defs>')
     o.append(_nutcracker('f2nL', 18, 230.6, .825, False) + _nutcracker('f2nR', 102, 230.6, .825, False))
     # four small stockings in a row along the top of the portal: red, green, green, red
     for (x, y, b, f) in [(20, 128, '#C8102E', -1), (42, 128, '#1E8A44', -1), (78, 128, '#1E8A44', 1), (100, 128, '#C8102E', 1)]:
