@@ -29,10 +29,17 @@ def _bow(cx, cy, s, col, uid):
 
 
 def gift(uid, x, y, w, h, body, lid, rib, kind='box', rot=0):
-    """kind: box (single ribbon), cross (ribbon both ways), stripe, dots, cyl (round tin)"""
+    """Soft, rounded present: pillowy body, rounded lid, satin ribbon without hard edges, contact shadow.
+    kind: box (single ribbon), cross (ribbon both ways), stripe, dots, cyl (round tin)"""
     cx = x + w / 2.0
-    lh = h * .22
-    o = ['<g transform="rotate(%s %.1f %.1f)"><defs>%s<clipPath id="%sc"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/></clipPath></defs>' % (rot, cx, y + h, _shade(uid), uid, x, y, w, h)]
+    lh = h * .24
+    o = ['<ellipse cx="%.1f" cy="%.1f" rx="%.1f" ry="%.1f" fill="#000" opacity=".32"/>' % (cx, y + h + h * .01, w * .6, max(1.2, h * .075))]
+    o.append('<g transform="rotate(%s %.1f %.1f)"><defs>%s'
+             '<radialGradient id="%sh" cx=".3" cy=".22" r=".85"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient>'
+             '<linearGradient id="%sv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".30"/><stop offset=".22" stop-color="#000" stop-opacity="0"/><stop offset=".78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/></linearGradient>'
+             '<linearGradient id="%sr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset=".35" stop-color="#fff" stop-opacity=".30"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>'
+             '<clipPath id="%sc"><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f"/></clipPath></defs>' % (
+                 rot, cx, y + h, _shade(uid), uid, uid, uid, uid, x, y + lh * .55, w, h - lh * .55, min(w, h) * .2))
     if kind == 'cyl':
         ry = h * .11
         d = 'M%.1f %.1f V%.1f A%.1f %.1f 0 0 0 %.1f %.1f V%.1f Z' % (x, y + ry, y + h - ry, w / 2, ry, x + w, y + h - ry, y + ry)
@@ -42,23 +49,28 @@ def gift(uid, x, y, w, h, body, lid, rib, kind='box', rot=0):
         o.append(_bow(cx, y + ry - 1, w / 28.0, rib, uid))
         o.append('</g>')
         return ''.join(o)
-    by = y + lh * .8
-    o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (x, by, w, h - lh * .8, body))
+    by = y + lh * .55
+    bh = h - lh * .55
+    rr = min(w, h) * .2
+    o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>' % (x, by, w, bh, rr, body))
+    pat = ''
     if kind == 'stripe':
-        st = ''.join('<path d="M%.1f %.1f l%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-opacity=".55"/>' % (x + i * w / 4.0 - 4, by + h, h * .5, -h, rib, w * .09) for i in range(-1, 7))
-        o.append('<g clip-path="url(#%sc)">%s</g>' % (uid, st))
+        pat = ''.join('<path d="M%.1f %.1f l%.1f %.1f" stroke="%s" stroke-width="%.1f" stroke-opacity=".5" stroke-linecap="round"/>' % (x + i * w / 4.0 - 4, by + bh, h * .5, -h, rib, w * .08) for i in range(-1, 7))
     if kind == 'dots':
-        dots = ''.join('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity=".6"/>' % (x + w * (.2 + .3 * (i % 3)) + (w * .15 if (i // 3) % 2 else 0), by + (h - lh) * (.25 + .3 * (i // 3)), w * .06, rib) for i in range(9))
-        o.append('<g clip-path="url(#%sc)">%s</g>' % (uid, dots))
-    o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="url(#%ss)"/>' % (x, by, w, h - lh * .8, uid))
+        pat = ''.join('<circle cx="%.1f" cy="%.1f" r="%.1f" fill="%s" fill-opacity=".6"/>' % (x + w * (.2 + .3 * (i % 3)) + (w * .15 if (i // 3) % 2 else 0), by + bh * (.22 + .3 * (i // 3)), w * .065, rib) for i in range(9))
+    rb = ''
     if kind in ('box', 'cross', 'dots', 'stripe'):
-        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#fff" fill-opacity=".28"/>' % (cx - w * .09, by, w * .18, h - lh * .8, rib, cx - w * .09, by, w * .05, h - lh * .8))
+        rb += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="url(#%sr)"/>' % (cx - w * .1, by, w * .2, bh, rib, cx - w * .1, by, w * .2, bh, uid)
     if kind == 'cross':
-        o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (x, by + (h - lh) * .5, w, h * .14, rib))
-    # lid (a little wider, with its own shade) and ribbon over it
-    o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="1.2" fill="%s"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="1.2" fill="url(#%ss)"/>' % (x - w * .05, y, w * 1.1, lh, lid, x - w * .05, y, w * 1.1, lh, uid))
-    o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (cx - w * .09, y, w * .18, lh, rib))
-    o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="1.2" fill="#000" fill-opacity=".25"/>' % (x - w * .05, y + lh - .6, w * 1.1))
+        rb += '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="%s"/>' % (x, by + bh * .5 - h * .07, w, h * .14, rib)
+    o.append('<g clip-path="url(#%sc)">%s%s<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="url(#%ss)"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="url(#%sv)"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="url(#%sh)"/>'
+             '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" fill="#000" opacity=".22" /></g>' % (
+                 uid, pat, rb, x, by, w, bh, uid, x, by, w, bh, uid, x, by, w, bh, uid, x, by + lh * .45, w, lh * .25))
+    # lid: rounded, slightly wider, with soft shade and a ribbon band
+    lx, lw = x - w * .05, w * 1.1
+    o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/>' % (lx, y, lw, lh, lh * .42, lid))
+    o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="url(#%sv)"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="url(#%ss)"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="url(#%sh)"/>' % (lx, y, lw, lh, lh * .42, uid, lx, y, lw, lh, lh * .42, uid, lx, y, lw, lh, lh * .42, uid))
+    o.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="%s"/><rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%.1f" fill="url(#%sr)"/>' % (cx - w * .1, y, w * .2, lh, lh * .3, rib, cx - w * .1, y, w * .2, lh, lh * .3, uid))
     o.append(_bow(cx, y + 1, max(.5, w / 30.0), rib, uid))
     o.append('</g>')
     return ''.join(o)
@@ -88,27 +100,59 @@ def star5(uid, cx, cy, R, r=None):
             '<circle cx="%.1f" cy="%.1f" r="%.1f" fill="#FFF8D0"/>') % (uid, cx, cy, R * 1.9, uid, ''.join(tri), poly, cx, cy, R * .13)
 
 
-def deer(uid, body='#B97A43', dark='#85502A', belly='#EBCFA6', antler='#D8C49A'):
-    """side-on galloping reindeer facing right in a ~76 x 62 box (antlers go above y=0)."""
-    return ('<defs><linearGradient id="%sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>'
-            '<g stroke-linecap="round" stroke-linejoin="round">'
-            '<path d="M40 33 L50 47 L56 55 M44 34 L58 44 L64 50" stroke="%s" stroke-width="3.4" fill="none"/>'
-            '<path d="M16 33 L7 45 L2 53 M22 35 L14 47 L10 57" stroke="%s" stroke-width="3.4" fill="none"/>'
-            '<circle cx="56.5" cy="55.6" r="1.8" fill="#2A1A10"/><circle cx="64.5" cy="50.6" r="1.8" fill="#2A1A10"/><circle cx="2" cy="53.6" r="1.8" fill="#2A1A10"/><circle cx="10" cy="57.6" r="1.8" fill="#2A1A10"/>'
-            '<path d="M12 28 C11 20 24 18 36 19 C47 19 52 22 53 27 C53 35 46 39 36 39 C25 41 13 38 12 28Z" fill="url(#%sb)"/>'
-            '<path d="M16 33 C24 40 42 41 50 34 C46 40 34 43 22 40Z" fill="%s" opacity=".85"/>'
-            '<path d="M44 24 C48 16 52 11 56 8 L63 13 C59 17 58 23 55 31Z" fill="url(#%sb)"/>'
-            '<path d="M55 9 C57 4 63 4 67 8 L73 12 C74 14.5 71.5 16 69 15 L63 14 C59 14.5 56 12.5 55 9Z" fill="url(#%sb)"/>'
-            '<circle cx="73" cy="12.6" r="1.7" fill="#2A1A10"/><circle cx="62" cy="8.6" r="1.1" fill="#1A0F08"/>'
-            '<path d="M58 7 L55 0 L62 5Z" fill="%s"/><path d="M12 25 C7 23 6 28 9 31 C11 31 12 28 12 25Z" fill="#fff"/>'
-            '<path d="M60 4 C58 -4 62 -9 66 -13 M62 -3 C66 -5 68 -8 70 -12 M59 -1 C56 -4 54 -8 55 -12 M64 -9 C66 -9 68 -10 69 -13" stroke="%s" stroke-width="1.8" fill="none"/>'
-            '<path d="M20 22 C28 19 40 19 48 23" stroke="#fff" stroke-opacity=".25" stroke-width="2" fill="none"/></g>') % (uid, body, dark, dark, dark, uid, belly, uid, uid, dark, antler)
+def deer(uid, body='#B97A43', dark='#85502A', belly='#EBCFA6', antler='#D8C49A', nose=False):
+    """Galloping reindeer facing right in a ~76 x 62 box (antlers above y=0): tapered legs with hooves, deep chest with
+    white ruff, harness with brass ring, leaf ear, brow antlers with tines. nose=True adds a red nose fixed on the muzzle tip."""
+    ad = '#9C8A62' if antler == '#D8C49A' else '#8F7E5A'
+    o = ['<defs><linearGradient id="%sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient>'
+         '<radialGradient id="%sn" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FF7B6B"/><stop offset=".5" stop-color="#E5202A"/><stop offset="1" stop-color="#9E0F18"/></radialGradient></defs>' % (uid, body, dark, uid)]
+    o.append('<g stroke-linecap="round" stroke-linejoin="round">')
+
+    def leg(pts, wd, col, hoof):
+        d = ''
+        for (x1, y1), (x2, y2), w_ in zip(pts, pts[1:], wd):
+            d += '<path d="M%s %s L%s %s" stroke="%s" stroke-width="%s" fill="none"/>' % (x1, y1, x2, y2, col, w_)
+        hx, hy = pts[-1]
+        return d + '<ellipse cx="%s" cy="%s" rx="2.3" ry="1.5" fill="#2A1A10" transform="rotate(%s %s %s)"/>' % (hx, hy + .4, hoof, hx, hy)
+    # far legs (shadowed), then body, then near legs
+    o.append(leg([(42, 34), (54, 40), (64, 45)], (3.6, 2.2), dark, 25))
+    o.append(leg([(20, 33), (11, 41), (3, 49)], (3.8, 2.3), dark, -35))
+    o.append('<path d="M9 26 C8 19 19 16 33 17 C45 17 52 20 54 26 C55 34 48 40 38 40.5 C28 42 15 41 11 33 C9.5 31 9 28.5 9 26Z" fill="url(#%sb)"/>' % uid)
+    o.append('<path d="M15 33 C23 40 42 42 51 34 C46 41 33 44 21 41Z" fill="%s" opacity=".9"/>' % belly)
+    o.append('<path d="M14 20 C22 17 38 16 50 21" stroke="%s" stroke-width="2.6" fill="none" opacity=".35"/>' % dark)
+    o.append(leg([(45, 35), (53, 45), (58, 55)], (4.2, 2.5), body, 15))
+    o.append(leg([(23, 35), (17, 46), (10, 57)], (4.4, 2.6), body, -20))
+    # tail tuft
+    o.append('<path d="M10 24 C4 21 3 27 6.5 31 C9.5 31.5 10.5 28 10 24Z" fill="#fff"/>')
+    # neck, white ruff, head
+    o.append('<path d="M42 21 C47 14 52 10 56 7 L64 13 C61 18 60 25 57 33 C53 36 46 32 42 21Z" fill="url(#%sb)"/>' % uid)
+    o.append('<path d="M47 26 C50 24 54 27 57 30 C55 36 50 38 46 35 C45 32 45 29 47 26Z" fill="#fff"/><path d="M48 31 l2 2 M51 29 l2 2.5 M52 33 l1.6 2" stroke="#D5D9E2" stroke-width=".7" fill="none"/>')
+    # harness: collar band + chest strap with brass ring and bell
+    o.append('<path d="M48 18.5 C52 22 55 27 56 32" stroke="#B8142A" stroke-width="2.6" fill="none"/><path d="M48 18.5 C52 22 55 27 56 32" stroke="#FF6A78" stroke-opacity=".5" stroke-width=".8" fill="none"/>'
+             '<circle cx="53" cy="32" r="2.6" fill="none" stroke="#E2B73C" stroke-width="1.3"/><circle cx="53" cy="35" r="1.8" fill="#F2CE62" stroke="#8F6410" stroke-width=".4"/>')
+    o.append('<path d="M55 9 C57 3.5 63 3.5 67 7 L73 11 C74.5 13 73 15.5 70.5 15.8 L64 15.2 C60 15.5 56 13 55 9Z" fill="url(#%sb)"/>' % uid)
+    o.append('<path d="M62 14.6 C66 15.6 69 15.7 71 14.8" stroke="#3A2214" stroke-width=".7" fill="none" opacity=".7"/>')
+    if nose:   # red nose seated on the muzzle tip
+        o.append('<circle cx="72.4" cy="12.2" r="3.2" fill="url(#%sn)" stroke="#7A0A12" stroke-width=".4"/><circle cx="71.4" cy="11" r=".9" fill="#fff" opacity=".8"/>' % uid)
+    else:
+        o.append('<circle cx="73" cy="12.4" r="1.5" fill="#2A1A10"/>')
+    o.append('<circle cx="63" cy="8.8" r="1.5" fill="#fff"/><circle cx="63.3" cy="8.9" r="1" fill="#1A0F08"/><circle cx="63.6" cy="8.5" r=".35" fill="#fff"/>')
+    # ears (far one darker behind), antlers
+    o.append('<path d="M57 6 L52 -1 L60 3Z" fill="%s"/>' % dark)
+    o.append('<path d="M60 5 L55 -2.5 L64 2.5Z" fill="%s"/><path d="M59.4 3.6 L56.6 -.6 L61.6 2.6Z" fill="#F0B8A8"/>' % body)
+    far = '<path d="M58 2 C54 -5 54 -11 57 -15 M55.5 -6 C52 -8 50 -11 50.5 -14 M56 -11 C58 -11 59.5 -13 59.5 -16" stroke="%s" stroke-width="1.5" fill="none"/>' % ad
+    near = ('<path d="M61 3 C59 -4 62 -10 67 -14.5" stroke="%s" stroke-width="2.1" fill="none"/>'
+            '<path d="M60.6 -2.5 C57.5 -4 55.5 -7.5 56 -11 M62.2 -6.5 C66 -7 68.5 -9.5 69.5 -13 M64 -10 C62.5 -12 62.5 -15 63.5 -17 M66 -12.5 C69 -13 71 -15.5 71.5 -18" stroke="%s" stroke-width="1.4" fill="none"/>'
+            '<path d="M61 3 C59 -4 62 -10 67 -14.5" stroke="#fff" stroke-opacity=".35" stroke-width=".6" fill="none"/>') % (antler, antler)
+    o.append(far + near)
+    o.append('<path d="M18 21 C28 18 40 18 50 22" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none"/></g>')
+    return ''.join(o)
 
 
 def put_deer(uid, x, y, w, flip=False, bright=1.0, cls=''):
     s = w / 76.0
     t = 'translate(%.1f %.1f) scale(%.3f %.3f)' % (x + (w if flip else 0), y, -s if flip else s, s)
-    g = deer(uid) if bright >= 1 else deer(uid, body='#8F5A31', dark='#60381C', belly='#C8A57A', antler='#B7A27A')
+    g = deer(uid, nose=True) if bright >= 1 else deer(uid, body='#8F5A31', dark='#60381C', belly='#C8A57A', antler='#B7A27A', nose=True)
     return '<g transform="%s"%s>%s</g>' % (t, (' class="%s"' % cls) if cls else '', g)
 
 

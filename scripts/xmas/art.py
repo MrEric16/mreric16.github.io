@@ -26,6 +26,10 @@ def put(name, uid, x, y, w, flip=False, rot=0, style='', cls=''):
     return '<g transform="%s"%s%s>%s</g>' % (t, (' style="%s"' % style) if style else '', (' class="%s"' % cls) if cls else '', icon_body(name, uid))
 
 
+def _f(v):
+    return ('%.1f' % v).rstrip('0').rstrip('.')
+
+
 # ---------------------------------------------------------------- sleigh with six reindeer
 def sleigh(pfx='', attrs='', van=False, left=False):
     o = ['<svg ' + (attrs + ' ' if attrs else '') + 'viewBox="0 0 350 124" overflow="visible"><defs>'
@@ -52,14 +56,23 @@ def sleigh(pfx='', attrs='', van=False, left=False):
         o.append('<path d="M10 66 C40 74 90 76 124 52" fill="none" stroke="url(#slG)" stroke-width="2.4" stroke-linecap="round"/>')
         o.append('<path d="M22 56 H98 C108 56 116 50 122 40" fill="none" stroke="url(#slG)" stroke-width="3" stroke-linecap="round"/>')
         o.append('<path d="M8 78 C30 88 70 90 108 76" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"/>')
-    # reins to each pair
-    o.append('<g fill="none" stroke="#8A5A2B" stroke-width="1.3" stroke-linecap="round"><path d="M%d 52 C150 50 170 56 188 62"/><path d="M%d 52 C170 46 222 52 240 62"/><path d="M%d 52 C190 42 262 48 292 62"/></g>' % ((168,)*3 if van else (126,)*3) + '')
     cols = [(156, 0.0), (208, 0.25), (260, 0.5)]
     for i, (x, dl) in enumerate(cols):
         o.append('<g class="xm-deer d%d" style="animation-delay:-%.2fs">%s</g>' % (i % 2, dl, D.put_deer('db%d' % i, x + 10, 6, 62, bright=.7)))
     for i, (x, dl) in enumerate(cols):
         o.append('<g class="xm-deer d%d" style="animation-delay:-%.2fs">%s</g>' % ((i + 1) % 2, dl + .3, D.put_deer('df%d' % i, x, 20, 72)))
-    o.append('<circle cx="329" cy="33" r="3.4" fill="#FF3030"/><circle cx="329" cy="33" r="8.5" fill="#FF2A2A" opacity=".32"/>')
+    hx = 168 if van else 126   # hitch on the van's front / sleigh's prow
+    fr = [(x + 53 * .947, 20 + 32 * .947) for x, _ in cols]          # brass harness rings, front row
+    bk = [(x + 10 + 53 * .816, 6 + 32 * .816) for x, _ in cols]      # back row
+    def cord(pts, sag):
+        d = 'M%s %s' % (hx, 54)
+        px, py = hx, 54
+        for (qx, qy) in pts:
+            d += ' Q%s %s %s %s' % (_f((px + qx) / 2), _f((py + qy) / 2 + sag), _f(qx), _f(qy))
+            px, py = qx, qy
+        return '<path d="%s" fill="none" stroke="#5A3A1C" stroke-width="3" stroke-linecap="round"/><path d="%s" fill="none" stroke="#E6C48A" stroke-width="1.7" stroke-linecap="round"/><path d="%s" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".5" stroke-dasharray="1.6 1.6"/>' % (d, d, d)
+    o.append(cord(bk, 2.5) + cord(fr, 4))
+    o.append('<circle cx="%s" cy="54" r="3.6" fill="none" stroke="#E2B73C" stroke-width="1.8"/><circle cx="%s" cy="54" r="3.6" fill="none" stroke="#8F6410" stroke-width=".5"/>' % (hx, hx))
     if left:   # mirrored: sleigh/deer face left; the van photo is the pre-flipped left-facing one
         o = [o[0], img, '<g transform="translate(350 0) scale(-1 1)">'] + o[1:] + ['</g>']
     o.append('</svg>')

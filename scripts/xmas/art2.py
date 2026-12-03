@@ -131,7 +131,7 @@ def tree():
     o.append('<g class="xm-star">' + halo + rays + D.star5('t2s', 60, 19, 16) + '<circle cx="60" cy="19" r="9" fill="#FFFFFF" opacity=".95"/></g>')
     # tree skirt (white fur, red trim) and the presents
     o.append('<ellipse cx="60" cy="208" rx="58" ry="12" fill="#7A0A1B"/><ellipse cx="60" cy="206" rx="56" ry="10.5" fill="url(#t2Fur)"/><ellipse cx="60" cy="206" rx="40" ry="6.5" fill="#C8102E" opacity=".35"/>')
-    gifts = [(16, 196, 24, 28, 3, -3), (74, 194, 24, 30, 2, 4), (46, 200, 22, 24, 5, 0), (0, 212, 34, 26, 0, -3), (36, 216, 26, 22, 1, 2), (62, 212, 30, 26, 4, -2), (92, 208, 26, 30, 6, 4)]
+    gifts = [(20, 196, 22, 26, 3, -3), (74, 195, 22, 28, 2, 4), (47, 200, 22, 24, 5, 0), (6, 211, 30, 24, 0, -3), (37, 215, 24, 21, 1, 2), (62, 211, 28, 25, 4, -2), (91, 209, 22, 26, 6, 4)]
     for (x, y, w, h, k, rot) in gifts:
         b, l, rb, kd = D.GIFTS[k]
         o.append(D.gift('t2g%d' % x, x, y, w, h, b, l, rb, kd, rot))
