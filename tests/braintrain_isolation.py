@@ -1,7 +1,8 @@
 # Brain Train isolation check: every page loads, no errors, no links or requests back to the main app. Needs a local server on :8123.
 from playwright.sync_api import sync_playwright
 import re,sys
-B='http://localhost:8123/'
+import os
+B=os.environ.get('BASE','http://localhost:8123/')
 pages=['braintrain.html#study','braintrain.html#grammar-hub','braintrain.html#vocab-hub','braintrain.html#word-match','braintrain.html#irregular-verbs','braintrain.html#irregular-verbs/common','braintrain.html#irregular-verbs/practice','braintrain.html#synonym-match-game','braintrain.html#antonym-match-game','braintrain.html#idiom-match-game','braintrain.html#mock-timer']+['braintrain.html#play','braintrain.html#arcade/chess','braintrain.html#bt-checkers','braintrain.html#bt-connect4','braintrain.html#bt-corners']+['braintrain.html#'+g for g in 'flag-game capital-game wordle-game anagram-game odd-one-out-game hangman-game higher-lower-game true-false-game xword-game alias-game currency-game language-game phrase-lang-game nerdle-game memory-game silhouette-game mastermind-game lightsout-game hanoi-game 2048-game tetris-game minesweeper-game sudoku-game solitaire-game durak-game battleship-game'.split()]+['bt-%s.html'%n for n in 'connections spellingbee globe grammar vocabulary book collocations wordforms reading listening speaking languages writing-hub writing writing-band9 writing-models amendments'.split()]
 with sync_playwright() as p:
     b=p.chromium.launch()
