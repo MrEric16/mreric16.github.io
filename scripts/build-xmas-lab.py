@@ -186,6 +186,8 @@ body.theme-xmas .xm-fly.go{ display:block; }
 .xm-lights i{ position:absolute; width:8px; height:11px; margin-left:-4px; border-radius:50% 50% 50% 50%/45% 45% 55% 55%; background:currentColor; box-shadow:0 0 7px 1px currentColor; animation:xmTw 2.4s steps(1) infinite; }
 .xm-lights i.c0{ color:#FF3B3B; } .xm-lights i.c1{ color:#FFD84A; } .xm-lights i.c2{ color:#3DDC6E; } .xm-lights i.c3{ color:#FFFFFF; }
 .xm-lights i:nth-child(3n){ animation-delay:-.8s; } .xm-lights i:nth-child(3n+1){ animation-delay:-1.6s; }
+/* only every other bulb and star twinkles: half the animations, still alive */
+.xm-lights i:nth-child(2n+1){ animation:none; } .xm-stars circle:nth-child(2n+1){ animation:none; }
 .xm-bub{ position:absolute; left:50%; top:calc(var(--xm-band) - 46px); transform:translate(-50%,6px); max-width:70%; padding:7px 12px; border-radius:12px; background:#FFF4D6; color:#3A1A0E;
   font:700 13px/1.3 system-ui,sans-serif; box-shadow:0 2px 0 rgba(0,0,0,.4); opacity:0; transition:opacity .25s,transform .25s; z-index:3; pointer-events:none; text-align:center; }
 .xm-bub.show{ opacity:1; transform:translate(-50%,0); }
