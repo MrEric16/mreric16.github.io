@@ -3,13 +3,14 @@
 - sub-pages are copied from the standalone pages with shared scripts/themes/presence stripped and every link rewritten to bt-*;
 - the hub, Word Match games, Irregular Verbs and Mock Timer are assembled from code extracted (by dependency closure) from index.html.
 Run: NODE_PATH=<dir with acorn acorn-walk postcss> python3 scripts/build-braintrain.py"""
-import re, os, subprocess, sys, json
+import re, os, subprocess, sys, json, shutil
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(R)
 SD = os.path.join(R, 'scripts', 'braintrain')
 TMP = os.environ.get('SD_TMP', '/tmp/sd-build'); os.makedirs(TMP, exist_ok=True)
 PAGES = ['grammar','vocabulary','book','collocations','wordforms','reading','listening','speaking','languages','writing-hub','writing','writing-band9','writing-models','amendments','connections','spellingbee','globe']
 GAME_PAGES = ['connections','spellingbee','globe']
+OUT = os.environ.get('BT_OUT', '/tmp/bt-build/site'); os.makedirs(OUT, exist_ok=True)
 def out_name(n): return 'bt-%s.html' % n
 
 # ---------------------------------------------------------------- helpers
@@ -53,10 +54,11 @@ def build_page(n):
     if n == 'book':
         # the book's own back arrow and any other "home" link
         pass
-    open(out_name(n), 'w', encoding='utf-8').write(s)
+    open(os.path.join(OUT, out_name(n)), 'w', encoding='utf-8').write(s)
 
 for n in PAGES: build_page(n)
-c = neutral(open('bt-core.js').read()); open('bt-core.js', 'w').write(c)
+open(os.path.join(OUT, 'bt-core.js'), 'w').write(neutral(open(os.path.join(SD, 'bt-core.js')).read()))
+shutil.copy2(os.path.join(SD, 'bt-nav.js'), os.path.join(OUT, 'bt-nav.js'))
 
 # ---------------------------------------------------------------- hub + games + timer
 idx_src = open('index.html', encoding='utf-8').read()
@@ -188,5 +190,5 @@ head = ('<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="UTF-8">\n<
         '<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap"></noscript>\n')
 page = (head + '<style>\n' + filtered + '\n</style>\n<style>\n' + chassis + '\n</style>\n</head>\n<body>\n'
         '<script src="bt-core.js"></script>\n<div class="wrap" id="app"><div class="empty-card">Loading…</div></div>\n<script>\n' + body_js + '\n</script>\n</body>\n</html>\n')
-open('braintrain.html', 'w', encoding='utf-8').write(page)
-print('braintrain.html', len(page), 'bytes;', len(PAGES), 'sub-pages')
+open(os.path.join(OUT, 'braintrain.html'), 'w', encoding='utf-8').write(page)
+print('built', OUT, len(page), 'bytes;', len(PAGES), 'sub-pages')
