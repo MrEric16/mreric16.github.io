@@ -131,9 +131,12 @@ body.theme-xmas .xm-scene{ display:block; }
   .xm-fire, .xm-tree{ height:100%; max-width:min(25%,calc((100vw - 640px) / 2)); }
   .xm-floor{ top:auto; bottom:0; }
 }
-.xm-flame path{ transform-box:fill-box; transform-origin:50% 100%; animation:xmFlame .7s ease-in-out infinite alternate; }
-.xm-flame path:nth-child(3n){animation-duration:.52s}
-.xm-flame path:nth-child(3n+1){animation-duration:.86s;animation-name:xmFlame2}
+/* flames step on a shared 1/12 s beat (6, 9 and 10 steps) so the fire repaints 12 times a second at most, not every frame */
+.xm-fire-live{ will-change:transform; }
+.xm-flame path{ transform-box:fill-box; transform-origin:50% 100%; animation:xmFlame .75s steps(9) infinite alternate; }
+.xm-flame path:nth-child(3n){animation-duration:.5s;animation-timing-function:steps(6)}
+.xm-flame path:nth-child(3n+1){animation-duration:.833s;animation-timing-function:steps(10);animation-name:xmFlame2}
+.xm-scene.xm-still, .xm-scene.xm-still *{ animation-play-state:paused !important; }
 .xm-em{ animation:xmEm 2.4s steps(1) infinite; } .xm-em.e1{ animation-delay:-.6s; } .xm-em.e2{ animation-delay:-1.2s; } .xm-em.e3{ animation-delay:-1.8s; }
 .xm-crk{ animation:xmEm 3.2s steps(1) infinite; } .xm-crk.c1{ animation-delay:-1s; } .xm-crk.c2{ animation-delay:-2s; }
 @keyframes xmEm{ 0%{opacity:1} 30%{opacity:.55} 55%{opacity:.85} 80%{opacity:.5} }
@@ -418,6 +421,9 @@ function burst(x,y,n){fountain(x,y,n,9);}
 var BUB=document.getElementById('xmBub'),bt=0,li=0;
 var LINES=['Ho ho ho!','Merry Christmas!','Have you done your homework?','Keep warm and keep learning.','Happy holidays!'];
 function say(t){if(!BUB)return;BUB.textContent=t||LINES[(li=(li+1)%LINES.length)];BUB.classList.add('show');clearTimeout(bt);bt=setTimeout(function(){BUB.classList.remove('show');},2600);}
+/* nothing animates while the scene is scrolled out of view */
+var scn=document.getElementById('xmScene');
+if(scn&&window.IntersectionObserver)new IntersectionObserver(function(en){scn.classList.toggle('xm-still',!en[en.length-1].isIntersecting);},{threshold:0}).observe(scn);
 var wn=document.getElementById('xmWin');if(wn)wn.addEventListener('click',function(){say();});
 var gl=document.getElementById('xmGlobe');
 gl.addEventListener('click',function(){

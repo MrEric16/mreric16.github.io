@@ -1,6 +1,6 @@
 """Richer fireplace and Christmas tree (replaces the first, simpler drawings). Everything is static vector art:
 generated brick, bark, needles, knit and wood grain; glass baubles with reflections; brass candlesticks; marble surround."""
-import math, random, sys, pathlib
+import math, re, random, sys, pathlib
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import art, draw as D
@@ -421,6 +421,7 @@ def fireplace():
         o.append('<rect x="%d" y="121" width="16" height="4.5" rx="1" fill="#E4DAC4" stroke="#8E8368" stroke-width=".5"/><rect x="%d" y="222" width="16" height="6" rx="1" fill="#D9CFB8" stroke="#8E8368" stroke-width=".5"/>' % (sx - 2, sx - 2))
     o.append('<path d="M52 140 H68 L66 152 H54Z" fill="#EFE6D2" stroke="#8E8368" stroke-width=".7"/><path d="M58 142 q2 -2 4 0 M58 146 q2 -2 4 0" stroke="#B8AB8E" stroke-width=".6" fill="none"/>')
     # firebox: interior brick back, glow, andirons, logs, embers, flames, sparks
+    o.append('\x00B1')
     o.append('<path d="M30 232 V174 A30 30 0 0 1 90 174 V232Z" fill="#120806"/><g clip-path="url(#f2Op)"><rect x="30" y="140" width="60" height="92" fill="url(#f2Back)"/>'
              '<rect x="30" y="140" width="60" height="92" fill="url(#f2Shade)" opacity=".9"/><ellipse class="xm-glow" cx="60" cy="214" rx="42" ry="40" fill="url(#f2Fire)"/>')
     o.append('<ellipse cx="60" cy="226" rx="26" ry="3.4" fill="#FF6A14" opacity=".8"/>')
@@ -431,6 +432,7 @@ def fireplace():
     o.append(_log(35, 212, 86, 209, 6, 'a') + _log(38, 220, 82, 203, 5.2, 'b') + _log(31, 221, 72, 221.5, 6, 'c') + _log(50, 223.5, 91, 221.5, 5.4, 'd') + _embers())
     o.append('<g fill="#FFB347">' + ''.join('<circle class="l%d" cx="%s" cy="%s" r=".7"/>' % (i % 3, _f(x), _f(y)) for i, (x, y) in enumerate([(50, 160), (70, 150), (62, 142), (80, 168), (44, 172), (74, 160)])) + '</g>')
     o.append('</g>')
+    o.append('\x00B2')
     o.append('<path d="M30 232 V174 A30 30 0 0 1 90 174 V232" fill="none" stroke="url(#f2Gold)" stroke-width="2.4"/><path d="M27.6 232 V174 A32.4 32.4 0 0 1 92.4 174 V232" fill="none" stroke="#8E8368" stroke-width=".7"/>')
     # hearth slab with the fire reflected in the marble
     o.append('<path d="M2 233 L8 228 H112 L118 233Z" fill="#CFCAD6"/><rect x="2" y="233" width="116" height="7" fill="#8F8A9A"/><rect x="2" y="233" width="116" height="1.4" fill="#fff" opacity=".55"/><ellipse class="xm-glow" cx="60" cy="230" rx="32" ry="2.6" fill="#FFB347" opacity=".6"/>')
@@ -465,7 +467,12 @@ def fireplace():
     for (x, y, b, f) in [(20, 128, '#C8102E', -1), (42, 128, '#1E8A44', -1), (78, 128, '#1E8A44', 1), (100, 128, '#C8102E', 1)]:
         o.append('<circle cx="%d" cy="%d" r="1.3" fill="url(#f2Gold)"/>' % (x, y - 2) + _stocking('f2s%d_%d' % (x, y), x, y, b, '#F2CE62', 0, .3 * f, .3))
     o.append('</svg>')
-    return ''.join(o)
+    # The firebox interior animates ~60 times a second (flames, embers, glow). Painted inside the big SVG it re-records
+    # the whole chimney each frame, so it is cut out into its own same-size SVG on its own layer, stacked in the same
+    # order: wall + surround below, interior in the middle, arch frame / hearth / garland / decor on top. Same pixels.
+    head, mid, tail = ''.join(o).split('\x00B1')[0], ''.join(o).split('\x00B1')[1].split('\x00B2')[0], ''.join(o).split('\x00B2')[1]
+    op = re.match(r'<svg [^>]*>', head).group(0)
+    return head + '</svg>' + op.replace('class="xm-fire"', 'class="xm-fire xm-fire-live"') + mid + '</svg>' + op + tail
 
 
 if __name__ == '__main__':
