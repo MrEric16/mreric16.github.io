@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T10:02:34.176318+00:00",
+  "generatedAt": "2026-12-04T19:01:04.782473+00:00",
   "teams": [
     "Al Jazira Club",
     "Al Ain FC",
@@ -40,6 +40,17 @@
       "points": 21
     },
     {
+      "team": "Shabab Al Ahli Club",
+      "played": 9,
+      "won": 6,
+      "drawn": 1,
+      "lost": 2,
+      "gf": 16,
+      "ga": 8,
+      "gd": 8,
+      "points": 19
+    },
+    {
       "team": "Sharjah FC",
       "played": 8,
       "won": 6,
@@ -62,17 +73,6 @@
       "points": 17
     },
     {
-      "team": "Shabab Al Ahli Club",
-      "played": 8,
-      "won": 5,
-      "drawn": 1,
-      "lost": 2,
-      "gf": 15,
-      "ga": 8,
-      "gd": 7,
-      "points": 16
-    },
-    {
       "team": "Al Wahda",
       "played": 9,
       "won": 4,
@@ -85,36 +85,36 @@
     },
     {
       "team": "Al Nasr SC",
-      "played": 8,
+      "played": 9,
       "won": 3,
       "drawn": 2,
-      "lost": 3,
+      "lost": 4,
       "gf": 13,
-      "ga": 10,
-      "gd": 3,
+      "ga": 11,
+      "gd": 2,
       "points": 11
     },
     {
       "team": "Ajman Club",
-      "played": 8,
+      "played": 9,
       "won": 3,
-      "drawn": 1,
-      "lost": 4,
-      "gf": 14,
-      "ga": 19,
-      "gd": -5,
-      "points": 10
-    },
-    {
-      "team": "United FC",
-      "played": 8,
-      "won": 2,
       "drawn": 2,
       "lost": 4,
       "gf": 15,
       "ga": 20,
       "gd": -5,
-      "points": 8
+      "points": 11
+    },
+    {
+      "team": "United FC",
+      "played": 9,
+      "won": 2,
+      "drawn": 3,
+      "lost": 4,
+      "gf": 16,
+      "ga": 21,
+      "gd": -5,
+      "points": 9
     },
     {
       "team": "Khor Fakkan Club",
@@ -173,17 +173,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Ajman Club",
-      "away": "United FC",
-      "start": "2026-12-04T14:45:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "Al Nasr SC",
-      "away": "Shabab Al Ahli Club",
-      "start": "2026-12-04T20:25:00+05:00"
-    },
     {
       "home": "Hatta Club",
       "away": "Ittihad Kalba FC",
@@ -1066,6 +1055,22 @@
       "away": "Al Ain FC",
       "start": "2026-12-03T20:25:00+05:00",
       "homeScore": 2,
+      "awayScore": 1,
+      "finished": true
+    },
+    {
+      "home": "Ajman Club",
+      "away": "United FC",
+      "start": "2026-12-04T17:45:00+05:00",
+      "homeScore": 1,
+      "awayScore": 1,
+      "finished": true
+    },
+    {
+      "home": "Al Nasr SC",
+      "away": "Shabab Al Ahli Club",
+      "start": "2026-12-04T20:25:00+05:00",
+      "homeScore": 0,
       "awayScore": 1,
       "finished": true
     }
