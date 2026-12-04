@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Speaking Practice | StudyDesk</title>
+<title>Speaking Practice | Brain Train</title>
 <meta name="theme-color" content="#3D2A22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
@@ -119,8 +119,8 @@ input::placeholder,textarea::placeholder{color:var(--ink-soft); opacity:.9;}
 </style>
 </head>
 <body>
-<script src="sd-core.js"></script>
-<script src="sd-nav.js"></script>
+<script src="bt-core.js"></script>
+<script src="bt-nav.js"></script>
 
 <div class="wrap" id="app"><div class="empty-card">Loading…</div></div>
 <script>
@@ -144,7 +144,7 @@ function head(title, sub){ return '<div class="section-head" style="margin-top:8
 function getJson(u){ return fetch(u, { cache: 'no-cache' }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 function dayNumber(){ var d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
 function award(n, why){ if(window.DeskXP) DeskXP.award(n, why); }
-var BACK = back('studydesk.html#study', 'Back to Study');
+var BACK = back('braintrain.html#study', 'Back to Study');
 var D = null, rec = null, tm = null, stream = null, chunks = [], recUrl = null;
 function stopAll(){ if(tm){ clearInterval(tm); tm = null; } if(rec && rec.state !== 'inactive'){ try{ rec.stop(); }catch(e){} } if(stream){ stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; } }
 function mmss(s){ s = Math.max(0, s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Learn a Language | StudyDesk</title>
+<title>Learn a Language | Brain Train</title>
 <meta name="theme-color" content="#3D2A22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
@@ -197,8 +197,8 @@ body.tts-on .lg-novoice{display:none;}
 </style>
 </head>
 <body>
-<script src="sd-core.js"></script>
-<script src="sd-nav.js"></script>
+<script src="bt-core.js"></script>
+<script src="bt-nav.js"></script>
 
 <div class="wrap" id="app"><div class="empty-card">Loading…</div></div>
 <script>
@@ -215,7 +215,7 @@ function head(title, sub){ return '<div class="section-head" style="margin-top:8
 function headF(title, f){ return '<div class="section-head" style="margin-top:8px;"><h2 style="display:flex;align-items:center;gap:10px;">' + flag(f) + esc(title) + '</h2></div>'; }
 function hash32(s){ var h = 5381; for(var i=0;i<s.length;i++){ h = ((h << 5) + h + s.charCodeAt(i)) | 0; } return (h >>> 0).toString(36); }
 
-var HUB_BACK = back('studydesk.html#study', 'Back to Study');
+var HUB_BACK = back('braintrain.html#study', 'Back to Study');
 var SECS = [['sounds','Sounds'],['numbers','Numbers'],['greetings','Greetings'],['phrases','Phrases'],['vocab','Vocabulary'],['grammar','Grammar'],['writing','Writing'],['reading','Reading'],['listening','Listening'],['test','Test']];
 var INDEX = null, cache = {}, quizDir = 'mix';
 

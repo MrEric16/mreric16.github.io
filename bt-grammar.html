@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Grammar Practice | StudyDesk</title>
+<title>Grammar Practice | Brain Train</title>
 <meta name="theme-color" content="#3D2A22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
@@ -92,8 +92,8 @@
 <link rel="stylesheet" href="fonts/fonts.css">
 </head>
 <body>
-<script src="sd-core.js"></script>
-<script src="sd-nav.js"></script>
+<script src="bt-core.js"></script>
+<script src="bt-nav.js"></script>
 
 <div class="wrap" id="app"><div class="empty-card">Loading…</div></div>
 <noscript><div class="wrap"><div class="empty-card">This page needs JavaScript.</div></div></noscript>
@@ -426,10 +426,10 @@ function ggWireExercise(app, bank, topicId, level){
 var TILE_HEX = '#85389F';
 function ggTileStyle(){ return { tint: ' style="background:' + hexToRgba(TILE_HEX, 0.14) + '"', ico: ' style="color:var(--f-des)"' }; }
 var app = document.getElementById('app');
-function fail(){ app.innerHTML = '<a class="back-link" href="studydesk.html#grammar-hub">\u2190 Back to Grammar</a><div class="empty-card" style="margin-top:14px;">Could not load the exercises. Check your connection and reload.</div>'; }
+function fail(){ app.innerHTML = '<a class="back-link" href="braintrain.html#grammar-hub">\u2190 Back to Grammar</a><div class="empty-card" style="margin-top:14px;">Could not load the exercises. Check your connection and reload.</div>'; }
 function showTopics(findQ, findIds){
-  document.title = "Grammar Practice \u2014 StudyDesk";
-  app.innerHTML = '<a class="back-link" href="studydesk.html#grammar-hub">\u2190 Back to Grammar</a>' +
+  document.title = "Grammar Practice \u2014 Brain Train";
+  app.innerHTML = '<a class="back-link" href="braintrain.html#grammar-hub">\u2190 Back to Grammar</a>' +
     '<section style="padding-top:14px;"><div class="section-head"><span class="emoji">' + icon('book') + '</span><h2>Grammar Practice</h2></div>' +
     '<div class="ivb-search-wrap"><span class="ivb-search-icon">' + icon('search') + '</span>' +
     '<input type="text" id="ggSearch" class="search-input" placeholder="Search a topic\u2026" autocomplete="off" autocapitalize="off" spellcheck="false"></div><div id="ggCont"></div>' +

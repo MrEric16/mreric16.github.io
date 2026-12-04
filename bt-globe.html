@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Globe — Brain Train</title>
+<meta name="theme-color" content="#3D2A22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F3EADD;
+    --card:#FBF5EA;
+    --ink:#3D2A22;
+    --ink-soft:#6A5644;
+    --coral:#7A2E35;
+    --coral-dark:#5C2530;
+    --teal:#6B7A3D;
+    --gold:#B5862B;
+    --line:#E0CBA4;
+    --ff-accent:var(--coral-dark);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Nunito', sans-serif;
+    min-height:100vh;
+    padding:16px 14px 50px;
+  }
+  .back-link{
+    display:inline-block;
+    font-size:13px;
+    color:var(--ink-soft);
+    text-decoration:none;
+    margin-bottom:10px;
+  }
+  .back-link:hover{ color:var(--ff-accent); }
+  h1{
+    font-family:'Baloo 2', sans-serif;
+    font-weight:800;
+    font-size:24px;
+    margin:0 0 4px 0;
+    text-align:center;
+  }
+  .sub{
+    font-size:13px;
+    color:var(--ink-soft);
+    text-align:center;
+    line-height:1.5;
+    margin:0 auto 16px;
+    max-width:460px;
+  }
+  .wrap{ max-width:720px; margin:0 auto; }
+  .search-row{ position:relative; max-width:420px; margin:0 auto 16px; }
+  .search-input{
+    width:100%;
+    padding:10px 14px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    font-family:'Nunito', sans-serif;
+    font-size:14px;
+    background:#fff;
+    color:var(--ink);
+  }
+  .search-results{
+    display:none;
+    position:absolute;
+    top:calc(100% + 4px);
+    left:0; right:0;
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    z-index:20;
+    max-height:260px;
+    overflow-y:auto;
+    box-shadow:0 4px 14px rgba(58,42,30,.15);
+  }
+  .search-results.open{ display:block; }
+  .search-result{
+    display:block;
+    width:100%;
+    text-align:left;
+    padding:9px 14px;
+    border:none;
+    background:none;
+    font-family:'Nunito', sans-serif;
+    font-size:14px;
+    color:var(--ink);
+    cursor:pointer;
+  }
+  .search-result:hover{ background:color-mix(in srgb, var(--gold) 10%, var(--card)); }
+  .search-empty{ padding:10px 14px; font-size:13px; color:var(--ink-soft); }
+  .canvas-wrap{
+    position:relative;
+    width:100%;
+    height:480px;
+    background:#0B1220;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 2px 0 rgba(58,42,30,.08);
+  }
+  .globe-container{ width:100%; height:100%; }
+  .loading{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:#DCE3EE;
+    font-family:'Space Mono', monospace;
+    font-size:13px;
+  }
+  .info-panel{
+    margin-top:16px;
+    background:var(--card);
+    border-radius:16px;
+    padding:18px;
+    min-height:70px;
+    box-shadow:0 2px 0 rgba(58,42,30,.08);
+  }
+  .info-empty{ display:flex; align-items:center; justify-content:center; }
+  .info-placeholder{ font-size:14px; color:var(--ink-soft); text-align:center; margin:0; }
+  .info-head{ display:flex; align-items:center; gap:10px; margin-bottom:12px; }
+  .info-flag{ width:32px; height:auto; border-radius:3px; display:block; }
+  .info-head h3{ font-family:'Baloo 2', sans-serif; font-size:19px; margin:0; }
+  .info-grid{ display:grid; gap:8px; }
+  .info-row{ display:flex; justify-content:space-between; gap:10px; font-size:14px; padding:6px 0; border-bottom:1px solid var(--line); }
+  .info-row:last-child{ border-bottom:none; }
+  .info-label{ color:var(--ink-soft); font-weight:700; }
+  .info-value{ text-align:right; }
+  .info-sub{ font-size:12px; color:var(--ink-soft); font-weight:400; }
+  .info-note{ font-size:12px; color:var(--ink-soft); margin:10px 0 0; font-style:italic; }
+  .info-note-divider{
+    border-top:1px solid var(--line);
+    padding-top:10px;
+    margin-top:10px !important;
+  }
+  @media (max-width: 600px){ .canvas-wrap{ height:360px; } }
+  .ff-wrap{ margin-top:14px; }
+  .ff-section{
+    border-top:1px solid var(--line);
+    padding:10px 0;
+  }
+  .ff-section summary{
+    cursor:pointer;
+    font-family:'Baloo 2', sans-serif;
+    font-weight:700;
+    font-size:14px;
+    color:var(--ff-accent);
+    list-style:none;
+  }
+  .ff-section summary::-webkit-details-marker{ display:none; }
+  .ff-section summary::before{ content:'▸ '; }
+  .ff-section[open] summary::before{ content:'▾ '; }
+  .ff-grid{ margin-top:10px; }
+  .ff-timeline{ margin-top:6px; }
+  .ff-timeline-row{
+    display:flex;
+    gap:10px;
+    font-size:13px;
+    padding:5px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .ff-timeline-row:last-child{ border-bottom:none; }
+  .ff-timeline-year{
+    font-family:'Space Mono', monospace;
+    color:var(--gold);
+    font-weight:700;
+    flex-shrink:0;
+    min-width:52px;
+  }
+  .ff-figures{ margin-top:10px; font-size:14px; }
+  .ff-figures .info-label{ display:block; margin-bottom:4px; }
+  .ff-figures a,.ff-section a{ color:var(--ff-accent); }
+  .ff-funfact{
+    margin-top:14px;
+    background:color-mix(in srgb, var(--gold) 12%, var(--card));
+    border-radius:12px;
+    padding:14px;
+  }
+  .ff-funfact-label{ font-family:'Baloo 2', sans-serif; font-weight:700; font-size:13px; color:var(--ff-accent); }
+  .ff-funfact p{ font-size:14px; margin:8px 0; line-height:1.5; }
+  .ff-funfact-btn{
+    border:none;
+    background:var(--coral);
+    color:#fff;
+    padding:7px 14px;
+    border-radius:20px;
+    font-family:'Nunito', sans-serif;
+    font-size:13px;
+    font-weight:700;
+    cursor:pointer;
+  }
+  .ff-funfact-btn:hover{ background:var(--coral-dark); }
+  .flag-emblem{ display:none; }
+  .flag-emblem svg{ display:block; height:100%; width:auto; }
+  @font-face{
+    font-family:'BohemianTypewriter';
+    src:url('https://st.1001fonts.net/download/font/bohemian-typewriter.regular.ttf') format('truetype');
+    font-weight:normal;
+    font-style:normal;
+    font-display:swap;
+  }
+  @keyframes vintageStaticJitter{
+    0%,100% { transform:translate(0,0); }
+    10% { transform:translate(-3%,2%); }
+    20% { transform:translate(2%,-3%); }
+    30% { transform:translate(-2%,3%); }
+    40% { transform:translate(3%,1%); }
+    50% { transform:translate(-3%,-2%); }
+    60% { transform:translate(2%,3%); }
+    70% { transform:translate(-1%,-3%); }
+    80% { transform:translate(3%,-2%); }
+    90% { transform:translate(-2%,2%); }
+  }
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&display=swap');
+  @font-face{
+    font-family:'Propaganda';
+    src:url('https://st.1001fonts.net/download/font/propaganda.regular-version-1-00.ttf') format('truetype');
+    font-weight:normal;
+    font-style:normal;
+    font-display:swap;
+  }
+  @keyframes bazaarGarlandSway{
+    0%,100%{ transform:rotate(0deg); }
+    50%{ transform:rotate(0.6deg); }
+  }
+  .bazaar-mote{
+    position:absolute;
+    border-radius:50%;
+    background:rgba(240,214,160,.8);
+    animation:bazaarMoteDrift linear infinite;
+  }
+  @keyframes bazaarMoteDrift{
+    0%{ transform:translate(0,0); opacity:0; }
+    10%{ opacity:.7; }
+    50%{ transform:translate(14px,-50vh); opacity:.5; }
+    90%{ opacity:.3; }
+    100%{ transform:translate(-10px,-105vh); opacity:0; }
+  }
+  #bazaar-tea-glass{
+    position:fixed; z-index:-1; pointer-events:none;
+    right:16px; bottom:18px;
+    width:22px; height:50px;
+  }
+  .bazaar-tea-glass-icon{
+    position:absolute; bottom:0; left:0;
+    width:22px; height:26px;
+    background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%2722%27%20height%3D%2726%27%3E%3Cpath%20d%3D%27M4%2C4%20L18%2C4%20L15%2C24%20L7%2C24%20Z%27%20fill%3D%27%23F0D6A0%27%20fill-opacity%3D%270.35%27%20stroke%3D%27%23F0D6A0%27%20stroke-width%3D%271.2%27%2F%3E%3Cline%20x1%3D%276%27%20y1%3D%279%27%20x2%3D%2716%27%20y2%3D%279%27%20stroke%3D%27%23C5510B%27%20stroke-width%3D%271%27%20stroke-opacity%3D%270.5%27%2F%3E%3C%2Fsvg%3E");
+    background-size:contain;
+    background-repeat:no-repeat;
+  }
+  .bazaar-steam{
+    position:absolute; bottom:24px;
+    width:2px; height:14px;
+    border-radius:2px;
+    background:linear-gradient(rgba(240,214,160,.5), transparent);
+    animation:bazaarSteamRise 3.4s ease-in infinite;
+  }
+  @keyframes bazaarSteamRise{
+    0%{ transform:translateY(0) scaleY(.6); opacity:0; }
+    20%{ opacity:.6; }
+    70%{ opacity:.25; }
+    100%{ transform:translateY(-26px) scaleY(1.3) translateX(4px); opacity:0; }
+  }
+  @keyframes bazaarLanternFlicker{
+    0%,100%{ opacity:1; }
+    22%{ opacity:.75; }
+    38%{ opacity:.92; }
+    55%{ opacity:.7; }
+    70%{ opacity:.95; }
+    85%{ opacity:.8; }
+  }
+  @font-face{
+    font-family:'TerminalVision';
+    src:url('https://st.1001fonts.net/download/font/terminal-vision.regular.otf') format('opentype');
+    font-weight:normal;
+    font-style:normal;
+    font-display:swap;
+  }
+  @keyframes hackerRainFall{
+    from{ transform:translateY(-50px); }
+    to{ transform:translateY(0); }
+  }
+  @keyframes hackerCursorBlink{ 0%,49%{opacity:1;} 50%,100%{opacity:0;} }
+  .nebula-star{
+    position:absolute; border-radius:50%; background:#fff; pointer-events:none;
+    animation:nebulaStarTwinkle ease-in-out infinite;
+  }
+  @keyframes nebulaStarTwinkle{ 0%,100%{opacity:.1;} 50%{opacity:var(--peak, 1);} }
+  #nebula-star-field{
+    position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
+  }
+  #nebula-planet-ring{
+    position:fixed; z-index:-1; pointer-events:none;
+    bottom:8vh; right:-40px;
+    width:220px; height:70px;
+    border-radius:50%;
+    border:14px solid rgba(224,200,255,.35);
+    transform:rotate(-18deg);
+  }
+  #nebula-planet-sphere{
+    position:fixed; z-index:-1; pointer-events:none;
+    bottom:calc(8vh + 15px);
+    right:20px;
+    width:110px; height:110px;
+    border-radius:50%;
+    background:radial-gradient(circle at 32% 30%, #E0C8FF 0%, #8A2BE2 45%, #2A0F52 80%, #12081F 100%);
+    box-shadow:0 0 30px rgba(138,43,226,.4);
+  }
+  .nebula-shooting-star{
+    position:fixed; z-index:-1; pointer-events:none;
+    width:90px; height:2px;
+    background:linear-gradient(90deg, #FEFEFE, transparent);
+    border-radius:2px;
+    opacity:0;
+    animation:nebulaShoot linear infinite;
+  }
+  @keyframes nebulaShoot{
+    0%, 88% { opacity:0; transform:translate(0,0) rotate(-30deg); }
+    90% { opacity:1; }
+    97% { opacity:1; transform:translate(-260px,150px) rotate(-30deg); }
+    100% { opacity:0; transform:translate(-280px,163px) rotate(-30deg); }
+  }
+  @keyframes synthwaveSunFlow{
+    0%,100%{ filter:hue-rotate(0deg); opacity:.8; }
+    50%{ filter:hue-rotate(50deg); opacity:.98; }
+  }
+  @keyframes synthwaveGridFlow{
+    0%{ filter:hue-rotate(0deg); }
+    100%{ filter:hue-rotate(360deg); }
+  }
+</style>
+<script src="bt-core.js"></script>
+<script src="bt-nav.js"></script>
+<link rel="stylesheet" href="fonts/fonts.css">
+</head>
+<body>
+
+<div class="wrap">
+  <a class="back-link" href="braintrain.html#play">← Back to Train Your Brain</a>
+  <h1>Globe</h1>
+  <div class="search-row">
+    <input type="text" id="searchInput" class="search-input" placeholder="Search a country..." autocomplete="off">
+    <div id="searchResults" class="search-results"></div>
+  </div>
+  <div class="canvas-wrap">
+    <div id="globeContainer" class="globe-container"></div>
+    <div id="loadingMsg" class="loading">Loading globe…</div>
+  </div>
+  <div id="infoPanel" class="info-panel info-empty">
+    <p class="info-placeholder">Click a country on the globe, or search for one above.</p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/globe.gl"></script>
+<script>
+// ============ Globe v2 — a standalone page (not part of the main SPA) so the
+// globe.gl library (~550KB gzipped) and its earth texture only ever load for
+// someone who actually opens this page, same as OpenGuessr is opened
+// in a new tab from Train Your Brain rather than bundled into the app shell.
+// No ads, no tracking, no third-party embeds - just a rendering library, a
+// public-domain boundary dataset, and this site's own country data.
+//
+// v2 fixes, based on direct feedback on v1:
+//  - Swapped the 1.46MB "blue marble" texture + 378KB bump map for a single
+//    244KB day-texture image. No bump map at all. Much lighter payload.
+//  - Removed the hover tooltip (.polygonLabel/.onPolygonHover) entirely - on
+//    touch devices, synthetic hover events fire unpredictably during scroll/
+//    drag, which is what caused country names to "pop up randomly". Labels
+//    are now a persistent layer instead, never hover-triggered.
+//  - Added always-on labels for every country, every capital, and major
+//    oceans/seas/lakes/mountain ranges, filtered by zoom level (see LOD
+//    below) so nothing is shown "randomly" - it's either always there at
+//    the current zoom, or it isn't, and zooming in reveals more.
+
+function escapeHtml(str){
+  const d = document.createElement('div');
+  d.textContent = str;
+  return d.innerHTML;
+}
+
+let COUNTRIES = [];
+let COUNTRIES_BY_CODE = {};
+let FACTFILES = {};
+let lastFunFactIndex = {};
+let WATER_FEATURES = { oceans: [], seas: [], lakes: [], mountains: [] };
+let geoFeatures = [];
+let globeInstance = null;
+let selectedCode = null;
+let currentAltitude = 2.4;
+
+function formatPopulation(n){
+  if(n == null) return '—';
+  if(n >= 1e9) return (n / 1e9).toFixed(2) + 'B';
+  if(n >= 1e6) return (n / 1e6).toFixed(1) + 'M';
+  if(n >= 1e3) return (n / 1e3).toFixed(0) + 'K';
+  return String(n);
+}
+function formatArea(n){
+  if(n == null) return '—';
+  return n.toLocaleString('en-US') + ' km²';
+}
+function formatDensity(population, area){
+  if(population == null || !area) return null;
+  const perKm2 = population / area;
+  if(perKm2 < 0.1) return (perKm2 < 0.01 ? '<0.01' : perKm2.toFixed(2)) + ' people/km²';
+  const rounded = perKm2 >= 100 ? Math.round(perKm2) : Math.round(perKm2 * 10) / 10;
+  return rounded.toLocaleString('en-US') + ' people/km²';
+}
+const REGION_LABELS = { americas: 'Americas', europe: 'Europe', asia: 'Asia', africa: 'Africa', oceania: 'Oceania' };
+
+function infoPanelHtml(c){
+  if(!c) return `<p class="info-placeholder">Click a country on the globe, or search for one above.</p>`;
+  const otherLangs = c.otherOfficial && c.otherOfficial.length ? ` <span class="info-sub">(also ${c.otherOfficial.map(escapeHtml).join(', ')})</span>` : '';
+  return `
+    <div class="info-head">
+      <img class="info-flag" src="https://flagcdn.com/w80/${escapeHtml(c.code)}.png" alt="" onerror="this.style.display='none'">
+      <h3>${escapeHtml(c.name)}</h3>
+    </div>
+    <div class="info-grid">
+      <div class="info-row"><span class="info-label">Capital</span><span class="info-value">${escapeHtml(c.capital || '—')}</span></div>
+      <div class="info-row"><span class="info-label">Currency</span><span class="info-value">${c.currency ? `${escapeHtml(c.currency)}${c.currencySymbol ? ' (' + escapeHtml(c.currencySymbol) + ')' : ''}` : '—'}</span></div>
+      <div class="info-row"><span class="info-label">Language</span><span class="info-value">${escapeHtml(c.language || '—')}${otherLangs}</span></div>
+      <div class="info-row"><span class="info-label">Population</span><span class="info-value">${formatPopulation(c.population)}</span></div>
+      <div class="info-row"><span class="info-label">Region</span><span class="info-value">${escapeHtml(REGION_LABELS[c.region] || c.region)}${c.subregion ? ' · ' + escapeHtml(c.subregion) : ''}</span></div>
+      <div class="info-row"><span class="info-label">Area</span><span class="info-value">${formatArea(c.area)}</span></div>
+      ${formatDensity(c.population, c.area) ? `<div class="info-row"><span class="info-label">Population density</span><span class="info-value">${formatDensity(c.population, c.area)}</span></div>` : ''}
+      ${c.callingCode ? `<div class="info-row"><span class="info-label">Calling code</span><span class="info-value">${escapeHtml(c.callingCode)}</span></div>` : ''}
+      ${c.timezone ? `<div class="info-row"><span class="info-label">Time zone</span><span class="info-value">${escapeHtml(c.timezone)}</span></div>` : ''}
+    </div>
+    ${c.territoryOf ? `<p class="info-note">Autonomous territory of ${escapeHtml(c.territoryOf)}, not a sovereign country.</p>` : ''}
+    ${(c.population == null) ? `<p class="info-note">Population figure not available for this entity.</p>` : ''}
+    ${factFileHtml(c)}
+  `;
+}
+
+// ---------- Fact file ----------
+// A deeper, researched profile per country (data/globe-factfile.json), shown
+// as collapsible sections below the core info grid. Deliberately leaves out
+// fast-changing indexed stats (GDP, happiness/passport-index rankings, crime/
+// unemployment rates, military spend, head of government, etc.) - those need
+// a disclosed source and "as of" date to be trustworthy, and faking plausible
+// numbers for a teaching tool is worse than not showing them. This is a
+// rolling dataset, not yet complete for all 196 entries - a country without
+// one yet says so plainly rather than showing broken/empty sections.
+function row(label, value){
+  if(value == null || value === '') return '';
+  return `<div class="info-row"><span class="info-label">${escapeHtml(label)}</span><span class="info-value">${value}</span></div>`;
+}
+function wikiLink(obj){
+  if(!obj) return null;
+  const extra = obj.elevation ? ` (${escapeHtml(obj.elevation)})` : (obj.code ? ` (${escapeHtml(obj.code)})` : '');
+  return obj.wiki
+    ? `<a href="${escapeHtml(obj.wiki)}" target="_blank" rel="noopener">${escapeHtml(obj.name)}</a>${extra}`
+    : `${escapeHtml(obj.name)}${extra}`;
+}
+function wikiList(arr){
+  if(!arr || !arr.length) return null;
+  return arr.map(item => item.wiki
+    ? `<a href="${escapeHtml(item.wiki)}" target="_blank" rel="noopener">${escapeHtml(item.name)}</a>${item.industry ? ` <span class="info-sub">(${escapeHtml(item.industry)})</span>` : ''}`
+    : `${escapeHtml(item.name)}${item.industry ? ` <span class="info-sub">(${escapeHtml(item.industry)})</span>` : ''}`
+  ).join('<br>');
+}
+function section(title, rowsHtml){
+  const content = rowsHtml.filter(Boolean).join('');
+  if(!content) return '';
+  return `<details class="ff-section"><summary>${escapeHtml(title)}</summary><div class="info-grid ff-grid">${content}</div></details>`;
+}
+
+function formatGdp(millions){
+  if(millions == null) return null;
+  if(millions >= 1e6) return '$' + (millions / 1e6).toFixed(2) + 'T';
+  if(millions >= 1e3) return '$' + (millions / 1e3).toFixed(1) + 'B';
+  return '$' + Math.round(millions).toLocaleString('en-US') + 'M';
+}
+
+function factFileHtml(c){
+  const f = FACTFILES[c.code];
+  const bulkRows = [
+    row('Endonym', c.endonym && c.endonym !== c.name ? escapeHtml(c.endonym) + (c.endonymLatin ? ` <span class="info-sub">(${escapeHtml(c.endonymLatin)})</span>` : '') : null),
+    row('Internet domain', c.tld ? escapeHtml(c.tld) : null),
+    row('Neighbouring countries', c.neighbours != null ? String(c.neighbours) + (c.landlocked ? ' (landlocked)' : '') : null),
+    row('Head of state', c.headOfState ? escapeHtml(c.headOfState) : null),
+    row('Head of government', c.headOfGovernment ? escapeHtml(c.headOfGovernment) : null)
+  ];
+  // GDP, passport-index, life expectancy, literacy, unemployment, internet
+  // usage, happiness score and peace/safety score are the indexed stats
+  // sourced in bulk for all/most of the 196 entries - crime rate and
+  // military spend are the only two the user explicitly accepted leaving
+  // out as too unreliable/confidential to source cleanly. All carry their
+  // source and year rather than being stated as plain fact, since they
+  // update periodically - head of government especially, which is a live
+  // snapshot, not a stable fact.
+  const economyRows = [
+    row('GDP (nominal)', c.gdpMillionUsd != null ? escapeHtml(formatGdp(c.gdpMillionUsd)) : null),
+    row('Passport rank', c.passportRank != null ? `#${c.passportRank} of 195 <span class="info-sub">(${c.passportVisaFreeCount} visa-free/on-arrival destinations)</span>` : null),
+    row('Happiness score', c.happinessScore != null ? `${c.happinessScore} <span class="info-sub">(rank #${c.happinessRank} of ${c.happinessRankOf})</span>` : null),
+    row('Peace / safety rank', c.peaceRank != null ? `#${c.peaceRank} of ${c.peaceRankOf} <span class="info-sub">(score ${c.peaceScore}, lower = safer)</span>` : null),
+    row('Life expectancy', c.lifeExpectancy != null ? `${c.lifeExpectancy} years` : null),
+    row('Literacy rate', c.literacyRate != null ? `${c.literacyRate}%` + (c.literacyNote ? ` <span class="info-sub">(${escapeHtml(c.literacyNote)})</span>` : c.literacyYear ? ` <span class="info-sub">(${c.literacyYear})</span>` : '') : null),
+    row('Unemployment rate', c.unemploymentRate != null ? `${c.unemploymentRate}%` : null),
+    row('Internet usage', c.internetUsagePct != null ? `${c.internetUsagePct}% of population` : null),
+    row('Electricity access', c.electricityAccessPct != null ? `${c.electricityAccessPct}% of population` : null),
+    row('Clean water access', c.waterAccessPct != null ? `${c.waterAccessPct}% of population` : null),
+    row('Air quality (PM2.5)', c.airQualityPm25 != null ? `${c.airQualityPm25} &micro;g/m&sup3; <span class="info-sub">(lower = cleaner)</span>` : null),
+    row('Education spending', c.educationSpendGdpPct != null ? `${c.educationSpendGdpPct}% of GDP` : null),
+    row('Healthcare spending', c.healthSpendGdpPct != null ? `${c.healthSpendGdpPct}% of GDP` : null),
+    row('Top exports', f && f.topExports && f.topExports.length ? f.topExports.map(escapeHtml).join(', ') : null)
+  ];
+  const economyContent = economyRows.filter(Boolean).join('');
+  const currencyNoteHtml = f && f.currencyNote ? `<p class="info-note info-note-divider">${escapeHtml(f.currencyNote)}</p>` : '';
+  const economySection = economyContent
+    ? `<details class="ff-section"><summary>Economy & Travel</summary><div class="info-grid ff-grid">${economyContent}</div>${currencyNoteHtml}</details>`
+    : '';
+  const sourceNote = `<p class="info-note" style="margin-top:12px;">GDP: IMF nominal estimate, 2026. Passport rank: Henley Passport Index 2026. Happiness: World Happiness Report 2025 (avg 2022-24). Peace/safety: Global Peace Index 2026. Life expectancy: UN 2023. Literacy: UNESCO, year varies by country. Unemployment: CIA World Factbook/IMF. Internet usage: most recent survey year. Electricity access: World Bank/latest survey. Clean water access: WHO/UNICEF JMP, safely-managed-service definition (stricter than basic access, so some otherwise-developed countries show under 100%). Air quality: WHO-based PM2.5 average. Education/healthcare spending: World Bank/WHO, % of GDP, year varies by country. All change over time.</p>`;
+  if(!f){
+    const bulkContent = bulkRows.filter(Boolean).join('');
+    return `
+      <div class="ff-wrap">
+        ${bulkContent ? `<div class="info-grid ff-grid" style="margin-top:14px;">${bulkContent}</div>` : ''}
+        ${(c.headOfState || c.headOfGovernment) ? `<p class="info-note info-note-divider">Head of state &amp; head of government can differ.</p>` : ''}
+        ${economySection}
+        <p class="info-note" style="margin-top:12px;">Full fact file not researched yet for this country - more are being added in waves.</p>
+        ${sourceNote}
+      </div>
+    `;
+  }
+  const gov = f.government || {};
+  const indep = f.independence
+    ? `${escapeHtml(f.independence.date)}${f.independence.from ? ' from ' + escapeHtml(f.independence.from) : ''}`
+    : 'No colonial independence on record';
+
+  const govRowsContent = [
+    ...bulkRows,
+    row('Government', gov.form ? escapeHtml(gov.form) : null),
+    row('National day', gov.nationalDay ? escapeHtml(gov.nationalDay) : null),
+    row('Drives on', f.drivesOn ? (f.drivesOn === 'left' ? 'Left' : 'Right') : null)
+  ].filter(Boolean).join('');
+  const govSection = govRowsContent
+    ? `<details class="ff-section"><summary>Government &amp; Identity</summary><div class="info-grid ff-grid">${govRowsContent}</div>${(c.headOfState || c.headOfGovernment) ? `<p class="info-note info-note-divider">Head of state &amp; head of government can differ.</p>` : ''}</details>`
+    : '';
+
+  const historyRows = [
+    row('Independence', indep),
+    row('Earliest settlement', f.earliestSettlement ? escapeHtml(f.earliestSettlement) : null),
+    row('Former names', f.formerNames && f.formerNames.length ? f.formerNames.map(escapeHtml).join('; ') : null),
+    row('Former capitals', f.formerCapitals && f.formerCapitals.length ? f.formerCapitals.map(escapeHtml).join('; ') : null)
+  ];
+  let historyContent = historyRows.filter(Boolean).join('');
+  if(f.keyDates && f.keyDates.length){
+    historyContent += `<div class="ff-timeline">${f.keyDates.map(d => {
+      const year = d.year < 0 ? `${Math.abs(d.year)} BC` : d.year;
+      return `<div class="ff-timeline-row"><span class="ff-timeline-year">${year}</span><span>${escapeHtml(d.event)}</span></div>`;
+    }).join('')}</div>`;
+  }
+  if(f.historicalFigures && f.historicalFigures.length){
+    historyContent += `<div class="ff-figures"><span class="info-label">Historical figures</span><div>${wikiList(f.historicalFigures)}</div></div>`;
+  }
+  const historySection = historyContent ? `<details class="ff-section"><summary>History</summary><div class="ff-grid">${historyContent}</div></details>` : '';
+
+  const geoRowsContent = [
+    row('Highest peak', wikiLink(f.highestPeak)),
+    row('Famous feature', wikiLink(f.famousFeature)),
+    row('Climate', f.climate ? escapeHtml(f.climate) : null),
+    row('Natural resources', f.naturalResources && f.naturalResources.length ? f.naturalResources.map(escapeHtml).join(', ') : null)
+  ].filter(Boolean).join('');
+  const geoSection = geoRowsContent
+    ? `<details class="ff-section"><summary>Geography &amp; Nature</summary><div class="info-grid ff-grid">${geoRowsContent}</div>${f.territorialNote ? `<p class="info-note info-note-divider">${escapeHtml(f.territorialNote)}</p>` : ''}</details>`
+    : '';
+
+  const cultureSection = section('Culture & Society', [
+    row('National animal', f.nationalAnimal ? escapeHtml(f.nationalAnimal) : null),
+    row('National sport', f.nationalSport ? escapeHtml(f.nationalSport) : null),
+    row('National dish', wikiLink(f.nationalDish)),
+    row('Major religions', f.majorReligions && f.majorReligions.length ? f.majorReligions.map(escapeHtml).join(', ') : null)
+  ]);
+
+  const landmarkRows = [
+    row('Largest company', wikiLink(f.largestCompany)),
+    row('Famous brands', wikiList(f.famousBrands)),
+    row('Busiest airport', f.busiestAirport ? `${escapeHtml(f.busiestAirport.name)}${f.busiestAirport.code ? ' (' + escapeHtml(f.busiestAirport.code) + ')' : ''}` : null),
+    row('Most visited city', f.mostVisitedCity ? escapeHtml(f.mostVisitedCity) : null)
+  ];
+  let landmarkContent = landmarkRows.filter(Boolean).join('');
+  if(f.unesco && f.unesco.length){
+    landmarkContent += `<div class="ff-figures"><span class="info-label">UNESCO World Heritage Sites</span><div>${wikiList(f.unesco)}</div></div>`;
+  }
+  if(f.engineeringProjects && f.engineeringProjects.length){
+    landmarkContent += `<div class="ff-figures"><span class="info-label">Famous engineering projects</span><div>${wikiList(f.engineeringProjects)}</div></div>`;
+  }
+  const landmarkSection = landmarkContent ? `<details class="ff-section"><summary>Landmarks & Achievements</summary><div class="ff-grid">${landmarkContent}</div></details>` : '';
+
+  const funFactBox = f.funFacts && f.funFacts.length ? funFactHtml(c.code) : '';
+
+  return `<div class="ff-wrap">${govSection}${economySection}${historySection}${geoSection}${cultureSection}${landmarkSection}${funFactBox}${sourceNote}</div>`;
+}
+
+function funFactHtml(code){
+  const facts = (FACTFILES[code] || {}).funFacts || [];
+  if(!facts.length) return '';
+  // Deterministic cycle, not random: same order every time, so "Another one"
+  // always advances to the next fact in the list (wrapping at the end)
+  // instead of jumping around unpredictably.
+  const prev = lastFunFactIndex[code];
+  const idx = prev == null ? 0 : (prev + 1) % facts.length;
+  lastFunFactIndex[code] = idx;
+  return `
+    <div class="ff-funfact">
+      <span class="ff-funfact-label">✨ Fun fact</span>
+      <p>${escapeHtml(facts[idx])}</p>
+      <button class="ff-funfact-btn" data-action="factfile-shuffle" data-code="${escapeHtml(code)}" type="button">Another one →</button>
+    </div>
+  `;
+}
+
+function capColor(feat){
+  const code = feat.properties.code;
+  if(code === 'aq') return 'rgba(210, 225, 235, 0.35)'; // Antarctica: not a country, shown but not interactive
+  if(code && code === selectedCode) return '#FFD34D';
+  return 'rgba(110, 190, 120, 0.55)';
+}
+
+function selectCountry(code, flyTo){
+  const c = COUNTRIES_BY_CODE[code];
+  if(!c) return;
+  selectedCode = code;
+  const panel = document.getElementById('infoPanel');
+  if(panel){
+    panel.innerHTML = infoPanelHtml(c);
+    panel.classList.remove('info-empty');
+  }
+  const searchInput = document.getElementById('searchInput');
+  if(searchInput) searchInput.value = '';
+  const results = document.getElementById('searchResults');
+  if(results){ results.innerHTML = ''; results.classList.remove('open'); }
+  if(globeInstance && geoFeatures.length){
+    // Fresh array reference forces globe.gl to re-run capColor for every
+    // feature so the selection highlight actually redraws.
+    globeInstance.polygonsData([...geoFeatures]);
+    if(flyTo !== false && c.lat != null && c.lng != null){
+      globeInstance.pointOfView({ lat: c.lat, lng: c.lng, altitude: 1.1 }, 1200);
+    }
+  }
+}
+
+function searchRun(query){
+  const results = document.getElementById('searchResults');
+  if(!results) return;
+  const q = query.trim().toLowerCase();
+  if(!q){ results.innerHTML = ''; results.classList.remove('open'); return; }
+  const matches = COUNTRIES.filter(c => c.name.toLowerCase().includes(q)).slice(0, 8);
+  if(!matches.length){
+    results.innerHTML = `<div class="search-empty">No country found.</div>`;
+    results.classList.add('open');
+    return;
+  }
+  results.innerHTML = matches.map(c => `<button class="search-result" data-code="${escapeHtml(c.code)}">${escapeHtml(c.name)}</button>`).join('');
+  results.classList.add('open');
+  results.querySelectorAll('.search-result').forEach(btn => {
+    btn.addEventListener('click', () => selectCountry(btn.dataset.code));
+  });
+}
+
+// ---------- Labels / LOD (level-of-detail) ----------
+// Everything on the globe is a persistent label (never a hover tooltip), and
+// what's visible depends purely on how far zoomed in you are - nothing pops
+// up from a stray touch. Three tiers:
+//   FAR    (altitude > 1.8): oceans only, plus the ~40 largest countries by
+//          area (name only - no capitals yet, keeps a world view readable).
+//   MID    (0.8 < altitude <= 1.8): every country's name, every sea/lake/
+//          mountain range.
+//   CLOSE  (altitude <= 1.8): every country, by its code, plus every water/
+//          mountain-range label.
+// Country labels use the ISO 3166-1 alpha-2 code (DE, ES, IT - the same code
+// already used for this site's flag images) instead of the full name: full
+// names at this density were an unreadable pile-up of overlapping text, which
+// is what the first version actually shipped with. Codes are short enough to
+// stay legible at this zoom instead of stacking on top of each other. Capitals
+// are deliberately NOT drawn on the globe at all - clicking (or searching for)
+// a country still shows its capital in the info panel below, and a capital
+// label next to every country code on top of an already-dense map would have
+// put the clutter right back. Full country names are also in the info panel
+// on click, so nothing here is lost, just not drawn twice.
+let topCountriesByArea = [];
+
+function buildLabelPool(){
+  const countryLabels = COUNTRIES.filter(c => c.lat != null && c.lng != null).map(c => ({
+    kind: 'country', code: c.code, text: (c.code || '').toUpperCase(), lat: c.lat, lng: c.lng,
+    size: 0.55, color: 'rgba(255,255,255,0.92)', area: c.area || 0
+  }));
+  // Water/mountain labels carry their own hand-tuned "size" (data/globe-water-
+  // features.json) scaled to each feature's real-world extent, so "Caspian Sea"
+  // (small) renders much smaller than "Pacific Ocean" (enormous) instead of a
+  // one-size-fits-all label that spills off a small sea onto the land beside it.
+  const oceanLabels = WATER_FEATURES.oceans.map(o => ({
+    kind: 'ocean', text: o.text, lat: o.lat, lng: o.lng, size: o.size || 0.7, color: 'rgba(140,195,255,0.9)'
+  }));
+  const waterLabels = [...WATER_FEATURES.seas, ...WATER_FEATURES.lakes].map(w => ({
+    kind: 'water', text: w.text, lat: w.lat, lng: w.lng, size: w.size || 0.3, color: 'rgba(140,195,255,0.85)'
+  }));
+  const mountainLabels = WATER_FEATURES.mountains.map(m => ({
+    kind: 'mountain', text: m.text, lat: m.lat, lng: m.lng, size: m.size || 0.25, color: 'rgba(214,180,140,0.9)'
+  }));
+  topCountriesByArea = [...COUNTRIES].filter(c => c.area).sort((a, b) => b.area - a.area).slice(0, 40).map(c => c.code);
+  return { countryLabels, oceanLabels, waterLabels, mountainLabels };
+}
+
+let labelPool = null;
+
+function labelsForAltitude(altitude){
+  if(!labelPool) labelPool = buildLabelPool();
+  const { countryLabels, oceanLabels, waterLabels, mountainLabels } = labelPool;
+  if(altitude > 1.8){
+    const topSet = new Set(topCountriesByArea.map(c => c.toUpperCase()));
+    return [...oceanLabels, ...countryLabels.filter(l => topSet.has(l.text))];
+  }
+  return [...oceanLabels, ...waterLabels, ...mountainLabels, ...countryLabels];
+}
+
+function tierForAltitude(altitude){
+  return altitude > 1.8 ? 'far' : 'close';
+}
+
+// OrbitControls fires its 'change' event (which drives onZoom) on every single
+// frame while dragging/zooming/rotating - not just when the gesture settles.
+// Rebuilding and reassigning the whole label array on every one of those calls
+// was the actual cause of the "extremely laggy, almost unresponsive" behavior:
+// hundreds of label objects getting torn down and rebuilt many times a second
+// during any interaction at all. The label SET only needs to change when you
+// cross one of the three zoom tiers, so that's the only time we touch
+// labelsData() now - a plain property comparison the rest of the time.
+let currentTier = null;
+
+function applyLabelsForAltitude(altitude, force){
+  if(!globeInstance) return;
+  const tier = tierForAltitude(altitude);
+  if(!force && tier === currentTier) return;
+  currentTier = tier;
+  globeInstance.labelsData(labelsForAltitude(altitude));
+}
+
+function initGlobe(container){
+  globeInstance = new Globe(container, { animateIn: true })
+    .globeImageUrl('https://unpkg.com/three-globe/example/img/earth-day.jpg')
+    .backgroundColor('rgba(0,0,0,0)')
+    .width(container.clientWidth)
+    .height(container.clientHeight || 480)
+    .polygonsData(geoFeatures)
+    .polygonCapColor(capColor)
+    .polygonSideColor(() => 'rgba(60,60,60,0.25)')
+    // Ukraine is a MultiPolygon (mainland + Crimea, drawn as separate pieces since
+    // they don't share an edge at this dataset's resolution around the Kerch Strait)
+    // - a flat stroke color draws a visible seam around Crimea, making it read as its
+    // own territory rather than part of Ukraine. Matching Ukraine's own stroke to its
+    // own fill hides that internal seam without touching any other border: every real
+    // international border is drawn twice (once by each neighboring country's own
+    // polygon ring), so Ukraine-Russia/Ukraine-Moldova/etc. still show via the
+    // neighbor's line even with Ukraine's own line blended away.
+    .polygonStrokeColor(feat => feat.properties.code === 'ua' ? capColor(feat) : 'rgba(20,20,20,0.5)')
+    .polygonAltitude(0.01)
+    .onPolygonClick(feat => {
+      const code = feat.properties.code;
+      if(code && COUNTRIES_BY_CODE[code]) selectCountry(code);
+    })
+    .labelLat(d => d.lat)
+    .labelLng(d => d.lng)
+    .labelText(d => d.text)
+    .labelColor(d => d.color)
+    .labelSize(d => d.size)
+    .labelDotRadius(d => d.kind === 'country' ? 0 : 0.25)
+    .labelAltitude(0.012)
+    .labelResolution(2)
+    .labelIncludeDot(d => d.kind !== 'country')
+    // Makes the country-code text itself a click target, not just the land
+    // underneath it - a country's label can sit over a sliver of its own
+    // territory (or spill slightly past it, e.g. small island nations), so
+    // without this you'd have to zoom in and hit the exact landmass instead
+    // of just tapping its code.
+    .onLabelClick(d => {
+      if(d.kind === 'country' && d.code && COUNTRIES_BY_CODE[d.code]) selectCountry(d.code);
+    })
+    .onZoom(({ altitude }) => {
+      currentAltitude = altitude;
+      applyLabelsForAltitude(altitude);
+    });
+  applyLabelsForAltitude(currentAltitude, true);
+  globeInstance.controls().autoRotate = true;
+  globeInstance.controls().autoRotateSpeed = 0.4;
+  // Stop the idle auto-rotate for good the first time someone actually takes
+  // the controls - keeps it from fighting a mid-drag rotation.
+  globeInstance.controls().addEventListener('start', () => { globeInstance.controls().autoRotate = false; });
+  globeInstance.pointOfView({ lat: 20, lng: 20, altitude: currentAltitude }, 0);
+
+  window.addEventListener('resize', () => {
+    if(!globeInstance) return;
+    const wrap = document.getElementById('globeContainer');
+    if(wrap) globeInstance.width(wrap.clientWidth);
+  });
+}
+
+function boot(){
+  // Fetched separately from the globe-critical data below - the fact file is
+  // a rolling, incomplete dataset, so a missing/broken file here should never
+  // stop the globe itself from loading.
+  fetch('data/globe-factfile.json').then(r => r.json()).then(data => { FACTFILES = data; }).catch(() => {});
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-action="factfile-shuffle"]');
+    if(!btn) return;
+    e.preventDefault();
+    const box = btn.closest('.ff-funfact');
+    if(box) box.outerHTML = funFactHtml(btn.dataset.code);
+  });
+
+  Promise.all([
+    fetch('data/globe-countries.json').then(r => r.json()),
+    fetch('data/globe-countries.geo.json').then(r => r.json()),
+    fetch('data/globe-water-features.json').then(r => r.json())
+  ]).then(([countries, geo, water]) => {
+    COUNTRIES = countries;
+    COUNTRIES.forEach(c => { COUNTRIES_BY_CODE[c.code] = c; });
+    geoFeatures = geo.features;
+    WATER_FEATURES = water;
+    const container = document.getElementById('globeContainer');
+    const loadingEl = document.getElementById('loadingMsg');
+    if(loadingEl) loadingEl.style.display = 'none';
+    initGlobe(container);
+  }).catch(() => {
+    const loadingEl = document.getElementById('loadingMsg');
+    if(loadingEl) loadingEl.textContent = 'Could not load the globe - check your connection and try again.';
+  });
+
+  const searchInput = document.getElementById('searchInput');
+  if(searchInput){
+    searchInput.addEventListener('input', (e) => searchRun(e.target.value));
+    searchInput.addEventListener('focus', (e) => { if(e.target.value) searchRun(e.target.value); });
+    searchInput.addEventListener('blur', () => {
+      setTimeout(() => {
+        const results = document.getElementById('searchResults');
+        if(results) results.classList.remove('open');
+      }, 150);
+    });
+    searchInput.addEventListener('keydown', (e) => {
+      if(e.key !== 'Enter') return;
+      const q = e.target.value.trim().toLowerCase();
+      if(!q) return;
+      const match = COUNTRIES.find(c => c.name.toLowerCase().includes(q));
+      if(match) selectCountry(match.code);
+    });
+  }
+}
+
+boot();
+</script>
+</body>
+</html>

@@ -1,17 +1,18 @@
-/* StudyDesk: bottom bar (Study home + this page's own section) and one-tap mode chips. Links stay inside StudyDesk. */
+/* Brain Train: bottom bar (Study home + this page's own section) and one-tap mode chips. Links stay inside Brain Train. */
 (function(){
   var file = (location.pathname.split('/').pop() || '').toLowerCase();
   var SECTION = {
-    'sd-reading.html':['Study','studydesk.html#study'], 'sd-listening.html':['Study','studydesk.html#study'],
-    'sd-speaking.html':['Study','studydesk.html#study'], 'sd-amendments.html':['Study','studydesk.html#study'],
-    'sd-writing-hub.html':['Study','studydesk.html#study'], 'sd-languages.html':['Study','studydesk.html#study'],
-    'sd-grammar.html':['Grammar','studydesk.html#grammar-hub'],
-    'sd-vocabulary.html':['Vocabulary','studydesk.html#vocab-hub'], 'sd-collocations.html':['Vocabulary','studydesk.html#vocab-hub'],
-    'sd-wordforms.html':['Vocabulary','studydesk.html#vocab-hub'],
-    'sd-writing.html':['Writing','sd-writing-hub.html'], 'sd-writing-models.html':['Writing','sd-writing-hub.html'],
-    'sd-writing-band9.html':['Writing','sd-writing-hub.html']
+    'bt-reading.html':['Study','braintrain.html#study'], 'bt-listening.html':['Study','braintrain.html#study'],
+    'bt-speaking.html':['Study','braintrain.html#study'], 'bt-amendments.html':['Study','braintrain.html#study'],
+    'bt-writing-hub.html':['Study','braintrain.html#study'], 'bt-languages.html':['Study','braintrain.html#study'],
+    'bt-grammar.html':['Grammar','braintrain.html#grammar-hub'],
+    'bt-vocabulary.html':['Vocabulary','braintrain.html#vocab-hub'], 'bt-collocations.html':['Vocabulary','braintrain.html#vocab-hub'],
+    'bt-wordforms.html':['Vocabulary','braintrain.html#vocab-hub'],
+    'bt-connections.html':['Play','braintrain.html#play'], 'bt-spellingbee.html':['Play','braintrain.html#play'], 'bt-globe.html':['Play','braintrain.html#play'],
+    'bt-writing.html':['Writing','bt-writing-hub.html'], 'bt-writing-models.html':['Writing','bt-writing-hub.html'],
+    'bt-writing-band9.html':['Writing','bt-writing-hub.html']
   };
-  var NOBAR = {'sd-book.html':1};
+  var NOBAR = {'bt-book.html':1};
   if (!NOBAR[file]) {
     var sec = SECTION[file];
     var css = document.createElement('style');
@@ -31,18 +32,18 @@
     var build = function(){
       if (document.getElementById('nbar')) return;
       var n = document.createElement('nav'); n.id = 'nbar'; n.setAttribute('aria-label','Quick navigation');
-      var h = '<a href="studydesk.html#study">' + ICON.home + 'Study</a>';
-      if (sec && sec[1] !== 'studydesk.html#study') h += '<a href="' + sec[1] + '">' + ICON.sec + sec[0] + '</a>';
+      var h = '<a href="braintrain.html#study">' + ICON.home + 'Study</a>';
+      if (sec && sec[1] !== 'braintrain.html#study') h += '<a href="' + sec[1] + '">' + ICON.sec + sec[0] + '</a>';
       n.innerHTML = h; document.body.appendChild(n);
     };
     if (document.body) build(); else document.addEventListener('DOMContentLoaded', build);
   }
   var MODES = {
-    'sd-vocabulary.html':[['Learn','#learn'],['Word → meaning','#w2m'],['Meaning → word','#m2w'],['Saved','#saved']],
-    'sd-collocations.html':[['Gap','#gap'],['Meaning → phrase','#m2p'],['Phrase → meaning','#p2m'],['Browse','#browse']],
-    'sd-wordforms.html':[['Choose','#choose'],['Type','#type'],['Families','#families']],
-    'sd-listening.html':[['Section 1','#S1'],['Section 2','#S2'],['Section 3','#S3'],['Section 4','#S4']],
-    'sd-speaking.html':[['Part 1','#p1'],['Part 2','#p2'],['Part 3','#p3']]
+    'bt-vocabulary.html':[['Learn','#learn'],['Word → meaning','#w2m'],['Meaning → word','#m2w'],['Saved','#saved']],
+    'bt-collocations.html':[['Gap','#gap'],['Meaning → phrase','#m2p'],['Phrase → meaning','#p2m'],['Browse','#browse']],
+    'bt-wordforms.html':[['Choose','#choose'],['Type','#type'],['Families','#families']],
+    'bt-listening.html':[['Section 1','#S1'],['Section 2','#S2'],['Section 3','#S3'],['Section 4','#S4']],
+    'bt-speaking.html':[['Part 1','#p1'],['Part 2','#p2'],['Part 3','#p3']]
   };
   var M = MODES[file];
   if (M){

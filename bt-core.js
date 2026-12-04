@@ -1,4 +1,4 @@
-/* StudyDesk: words answered wrongly in any exercise, kept on this device only. Stored as [{k,w,d,s,t}], newest first. */
+/* Brain Train: words answered wrongly in any exercise, kept on this device only. Stored as [{k,w,d,s,t}], newest first. */
 (function(){
   var KEY = 'amendments';
   function get(){ try{ var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; }catch(e){ return []; } }
