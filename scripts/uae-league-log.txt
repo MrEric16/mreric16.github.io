@@ -213,7 +213,5 @@ TSDB_FALLBACK_FAILED
 [uae-365]   game Al Dhafra -1.0--1.0 Al Nasr Dubai 2026-12-13T20:30:00+05:00 st=2/Sched.
 [uae-365] fixtures: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=12
 [uae-365]   sample: {"startTime": "2026-12-04T17:45:00+05:00", "statusGroup": 2, "statusText": "Scheduled", "shortStatusText": "Sched."} home=Ajman Club -1.0 away=Dubai United -1.0
-[uae-365] NEW RESULT Al Jazira Club 2-1 Al Ain FC 2026-12-03T20:25:00+05:00
-[uae-365] NEW RESULT Al Wahda 1-2 Al Wasl 2026-12-03T17:45:00+05:00
 [uae-365] verified current
-[uae-365] wrote data/uae-league-live.json: 59 results, 65 fixtures, 2 new
+[uae-365] wrote data/uae-league-live.json: 59 results, 65 fixtures, 0 new
