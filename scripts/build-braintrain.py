@@ -15,7 +15,9 @@ def out_name(n): return 'bt-%s.html' % n
 
 # ---------------------------------------------------------------- helpers
 def strip_css(css):
-    return subprocess.run(['node', os.path.join(SD, 'csstrip.js')], input=css, capture_output=True, text=True, check=True).stdout
+    r = subprocess.run(['node', os.path.join(SD, 'csstrip.js')], input=css, capture_output=True, text=True)
+    if r.returncode: sys.exit('csstrip failed: ' + r.stderr[-400:])
+    return r.stdout
 def neutral(s):
     for a, b in (('LoungeAmend', 'DeskAmend'), ('LoungeXP', 'DeskXP'), ('LoungeSync', 'DeskSync'), ('LoungeUI', 'DeskUI'), ('LoungeCore', 'DeskCore')):
         s = s.replace(a, b)

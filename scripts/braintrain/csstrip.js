@@ -1,6 +1,6 @@
 // stdin: CSS; stdout: CSS without comments and without theme/dark-mode rules (selectors naming app themes)
 const postcss=require('postcss'),fs=require('fs');
-const root=postcss.parse(fs.readFileSync(0,'utf8'));
+const root=postcss.parse(fs.readFileSync('/dev/stdin','utf8'));
 root.walkComments(c=>c.remove());
 const bad=s=>/theme|dark-mode|xm-|uae/.test(s);
 root.walkRules(r=>{ if(r.parent&&r.parent.type==='atrule'&&/keyframes/.test(r.parent.name))return;

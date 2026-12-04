@@ -3,7 +3,9 @@
 # Run after ANY change that touches Brain Train (games, Study pages, their data, shared css). Needs the repo attached to the session.
 set -e
 R="$(cd "$(dirname "$0")/.." && pwd)"; cd "$R"
-export NODE_PATH="${NODE_PATH:-/tmp/claude-0/-home-claude/d96aaad4-8cdd-50a3-8e28-2c8ceae400d1/scratchpad/ac/node_modules}"
+DEPS=/home/claude/.bt-deps
+[ -d "$DEPS/node_modules/postcss" ] || (mkdir -p "$DEPS" && cd "$DEPS" && npm init -y >/dev/null 2>&1 && npm i acorn acorn-walk postcss >/dev/null 2>&1)
+export NODE_PATH="$DEPS/node_modules:$NODE_PATH"
 export BT_OUT=/tmp/bt-build/site; rm -rf "$BT_OUT" /tmp/bt-pkg
 python3 scripts/build-braintrain.py >/dev/null
 python3 scripts/package-braintrain.py /tmp/bt-pkg >/dev/null
