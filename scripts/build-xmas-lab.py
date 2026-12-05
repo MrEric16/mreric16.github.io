@@ -12,7 +12,7 @@ import art, art2
 WORDS = json.loads((root / 'scripts' / 'xmas' / 'words.json').read_text(encoding='utf-8'))['words']
 
 # ------------------------------------------------------------------ standalone assets
-ASSETS = {'bow.svg': art.bow, 'forest.svg': art.forest, 'paper.svg': art.paper,
+ASSETS = {'brickwall.svg': art2.wall_tile, 'bow.svg': art.bow, 'forest.svg': art.forest, 'paper.svg': art.paper,
           'wrap1.svg': lambda: art.wrap(1), 'wrap2.svg': lambda: art.wrap(2), 'wrap3.svg': lambda: art.wrap(3), 'wrap4.svg': lambda: art.wrap(4)}
 
 
@@ -117,9 +117,10 @@ body.theme-xmas #xmBg{ display:block; }
 .xm-scene{ display:none; position:static; height:var(--xm-band); }
 body.theme-xmas .xm-scene{ display:block; }
 .xm-wall{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:0; background:
-  radial-gradient(ellipse 42% 140px at 50% calc(var(--xm-band) + 95px),rgba(24,2,8,.62),transparent),
-  repeating-linear-gradient(90deg,rgba(212,175,55,.09) 0 2px,transparent 2px 26px),
-  linear-gradient(180deg,#6A0D1B,#450813); }
+  radial-gradient(ellipse 42% 140px at 50% calc(var(--xm-band) + 95px),rgba(24,2,8,.55),transparent),
+  linear-gradient(180deg,rgba(18,4,6,.38),rgba(18,4,6,.18) 55%,rgba(18,4,6,.42)),
+  url(xmas/brickwall.svg) 0 0/128px auto #3E231B; }
+body.theme-xmas .subtitle{ text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px rgba(0,0,0,.8); }
 .xm-floor{ position:absolute; left:0; right:0; z-index:0; top:calc(var(--xm-band) - 8px); height:8px; background:linear-gradient(#3A200F,#24120A); border-top:2px solid rgba(212,175,55,.65); }
 .xm-scene svg{ position:absolute; z-index:0; display:block; }
 .xm-fire{ left:1%; top:0; height:var(--xm-band); width:auto; max-width:30%; }

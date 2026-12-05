@@ -479,3 +479,26 @@ if __name__ == '__main__':
     out = HERE.parent.parent / 'xmas'
     for n, f in (('fire', fireplace), ('tree', tree)):
         (out / ('_prev_%s.svg' % n)).write_text(f().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
+
+
+def wall_tile():
+    """Seamless running-bond brick tile (160x72, bricks 38x16, mortar 2) for the header wall."""
+    import random
+    rnd = random.Random(11)
+    pal = ['#7A3326', '#843A2B', '#8C4030', '#733022', '#80372A', '#93453A', '#6C2C20', '#9A4A36']
+    W, H, bw, bh, pitch = 160, 72, 40, 16, 18
+    r, hi, sh = [], [], []
+    for row in range(4):
+        off = 20 if row % 2 else 0
+        cols = [rnd.choice(pal) for _ in range(4)]
+        for k in range(5):
+            x = k * bw - off
+            c = cols[k % 4]
+            y = row * pitch
+            r.append('<rect x="%d" y="%d" width="%d" height="%d" rx=".8" fill="%s"/>' % (x, y, bw - 2, bh, c))
+            xa, xb = max(x, 0) + .6, min(x + bw - 2, W) - .6
+            if xb > xa:
+                hi.append('M%.1f %.1fH%.1f' % (xa, y + .5, xb)); sh.append('M%.1f %.1fH%.1f' % (xa, y + bh - .4, xb))
+    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d"><rect width="%d" height="%d" fill="#2A1612"/>%s'
+            '<path d="%s" stroke="#fff" stroke-opacity=".14" stroke-width=".8" fill="none"/><path d="%s" stroke="#000" stroke-opacity=".3" stroke-width=".9" fill="none"/></svg>'
+            % (W, H, W, H, W, H, ''.join(r), ''.join(hi), ''.join(sh)))
