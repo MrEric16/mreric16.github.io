@@ -118,8 +118,8 @@ body.theme-xmas #xmBg{ display:block; }
 body.theme-xmas .xm-scene{ display:block; }
 .xm-wall{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:0; background:
   radial-gradient(ellipse 42% 140px at 50% calc(var(--xm-band) + 95px),rgba(24,2,8,.55),transparent),
-  linear-gradient(180deg,rgba(18,4,6,.38),rgba(18,4,6,.18) 55%,rgba(18,4,6,.42)),
-  url(xmas/brickwall.svg) 0 0/128px auto #3E231B; }
+  linear-gradient(180deg,rgba(18,4,6,.2),rgba(18,4,6,.06) 55%,rgba(18,4,6,.24)),
+  url(xmas/brickwall.svg) 0 0/calc(var(--xm-band) * .6723) auto #3E231B; }
 body.theme-xmas .subtitle{ text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px rgba(0,0,0,.8); }
 .xm-floor{ position:absolute; left:0; right:0; z-index:0; top:calc(var(--xm-band) - 8px); height:8px; background:linear-gradient(#3A200F,#24120A); border-top:2px solid rgba(212,175,55,.65); }
 .xm-scene svg{ position:absolute; z-index:0; display:block; }

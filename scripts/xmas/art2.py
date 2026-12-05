@@ -399,7 +399,8 @@ def fireplace():
          '<clipPath id="f2Op"><path d="M30 232 V174 A30 30 0 0 1 90 174 V232Z"/></clipPath><clipPath id="f2Wall"><rect x="8" y="0" width="104" height="238"/></clipPath>'
          '<pattern id="f2Back" width="12" height="6" patternUnits="userSpaceOnUse"><rect width="12" height="6" fill="#2A120C"/><path d="M0 .5H12M0 3.5H12M6 .5V3.5M0 3.5V6M12 3.5V6" stroke="#0E0504" stroke-width=".8"/></pattern></defs>']
     # chimney breast: running-bond brick with mortar, noise and shading
-    o.append('<g clip-path="url(#f2Wall)"><rect x="8" y="0" width="104" height="238" fill="#3E231B"/>' + _bricks(rnd, 8, 112, 0, 238) + '<rect x="8" y="0" width="104" height="238" filter="url(#f2N)" opacity=".5"/>'
+    _bricks(rnd, 8, 112, 0, 238)  # draws are discarded: only keeps the random stream (logs, embers) unchanged
+    o.append('<g clip-path="url(#f2Wall)"><defs><pattern id="f2Br" width="160" height="72" patternUnits="userSpaceOnUse">' + wall_inner() + '</pattern></defs>' + '<rect x="8" y="0" width="104" height="238" fill="url(#f2Br)"/>'
              '<rect x="8" y="0" width="104" height="238" fill="url(#f2Shade)"/><rect x="8" y="0" width="104" height="238" fill="url(#f2Top)"/></g>')
     # picture: ornate gold frame, the van image, brass picture light
     o.append('<rect x="22" y="22" width="76" height="60" rx="2" fill="url(#f2Gold)"/><rect x="25" y="25" width="70" height="54" rx="1" fill="#6B4A0C"/><rect x="27" y="27" width="66" height="50" fill="#1A0F08"/>'
@@ -481,7 +482,7 @@ if __name__ == '__main__':
         (out / ('_prev_%s.svg' % n)).write_text(f().replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1))
 
 
-def wall_tile():
+def wall_inner():
     """Seamless running-bond brick tile (160x72, bricks 38x16, mortar 2) for the header wall."""
     import random
     rnd = random.Random(11)
@@ -499,6 +500,10 @@ def wall_tile():
             xa, xb = max(x, 0) + .6, min(x + bw - 2, W) - .6
             if xb > xa:
                 hi.append('M%.1f %.1fH%.1f' % (xa, y + .5, xb)); sh.append('M%.1f %.1fH%.1f' % (xa, y + bh - .4, xb))
-    return ('<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="%d" viewBox="0 0 %d %d"><rect width="%d" height="%d" fill="#2A1612"/>%s'
-            '<path d="%s" stroke="#fff" stroke-opacity=".14" stroke-width=".8" fill="none"/><path d="%s" stroke="#000" stroke-opacity=".3" stroke-width=".9" fill="none"/></svg>'
-            % (W, H, W, H, W, H, ''.join(r), ''.join(hi), ''.join(sh)))
+    return ('<rect width="%d" height="%d" fill="#2A1612"/>%s'
+            '<path d="%s" stroke="#fff" stroke-opacity=".14" stroke-width=".8" fill="none"/><path d="%s" stroke="#000" stroke-opacity=".3" stroke-width=".9" fill="none"/>'
+            % (W, H, ''.join(r), ''.join(hi), ''.join(sh)))
+
+
+def wall_tile():
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="72" viewBox="0 0 160 72">' + wall_inner() + '</svg>'
