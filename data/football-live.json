@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T07:10:04.350381Z",
+  "generatedAt": "2026-12-05T16:22:03.132563Z",
   "standings": {
     "PL": [
       {
@@ -24,12 +24,12 @@
       },
       {
         "name": "Liverpool",
-        "pld": 13,
+        "pld": 14,
         "w": 7,
         "d": 4,
-        "l": 2,
+        "l": 3,
         "gf": 21,
-        "ga": 12,
+        "ga": 15,
         "pts": 25
       },
       {
@@ -43,13 +43,33 @@
         "pts": 23
       },
       {
+        "name": "Leeds United",
+        "pld": 14,
+        "w": 6,
+        "d": 5,
+        "l": 3,
+        "gf": 18,
+        "ga": 11,
+        "pts": 23
+      },
+      {
         "name": "Bournemouth",
-        "pld": 13,
+        "pld": 14,
         "w": 6,
         "d": 4,
-        "l": 3,
+        "l": 4,
         "gf": 20,
-        "ga": 15,
+        "ga": 16,
+        "pts": 22
+      },
+      {
+        "name": "Chelsea",
+        "pld": 14,
+        "w": 7,
+        "d": 1,
+        "l": 6,
+        "gf": 27,
+        "ga": 24,
         "pts": 22
       },
       {
@@ -63,14 +83,14 @@
         "pts": 21
       },
       {
-        "name": "Leeds United",
-        "pld": 13,
+        "name": "Hull City",
+        "pld": 14,
         "w": 5,
-        "d": 5,
+        "d": 6,
         "l": 3,
-        "gf": 17,
-        "ga": 11,
-        "pts": 20
+        "gf": 18,
+        "ga": 14,
+        "pts": 21
       },
       {
         "name": "Tottenham",
@@ -80,16 +100,6 @@
         "l": 4,
         "gf": 15,
         "ga": 12,
-        "pts": 19
-      },
-      {
-        "name": "Chelsea",
-        "pld": 13,
-        "w": 6,
-        "d": 1,
-        "l": 6,
-        "gf": 24,
-        "ga": 24,
         "pts": 19
       },
       {
@@ -103,23 +113,13 @@
         "pts": 19
       },
       {
-        "name": "Hull City",
-        "pld": 13,
-        "w": 4,
-        "d": 6,
-        "l": 3,
-        "gf": 17,
-        "ga": 14,
-        "pts": 18
-      },
-      {
         "name": "Aston Villa",
-        "pld": 13,
+        "pld": 14,
         "w": 4,
         "d": 6,
-        "l": 3,
+        "l": 4,
         "gf": 18,
-        "ga": 20,
+        "ga": 23,
         "pts": 18
       },
       {
@@ -164,13 +164,23 @@
       },
       {
         "name": "Ipswich Town",
-        "pld": 13,
+        "pld": 14,
         "w": 3,
         "d": 3,
-        "l": 7,
+        "l": 8,
         "gf": 17,
-        "ga": 26,
+        "ga": 27,
         "pts": 12
+      },
+      {
+        "name": "Crystal Palace",
+        "pld": 14,
+        "w": 3,
+        "d": 1,
+        "l": 10,
+        "gf": 18,
+        "ga": 32,
+        "pts": 10
       },
       {
         "name": "Sunderland",
@@ -191,16 +201,6 @@
         "gf": 15,
         "ga": 29,
         "pts": 8
-      },
-      {
-        "name": "Crystal Palace",
-        "pld": 13,
-        "w": 2,
-        "d": 1,
-        "l": 10,
-        "gf": 15,
-        "ga": 32,
-        "pts": 7
       }
     ],
     "PD": [
@@ -276,12 +276,12 @@
       },
       {
         "name": "Santander",
-        "pld": 14,
+        "pld": 15,
         "w": 6,
         "d": 2,
-        "l": 6,
-        "gf": 23,
-        "ga": 33,
+        "l": 7,
+        "gf": 24,
+        "ga": 35,
         "pts": 20
       },
       {
@@ -305,6 +305,26 @@
         "pts": 18
       },
       {
+        "name": "Deportivo",
+        "pld": 15,
+        "w": 4,
+        "d": 6,
+        "l": 5,
+        "gf": 19,
+        "ga": 23,
+        "pts": 18
+      },
+      {
+        "name": "Rayo Vallecano",
+        "pld": 14,
+        "w": 5,
+        "d": 3,
+        "l": 6,
+        "gf": 17,
+        "ga": 22,
+        "pts": 18
+      },
+      {
         "name": "Espanyol",
         "pld": 15,
         "w": 4,
@@ -323,26 +343,6 @@
         "gf": 14,
         "ga": 24,
         "pts": 16
-      },
-      {
-        "name": "Deportivo",
-        "pld": 14,
-        "w": 3,
-        "d": 6,
-        "l": 5,
-        "gf": 17,
-        "ga": 22,
-        "pts": 15
-      },
-      {
-        "name": "Rayo Vallecano",
-        "pld": 13,
-        "w": 4,
-        "d": 3,
-        "l": 6,
-        "gf": 16,
-        "ga": 22,
-        "pts": 15
       },
       {
         "name": "Celta",
@@ -376,12 +376,12 @@
       },
       {
         "name": "Levante",
-        "pld": 14,
+        "pld": 15,
         "w": 2,
         "d": 6,
-        "l": 6,
+        "l": 7,
         "gf": 18,
-        "ga": 25,
+        "ga": 26,
         "pts": 12
       },
       {
@@ -417,6 +417,26 @@
         "pts": 26
       },
       {
+        "name": "Leverkusen",
+        "pld": 12,
+        "w": 8,
+        "d": 1,
+        "l": 3,
+        "gf": 28,
+        "ga": 19,
+        "pts": 25
+      },
+      {
+        "name": "Freiburg",
+        "pld": 12,
+        "w": 7,
+        "d": 3,
+        "l": 2,
+        "gf": 24,
+        "ga": 13,
+        "pts": 24
+      },
+      {
         "name": "Dortmund",
         "pld": 11,
         "w": 7,
@@ -427,33 +447,13 @@
         "pts": 24
       },
       {
-        "name": "Freiburg",
-        "pld": 11,
-        "w": 7,
-        "d": 2,
-        "l": 2,
-        "gf": 23,
-        "ga": 12,
-        "pts": 23
-      },
-      {
         "name": "RB Leipzig",
-        "pld": 11,
+        "pld": 12,
         "w": 7,
         "d": 1,
-        "l": 3,
-        "gf": 34,
-        "ga": 16,
-        "pts": 22
-      },
-      {
-        "name": "Leverkusen",
-        "pld": 11,
-        "w": 7,
-        "d": 1,
-        "l": 3,
-        "gf": 26,
-        "ga": 18,
+        "l": 4,
+        "gf": 35,
+        "ga": 19,
         "pts": 22
       },
       {
@@ -467,6 +467,26 @@
         "pts": 19
       },
       {
+        "name": "Augsburg",
+        "pld": 12,
+        "w": 5,
+        "d": 3,
+        "l": 4,
+        "gf": 29,
+        "ga": 21,
+        "pts": 18
+      },
+      {
+        "name": "Mainz",
+        "pld": 12,
+        "w": 5,
+        "d": 1,
+        "l": 6,
+        "gf": 24,
+        "ga": 24,
+        "pts": 16
+      },
+      {
         "name": "Frankfurt",
         "pld": 11,
         "w": 4,
@@ -475,16 +495,6 @@
         "gf": 18,
         "ga": 22,
         "pts": 16
-      },
-      {
-        "name": "Augsburg",
-        "pld": 11,
-        "w": 4,
-        "d": 3,
-        "l": 4,
-        "gf": 27,
-        "ga": 21,
-        "pts": 15
       },
       {
         "name": "Stuttgart",
@@ -497,13 +507,23 @@
         "pts": 14
       },
       {
+        "name": "HSV",
+        "pld": 12,
+        "w": 4,
+        "d": 2,
+        "l": 6,
+        "gf": 11,
+        "ga": 25,
+        "pts": 14
+      },
+      {
         "name": "1. FC Köln",
-        "pld": 11,
+        "pld": 12,
         "w": 3,
         "d": 4,
-        "l": 4,
+        "l": 5,
         "gf": 16,
-        "ga": 15,
+        "ga": 17,
         "pts": 13
       },
       {
@@ -517,12 +537,12 @@
         "pts": 13
       },
       {
-        "name": "Mainz",
-        "pld": 11,
+        "name": "Hoffenheim",
+        "pld": 12,
         "w": 4,
         "d": 1,
-        "l": 6,
-        "gf": 21,
+        "l": 7,
+        "gf": 17,
         "ga": 23,
         "pts": 13
       },
@@ -537,24 +557,14 @@
         "pts": 13
       },
       {
-        "name": "HSV",
-        "pld": 11,
-        "w": 4,
-        "d": 1,
+        "name": "Union Berlin",
+        "pld": 12,
+        "w": 1,
+        "d": 5,
         "l": 6,
         "gf": 10,
-        "ga": 24,
-        "pts": 13
-      },
-      {
-        "name": "Hoffenheim",
-        "pld": 11,
-        "w": 4,
-        "d": 0,
-        "l": 7,
-        "gf": 16,
-        "ga": 22,
-        "pts": 12
+        "ga": 29,
+        "pts": 8
       },
       {
         "name": "Schalke",
@@ -567,23 +577,13 @@
         "pts": 7
       },
       {
-        "name": "Union Berlin",
-        "pld": 11,
-        "w": 1,
-        "d": 4,
-        "l": 6,
-        "gf": 9,
-        "ga": 28,
-        "pts": 7
-      },
-      {
         "name": "M'gladbach",
-        "pld": 11,
+        "pld": 12,
         "w": 1,
         "d": 2,
-        "l": 8,
-        "gf": 15,
-        "ga": 29,
+        "l": 9,
+        "gf": 16,
+        "ga": 31,
         "pts": 5
       }
     ],
@@ -630,12 +630,12 @@
       },
       {
         "name": "Como 1907",
-        "pld": 13,
+        "pld": 14,
         "w": 9,
         "d": 2,
-        "l": 2,
+        "l": 3,
         "gf": 23,
-        "ga": 10,
+        "ga": 12,
         "pts": 29
       },
       {
@@ -720,13 +720,13 @@
       },
       {
         "name": "Monza",
-        "pld": 13,
-        "w": 3,
+        "pld": 14,
+        "w": 4,
         "d": 1,
         "l": 9,
-        "gf": 20,
+        "gf": 22,
         "ga": 29,
-        "pts": 10
+        "pts": 13
       },
       {
         "name": "Lecce",
@@ -811,6 +811,16 @@
         "pts": 23
       },
       {
+        "name": "Lille",
+        "pld": 13,
+        "w": 6,
+        "d": 4,
+        "l": 3,
+        "gf": 15,
+        "ga": 10,
+        "pts": 22
+      },
+      {
         "name": "Marseille",
         "pld": 12,
         "w": 7,
@@ -828,16 +838,6 @@
         "l": 3,
         "gf": 20,
         "ga": 12,
-        "pts": 21
-      },
-      {
-        "name": "Lille",
-        "pld": 12,
-        "w": 6,
-        "d": 3,
-        "l": 3,
-        "gf": 15,
-        "ga": 10,
         "pts": 21
       },
       {
@@ -931,6 +931,16 @@
         "pts": 13
       },
       {
+        "name": "Auxerre",
+        "pld": 13,
+        "w": 3,
+        "d": 3,
+        "l": 7,
+        "gf": 14,
+        "ga": 27,
+        "pts": 12
+      },
+      {
         "name": "Troyes",
         "pld": 12,
         "w": 3,
@@ -938,16 +948,6 @@
         "l": 7,
         "gf": 11,
         "ga": 22,
-        "pts": 11
-      },
-      {
-        "name": "Auxerre",
-        "pld": 12,
-        "w": 3,
-        "d": 2,
-        "l": 7,
-        "gf": 14,
-        "ga": 27,
         "pts": 11
       },
       {
@@ -1338,29 +1338,29 @@
     "PL": {
       "fixtures": [
         {
-          "utcDate": "2026-12-05T12:30:00Z",
-          "status": "TIMED",
+          "utcDate": "2026-12-05T15:00:00Z",
+          "status": "IN_PLAY",
           "matchday": 14,
           "homeTeam": {
-            "id": 61,
-            "name": "Chelsea FC",
-            "shortName": "Chelsea"
+            "id": 341,
+            "name": "Leeds United FC",
+            "shortName": "Leeds United"
           },
           "awayTeam": {
-            "id": 64,
-            "name": "Liverpool FC",
-            "shortName": "Liverpool"
+            "id": 349,
+            "name": "Ipswich Town FC",
+            "shortName": "Ipswich Town"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             }
           },
           "competition": {
@@ -1370,6 +1370,68 @@
         },
         {
           "utcDate": "2026-12-05T15:00:00Z",
+          "status": "IN_PLAY",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 1044,
+            "name": "AFC Bournemouth",
+            "shortName": "Bournemouth"
+          },
+          "awayTeam": {
+            "id": 322,
+            "name": "Hull City AFC",
+            "shortName": "Hull City"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 0,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 0,
+              "away": 1
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-05T15:00:00Z",
+          "status": "IN_PLAY",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 58,
+            "name": "Aston Villa FC",
+            "shortName": "Aston Villa"
+          },
+          "awayTeam": {
+            "id": 354,
+            "name": "Crystal Palace FC",
+            "shortName": "Crystal Palace"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 0,
+              "away": 3
+            },
+            "halfTime": {
+              "home": 0,
+              "away": 3
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-05T16:35:00Z",
           "status": "TIMED",
           "matchday": 14,
           "homeTeam": {
@@ -1383,104 +1445,11 @@
             "shortName": "Coventry City"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
-            },
-            "halfTime": {
-              "home": null,
-              "away": null
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-05T15:00:00Z",
-          "status": "TIMED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 341,
-            "name": "Leeds United FC",
-            "shortName": "Leeds United"
-          },
-          "awayTeam": {
-            "id": 349,
-            "name": "Ipswich Town FC",
-            "shortName": "Ipswich Town"
-          },
-          "score": {
-            "winner": null,
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": null,
-              "away": null
-            },
-            "halfTime": {
-              "home": null,
-              "away": null
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-05T15:00:00Z",
-          "status": "TIMED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 1044,
-            "name": "AFC Bournemouth",
-            "shortName": "Bournemouth"
-          },
-          "awayTeam": {
-            "id": 322,
-            "name": "Hull City AFC",
-            "shortName": "Hull City"
-          },
-          "score": {
-            "winner": null,
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": null,
-              "away": null
-            },
-            "halfTime": {
-              "home": null,
-              "away": null
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-05T15:00:00Z",
-          "status": "TIMED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 58,
-            "name": "Aston Villa FC",
-            "shortName": "Aston Villa"
-          },
-          "awayTeam": {
-            "id": 354,
-            "name": "Crystal Palace FC",
-            "shortName": "Crystal Palace"
-          },
-          "score": {
-            "winner": null,
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1649,6 +1618,37 @@
         }
       ],
       "results": [
+        {
+          "utcDate": "2026-12-05T12:30:00Z",
+          "status": "FINISHED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 61,
+            "name": "Chelsea FC",
+            "shortName": "Chelsea"
+          },
+          "awayTeam": {
+            "id": 64,
+            "name": "Liverpool FC",
+            "shortName": "Liverpool"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 3,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-12-03T20:00:00Z",
           "status": "FINISHED",
@@ -2082,76 +2082,14 @@
             "name": "Premier League"
           },
           "venue": null
-        },
-        {
-          "utcDate": "2026-11-29T14:05:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "homeTeam": {
-            "id": 354,
-            "name": "Crystal Palace FC",
-            "shortName": "Crystal Palace"
-          },
-          "awayTeam": {
-            "id": 322,
-            "name": "Hull City AFC",
-            "shortName": "Hull City"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 3
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
         }
       ]
     },
     "PD": {
       "fixtures": [
         {
-          "utcDate": "2026-12-05T13:00:00Z",
-          "status": "TIMED",
-          "matchday": 15,
-          "homeTeam": {
-            "id": 5335,
-            "name": "Real Racing Club de Santander",
-            "shortName": "Santander"
-          },
-          "awayTeam": {
-            "id": 560,
-            "name": "RC Deportivo La Coruña",
-            "shortName": "Deportivo"
-          },
-          "score": {
-            "winner": null,
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": null,
-              "away": null
-            },
-            "halfTime": {
-              "home": null,
-              "away": null
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
-        },
-        {
           "utcDate": "2026-12-05T15:15:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 15,
           "homeTeam": {
             "id": 87,
@@ -2164,15 +2102,15 @@
             "shortName": "Levante"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             }
           },
           "competition": {
@@ -2399,6 +2337,37 @@
         }
       ],
       "results": [
+        {
+          "utcDate": "2026-12-05T13:00:00Z",
+          "status": "FINISHED",
+          "matchday": 15,
+          "homeTeam": {
+            "id": 5335,
+            "name": "Real Racing Club de Santander",
+            "shortName": "Santander"
+          },
+          "awayTeam": {
+            "id": 560,
+            "name": "RC Deportivo La Coruña",
+            "shortName": "Deportivo"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 2
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 1
+            }
+          },
+          "competition": {
+            "name": "Primera Division"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-12-04T20:00:00Z",
           "status": "FINISHED",
@@ -2832,37 +2801,6 @@
             "name": "Primera Division"
           },
           "venue": null
-        },
-        {
-          "utcDate": "2026-11-22T20:00:00Z",
-          "status": "FINISHED",
-          "matchday": 13,
-          "homeTeam": {
-            "id": 82,
-            "name": "Getafe CF",
-            "shortName": "Getafe"
-          },
-          "awayTeam": {
-            "id": 78,
-            "name": "Club Atlético de Madrid",
-            "shortName": "Atleti"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 0,
-              "away": 3
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 2
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
         }
       ]
     },
@@ -2870,7 +2808,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-05T14:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 12,
           "homeTeam": {
             "id": 28,
@@ -2883,15 +2821,15 @@
             "shortName": "HSV"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
@@ -2901,7 +2839,7 @@
         },
         {
           "utcDate": "2026-12-05T14:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 12,
           "homeTeam": {
             "id": 3,
@@ -2914,15 +2852,15 @@
             "shortName": "M'gladbach"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             }
           },
           "competition": {
@@ -2932,7 +2870,7 @@
         },
         {
           "utcDate": "2026-12-05T14:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 12,
           "homeTeam": {
             "id": 721,
@@ -2945,15 +2883,15 @@
             "shortName": "Mainz"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 3
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
@@ -2963,7 +2901,7 @@
         },
         {
           "utcDate": "2026-12-05T14:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 12,
           "homeTeam": {
             "id": 17,
@@ -2976,15 +2914,15 @@
             "shortName": "Hoffenheim"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
@@ -2994,7 +2932,7 @@
         },
         {
           "utcDate": "2026-12-05T14:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 12,
           "homeTeam": {
             "id": 16,
@@ -3007,15 +2945,15 @@
             "shortName": "1. FC Köln"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             }
           },
           "competition": {
@@ -3588,37 +3526,6 @@
     "SA": {
       "fixtures": [
         {
-          "utcDate": "2026-12-05T14:00:00Z",
-          "status": "TIMED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 5911,
-            "name": "AC Monza",
-            "shortName": "Monza"
-          },
-          "awayTeam": {
-            "id": 7397,
-            "name": "Como 1907",
-            "shortName": "Como 1907"
-          },
-          "score": {
-            "winner": null,
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": null,
-              "away": null
-            },
-            "halfTime": {
-              "home": null,
-              "away": null
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
           "utcDate": "2026-12-05T17:00:00Z",
           "status": "TIMED",
           "matchday": 14,
@@ -3868,6 +3775,37 @@
         }
       ],
       "results": [
+        {
+          "utcDate": "2026-12-05T14:00:00Z",
+          "status": "FINISHED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 5911,
+            "name": "AC Monza",
+            "shortName": "Monza"
+          },
+          "awayTeam": {
+            "id": 7397,
+            "name": "Como 1907",
+            "shortName": "Como 1907"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 2,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-12-04T19:45:00Z",
           "status": "FINISHED",
@@ -4301,37 +4239,6 @@
             "name": "Serie A"
           },
           "venue": null
-        },
-        {
-          "utcDate": "2026-11-22T14:00:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "homeTeam": {
-            "id": 103,
-            "name": "Bologna FC 1909",
-            "shortName": "Bologna"
-          },
-          "awayTeam": {
-            "id": 115,
-            "name": "Udinese Calcio",
-            "shortName": "Udinese"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
         }
       ]
     },
@@ -4339,7 +4246,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-05T16:15:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 13,
           "homeTeam": {
             "id": 521,
@@ -4352,11 +4259,11 @@
             "shortName": "Auxerre"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -6585,7 +6492,7 @@
   "clubFixtures": {
     "man_utd": {
       "nextFixture": {
-        "utcDate": "2026-12-05T15:00:00Z",
+        "utcDate": "2026-12-05T16:35:00Z",
         "status": "TIMED",
         "matchday": 14,
         "homeTeam": {
@@ -6599,11 +6506,11 @@
           "shortName": "Coventry City"
         },
         "score": {
-          "winner": null,
+          "winner": "DRAW",
           "duration": "REGULAR",
           "fullTime": {
-            "home": null,
-            "away": null
+            "home": 0,
+            "away": 0
           },
           "halfTime": {
             "home": null,
@@ -6649,18 +6556,18 @@
     },
     "liverpool": {
       "nextFixture": {
-        "utcDate": "2026-12-05T12:30:00Z",
+        "utcDate": "2026-12-09T20:00:00Z",
         "status": "TIMED",
-        "matchday": 14,
+        "matchday": 6,
         "homeTeam": {
-          "id": 61,
-          "name": "Chelsea FC",
-          "shortName": "Chelsea"
-        },
-        "awayTeam": {
           "id": 64,
           "name": "Liverpool FC",
           "shortName": "Liverpool"
+        },
+        "awayTeam": {
+          "id": 503,
+          "name": "FC Porto",
+          "shortName": "Porto"
         },
         "score": {
           "winner": null,
@@ -6675,34 +6582,34 @@
           }
         },
         "competition": {
-          "name": "Premier League"
+          "name": "UEFA Champions League"
         },
         "venue": null
       },
       "lastResult": {
-        "utcDate": "2026-12-02T19:30:00Z",
+        "utcDate": "2026-12-05T12:30:00Z",
         "status": "FINISHED",
-        "matchday": 13,
+        "matchday": 14,
         "homeTeam": {
+          "id": 61,
+          "name": "Chelsea FC",
+          "shortName": "Chelsea"
+        },
+        "awayTeam": {
           "id": 64,
           "name": "Liverpool FC",
           "shortName": "Liverpool"
-        },
-        "awayTeam": {
-          "id": 71,
-          "name": "Sunderland AFC",
-          "shortName": "Sunderland"
         },
         "score": {
           "winner": "HOME_TEAM",
           "duration": "REGULAR",
           "fullTime": {
-            "home": 2,
-            "away": 1
+            "home": 3,
+            "away": 0
           },
           "halfTime": {
             "home": 1,
-            "away": 1
+            "away": 0
           }
         },
         "competition": {
@@ -6713,18 +6620,18 @@
     },
     "chelsea": {
       "nextFixture": {
-        "utcDate": "2026-12-05T12:30:00Z",
+        "utcDate": "2026-12-12T17:30:00Z",
         "status": "TIMED",
-        "matchday": 14,
+        "matchday": 15,
         "homeTeam": {
+          "id": 65,
+          "name": "Manchester City FC",
+          "shortName": "Man City"
+        },
+        "awayTeam": {
           "id": 61,
           "name": "Chelsea FC",
           "shortName": "Chelsea"
-        },
-        "awayTeam": {
-          "id": 64,
-          "name": "Liverpool FC",
-          "shortName": "Liverpool"
         },
         "score": {
           "winner": null,
@@ -6744,28 +6651,28 @@
         "venue": null
       },
       "lastResult": {
-        "utcDate": "2026-12-02T19:30:00Z",
+        "utcDate": "2026-12-05T12:30:00Z",
         "status": "FINISHED",
-        "matchday": 13,
+        "matchday": 14,
         "homeTeam": {
           "id": 61,
           "name": "Chelsea FC",
           "shortName": "Chelsea"
         },
         "awayTeam": {
-          "id": 354,
-          "name": "Crystal Palace FC",
-          "shortName": "Crystal Palace"
+          "id": 64,
+          "name": "Liverpool FC",
+          "shortName": "Liverpool"
         },
         "score": {
           "winner": "HOME_TEAM",
           "duration": "REGULAR",
           "fullTime": {
-            "home": 2,
-            "away": 1
+            "home": 3,
+            "away": 0
           },
           "halfTime": {
-            "home": 0,
+            "home": 1,
             "away": 0
           }
         },
