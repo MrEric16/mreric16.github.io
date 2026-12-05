@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T09:54:32.844093+00:00",
+  "generatedAt": "2026-12-05T18:47:01.928265+00:00",
   "teams": [
     "Al Jazira Club",
     "Al Ain FC",
@@ -40,6 +40,17 @@
       "points": 21
     },
     {
+      "team": "Sharjah FC",
+      "played": 9,
+      "won": 6,
+      "drawn": 1,
+      "lost": 2,
+      "gf": 20,
+      "ga": 10,
+      "gd": 10,
+      "points": 19
+    },
+    {
       "team": "Shabab Al Ahli Club",
       "played": 9,
       "won": 6,
@@ -49,17 +60,6 @@
       "ga": 8,
       "gd": 8,
       "points": 19
-    },
-    {
-      "team": "Sharjah FC",
-      "played": 8,
-      "won": 6,
-      "drawn": 0,
-      "lost": 2,
-      "gf": 18,
-      "ga": 8,
-      "gd": 10,
-      "points": 18
     },
     {
       "team": "Al Ain FC",
@@ -118,78 +118,61 @@
     },
     {
       "team": "Khor Fakkan Club",
-      "played": 8,
+      "played": 9,
+      "won": 2,
+      "drawn": 3,
+      "lost": 4,
+      "gf": 12,
+      "ga": 19,
+      "gd": -7,
+      "points": 9
+    },
+    {
+      "team": "Baniyas SC",
+      "played": 9,
       "won": 2,
       "drawn": 2,
-      "lost": 4,
-      "gf": 10,
-      "ga": 17,
-      "gd": -7,
+      "lost": 5,
+      "gf": 9,
+      "ga": 14,
+      "gd": -5,
       "points": 8
     },
     {
       "team": "Ittihad Kalba FC",
-      "played": 8,
+      "played": 9,
       "won": 2,
       "drawn": 2,
-      "lost": 4,
-      "gf": 11,
-      "ga": 19,
-      "gd": -8,
+      "lost": 5,
+      "gf": 12,
+      "ga": 21,
+      "gd": -9,
       "points": 8
     },
     {
-      "team": "Al Dhafra",
+      "team": "Hatta Club",
       "played": 9,
       "won": 2,
       "drawn": 0,
       "lost": 7,
       "gf": 9,
-      "ga": 19,
-      "gd": -10,
+      "ga": 18,
+      "gd": -9,
       "points": 6
     },
     {
-      "team": "Baniyas SC",
-      "played": 8,
-      "won": 1,
-      "drawn": 2,
-      "lost": 5,
-      "gf": 8,
-      "ga": 14,
-      "gd": -6,
-      "points": 5
-    },
-    {
-      "team": "Hatta Club",
-      "played": 8,
-      "won": 1,
+      "team": "Al Dhafra",
+      "played": 10,
+      "won": 2,
       "drawn": 0,
-      "lost": 7,
-      "gf": 7,
-      "ga": 17,
-      "gd": -10,
-      "points": 3
+      "lost": 8,
+      "gf": 9,
+      "ga": 20,
+      "gd": -11,
+      "points": 6
     }
   ],
   "fixtures": [
-    {
-      "home": "Hatta Club",
-      "away": "Ittihad Kalba FC",
-      "start": "2026-12-05T14:45:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "Sharjah FC",
-      "away": "Khor Fakkan Club",
-      "start": "2026-12-05T17:25:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "Al Dhafra",
-      "away": "Baniyas SC",
-      "start": "2026-12-05T20:25:00+05:00"
-    },
     {
       "home": "Al Ain FC",
       "away": "Hatta Club",
@@ -1070,6 +1053,30 @@
       "home": "Al Nasr SC",
       "away": "Shabab Al Ahli Club",
       "start": "2026-12-04T20:25:00+05:00",
+      "homeScore": 0,
+      "awayScore": 1,
+      "finished": true
+    },
+    {
+      "home": "Hatta Club",
+      "away": "Ittihad Kalba FC",
+      "start": "2026-12-05T17:45:00+05:00",
+      "homeScore": 2,
+      "awayScore": 1,
+      "finished": true
+    },
+    {
+      "home": "Sharjah FC",
+      "away": "Khor Fakkan Club",
+      "start": "2026-12-05T20:25:00+05:00",
+      "homeScore": 2,
+      "awayScore": 2,
+      "finished": true
+    },
+    {
+      "home": "Al Dhafra",
+      "away": "Baniyas SC",
+      "start": "2026-12-05T20:25:00+05:00",
       "homeScore": 0,
       "awayScore": 1,
       "finished": true
