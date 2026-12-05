@@ -339,6 +339,8 @@
     var isIdx = /(^|\/)(index\.html)?$/.test(location.pathname) && document.getElementById('app');
     if(!on() || !isIdx){
       document.body.removeAttribute('data-me-sky');
+      var ss = document.getElementById('subtitleText');
+      if(ss && ss.dataset.meSub){ delete ss.dataset.meSub; try{ if(typeof TAGLINES !== 'undefined' && TAGLINES.length) ss.textContent = TAGLINES[Math.floor(Math.random() * TAGLINES.length)]; }catch(e){} }
       document.querySelectorAll('.me-lantern, .me-flies, .me-roof, .me-loft, .me-vane, .me-doors').forEach(function(e){ e.remove(); });
       return;
     }
