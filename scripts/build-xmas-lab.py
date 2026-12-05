@@ -309,7 +309,9 @@ function enforce(){
   if(guard)return;guard=true;
   var b=document.body,want=on();
   if(!want&&window.__xmasWas){location.reload();return;}
+  var was=!!window.__xmasLive;window.__xmasLive=!!want;
   if(want)window.__xmasWas=1;
+  if(want&&!was){try{window.dispatchEvent(new Event('themechange'));}catch(e){}}
   b.classList.toggle('theme-xmas',want);
   if(want){
     var c=b.className.replace(KILL,' ').replace(/\s+/g,' ').trim();

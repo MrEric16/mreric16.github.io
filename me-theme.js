@@ -8,7 +8,8 @@
 (function(){
   'use strict';
   function themeKey(){ try{ var k = localStorage.getItem('themeChoice') || ''; if(k === 'me'){ k = 'dme'; localStorage.setItem('themeChoice', 'dme'); } return k; }catch(e){ return ''; } }
-  function on(){ return themeKey() === 'dme'; }
+  /* the Xmas theme (index.html only) sets window.__xmasLive and replaces ST/IT completely */
+  function on(){ return themeKey() === 'dme' && !window.__xmasLive; }
   function soundOn(){ try{ return localStorage.getItem('me_sound') !== '0'; }catch(e){ return true; } }
   window.MEUnit = function(){ return on() ? '🍌' : 'XP'; };
   window.MEtheme = { on: on, soundOn: soundOn, setSound: function(v){ try{ localStorage.setItem('me_sound', v ? '1' : '0'); }catch(e){} } };
@@ -338,7 +339,7 @@
     var isIdx = /(^|\/)(index\.html)?$/.test(location.pathname) && document.getElementById('app');
     if(!on() || !isIdx){
       document.body.removeAttribute('data-me-sky');
-      document.querySelectorAll('.me-lantern, .me-flies').forEach(function(e){ e.remove(); });
+      document.querySelectorAll('.me-lantern, .me-flies, .me-roof, .me-loft, .me-vane, .me-doors').forEach(function(e){ e.remove(); });
       return;
     }
     document.body.setAttribute('data-me-sky', skyKey());
