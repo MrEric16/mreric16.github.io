@@ -398,10 +398,8 @@ def fireplace():
          '<linearGradient id="f2Iron" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1A1A1E"/><stop offset=".4" stop-color="#5A5A66"/><stop offset="1" stop-color="#101014"/></linearGradient>'
          '<clipPath id="f2Op"><path d="M30 232 V174 A30 30 0 0 1 90 174 V232Z"/></clipPath><clipPath id="f2Wall"><rect x="8" y="0" width="104" height="238"/></clipPath>'
          '<pattern id="f2Back" width="12" height="6" patternUnits="userSpaceOnUse"><rect width="12" height="6" fill="#2A120C"/><path d="M0 .5H12M0 3.5H12M6 .5V3.5M0 3.5V6M12 3.5V6" stroke="#0E0504" stroke-width=".8"/></pattern></defs>']
-    # chimney breast: running-bond brick with mortar, noise and shading
-    _bricks(rnd, 8, 112, 0, 238)  # draws are discarded: only keeps the random stream (logs, embers) unchanged
-    o.append('<g clip-path="url(#f2Wall)"><defs><pattern id="f2Br" width="160" height="72" patternUnits="userSpaceOnUse">' + wall_inner() + '</pattern></defs>' + '<rect x="8" y="0" width="104" height="238" fill="url(#f2Br)"/>'
-             '</g>')  # no shading: the breast is exactly the wall tile
+    # no brick on the chimney breast: the brick is ONE layer, the header wall behind the whole scene
+    _bricks(rnd, 8, 112, 0, 238)  # draw discarded, keeps the random stream (logs, embers) unchanged
     # picture: ornate gold frame, the van image, brass picture light
     o.append('<rect x="22" y="22" width="76" height="60" rx="2" fill="url(#f2Gold)"/><rect x="25" y="25" width="70" height="54" rx="1" fill="#6B4A0C"/><rect x="27" y="27" width="66" height="50" fill="#1A0F08"/>'
              '<image href="xmas/van.jpg" x="27" y="27" width="66" height="50" preserveAspectRatio="xMidYMid slice"/>'
