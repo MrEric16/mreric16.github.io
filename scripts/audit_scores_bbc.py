@@ -33,6 +33,26 @@ def fetch_day(ymd):
                 out.append(dict(h=h['fullName'], hs=h['shortName'], a=a['fullName'], as_=a['shortName'], t=e['startDateTime'], st=e['status'],
                                 hsc=h.get('score'), asc=a.get('score'), lab=e['eventGroupingLabel']))
     return out
+def fix(bad, bbc):
+    """Apply BBC finished scores to football-full.json and football-live.json (football-data.org lags on some leagues)."""
+    for fn in ('data/football-full.json', 'data/football-live.json'):
+        d = json.load(open(fn, encoding='utf-8')); root = d.get('matches', d); n = 0
+        for x in bad:
+            if x[0] not in ('BBC finished, data not', 'SCORE'): continue
+            code, hs, as_, utcd = x[1], x[2], x[3], x[4]
+            comp = root.get(code)
+            if not isinstance(comp, dict): continue
+            hit = next((m for m in comp['fixtures'] + comp['results'] if m['utcDate'] == utcd and m['homeTeam']['shortName'] == hs and m['awayTeam']['shortName'] == as_), None)
+            if not hit: continue
+            b = next(b for b in bbc if str(b['hsc']) in x[-1] and abs((utc(b['t']) - utc(utcd)).total_seconds()) < 3600 and (same(hs, b['hs']) or same(hs, b['h'])))
+            hit['status'] = 'FINISHED'
+            hit.setdefault('score', {})['fullTime'] = {'home': int(b['hsc']), 'away': int(b['asc'])}
+            if hit in comp['fixtures']:
+                comp['fixtures'].remove(hit); comp['results'].append(hit)
+                comp['results'].sort(key=lambda m: m['utcDate'], reverse=True)
+            n += 1
+        json.dump(d, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, **({'separators': (',', ':')} if fn.endswith('full.json') else {'indent': 2}))
+        print(f'fix: {fn} updated {n}')
 def main():
     days = 10
     if '--days' in sys.argv: days = int(sys.argv[sys.argv.index('--days') + 1])
@@ -63,6 +83,8 @@ def main():
                 elif (str(ft['home']), str(ft['away'])) != (str(b['hsc']), str(b['asc'])): bad.append(('SCORE', code, h['shortName'], a['shortName'], m['utcDate'], f"data {ft['home']}-{ft['away']}", f"BBC {b['hsc']}-{b['asc']}"))
             elif m['status'] in ('TIMED', 'SCHEDULED') and t < now - dt.timedelta(hours=3):
                 bad.append(('STALE (kick-off long past)', code, h['shortName'], a['shortName'], m['utcDate'], m['status'], b['st']))
+    if '--fix' in sys.argv and bad:
+        fix(bad, bbc)
     print(f'checked {checked}, findings {len(bad)}')
     for x in bad: print(*x)
     sys.exit(1 if bad and '--warn' not in sys.argv else 0)

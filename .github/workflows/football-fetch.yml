@@ -31,6 +31,10 @@ jobs:
           FOOTBALL_DATA_API_KEY: ${{ secrets.FOOTBALL_DATA_API_KEY }}
         run: python scripts/fetch_football_data.py > scripts/football-fetch-log.txt 2>&1 || echo "FETCH_FAILED_SEE_LOG" >> scripts/football-fetch-log.txt
 
+      - name: Reconcile finished scores with BBC (football-data.org lags)
+        if: always()
+        run: python scripts/audit_scores_bbc.py --days 4 --fix --warn || true
+
       - name: Commit results and log
         if: always()
         run: |
