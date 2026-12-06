@@ -19,5 +19,6 @@
 [uz-league] loading results page...
 [uz-league] found 104 results match elements
 [uz-league] loading fixtures page...
-[uz-league] found 1 fixtures match elements
+[uz-league] found 0 fixtures match elements
+[uz-league] WARNING: scrape returned 0 fixtures but existing file has 1 fixtures -- keeping existing fixtures instead of overwriting with empty (this is very likely a scrape failure, not a real gap)
 [uz-league] done: 16 teams, 104 results, 1 fixtures
