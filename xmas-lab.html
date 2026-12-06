@@ -44951,6 +44951,12 @@ function say(t){if(!BUB)return;BUB.textContent=t||LINES[(li=(li+1)%LINES.length)
 var scn=document.getElementById('xmScene');
 if(scn&&window.IntersectionObserver)new IntersectionObserver(function(en){scn.classList.toggle('xm-still',!en[en.length-1].isIntersecting);},{threshold:0}).observe(scn);
 var wn=document.getElementById('xmWin');if(wn)wn.addEventListener('click',function(){say();});
+/* wall bricks = the fireplace's own bricks: same scale, same phase. The fire svg is 'meet'-fitted into a box that can be width-capped, so read its real scale */
+(function(){var f=document.querySelector('#xmScene .xm-fire'),w=document.querySelector('#xmScene .xm-wall');if(!f||!w||!window.ResizeObserver)return;
+function fit(){var r=f.getBoundingClientRect(),h=w.getBoundingClientRect();if(!r.width||!r.height)return;var k=Math.min(r.width/120,r.height/240);
+ w.style.backgroundSize='auto,auto,auto '+(72*k).toFixed(2)+'px';
+ w.style.backgroundPosition='0 0,0 0,'+(r.left-h.left+(r.width-120*k)/2).toFixed(2)+'px '+(r.top-h.top+(r.height-240*k)/2).toFixed(2)+'px';}
+new ResizeObserver(fit).observe(f);new ResizeObserver(fit).observe(w);fit();})();
 /* mantle painting: Damas, Superstar 1, Damas, Superstar 2 ... every 15 s, newest superstar first, new ones join automatically */
 (function(){var im=document.querySelector('#xmScene image[href="xmas/van.jpg"]');if(!im)return;
 var VAN='xmas/van.jpg',k=0,tick=0;
