@@ -8298,10 +8298,7 @@ body.theme-xmas #xmBg{ display:block; }
 /* ===== header scene: full-height fireplace and tree, big window, string lights ===== */
 .xm-scene{ display:none; position:static; height:var(--xm-band); }
 body.theme-xmas .xm-scene{ display:block; }
-.xm-wall{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:0; background:
-  linear-gradient(transparent,transparent),
-  linear-gradient(transparent,transparent),
-  url(xmas/brickwall.svg) 1vw 0/auto calc(var(--xm-band) * .225) #3E231B;  /* plain tile, no tint: identical to the fireplace's bricks */ }
+.xm-wall{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:0; background:url(xmas/wall-night.svg) 0 0/auto calc(var(--xm-band) * .9) #0A1838; }  /* starry night wall, one static tile */
 body.theme-xmas .subtitle{ text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px rgba(0,0,0,.8); }
 .xm-floor{ position:absolute; left:0; right:0; z-index:0; top:calc(var(--xm-band) - 8px); height:8px; background:linear-gradient(#3A200F,#24120A); border-top:2px solid rgba(212,175,55,.65); }
 .xm-scene svg{ position:absolute; z-index:0; display:block; }
@@ -8313,7 +8310,6 @@ body.theme-xmas .subtitle{ text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px rgba(
 @media (min-width:1000px){
   .xm-fire, .xm-tree{ height:100%; max-width:min(25%,calc((100vw - 640px) / 2)); }
   .xm-floor{ top:auto; bottom:0; }
-  .xm-wall{ background-size:auto,auto,auto 22.5%; }  /* brick tile = 22.5% of the header, the same scale as the fireplace's own bricks */
 }
 /* flames step on a shared 1/12 s beat (6, 9 and 10 steps) so the fire repaints 12 times a second at most, not every frame */
 .xm-fire-live{ will-change:transform; }
@@ -45065,5 +45061,5 @@ apply();
 setInterval(function(){subtitle();ribbon();word();},30000);
 })();
 </script>
-<style>#xmWallPick{position:fixed;left:8px;top:8px;z-index:99999;display:flex;gap:4px;flex-wrap:wrap;max-width:94vw;padding:6px;border-radius:10px;background:rgba(0,0,0,.72)}#xmWallPick button{font:600 13px system-ui;padding:8px 10px;border:0;border-radius:7px;background:#F1D77A;color:#222}#xmWallPick button.on{background:#fff;outline:2px solid #B3262E}</style><div id="xmWallPick"><button data-w="brick">Bricks</button><button data-w="fir">1 Fir</button><button data-w="damask">2 Damask</button><button data-w="wood">3 Wood</button><button data-w="tartan">4 Tartan</button><button data-w="night">5 Night</button><button data-w="plaster">6 Plaster</button></div><script>(function(){var S={"fir": ["auto calc(var(--xm-band) * .55)", "#0E3321"], "damask": ["auto calc(var(--xm-band) * .5)", "#4E0C17"], "wood": ["auto 100%", "#4E301C"], "tartan": ["auto calc(var(--xm-band) * .45)", "#8A1B22"], "night": ["auto calc(var(--xm-band) * .9)", "#0A1838"], "plaster": ["auto calc(var(--xm-band) * .9)", "#CDB48E"]};var bar=document.getElementById("xmWallPick");function go(k){var w=document.querySelector(".xm-wall");if(!w)return;if(k==="brick"){w.style.cssText="";}else{var a=S[k];w.style.cssText="background:url(xmas/wall-"+k+".svg) 0 0/"+a[0]+" "+a[1]+" !important;";}if(k==="plaster")w.style.cssText+="box-shadow:inset 0 0 90px rgba(60,35,10,.55);";[].forEach.call(bar.children,function(b){b.className=b.dataset.w===k?"on":"";});}bar.onclick=function(e){if(e.target.dataset.w)go(e.target.dataset.w);};go("brick");})();</script></body>
+</body>
 </html>

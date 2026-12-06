@@ -118,10 +118,7 @@ body.theme-xmas #xmBg{ display:block; }
 /* ===== header scene: full-height fireplace and tree, big window, string lights ===== */
 .xm-scene{ display:none; position:static; height:var(--xm-band); }
 body.theme-xmas .xm-scene{ display:block; }
-.xm-wall{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:0; background:
-  linear-gradient(transparent,transparent),
-  linear-gradient(transparent,transparent),
-  url(xmas/brickwall.svg) 1vw 0/auto calc(var(--xm-band) * .225) #3E231B;  /* plain tile, no tint: identical to the fireplace's bricks */ }
+.xm-wall{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:0; background:url(xmas/wall-night.svg) 0 0/auto calc(var(--xm-band) * .9) #0A1838; }  /* starry night wall, one static tile */
 body.theme-xmas .subtitle{ text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px rgba(0,0,0,.8); }
 .xm-floor{ position:absolute; left:0; right:0; z-index:0; top:calc(var(--xm-band) - 8px); height:8px; background:linear-gradient(#3A200F,#24120A); border-top:2px solid rgba(212,175,55,.65); }
 .xm-scene svg{ position:absolute; z-index:0; display:block; }
@@ -133,7 +130,6 @@ body.theme-xmas .subtitle{ text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px rgba(
 @media (min-width:1000px){
   .xm-fire, .xm-tree{ height:100%; max-width:min(25%,calc((100vw - 640px) / 2)); }
   .xm-floor{ top:auto; bottom:0; }
-  .xm-wall{ background-size:auto,auto,auto 22.5%; }  /* brick tile = 22.5% of the header, the same scale as the fireplace's own bricks */
 }
 /* flames step on a shared 1/12 s beat (6, 9 and 10 steps) so the fire repaints 12 times a second at most, not every frame */
 .xm-fire-live{ will-change:transform; }
@@ -646,6 +642,6 @@ if __name__ == '__main__':
     out = sub(out, '</head>', CSS + '</head>')
     out = sub(out, '<header>\n  <div class="aurora-layer"', '<header>\n' + SCENE + '\n  <div class="aurora-layer"')
     out = sub(out, '</header>', '</header>\n' + HTML)
-    out = sub(out, '</body>', JS + WALLPICK() + '</body>')
+    out = sub(out, '</body>', JS + '</body>')
     (root / 'xmas-lab.html').write_text(out, encoding='utf-8')
     print('xmas-lab.html', len(src), '->', len(out))
