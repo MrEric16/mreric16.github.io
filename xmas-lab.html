@@ -44951,14 +44951,14 @@ function say(t){if(!BUB)return;BUB.textContent=t||LINES[(li=(li+1)%LINES.length)
 var scn=document.getElementById('xmScene');
 if(scn&&window.IntersectionObserver)new IntersectionObserver(function(en){scn.classList.toggle('xm-still',!en[en.length-1].isIntersecting);},{threshold:0}).observe(scn);
 var wn=document.getElementById('xmWin');if(wn)wn.addEventListener('click',function(){say();});
-/* mantle painting: Damas, Superstar 1, Damas, Superstar 2 ... every 30 s, newest superstar first, new ones join automatically */
+/* mantle painting: Damas, Superstar 1, Damas, Superstar 2 ... every 15 s, newest superstar first, new ones join automatically */
 (function(){var im=document.querySelector('#xmScene image[href="xmas/van.jpg"]');if(!im)return;
 var VAN='xmas/van.jpg',k=0,tick=0;
 function list(){try{return STUDENTS_OF_WEEK.filter(function(x){return x&&x.photoUrl;}).sort(function(a,b){return parseDMY(b.date)-parseDMY(a.date);});}catch(e){return [];}}
 function show(src,fit){var pre=new Image();pre.onload=function(){im.style.transition='opacity .5s';im.style.opacity='0';setTimeout(function(){im.setAttribute('href',src);im.setAttribute('preserveAspectRatio',fit);im.style.opacity='1';},520);};pre.onerror=function(){};pre.src=src;}
 setInterval(function(){if(document.hidden||(scn&&scn.classList.contains('xm-still')))return;
  var L=list();if(!L.length)return;tick++;
- if(tick%2){show(L[k%L.length].photoUrl,'xMidYMid meet');k++;}else show(VAN,'xMidYMid slice');},30000);})();
+ if(tick%2){show(L[k%L.length].photoUrl,'xMidYMid meet');k++;}else show(VAN,'xMidYMid slice');},15000);})();
 
 var gl=document.getElementById('xmGlobe');
 gl.addEventListener('click',function(){
