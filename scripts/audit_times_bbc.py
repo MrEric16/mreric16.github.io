@@ -61,4 +61,4 @@ def main():
     for n in nobbc[:20]: print('NOBBC',n)
     if '--json' in sys.argv: json.dump({'bad':bad,'nobbc':nobbc},open(sys.argv[sys.argv.index('--json')+1],'w'))
     sys.exit(1 if bad and not warn else 0)
-main()
+if __name__ == "__main__": main()

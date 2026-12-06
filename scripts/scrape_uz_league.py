@@ -46,6 +46,13 @@ def guard_against_empty_scrape(field, new_value):
     if new_value:
         return new_value
     previous = _PREVIOUS_OUTPUT.get(field) or []
+    if field == "fixtures":
+        # Drop carried-over fixtures that have already been played (they appear in results),
+        # otherwise a finished match lingers as "upcoming" forever once the season ends.
+        played = {(r.get("home"), r.get("away"), r.get("raw_time")) for r in (_PREVIOUS_OUTPUT.get("results") or [])}
+        previous = [f for f in previous if (f.get("home"), f.get("away"), f.get("raw_time")) not in played]
+        if not previous:
+            return new_value
     if previous:
         log(f"WARNING: scrape returned 0 {field} but existing file has "
             f"{len(previous)} {field} -- keeping existing {field} instead of "

@@ -386,6 +386,52 @@ def fetch_liveresult_matches(page, url):
     return matches
 
 
+# --- sportmail.ru schedule (verified 2026-12-06): real kickoff times (Moscow time), scores incl.
+# OT/shootout, live flag. liveresult.ru kept only as a fallback because its times are placeholders.
+SPORTMAIL_URL = "https://sportmail.ru/hockey-khl/407/schedule/"
+SPORTMAIL_TEAMS = {
+    "Авангард": "Avangard", "Автомобилист": "Avtomobilist", "Адмирал": "Admiral",
+    "Ак Барс": "Ak Bars", "Амур": "Amur", "Барыс": "Barys", "Динамо М": "Dynamo Msk",
+    "Динамо Мн": "Dynamo Minsk", "Лада": "Lada", "Локомотив": "Lokomotiv",
+    "Металлург Мг": "Metallurg Mg", "Нефтехимик": "Neftekhimik", "СКА": "SKA",
+    "Салават Юлаев": "Salavat Yulaev", "Северсталь": "Severstal", "Сибирь": "Sibir",
+    "Сочи": "HC Sochi", "Спартак": "Spartak", "Торпедо": "Torpedo", "Трактор": "Traktor",
+    "ЦСКА": "CSKA", "Шанхай Дрэгонс": "Dragons",
+}
+
+
+def fetch_sportmail_matches():
+    import html as _h
+    import urllib.request
+    req = urllib.request.Request(SPORTMAIL_URL, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36"})
+    page = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
+    txt = lambda x: re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
+    out = []
+    for r in re.findall(r"<tr>(.*?)</tr>", page, re.S):
+        d = re.search(r'data-qa-detail="date"[^>]*>(.*?)</td>', r, re.S)
+        if not d:
+            continue
+        m = re.match(r"(\d{2})\.(\d{2})\.(\d{4}) (\d{2}):(\d{2})", txt(d.group(1)))
+        teams = [t for t in re.findall(r'data-qa-detail="TeamLink".*?<span>([^<]+)</span>', r, re.S) if t != "Онлайн"]
+        if not m or len(teams) != 2 or teams[0] not in SPORTMAIL_TEAMS or teams[1] not in SPORTMAIL_TEAMS:
+            continue
+        dd, mo, yy, hh, mi = map(int, m.groups())
+        msk = datetime(yy, mo, dd, hh, mi, tzinfo=timezone(timedelta(hours=3)))
+        start = msk.astimezone(timezone(timedelta(hours=5))).isoformat()
+        sc = re.search(r'data-qa-detail="score"[^>]*>(.*?)</td>', r, re.S)
+        sct = txt(sc.group(1)) if sc else ""
+        live = "Онлайн" in r
+        row = {"home": SPORTMAIL_TEAMS[teams[0]], "away": SPORTMAIL_TEAMS[teams[1]], "start": start}
+        sm = re.match(r"(\d+):(\d+)", sct)
+        if sm and not live:
+            row.update(homeScore=int(sm.group(1)), awayScore=int(sm.group(2)), finished=True)
+            if "ОТ" in sct: row["ot"] = True
+            if "Бул" in sct: row["shootout"] = True
+        row["tbc"] = False
+        out.append(row)
+    return out
+
+
 def main():
     try:
         standings_html = fetch_rendered(STANDINGS_URL)
@@ -417,6 +463,15 @@ def main():
         log(f"liveresult fetch failed entirely: {e}")
 
     log(f"parsed {len(all_matches)} total match(es) from liveresult")
+    USED_SPORTMAIL = False
+    try:
+        sm_matches = fetch_sportmail_matches()
+        log(f"sportmail: {len(sm_matches)} matches")
+        if len(sm_matches) >= 300:
+            all_matches = sm_matches
+            USED_SPORTMAIL = True
+    except Exception as e:
+        log(f"sportmail fetch failed, using liveresult: {e}")
 
     fixtures = [m for m in all_matches if not m.get("finished")]
     results = [m for m in all_matches if m.get("finished")]
@@ -486,8 +541,9 @@ def main():
                         f"suspicious one")
                     m["start"] = prev_start
 
-    deduped_fixtures = apply_known_time_corrections(deduped_fixtures)
-    deduped_results = apply_known_time_corrections(deduped_results)
+    if not USED_SPORTMAIL:
+        deduped_fixtures = apply_known_time_corrections(deduped_fixtures)
+        deduped_results = apply_known_time_corrections(deduped_results)
 
     output = {
         "generatedAt": datetime.now(timezone.utc).isoformat(),
