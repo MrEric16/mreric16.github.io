@@ -8301,7 +8301,7 @@ body.theme-xmas .xm-scene{ display:block; }
 .xm-wall{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:0; background:
   radial-gradient(ellipse 42% 140px at 50% calc(var(--xm-band) + 95px),rgba(24,2,8,.55),transparent),
   linear-gradient(180deg,rgba(18,4,6,.2),rgba(18,4,6,.06) 55%,rgba(18,4,6,.24)),
-  url(xmas/brickwall.svg) 0 0/calc(var(--xm-band) * .6723) auto #3E231B; }
+  url(xmas/brickwall.svg) 1vw 0/auto calc(var(--xm-band) * .3) #3E231B; }
 body.theme-xmas .subtitle{ text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px rgba(0,0,0,.8); }
 .xm-floor{ position:absolute; left:0; right:0; z-index:0; top:calc(var(--xm-band) - 8px); height:8px; background:linear-gradient(#3A200F,#24120A); border-top:2px solid rgba(212,175,55,.65); }
 .xm-scene svg{ position:absolute; z-index:0; display:block; }
@@ -8313,6 +8313,7 @@ body.theme-xmas .subtitle{ text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px rgba(
 @media (min-width:1000px){
   .xm-fire, .xm-tree{ height:100%; max-width:min(25%,calc((100vw - 640px) / 2)); }
   .xm-floor{ top:auto; bottom:0; }
+  .xm-wall{ background-size:auto,auto,auto 30%; }  /* brick tile = 30% of the header, the same scale as the fireplace's own bricks */
 }
 /* flames step on a shared 1/12 s beat (6, 9 and 10 steps) so the fire repaints 12 times a second at most, not every frame */
 .xm-fire-live{ will-change:transform; }
