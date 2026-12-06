@@ -401,7 +401,7 @@ def fireplace():
     # chimney breast: running-bond brick with mortar, noise and shading
     _bricks(rnd, 8, 112, 0, 238)  # draws are discarded: only keeps the random stream (logs, embers) unchanged
     o.append('<g clip-path="url(#f2Wall)"><defs><pattern id="f2Br" width="160" height="72" patternUnits="userSpaceOnUse">' + wall_inner() + '</pattern></defs>' + '<rect x="8" y="0" width="104" height="238" fill="url(#f2Br)"/>'
-             '<rect x="8" y="0" width="104" height="238" fill="url(#f2Shade)"/><rect x="8" y="0" width="104" height="238" fill="url(#f2Top)"/></g>')
+             '</g>')  # no shading: the breast is exactly the wall tile
     # picture: ornate gold frame, the van image, brass picture light
     o.append('<rect x="22" y="22" width="76" height="60" rx="2" fill="url(#f2Gold)"/><rect x="25" y="25" width="70" height="54" rx="1" fill="#6B4A0C"/><rect x="27" y="27" width="66" height="50" fill="#1A0F08"/>'
              '<image href="xmas/van.jpg" x="27" y="27" width="66" height="50" preserveAspectRatio="xMidYMid slice"/>'
