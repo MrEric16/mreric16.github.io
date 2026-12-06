@@ -121,6 +121,9 @@ body.theme-xmas #xmBg{ display:block; }
 .xm-scene{ display:none; position:static; height:var(--xm-band); }
 body.theme-xmas .xm-scene{ display:block; }
 .xm-wall{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:0; background:url(xmas/wall-night.svg) 0 0/auto calc(var(--xm-band) * .9) #0A1838; }  /* starry night wall, one static tile */
+.xm-wall::before,.xm-wall::after{ content:""; position:absolute; left:0; right:0; top:0; pointer-events:none; }
+.xm-wall::before{ height:48%; opacity:.7; background:url(xmas/wall-aurora.svg) 0 0/100% 100% no-repeat; }  /* northern lights */
+.xm-wall::after{ height:100%; background:url(xmas/wall-garland.svg) 0 0/auto calc(var(--xm-band) * .5) repeat-x; }  /* hanging paper stars */
 body.theme-xmas .subtitle{ text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px rgba(0,0,0,.8); }
 .xm-floor{ position:absolute; left:0; right:0; z-index:0; top:calc(var(--xm-band) - 8px); height:8px; background:linear-gradient(#3A200F,#24120A); border-top:2px solid rgba(212,175,55,.65); }
 .xm-scene svg{ position:absolute; z-index:0; display:block; }
@@ -615,11 +618,6 @@ def write_pages():
     (root / 'xmas-pages.js').write_text(js, encoding='utf-8')
 
 
-LABEXTRA = ('<style>.xm-wall::before,.xm-wall::after{content:"";position:absolute;left:0;right:0;top:0;pointer-events:none}\n'
-            '.xm-wall::before{height:48%;opacity:.7;background:url(xmas/wall-aurora.svg) 0 0/100% 100% no-repeat}\n'
-            '.xm-wall::after{height:100%;background:url(xmas/wall-garland.svg) 0 0/auto calc(var(--xm-band) * .5) repeat-x}</style>')
-
-
 def WALLPICK():
     spec = {k: [v[1], v[2]] for k, v in walls.WALLS.items()}
     labels = [('brick', 'Bricks'), ('fir', '1 Fir'), ('damask', '2 Damask'), ('wood', '3 Wood'), ('tartan', '4 Tartan'), ('night', '5 Night'), ('plaster', '6 Plaster')]
@@ -646,7 +644,7 @@ if __name__ == '__main__':
     out = strip_uae(src)
     out = patch_picker(out)
     out = sub(out, '<head>', '<head>\n<meta name="robots" content="noindex,nofollow">')
-    out = sub(out, '</head>', CSS + LABEXTRA + '</head>')
+    out = sub(out, '</head>', CSS + '</head>')
     out = sub(out, '<header>\n  <div class="aurora-layer"', '<header>\n' + SCENE + '\n  <div class="aurora-layer"')
     out = sub(out, '</header>', '</header>\n' + HTML)
     out = sub(out, '</body>', JS + '</body>')

@@ -8299,6 +8299,9 @@ body.theme-xmas #xmBg{ display:block; }
 .xm-scene{ display:none; position:static; height:var(--xm-band); }
 body.theme-xmas .xm-scene{ display:block; }
 .xm-wall{ position:absolute; left:0; right:0; top:0; bottom:0; z-index:0; background:url(xmas/wall-night.svg) 0 0/auto calc(var(--xm-band) * .9) #0A1838; }  /* starry night wall, one static tile */
+.xm-wall::before,.xm-wall::after{ content:""; position:absolute; left:0; right:0; top:0; pointer-events:none; }
+.xm-wall::before{ height:48%; opacity:.7; background:url(xmas/wall-aurora.svg) 0 0/100% 100% no-repeat; }  /* northern lights */
+.xm-wall::after{ height:100%; background:url(xmas/wall-garland.svg) 0 0/auto calc(var(--xm-band) * .5) repeat-x; }  /* hanging paper stars */
 body.theme-xmas .subtitle{ text-shadow:0 0 4px #000,0 1px 3px #000,0 0 9px rgba(0,0,0,.8); }
 .xm-floor{ position:absolute; left:0; right:0; z-index:0; top:calc(var(--xm-band) - 8px); height:8px; background:linear-gradient(#3A200F,#24120A); border-top:2px solid rgba(212,175,55,.65); }
 .xm-scene svg{ position:absolute; z-index:0; display:block; }
@@ -8429,9 +8432,7 @@ body.theme-xmas #xmGlobe{ display:block; }
 #xmLab select, #xmLab button.b{ width:100%; margin:4px 0; padding:8px; border-radius:8px; border:1px solid #666; background:#222; color:#fff; font:inherit; }
 #xmLab .n{ color:#aaa; font-size:11.5px; margin-top:4px; }
 </style>
-<style>.xm-wall::before,.xm-wall::after{content:"";position:absolute;left:0;right:0;top:0;pointer-events:none}
-.xm-wall::before{height:48%;opacity:.7;background:url(xmas/wall-aurora.svg) 0 0/100% 100% no-repeat}
-.xm-wall::after{height:100%;background:url(xmas/wall-garland.svg) 0 0/auto calc(var(--xm-band) * .5) repeat-x}</style></head>
+</head>
 <body>
 <div class="pull-refresh-indicator" id="pullRefresh"><div class="pull-refresh-tiles"><span class="pull-refresh-tile"></span><span class="pull-refresh-tile"></span><span class="pull-refresh-tile"></span><span class="pull-refresh-tile"></span></div></div>
 <div id="weatherOverlay" aria-hidden="true"></div>
