@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-05T21:39:41.268895Z",
+ "generatedAt": "2026-12-06T02:53:08.635860Z",
  "results": [
   {
    "url": "espn:401879213",
@@ -172,6 +172,31 @@
    "complete": true
   },
   {
+   "url": "espn:401879214",
+   "date": "2026-12-05",
+   "utc": "2026-12-05T20:00Z",
+   "home": "Brentford",
+   "away": "Man City",
+   "htHome": 0,
+   "htAway": 1,
+   "ftHome": 1,
+   "ftAway": 1,
+   "homeGoals": [
+    {
+     "scorer": "I. Thiago",
+     "minute": 88
+    }
+   ],
+   "awayGoals": [
+    {
+     "scorer": "E. Haaland (pen)",
+     "minute": 45
+    }
+   ],
+   "competition": "PL",
+   "complete": true
+  },
+  {
    "url": "espn:401882780",
    "date": "2026-12-05",
    "utc": "2026-12-05T13:00Z",
@@ -257,6 +282,43 @@
     {
      "scorer": "L. Sucic",
      "minute": 78
+    }
+   ],
+   "competition": "PD",
+   "complete": true
+  },
+  {
+   "url": "espn:401882783",
+   "date": "2026-12-05",
+   "utc": "2026-12-05T20:00Z",
+   "home": "Barça",
+   "away": "Celta",
+   "htHome": 1,
+   "htAway": 0,
+   "ftHome": 4,
+   "ftAway": 1,
+   "homeGoals": [
+    {
+     "scorer": "Gavi",
+     "minute": 42
+    },
+    {
+     "scorer": "A. Gordon",
+     "minute": 57
+    },
+    {
+     "scorer": "Raphinha",
+     "minute": 68
+    },
+    {
+     "scorer": "Raphinha",
+     "minute": 81
+    }
+   ],
+   "awayGoals": [
+    {
+     "scorer": "W. Swedberg",
+     "minute": 89
     }
    ],
    "competition": "PD",
@@ -550,6 +612,70 @@
      "minute": 11
     }
    ],
+   "competition": "FL1",
+   "complete": true
+  },
+  {
+   "url": "espn:401876382",
+   "date": "2026-12-05",
+   "utc": "2026-12-05T19:45Z",
+   "home": "Monaco",
+   "away": "Angers",
+   "htHome": 1,
+   "htAway": 1,
+   "ftHome": 2,
+   "ftAway": 1,
+   "homeGoals": [
+    {
+     "scorer": "M. Abline",
+     "minute": 25
+    },
+    {
+     "scorer": "M. Abline",
+     "minute": 89
+    }
+   ],
+   "awayGoals": [
+    {
+     "scorer": "A. El Ouazzani",
+     "minute": 6
+    }
+   ],
+   "competition": "FL1",
+   "complete": true
+  },
+  {
+   "url": "espn:401876385",
+   "date": "2026-12-05",
+   "utc": "2026-12-05T19:45Z",
+   "home": "RC Lens",
+   "away": "Le Havre",
+   "htHome": 0,
+   "htAway": 1,
+   "ftHome": 0,
+   "ftAway": 1,
+   "homeGoals": [],
+   "awayGoals": [
+    {
+     "scorer": "V. Sasso",
+     "minute": 10
+    }
+   ],
+   "competition": "FL1",
+   "complete": true
+  },
+  {
+   "url": "espn:401876381",
+   "date": "2026-12-05",
+   "utc": "2026-12-05T19:45Z",
+   "home": "Paris FC",
+   "away": "Le Mans",
+   "htHome": 0,
+   "htAway": 0,
+   "ftHome": 0,
+   "ftAway": 0,
+   "homeGoals": [],
+   "awayGoals": [],
    "competition": "FL1",
    "complete": true
   },
