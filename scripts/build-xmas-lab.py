@@ -23,6 +23,8 @@ def write_assets():
         f.unlink()
     import shutil
     [shutil.copy(str(root / 'scripts' / 'xmas' / n), str(d / n)) for n in ('vanfly.webp', 'vanflyL.webp')]
+    (d / 'wall-aurora.svg').write_text(walls.aurora(), encoding='utf-8')
+    (d / 'wall-garland.svg').write_text(walls.garland(), encoding='utf-8')
     for name, (fn, _, _) in walls.WALLS.items():
         (d / ('wall-%s.svg' % name)).write_text(fn(), encoding='utf-8')
     for name, fn in ASSETS.items():
@@ -613,6 +615,11 @@ def write_pages():
     (root / 'xmas-pages.js').write_text(js, encoding='utf-8')
 
 
+LABEXTRA = ('<style>.xm-wall::before,.xm-wall::after{content:"";position:absolute;left:0;right:0;top:0;pointer-events:none}\n'
+            '.xm-wall::before{height:48%;opacity:.7;background:url(xmas/wall-aurora.svg) 0 0/100% 100% no-repeat}\n'
+            '.xm-wall::after{height:100%;background:url(xmas/wall-garland.svg) 0 0/auto calc(var(--xm-band) * .5) repeat-x}</style>')
+
+
 def WALLPICK():
     spec = {k: [v[1], v[2]] for k, v in walls.WALLS.items()}
     labels = [('brick', 'Bricks'), ('fir', '1 Fir'), ('damask', '2 Damask'), ('wood', '3 Wood'), ('tartan', '4 Tartan'), ('night', '5 Night'), ('plaster', '6 Plaster')]
@@ -639,7 +646,7 @@ if __name__ == '__main__':
     out = strip_uae(src)
     out = patch_picker(out)
     out = sub(out, '<head>', '<head>\n<meta name="robots" content="noindex,nofollow">')
-    out = sub(out, '</head>', CSS + '</head>')
+    out = sub(out, '</head>', CSS + LABEXTRA + '</head>')
     out = sub(out, '<header>\n  <div class="aurora-layer"', '<header>\n' + SCENE + '\n  <div class="aurora-layer"')
     out = sub(out, '</header>', '</header>\n' + HTML)
     out = sub(out, '</body>', JS + '</body>')

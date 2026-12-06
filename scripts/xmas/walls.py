@@ -99,3 +99,35 @@ WALLS = {
     'night': (night, 'auto calc(var(--xm-band) * .9)', '#0A1838'),
     'plaster': (plaster, 'auto calc(var(--xm-band) * .9)', '#CDB48E'),
 }
+
+
+def aurora():
+    """Static northern-lights ribbons for the top of the night wall (no filters: layered translucent paths)."""
+    def rib(y, amp, col, op, h):
+        top = 'M0 %g C200 %g 350 %g 600 %g S1000 %g 1200 %g' % (y, y - amp, y + amp, y - amp / 2, y + amp, y)
+        return ('<path d="%s V%g C1000 %g 800 %g 600 %g S200 %g 0 %gZ" fill="url(#%s)" opacity="%g"/>'
+                % (top, y + h, y + h + amp, y + h - amp, y + h, y + h + amp, y + h, col, op))
+    return ('<svg %s viewBox="0 0 1200 300" preserveAspectRatio="none">'
+            '<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3EE6A0" stop-opacity=".55"/><stop offset="1" stop-color="#3EE6A0" stop-opacity="0"/></linearGradient>'
+            '<linearGradient id="t" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#34C8D8" stop-opacity=".45"/><stop offset="1" stop-color="#34C8D8" stop-opacity="0"/></linearGradient>'
+            '<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9B6BFF" stop-opacity=".38"/><stop offset="1" stop-color="#9B6BFF" stop-opacity="0"/></linearGradient></defs>'
+            '%s%s%s</svg>' % (NS, rib(20, 40, 'v', .9, 150), rib(40, 55, 't', .9, 170), rib(60, 45, 'g', 1, 190)))
+
+
+def garland():
+    """Tile of hanging paper stars on strings, 360 wide; repeats horizontally."""
+    import math
+    def star(cx, cy, r, fill):
+        pts = []
+        for i in range(10):
+            a = -math.pi / 2 + i * math.pi / 5
+            rr = r if i % 2 == 0 else r * .42
+            pts.append('%.1f,%.1f' % (cx + rr * math.cos(a), cy + rr * math.sin(a)))
+        return '<polygon points="%s" fill="%s" stroke="#000" stroke-opacity=".25" stroke-width=".6" stroke-linejoin="round"/>' % (' '.join(pts), fill)
+    items = [(30, 70, 13, '#F1D77A'), (80, 120, 10, '#E8EEF7'), (135, 55, 11, '#F1D77A'), (190, 140, 14, '#F1D77A'),
+             (245, 85, 10, '#E8EEF7'), (295, 125, 12, '#F1D77A'), (335, 60, 9, '#E8EEF7')]
+    o = []
+    for cx, cy, r, f in items:
+        o.append('<path d="M%d 0 L%d %.1f" stroke="#CFC7B0" stroke-opacity=".7" stroke-width="1"/>' % (cx, cx, cy - r))
+        o.append(star(cx, cy, r, f))
+    return '<svg %s width="360" height="170" viewBox="0 0 360 170">%s</svg>' % (NS, ''.join(o))

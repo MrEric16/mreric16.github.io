@@ -8429,7 +8429,9 @@ body.theme-xmas #xmGlobe{ display:block; }
 #xmLab select, #xmLab button.b{ width:100%; margin:4px 0; padding:8px; border-radius:8px; border:1px solid #666; background:#222; color:#fff; font:inherit; }
 #xmLab .n{ color:#aaa; font-size:11.5px; margin-top:4px; }
 </style>
-</head>
+<style>.xm-wall::before,.xm-wall::after{content:"";position:absolute;left:0;right:0;top:0;pointer-events:none}
+.xm-wall::before{height:48%;opacity:.7;background:url(xmas/wall-aurora.svg) 0 0/100% 100% no-repeat}
+.xm-wall::after{height:100%;background:url(xmas/wall-garland.svg) 0 0/auto calc(var(--xm-band) * .5) repeat-x}</style></head>
 <body>
 <div class="pull-refresh-indicator" id="pullRefresh"><div class="pull-refresh-tiles"><span class="pull-refresh-tile"></span><span class="pull-refresh-tile"></span><span class="pull-refresh-tile"></span><span class="pull-refresh-tile"></span></div></div>
 <div id="weatherOverlay" aria-hidden="true"></div>
