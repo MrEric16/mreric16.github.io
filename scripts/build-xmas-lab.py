@@ -7,7 +7,7 @@ import json, pathlib, re, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(root / 'scripts' / 'xmas'))
-import art, art2
+import art, art2, walls
 
 WORDS = json.loads((root / 'scripts' / 'xmas' / 'words.json').read_text(encoding='utf-8'))['words']
 
@@ -23,6 +23,8 @@ def write_assets():
         f.unlink()
     import shutil
     [shutil.copy(str(root / 'scripts' / 'xmas' / n), str(d / n)) for n in ('vanfly.webp', 'vanflyL.webp')]
+    for name, (fn, _, _) in walls.WALLS.items():
+        (d / ('wall-%s.svg' % name)).write_text(fn(), encoding='utf-8')
     for name, fn in ASSETS.items():
         (d / name).write_text(fn(), encoding='utf-8')
 
@@ -615,6 +617,20 @@ def write_pages():
     (root / 'xmas-pages.js').write_text(js, encoding='utf-8')
 
 
+def WALLPICK():
+    spec = {k: [v[1], v[2]] for k, v in walls.WALLS.items()}
+    labels = [('brick', 'Bricks'), ('fir', '1 Fir'), ('damask', '2 Damask'), ('wood', '3 Wood'), ('tartan', '4 Tartan'), ('night', '5 Night'), ('plaster', '6 Plaster')]
+    btn = ''.join('<button data-w="%s">%s</button>' % l for l in labels)
+    return ('<style>#xmWallPick{position:fixed;left:8px;bottom:8px;z-index:99999;display:flex;gap:4px;flex-wrap:wrap;max-width:94vw;padding:6px;border-radius:10px;background:rgba(0,0,0,.72)}'
+            '#xmWallPick button{font:600 13px system-ui;padding:8px 10px;border:0;border-radius:7px;background:#F1D77A;color:#222}#xmWallPick button.on{background:#fff;outline:2px solid #B3262E}</style>'
+            '<div id="xmWallPick">' + btn + '</div><script>(function(){var S=' + json.dumps(spec) + ';var bar=document.getElementById("xmWallPick");'
+            'function go(k){var w=document.querySelector(".xm-wall");if(!w)return;if(k==="brick"){w.style.cssText="";}else{var a=S[k];'
+            'w.style.cssText="background:url(xmas/wall-"+k+".svg) 0 0/"+a[0]+" "+a[1]+" !important;";}'
+            'if(k==="plaster")w.style.cssText+="box-shadow:inset 0 0 90px rgba(60,35,10,.55);";'
+            '[].forEach.call(bar.children,function(b){b.className=b.dataset.w===k?"on":"";});}'
+            'bar.onclick=function(e){if(e.target.dataset.w)go(e.target.dataset.w);};go("brick");})();</script>')
+
+
 if __name__ == '__main__':
     write_assets()
     write_pages()
@@ -630,6 +646,6 @@ if __name__ == '__main__':
     out = sub(out, '</head>', CSS + '</head>')
     out = sub(out, '<header>\n  <div class="aurora-layer"', '<header>\n' + SCENE + '\n  <div class="aurora-layer"')
     out = sub(out, '</header>', '</header>\n' + HTML)
-    out = sub(out, '</body>', JS + '</body>')
+    out = sub(out, '</body>', JS + WALLPICK() + '</body>')
     (root / 'xmas-lab.html').write_text(out, encoding='utf-8')
     print('xmas-lab.html', len(src), '->', len(out))

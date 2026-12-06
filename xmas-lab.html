@@ -22058,6 +22058,12 @@ function applySeasonalTheme(){
 // Formats a Tashkent-offset ISO string ("...+05:00") for display, parsing the string components
 // directly rather than Date getters - those would show the VIEWER's own device timezone instead.
 function formatTashkentDate(isoStr){
+  // Strings already carrying a non-Tashkent offset (e.g. ESPN's "...T13:45Z") must be converted,
+  // not sliced - slicing showed Pakhtakor's 18:45 Tashkent kick-off as 13:45.
+  if(/(Z|[+-]\d{2}:?\d{2})$/.test(isoStr) && !/\+05:?00$/.test(isoStr)){
+    const d = new Date(isoStr);
+    if(!isNaN(d)) isoStr = new Date(d.getTime() + 5*3600000).toISOString().slice(0,16);
+  }
   const m = isoStr.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/);
   if(!m) return isoStr;
   const year = +m[1], month = +m[2], day = +m[3], hour = m[4], minute = m[5];
@@ -36133,7 +36139,7 @@ function clubPrevResultInfo(entry){
 }
 function clubFixtureLineHtml(entry){
   const f = clubNextFixtureInfo(entry);
-  if(!f) return 'No fixtures currently loaded.';
+  if(!f) return (entry.dataType === 'uz' || entry.dataType === 'uae' || entry.dataType === 'khl') ? 'Season finished or break - next fixtures TBA.' : 'No fixtures currently loaded.';
   // (Home)/(Away) dropped 2026-10-04 (Mr Eric: "team vs format makes it obvious") -
   // f.title is already home-team-first, away-team-second, so the venue tag was redundant.
   return `${formatMatchWhen(f)} - ${f.title}`;
@@ -45059,5 +45065,5 @@ apply();
 setInterval(function(){subtitle();ribbon();word();},30000);
 })();
 </script>
-</body>
+<style>#xmWallPick{position:fixed;left:8px;bottom:8px;z-index:99999;display:flex;gap:4px;flex-wrap:wrap;max-width:94vw;padding:6px;border-radius:10px;background:rgba(0,0,0,.72)}#xmWallPick button{font:600 13px system-ui;padding:8px 10px;border:0;border-radius:7px;background:#F1D77A;color:#222}#xmWallPick button.on{background:#fff;outline:2px solid #B3262E}</style><div id="xmWallPick"><button data-w="brick">Bricks</button><button data-w="fir">1 Fir</button><button data-w="damask">2 Damask</button><button data-w="wood">3 Wood</button><button data-w="tartan">4 Tartan</button><button data-w="night">5 Night</button><button data-w="plaster">6 Plaster</button></div><script>(function(){var S={"fir": ["auto calc(var(--xm-band) * .55)", "#0E3321"], "damask": ["auto calc(var(--xm-band) * .5)", "#4E0C17"], "wood": ["auto 100%", "#4E301C"], "tartan": ["auto calc(var(--xm-band) * .45)", "#8A1B22"], "night": ["auto calc(var(--xm-band) * .9)", "#0A1838"], "plaster": ["auto calc(var(--xm-band) * .9)", "#CDB48E"]};var bar=document.getElementById("xmWallPick");function go(k){var w=document.querySelector(".xm-wall");if(!w)return;if(k==="brick"){w.style.cssText="";}else{var a=S[k];w.style.cssText="background:url(xmas/wall-"+k+".svg) 0 0/"+a[0]+" "+a[1]+" !important;";}if(k==="plaster")w.style.cssText+="box-shadow:inset 0 0 90px rgba(60,35,10,.55);";[].forEach.call(bar.children,function(b){b.className=b.dataset.w===k?"on":"";});}bar.onclick=function(e){if(e.target.dataset.w)go(e.target.dataset.w);};go("brick");})();</script></body>
 </html>
