@@ -621,7 +621,7 @@ def WALLPICK():
     spec = {k: [v[1], v[2]] for k, v in walls.WALLS.items()}
     labels = [('brick', 'Bricks'), ('fir', '1 Fir'), ('damask', '2 Damask'), ('wood', '3 Wood'), ('tartan', '4 Tartan'), ('night', '5 Night'), ('plaster', '6 Plaster')]
     btn = ''.join('<button data-w="%s">%s</button>' % l for l in labels)
-    return ('<style>#xmWallPick{position:fixed;left:8px;bottom:8px;z-index:99999;display:flex;gap:4px;flex-wrap:wrap;max-width:94vw;padding:6px;border-radius:10px;background:rgba(0,0,0,.72)}'
+    return ('<style>#xmWallPick{position:fixed;left:8px;top:8px;z-index:99999;display:flex;gap:4px;flex-wrap:wrap;max-width:94vw;padding:6px;border-radius:10px;background:rgba(0,0,0,.72)}'
             '#xmWallPick button{font:600 13px system-ui;padding:8px 10px;border:0;border-radius:7px;background:#F1D77A;color:#222}#xmWallPick button.on{background:#fff;outline:2px solid #B3262E}</style>'
             '<div id="xmWallPick">' + btn + '</div><script>(function(){var S=' + json.dumps(spec) + ';var bar=document.getElementById("xmWallPick");'
             'function go(k){var w=document.querySelector(".xm-wall");if(!w)return;if(k==="brick"){w.style.cssText="";}else{var a=S[k];'
