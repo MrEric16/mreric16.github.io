@@ -6,6 +6,12 @@ jobs:
     steps:
       - name: probe
         run: |
-          for u in "https://sportmail.ru/hockey-khl/407/schedule/" "https://sportmail.ru/hockey-khl/407/match/8129451/" "https://sport24.ru/hockey/leagues/khl/match/sibir-amur-2026-12-17/news" "https://sport24.ru/hockey/leagues/khl/calendar" "https://www.sport-express.net/hockey/khl/calendar/" "https://www.khl.ru/calendar/" "https://www.liveresult.ru/hockey/Kontinental-Hockey-League/scheduled" "https://www.championat.com/hockey/_superleague/tournament/6600/calendar/" "https://www.ufc.com/events" "https://api.sofascore.com/api/v1/sport/ice-hockey/scheduled-events/2026-12-15" "https://www.flashscore.com/hockey/russia/khl/fixtures/"; do
-            printf "%s -> " "$u"; curl -s -m 30 -L -o /tmp/o.html -w "%{http_code} %{size_download}\n" -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36" "$u"; done
-          echo ---; curl -s -m 30 -A "Mozilla/5.0" "https://sportmail.ru/hockey-khl/407/match/8129451/" | grep -o -i "15:30[^<]\{0,80\}\|15 декабря[^<]\{0,60\}\|2026-12-15[^\"]\{0,40\}" | head -5
+          curl -s -m 40 -A "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36" "https://sportmail.ru/hockey-khl/407/schedule/" -o s.html
+          python3 - <<'PY'
+          import re
+          s=open('s.html',encoding='utf-8',errors='replace').read()
+          print('len',len(s),'matchlinks',len(set(re.findall(r'/hockey-khl/407/match/(\d+)',s))))
+          i=s.find('8129451'); print('CTX', s[max(0,i-1200):i+1500])
+          print('JSON markers:', [m for m in ('__NEXT_DATA__','window.__','application/json','"startTime"','"date"') if m in s])
+          ids=sorted(set(re.findall(r'/hockey-khl/407/match/(\d+)',s)));print(ids[:3],ids[-3:])
+          PY
