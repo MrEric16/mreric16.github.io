@@ -432,18 +432,18 @@ function say(t){if(!BUB)return;BUB.textContent=t||LINES[(li=(li+1)%LINES.length)
 var scn=document.getElementById('xmScene');
 if(scn&&window.IntersectionObserver)new IntersectionObserver(function(en){scn.classList.toggle('xm-still',!en[en.length-1].isIntersecting);},{threshold:0}).observe(scn);
 var wn=document.getElementById('xmWin');if(wn)wn.addEventListener('click',function(){say();});
-/* mantle painting: Damas, random superstar, Damas, random superstar ... every 15 s. Shuffled deck: every student once in random order, no repeats until all have been shown, never the same one twice in a row across a reshuffle. New superstars join automatically. */
+/* mantle painting: a shuffled deck of cards - every superstar photo plus the Damas as ONE card - a new card every 15 s, random order, no repeats until the whole deck has been shown, never the same card twice in a row across a reshuffle. New superstars join automatically. */
 (function(){var im=document.querySelector('#xmScene image[href="xmas/van.jpg"]');if(!im)return;
-var VAN='xmas/van.jpg',tick=0,deck=[],last='';
-function list(){try{return STUDENTS_OF_WEEK.filter(function(x){return x&&x.photoUrl;}).map(function(x){return x.photoUrl;});}catch(e){return [];}}
-function next(){var L=list();if(!L.length)return '';
+var VAN='xmas/van.jpg',deck=[],last='';
+function list(){var L=[VAN];try{STUDENTS_OF_WEEK.forEach(function(x){if(x&&x.photoUrl)L.push(x.photoUrl);});}catch(e){}return L;}
+function next(){var L=list();
  deck=deck.filter(function(u){return L.indexOf(u)>-1;});
  if(!deck.length){deck=L.slice();for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t;}
   if(deck.length>1&&deck[deck.length-1]===last){deck.unshift(deck.pop());}}
  last=deck.pop();return last;}
 function show(src,fit){var pre=new Image();pre.onload=function(){im.style.transition='opacity .5s';im.style.opacity='0';setTimeout(function(){im.setAttribute('href',src);im.setAttribute('preserveAspectRatio',fit);im.style.opacity='1';},520);};pre.onerror=function(){};pre.src=src;}
 setInterval(function(){if(document.hidden||(scn&&scn.classList.contains('xm-still')))return;
- tick++;if(tick%2){var u=next();if(u)show(u,'xMidYMid meet');}else show(VAN,'xMidYMid slice');},15000);})();
+ var u=next();show(u,u===VAN?'xMidYMid slice':'xMidYMid meet');},15000);})();
 
 var gl_de=0;
 /* snow globe: drag it anywhere, fling it, it glides, bounces off the screen edges and stays where it lands */
