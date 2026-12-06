@@ -8415,9 +8415,10 @@ body.theme-xmas #app ul:not([class]) > li:nth-child(2n)::before{ content:"\2B50"
 /* snow + snow globe */
 #xmSnow{ position:fixed; left:0; top:0; width:100vw; height:100vh; z-index:99990; pointer-events:none; display:none; }
 body.theme-xmas #xmSnow{ display:block; }
-#xmGlobe{ position:fixed; left:8px; bottom:68px; z-index:99992; display:none; width:66px; height:78px; padding:0; border:0; background:none; cursor:pointer; -webkit-tap-highlight-color:transparent; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
+#xmGlobe{ touch-action:none; user-select:none; -webkit-user-select:none; position:fixed; left:8px; bottom:68px; z-index:99992; display:none; width:66px; height:78px; padding:0; border:0; background:none; cursor:grab; -webkit-tap-highlight-color:transparent; filter:drop-shadow(0 3px 4px rgba(0,0,0,.5)); }
 #xmGlobe svg{ position:static; width:100%; height:100%; display:block; }
 body.theme-xmas #xmGlobe{ display:block; }
+#xmGlobe.drag{ cursor:grabbing; }
 #xmGlobe.shake{ animation:xmShake .8s ease-in-out 1; }
 #xmGlobe.shake .gfl{ transform-box:fill-box; transform-origin:50% 50%; animation:xmSwirl 1.6s ease-out 1; }
 @keyframes xmShake{ 0%,100%{transform:rotate(0) translateY(0)} 12%{transform:rotate(-18deg) translateY(-6px)} 30%{transform:rotate(16deg) translateY(-3px)} 50%{transform:rotate(-11deg)} 70%{transform:rotate(7deg)} 85%{transform:rotate(-3deg)} }
@@ -44960,6 +44961,43 @@ setInterval(function(){if(document.hidden||(scn&&scn.classList.contains('xm-stil
  var L=list();if(!L.length)return;tick++;
  if(tick%2){show(L[k%L.length].photoUrl,'xMidYMid meet');k++;}else show(VAN,'xMidYMid slice');},15000);})();
 
+var gl_de=0;
+/* snow globe: drag it anywhere, fling it, it glides, bounces off the screen edges and stays where it lands */
+(function(){
+  var g=document.getElementById('xmGlobe'),d=null,hist=[],vx=0,vy=0,raf=0,moved=false;
+  function put(x,y){var w=g.offsetWidth,h=g.offsetHeight,W=document.documentElement.clientWidth,H=window.innerHeight,hit=0;
+    if(x<0){x=0;hit=1;}else if(x>W-w){x=W-w;hit=1;}
+    if(y<0){y=0;hit=2;}else if(y>H-h){y=H-h;hit=2;}
+    g.style.left=x+'px';g.style.top=y+'px';g.style.bottom='auto';g._x=x;g._y=y;return hit;}
+  function glide(){var last=performance.now();
+    (function step(t){var dt=Math.min(32,t-last);last=t;
+      var hx=0,nx=g._x+vx*dt,ny=g._y+vy*dt,W=document.documentElement.clientWidth,H=window.innerHeight,w=g.offsetWidth,h=g.offsetHeight;
+      if((nx<0&&vx<0)||(nx>W-w&&vx>0)){vx=-vx*.6;hx=1;}
+      if((ny<0&&vy<0)||(ny>H-h&&vy>0)){vy=-vy*.6;hx=1;}
+      put(nx,ny);
+      if(hx&&Math.hypot(vx,vy)>.5){var r=g.getBoundingClientRect();fountain(r.left+r.width/2,r.top+r.height*.28,30,6);}
+      var k=Math.exp(-dt/520);vx*=k;vy*=k;
+      if(Math.hypot(vx,vy)<.02){raf=0;return;}
+      raf=requestAnimationFrame(step);})(last);}
+  g.style.touchAction='none';
+  g.addEventListener('pointerdown',function(e){if(e.button)return;cancelAnimationFrame(raf);raf=0;
+    var r=g.getBoundingClientRect();g._x=r.left;g._y=r.top;
+    d={id:e.pointerId,ox:e.clientX-r.left,oy:e.clientY-r.top,sx:e.clientX,sy:e.clientY};hist=[];moved=false;
+    try{g.setPointerCapture(e.pointerId);}catch(_){}});
+  g.addEventListener('pointermove',function(e){if(!d||e.pointerId!==d.id)return;
+    if(!moved){if(Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<6)return;moved=true;g.classList.add('drag');g.classList.remove('shake');}
+    put(e.clientX-d.ox,e.clientY-d.oy);var t=performance.now();hist.push({x:e.clientX,y:e.clientY,t:t});
+    while(hist.length>2&&t-hist[0].t>100)hist.shift();});
+  function up(e){if(!d||e.pointerId!==d.id)return;d=null;g.classList.remove('drag');
+    if(!moved)return;gl_de=Date.now();
+    var n=performance.now(),a=hist[0],b=hist[hist.length-1];vx=vy=0;
+    if(a&&b&&b!==a&&n-b.t<80){var dt=Math.max(16,b.t-a.t);vx=(b.x-a.x)/dt;vy=(b.y-a.y)/dt;
+      var s=Math.hypot(vx,vy);if(s>4){vx*=4/s;vy*=4/s;}}
+    if(Math.hypot(vx,vy)>.05)glide();}
+  g.addEventListener('pointerup',up);g.addEventListener('pointercancel',up);
+  window.addEventListener('resize',function(){if(g._x!=null)put(g._x,g._y);});
+  g.addEventListener('click',function(ev){if(Date.now()-gl_de<300){ev.stopImmediatePropagation();ev.preventDefault();}},true);
+})();
 var gl=document.getElementById('xmGlobe');
 gl.addEventListener('click',function(){
   gl.classList.remove('shake');void gl.offsetWidth;gl.classList.add('shake');
