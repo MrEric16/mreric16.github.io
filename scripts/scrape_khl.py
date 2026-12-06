@@ -404,7 +404,18 @@ def fetch_sportmail_matches():
     import html as _h
     import urllib.request
     req = urllib.request.Request(SPORTMAIL_URL, headers={"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) Chrome/124 Safari/537.36"})
-    page = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
+    import http.client
+    page = ""
+    for _ in range(4):
+        try:
+            page = urllib.request.urlopen(req, timeout=40).read().decode("utf-8", "replace")
+        except http.client.IncompleteRead as e:
+            page = e.partial.decode("utf-8", "replace")  # server cuts the stream early; table is already complete
+        except Exception as e:
+            log(f"sportmail attempt failed: {e}")
+            continue
+        if page.count('data-qa-detail="date"') >= 300:
+            break
     txt = lambda x: re.sub(r"\s+", " ", _h.unescape(re.sub(r"<[^>]+>", " ", x))).strip()
     out = []
     for r in re.findall(r"<tr>(.*?)</tr>", page, re.S):
