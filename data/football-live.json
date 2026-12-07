@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-06T20:56:37.080326Z",
+  "generatedAt": "2026-12-07T02:20:13.182281Z",
   "standings": {
     "PL": [
       {
@@ -227,22 +227,22 @@
       {
         "name": "Atleti",
         "pld": 16,
-        "w": 12,
+        "w": 11,
         "d": 1,
-        "l": 3,
-        "gf": 32,
-        "ga": 15,
-        "pts": 37
+        "l": 4,
+        "gf": 35,
+        "ga": 20,
+        "pts": 34
       },
       {
         "name": "Real Betis",
         "pld": 15,
-        "w": 8,
+        "w": 9,
         "d": 3,
-        "l": 4,
-        "gf": 22,
-        "ga": 19,
-        "pts": 27
+        "l": 3,
+        "gf": 27,
+        "ga": 22,
+        "pts": 30
       },
       {
         "name": "Sevilla FC",
@@ -621,12 +621,12 @@
       {
         "name": "Milan",
         "pld": 14,
-        "w": 9,
-        "d": 4,
+        "w": 10,
+        "d": 3,
         "l": 1,
-        "gf": 29,
+        "gf": 30,
         "ga": 14,
-        "pts": 31
+        "pts": 33
       },
       {
         "name": "Como 1907",
@@ -759,16 +759,6 @@
         "pts": 9
       },
       {
-        "name": "Parma",
-        "pld": 14,
-        "w": 2,
-        "d": 3,
-        "l": 9,
-        "gf": 10,
-        "ga": 25,
-        "pts": 9
-      },
-      {
         "name": "Udinese",
         "pld": 14,
         "w": 2,
@@ -777,6 +767,16 @@
         "gf": 14,
         "ga": 30,
         "pts": 9
+      },
+      {
+        "name": "Parma",
+        "pld": 14,
+        "w": 2,
+        "d": 2,
+        "l": 10,
+        "gf": 10,
+        "ga": 26,
+        "pts": 8
       },
       {
         "name": "Venezia FC",
@@ -799,6 +799,16 @@
         "gf": 29,
         "ga": 12,
         "pts": 32
+      },
+      {
+        "name": "Marseille",
+        "pld": 13,
+        "w": 8,
+        "d": 0,
+        "l": 5,
+        "gf": 27,
+        "ga": 17,
+        "pts": 24
       },
       {
         "name": "Paris FC",
@@ -831,16 +841,6 @@
         "pts": 23
       },
       {
-        "name": "Marseille",
-        "pld": 13,
-        "w": 7,
-        "d": 1,
-        "l": 5,
-        "gf": 26,
-        "ga": 17,
-        "pts": 22
-      },
-      {
         "name": "Lille",
         "pld": 13,
         "w": 6,
@@ -864,11 +864,11 @@
         "name": "Nice",
         "pld": 13,
         "w": 6,
-        "d": 3,
-        "l": 4,
+        "d": 2,
+        "l": 5,
         "gf": 21,
-        "ga": 16,
-        "pts": 21
+        "ga": 17,
+        "pts": 20
       },
       {
         "name": "Stade Rennais",
@@ -2119,37 +2119,6 @@
     "PD": {
       "fixtures": [
         {
-          "utcDate": "2026-12-06T20:00:00Z",
-          "status": "IN_PLAY",
-          "matchday": 15,
-          "homeTeam": {
-            "id": 78,
-            "name": "Club Atlético de Madrid",
-            "shortName": "Atleti"
-          },
-          "awayTeam": {
-            "id": 90,
-            "name": "Real Betis Balompié",
-            "shortName": "Real Betis"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 2,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
-        },
-        {
           "utcDate": "2026-12-07T20:00:00Z",
           "status": "TIMED",
           "matchday": 15,
@@ -2182,6 +2151,37 @@
         }
       ],
       "results": [
+        {
+          "utcDate": "2026-12-06T20:00:00Z",
+          "status": "FINISHED",
+          "matchday": 15,
+          "homeTeam": {
+            "id": 78,
+            "name": "Club Atlético de Madrid",
+            "shortName": "Atleti"
+          },
+          "awayTeam": {
+            "id": 90,
+            "name": "Real Betis Balompié",
+            "shortName": "Real Betis"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 5,
+              "away": 6
+            },
+            "halfTime": {
+              "home": 2,
+              "away": 1
+            }
+          },
+          "competition": {
+            "name": "Primera Division"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-12-06T17:30:00Z",
           "status": "FINISHED",
@@ -2609,37 +2609,6 @@
             "halfTime": {
               "home": 1,
               "away": 2
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-29T13:00:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 95,
-            "name": "Valencia CF",
-            "shortName": "Valencia"
-          },
-          "awayTeam": {
-            "id": 79,
-            "name": "CA Osasuna",
-            "shortName": "Osasuna"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 0
             }
           },
           "competition": {
@@ -3402,37 +3371,6 @@
     "SA": {
       "fixtures": [
         {
-          "utcDate": "2026-12-06T19:45:00Z",
-          "status": "IN_PLAY",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 98,
-            "name": "AC Milan",
-            "shortName": "Milan"
-          },
-          "awayTeam": {
-            "id": 112,
-            "name": "Parma Calcio 1913",
-            "shortName": "Parma"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 0,
-              "away": 0
-            },
-            "halfTime": {
-              "home": null,
-              "away": null
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
           "utcDate": "2026-12-07T17:30:00Z",
           "status": "TIMED",
           "matchday": 14,
@@ -3496,6 +3434,37 @@
         }
       ],
       "results": [
+        {
+          "utcDate": "2026-12-06T19:45:00Z",
+          "status": "FINISHED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 98,
+            "name": "AC Milan",
+            "shortName": "Milan"
+          },
+          "awayTeam": {
+            "id": 112,
+            "name": "Parma Calcio 1913",
+            "shortName": "Parma"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 0,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-12-06T17:00:00Z",
           "status": "FINISHED",
@@ -3929,45 +3898,295 @@
             "name": "Serie A"
           },
           "venue": null
-        },
-        {
-          "utcDate": "2026-11-28T17:00:00Z",
-          "status": "FINISHED",
-          "matchday": 13,
-          "homeTeam": {
-            "id": 586,
-            "name": "Torino FC",
-            "shortName": "Torino"
-          },
-          "awayTeam": {
-            "id": 110,
-            "name": "SS Lazio",
-            "shortName": "Lazio"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 2
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 2
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
         }
       ]
     },
     "FL1": {
       "fixtures": [
         {
+          "utcDate": "2026-12-11T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 519,
+            "name": "AJ Auxerre",
+            "shortName": "Auxerre"
+          },
+          "awayTeam": {
+            "id": 511,
+            "name": "Toulouse FC",
+            "shortName": "Toulouse"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-12T16:15:00Z",
+          "status": "TIMED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 524,
+            "name": "Paris Saint-Germain FC",
+            "shortName": "PSG"
+          },
+          "awayTeam": {
+            "id": 1045,
+            "name": "Paris FC",
+            "shortName": "Paris FC"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-12T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 522,
+            "name": "OGC Nice",
+            "shortName": "Nice"
+          },
+          "awayTeam": {
+            "id": 546,
+            "name": "Racing Club de Lens",
+            "shortName": "RC Lens"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-12T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 532,
+            "name": "Angers SCO",
+            "shortName": "Angers SCO"
+          },
+          "awayTeam": {
+            "id": 576,
+            "name": "RC Strasbourg Alsace",
+            "shortName": "Strasbourg"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-12T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 512,
+            "name": "Stade Brestois 29",
+            "shortName": "Brest"
+          },
+          "awayTeam": {
+            "id": 531,
+            "name": "ES Troyes AC",
+            "shortName": "Troyes"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-12T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 533,
+            "name": "Le Havre AC",
+            "shortName": "Le Havre"
+          },
+          "awayTeam": {
+            "id": 535,
+            "name": "Le Mans FC",
+            "shortName": "Le Mans"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-13T14:00:00Z",
+          "status": "TIMED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 525,
+            "name": "FC Lorient",
+            "shortName": "Lorient"
+          },
+          "awayTeam": {
+            "id": 521,
+            "name": "Lille OSC",
+            "shortName": "Lille"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-13T16:15:00Z",
+          "status": "TIMED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 529,
+            "name": "Stade Rennais FC 1901",
+            "shortName": "Stade Rennais"
+          },
+          "awayTeam": {
+            "id": 548,
+            "name": "AS Monaco FC",
+            "shortName": "Monaco"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-13T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 523,
+            "name": "Olympique Lyonnais",
+            "shortName": "Olympique Lyon"
+          },
+          "awayTeam": {
+            "id": 516,
+            "name": "Olympique de Marseille",
+            "shortName": "Marseille"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Ligue 1"
+          },
+          "venue": null
+        }
+      ],
+      "results": [
+        {
           "utcDate": "2026-12-06T19:45:00Z",
-          "status": "IN_PLAY",
+          "status": "FINISHED",
           "matchday": 13,
           "homeTeam": {
             "id": 516,
@@ -3980,10 +4199,10 @@
             "shortName": "Nice"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "halfTime": {
@@ -3995,9 +4214,7 @@
             "name": "Ligue 1"
           },
           "venue": null
-        }
-      ],
-      "results": [
+        },
         {
           "utcDate": "2026-12-06T16:15:00Z",
           "status": "FINISHED",
@@ -4425,37 +4642,6 @@
             "halfTime": {
               "home": 0,
               "away": 1
-            }
-          },
-          "competition": {
-            "name": "Ligue 1"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-28T19:45:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "homeTeam": {
-            "id": 524,
-            "name": "Paris Saint-Germain FC",
-            "shortName": "PSG"
-          },
-          "awayTeam": {
-            "id": 525,
-            "name": "FC Lorient",
-            "shortName": "Lorient"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 0
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 0
             }
           },
           "competition": {
