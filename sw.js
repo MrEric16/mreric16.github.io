@@ -7,7 +7,7 @@
 // win on the first load after a change. Network-first means you always get the latest push
 // immediately when there's a connection; the cache only kicks in when there's genuinely none.
 
-const CACHE_NAME = 'erics-lounge-v236';
+const CACHE_NAME = 'erics-lounge-v237';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -98,7 +98,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((names) =>
-      Promise.all(names.filter((n) => n !== CACHE_NAME).map((n) => caches.delete(n)))
+      Promise.all(names.filter((n) => n !== CACHE_NAME && n !== 'erics-lounge-v4').map((n) => caches.delete(n)))
     )
   );
   self.clients.claim();
