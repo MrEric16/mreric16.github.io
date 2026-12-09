@@ -87,7 +87,7 @@ jobs:
               print("[watchdog] STALE -- dispatching uz-league-fetch.yml")
               token = os.environ['GH_TOKEN']
               req = urllib.request.Request(
-                  "https://api.github.com/repos/MrEric16/ericslounge/actions/workflows/uz-league-fetch.yml/dispatches",
+                  "https://api.github.com/repos/" + os.environ.get("GITHUB_REPOSITORY", "MrEric16/mreric16.github.io") + "/actions/workflows/uz-league-fetch.yml/dispatches",
                   data=json.dumps({"ref": "main"}).encode('utf-8'),
                   method="POST",
                   headers={
@@ -138,7 +138,7 @@ jobs:
               print("[watchdog] STALE -- dispatching uae-league-fetch.yml")
               token = os.environ['GH_TOKEN']
               req = urllib.request.Request(
-                  "https://api.github.com/repos/MrEric16/ericslounge/actions/workflows/uae-league-fetch.yml/dispatches",
+                  "https://api.github.com/repos/" + os.environ.get("GITHUB_REPOSITORY", "MrEric16/mreric16.github.io") + "/actions/workflows/uae-league-fetch.yml/dispatches",
                   data=json.dumps({"ref": "main"}).encode('utf-8'),
                   method="POST",
                   headers={

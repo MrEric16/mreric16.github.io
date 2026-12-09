@@ -1,0 +1,38 @@
+name: Sports loop (keeps live feeds on a real 15-minute beat)
+# GitHub throttles `schedule:` crons to every few hours on this repo. workflow_dispatch is NOT throttled,
+# so this workflow ticks every 15 minutes itself and dispatches the fetch workflows, then hands over to
+# a fresh run of itself before the 6-hour job limit. The hourly cron below only restarts the chain if it
+# ever breaks; the concurrency group stops overlapping chains.
+on:
+  schedule:
+    - cron: '11 * * * *'
+  workflow_dispatch: {}
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: sports-loop
+  cancel-in-progress: false
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 345
+    steps:
+      - name: tick every 15 minutes for ~5h40m, then hand over
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          fire() { gh api -X POST "repos/$REPO/actions/workflows/$1.yml/dispatches" -f ref=main >/dev/null 2>&1 && echo "  -> $1" || echo "  !! $1 failed"; }
+          END=$(( $(date +%s) + 340*60 ))
+          n=0
+          while [ $(date +%s) -lt $END ]; do
+            echo "tick $n $(date -u +%H:%M)Z"
+            fire football-fetch; fire khl-fetch; fire uz-league-fetch; fire uae-league-fetch
+            if [ $((n % 2)) -eq 0 ]; then fire afc-fetch; fire espn-goals; fire goal-scraper; fi
+            if [ $((n % 24)) -eq 0 ]; then fire ufc-fetch; fi
+            n=$((n+1))
+            sleep 900
+          done
+          echo "handing over"
+          gh api -X POST "repos/$REPO/actions/workflows/sports-loop.yml/dispatches" -f ref=main
