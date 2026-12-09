@@ -84,6 +84,9 @@
   .gg-inp{font-family:'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size:16px; width:11em; max-width:100%; padding:4px 9px; margin:0 3px; border-radius:9px; border:2px solid rgba(133,111,92,.4); background:rgba(255,255,255,.55); color:var(--ink);}
   .gg-inp:focus{outline:2px solid var(--coral); border-color:var(--coral);}
   .gg-wide{display:block; width:100%; margin:8px 0 0;}
+  /* Direct and reported speech (all tenses): answers run to ~10 words, so the bar is long enough to show them */
+  #ggExercise.gg-long .gg-inp:not(.gg-wide){width:38em; max-width:100%; min-width:min(100%,26em);}
+  @media (max-width:560px){ #ggExercise.gg-long .gg-inp:not(.gg-wide){display:block; width:100%; margin:6px 0; font-size:15px;} }
   .gg-inp.gg-ok{border-color:var(--teal); background:rgba(107,122,61,.18);}
   .gg-inp.gg-bad{border-color:#B3261E; background:rgba(179,38,30,.12);}
   body.dark-mode .gg-inp{background:rgba(0,0,0,.25);}
@@ -394,6 +397,7 @@ function ggWireExercise(app, bank, topicId, level){
   const topic = bank.topics.find(t => t.id === topicId);
   const lv = GG_LEVELS.find(l => l.key === level);
   const root = app.querySelector('#ggExercise');
+  if(root) root.classList.toggle('gg-long', /^drs-/.test(topicId));
   if(!topic || !lv || !(topic.levels[level] || []).length){ root.innerHTML = '<div class="empty-card">Exercise not found.</div>'; return; }
   let st = ggLoad(topicId, level);
   const valid = st && Array.isArray(st.items) && st.items.length && Array.isArray(st.ans) && st.items.length === st.ans.length;

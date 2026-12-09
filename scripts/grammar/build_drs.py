@@ -143,9 +143,9 @@ ADVS = [
     A(['pap'], ['by nine o\'clock'], ['by nine o\'clock'], ok=['pap', 'pas']),
     A(['pap'], ['already'], ['already'], pos='mid', ok=['pp', 'pap', 'pas'], pols=('aff',), need='tel'),
     A(['pap'], ['just'], ['just'], pos='mid', ok=['pp', 'pap'], pols=('aff',), need='tel'),
-    A(['papc'], ['for an hour'], ['for an hour'], ok=['ppc', 'papc'], need='dur'),
+    A(['papc'], ['for an hour'], ['for an hour'], ok=['ppc', 'papc', 'pac'], need='dur'),
     A(['papc'], ['since morning'], ['since morning'], ok=['ppc', 'papc'], need='dur'),
-    A(['papc'], ['all day'], ['all day'], ok=['ppc', 'papc'], need='dur'),
+    A(['papc'], ['all day'], ['all day'], ok=['ppc', 'papc', 'pac'], need='dur'),
     A(['fs'], ['tomorrow'], ['the next day', 'the following day'], ok=['fs'], shift=True),
     A(['fs'], ['tonight'], ['that night'], ok=['fs'], shift=True),
     A(['fs'], ['next week'], ['the following week', 'the week after', 'the next week'], ok=['fs'], shift=True),
@@ -176,14 +176,14 @@ ADVS = [
 ]
 
 # tense maps -------------------------------------------------------------
-RT_FROM = {  # direct tense -> accepted reported tenses (first = standard)
-    'ps': ['rps'], 'pc': ['rpc'], 'pp': ['rpp'], 'ppc': ['rppc'],
+RT_FROM = {  # direct tense -> accepted reported tenses (first = standard). u* = no backshift (still true / said just now)
+    'ps': ['rps', 'ups'], 'pc': ['rpc', 'upc'], 'pp': ['rpp', 'upp'], 'ppc': ['rppc', 'uppc'],
     'pas': ['rpp', 'rps'], 'pac': ['rppc', 'rpc'], 'pap': ['rpp'], 'papc': ['rppc'],
-    'fs': ['rfs'], 'fc': ['rfc'], 'fp': ['rfp'], 'fpc': ['rfpc'],
+    'fs': ['rfs', 'ufs'], 'fc': ['rfc', 'ufc'], 'fp': ['rfp', 'ufp'], 'fpc': ['rfpc', 'ufpc'],
 }
 D_FROM_R = {  # reported tense -> possible direct tenses (first = standard for the shown tense)
     'rps': ['ps', 'pas'], 'rpc': ['pc', 'pac'], 'rpp': ['pp', 'pap', 'pas'], 'rppc': ['ppc', 'papc', 'pac'],
-    'rfs': ['fs'], 'rfc': ['fc'], 'rfp': ['fp'], 'rfpc': ['fpc'],
+    'rfs': ['fs', 'ws'], 'rfc': ['fc', 'wc'], 'rfp': ['fp', 'wp'], 'rfpc': ['fpc', 'wpc'],
 }
 BE_OK = {'ps', 'pas', 'pp', 'pap', 'fs'}
 WHEN_OK = {'pas', 'pac', 'fs', 'fc', 'fp'}
@@ -207,8 +207,13 @@ def have_pres(p):
     return 'has' if p == '3s' else 'have'
 
 
+ALIAS = {'ws': 'fs', 'wc': 'fc', 'wp': 'fp', 'wpc': 'fpc'}   # direct "would ..." readings of a reported would-clause
+
+
 def chain(t, pol, p, pr, q=False):
     """Direct-speech verb chain -> (aux list, main verb or None)."""
+    if t in ALIAS:
+        return rchain('r' + ALIAS[t], pol, p, pr)
     be = pr.get('be')
     V = VERBS.get(pr['v'])
     base = pr['v']
@@ -254,6 +259,8 @@ def chain(t, pol, p, pr, q=False):
 
 
 def rchain(rt, pol, p, pr):
+    if rt.startswith('u'):      # unshifted: the verb stays exactly as spoken (still true / just said)
+        return chain(rt[1:], pol, p, pr)
     be = pr.get('be')
     V = VERBS.get(pr['v'])
     base = pr['v']
@@ -653,12 +660,11 @@ def that_variants(sp):
 
 def direct_valid(sp, t):
     """Is direct tense t a sensible reading of this spec's reported sentence?"""
+    t = ALIAS.get(t, t)          # "would" readings behave like their future twin
     pr = sp['pred']
     if pr.get('be') and t not in BE_OK:
         return False
     if t in ('pc', 'pac', 'ppc', 'papc', 'fc', 'fpc') and not pr.get('be') and not pr['act']:
-        return False
-    if t in ('ppc', 'papc', 'fpc') and not pr['dur']:
         return False
     if sp['comp'] is not None:
         pr2 = sp['comp']
@@ -1065,6 +1071,8 @@ def mod_dchain(m, pol, p, q, pr):
 
 
 def mod_rchain(rk, pol, p, pr):
+    if rk.startswith('u:'):     # unshifted: modal stays as spoken (still true / said just now)
+        return mod_dchain(rk[2:], pol, p, False, pr)
     base, pp = pr['v'], VERBS[pr['v']][2]
     i = 1 if pol == 'neg' else 0
     if rk in R_TOK:
@@ -1174,7 +1182,10 @@ def gen_mod_spec(level):
 
 def mod_key_d2r(sp):
     out = []
-    for rk in r_for(sp['m'], sp['pol']):
+    rks = list(r_for(sp['m'], sp['pol']))
+    if sp['m'] in ('can', 'may', 'must', 'should', 'will', 'haveto', 'could', 'might', 'would') and not (sp['m'] == 'must' and sp['pol'] == 'neg' and False):
+        rks.append('u:' + sp['m'])
+    for rk in rks:
         for combo in rep_end_variants(sp):
             for osh in ((True, False) if sp['pred']['sh'] else (True,)):
                 core = build_mod_reported(sp, rk, combo, osh)
