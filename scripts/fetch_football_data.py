@@ -137,6 +137,16 @@ def process_league_matches(all_matches):
                 [m for m in by_matchday[current_matchday] if m.get("status") != "FINISHED"],
                 key=lambda m: m.get("utcDate") or "",
             )
+        # Always show 10 fixtures: top up from the next unplayed matches (next gameweek) by date.
+        if len(fixtures) < 10:
+            have = {m.get("id") for m in fixtures}
+            extra = sorted(
+                [m for m in all_matches if m.get("id") not in have
+                 and m.get("status") not in ("FINISHED", "POSTPONED", "CANCELLED", "SUSPENDED")
+                 and (m.get("utcDate") or "") >= (fixtures[-1].get("utcDate") or "" if fixtures else "")],
+                key=lambda m: m.get("utcDate") or "",
+            )
+            fixtures = fixtures + extra[:10 - len(fixtures)]
 
     results = sorted(
         [m for m in all_matches if m.get("status") == "FINISHED"],
