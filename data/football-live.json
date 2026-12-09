@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T21:19:46.732321Z",
+  "generatedAt": "2026-12-09T21:35:00.610614Z",
   "standings": {
     "PL": [
       {
@@ -1033,16 +1033,6 @@
         "pts": 13
       },
       {
-        "name": "Inter",
-        "pld": 6,
-        "w": 4,
-        "d": 0,
-        "l": 2,
-        "gf": 11,
-        "ga": 6,
-        "pts": 12
-      },
-      {
         "name": "Sporting CP",
         "pld": 6,
         "w": 3,
@@ -1060,6 +1050,16 @@
         "l": 1,
         "gf": 11,
         "ga": 8,
+        "pts": 11
+      },
+      {
+        "name": "Dortmund",
+        "pld": 6,
+        "w": 3,
+        "d": 2,
+        "l": 1,
+        "gf": 9,
+        "ga": 7,
         "pts": 11
       },
       {
@@ -1083,6 +1083,16 @@
         "pts": 10
       },
       {
+        "name": "Inter",
+        "pld": 6,
+        "w": 3,
+        "d": 1,
+        "l": 2,
+        "gf": 11,
+        "ga": 7,
+        "pts": 10
+      },
+      {
         "name": "Atleti",
         "pld": 6,
         "w": 3,
@@ -1090,16 +1100,6 @@
         "l": 2,
         "gf": 7,
         "ga": 5,
-        "pts": 10
-      },
-      {
-        "name": "Dortmund",
-        "pld": 6,
-        "w": 3,
-        "d": 1,
-        "l": 2,
-        "gf": 8,
-        "ga": 7,
         "pts": 10
       },
       {
@@ -1239,7 +1239,7 @@
         "d": 1,
         "l": 3,
         "gf": 5,
-        "ga": 12,
+        "ga": 13,
         "pts": 7
       },
       {
@@ -1268,7 +1268,7 @@
         "w": 2,
         "d": 0,
         "l": 4,
-        "gf": 8,
+        "gf": 9,
         "ga": 19,
         "pts": 6
       },
@@ -5288,10 +5288,10 @@
             "shortName": "Inter"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 1
             },
             "halfTime": {
@@ -5350,10 +5350,10 @@
             "shortName": "Porto"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "halfTime": {
@@ -5384,7 +5384,7 @@
             "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 2,
+              "home": 4,
               "away": 0
             },
             "halfTime": {
@@ -5412,10 +5412,10 @@
             "shortName": "Fenerbahçe"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 1
             },
             "halfTime": {
