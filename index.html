@@ -22,7 +22,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mr Eric's Lounge</title>
-<meta name="app-build" content="20261209085805">
+<meta name="app-build" content="20261209210133">
 <script>
   // PWA update-detection: an installed home-screen app's standalone-mode navigation
   // cache can hold an old shell far longer than the CDN's 10-minute cache -
@@ -22988,7 +22988,14 @@ function gameweekView(code){
   // wrong: a postponed game rescheduled weeks ahead keeps an old matchday and froze the view.)
   const nextRow = all.filter(r => !r.finished && !off(r)).sort((a,b) => new Date(a.start) - new Date(b.start))[0];
   const cur = nextRow ? nextRow.matchday : null;
-  const fixtures = cur == null ? [] : all.filter(r => r.matchday === cur && !r.finished && !off(r)).sort((a,b) => new Date(a.start) - new Date(b.start));
+  let fixtures = cur == null ? [] : all.filter(r => r.matchday === cur && !r.finished && !off(r)).sort((a,b) => new Date(a.start) - new Date(b.start));
+  // Always 10 fixtures: top up from the next unplayed matches (next gameweek) once this gameweek runs short.
+  if(cur != null && fixtures.length < 10){
+    const have = new Set(fixtures);
+    const more = all.filter(r => !have.has(r) && !r.finished && !off(r) && new Date(r.start) >= new Date(fixtures[fixtures.length - 1].start))
+      .sort((a,b) => new Date(a.start) - new Date(b.start));
+    fixtures = fixtures.concat(more.slice(0, 10 - fixtures.length));
+  }
   // Results = the 10 most recently played matches, regardless of matchday, so the list is
   // always full: this gameweek's finished games on top, backfilled by the previous gameweek.
   const results = all.filter(r => r.finished).sort((a,b) => new Date(b.start) - new Date(a.start)).slice(0, 10);
