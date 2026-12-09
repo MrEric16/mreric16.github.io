@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-04T18:55:07Z",
+ "generated": "2026-12-09T08:46:15Z",
  "videos": [
   {
    "title": "Mini Countries Abroad: How Embassies Work",
@@ -276,10 +276,10 @@
    "id": "7Pq-S557XQU",
    "kind": "video",
    "status": 200,
-   "real_title": "What Happened to Horses Is Happening to Us",
+   "real_title": "Humans Need Not Apply",
    "channel": "CGP Grey",
-   "overlap": 1.0,
-   "v": "OK"
+   "overlap": 0.0,
+   "v": "MISMATCH"
   },
   {
    "title": "The Illusion of Truth",
@@ -3057,7 +3057,7 @@
    "kind": "video",
    "status": 200,
    "real_title": "How Do Drones Really Fly?",
-   "channel": "TECH DRONE MEDIA",
+   "channel": "Tech Drone Media",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -3307,7 +3307,7 @@
    "kind": "video",
    "status": 200,
    "real_title": "27 Weird Legal Loopholes People Used to Get Rich!",
-   "channel": "Stuporia",
+   "channel": "Untold Village Stories",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -4002,14 +4002,14 @@
    "v": "OK"
   },
   {
-   "title": "Samarkand Surprised Me \ud83c\uddfa\ud83c\uddff Uzbekistan's Silk Road City That's Older Than Rome",
+   "title": "I Accidentally Found An Afghan Silk Empire In Uzbekistan \ud83c\uddfa\ud83c\uddff",
    "id": "N-ERCrWQSog",
    "kind": "video",
    "status": 200,
    "real_title": "I Accidentally Found An Afghan Silk Empire In Uzbekistan \ud83c\uddfa\ud83c\uddff",
    "channel": "David G",
-   "overlap": 0.2,
-   "v": "MISMATCH"
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Islamic Golden Age Episode 2 | History/Biography Of Al Khwarizmi | Muslim Scientist | Urdu/Hindi",
@@ -4096,9 +4096,9 @@
    "id": "IxTwMUFzWo8",
    "kind": "video",
    "status": 200,
-   "real_title": "Optical Illusions & the WEIRD Brain: Why We See Things Differently",
+   "real_title": "Optical Illusions: Why Only Rich People See Them",
    "channel": "Sprouts",
-   "overlap": 1.0,
+   "overlap": 0.33,
    "v": "OK"
   },
   {
@@ -5853,10 +5853,10 @@
    "title": "Sleep and Learning",
    "url": "https://www.sleepfoundation.org/how-sleep-works/how-sleep-affects-learning",
    "kind": "article",
-   "status": 429,
+   "status": 404,
    "final": "https://www.sleepfoundation.org/how-sleep-works/how-sleep-affects-learning",
-   "v": "BLOCKED",
-   "note": "HTTP 429 wayback=False"
+   "v": "DEAD",
+   "note": "HTTP 404"
   },
   {
    "title": "Why Habits Matter",
@@ -5867,13 +5867,6 @@
    "page_title": "The Habits Guide: How to Build Good Habits and Break Bad Ones",
    "overlap": 0.5,
    "v": "OK"
-  },
-  {
-   "title": "Growth Mindset",
-   "url": "https://www.mindsetworks.com/science/",
-   "kind": "article",
-   "v": "DEAD",
-   "note": "network: TooManyRedirects: Exceeded 30 redirects."
   },
   {
    "title": "How GPS Works",
@@ -5921,17 +5914,6 @@
    "page_title": "What Is Artificial Intelligence (AI)? | IBM",
    "overlap": 1.0,
    "v": "OK"
-  },
-  {
-   "title": "Why Aeroplanes Fly",
-   "url": "https://science.howstuffworks.com/transport/flight/modern/airplanes-fly.htm",
-   "kind": "article",
-   "status": 202,
-   "final": "https://science.howstuffworks.com/transport/flight/modern/airplanes-fly.htm",
-   "page_title": "",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
   },
   {
    "title": "How QR Codes Work",
@@ -6018,21 +6000,19 @@
    "title": "What Is Entrepreneurship?",
    "url": "https://www.investopedia.com/terms/e/entrepreneur.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/e/entrepreneur.asp",
-   "page_title": "Entrepreneur: What It Means to Be One and How to Get Started",
-   "overlap": 0.5,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Supply and Demand",
    "url": "https://www.investopedia.com/terms/l/law-of-supply-demand.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/l/law-of-supply-demand.asp",
-   "page_title": "Law of Supply and Demand in Economics: How It Works",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Prisoner's Dilemma",
@@ -6132,32 +6112,28 @@
    "title": "What Is Branding?",
    "url": "https://www.investopedia.com/terms/b/brand.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/b/brand.asp",
-   "page_title": "How to Build a Successful Brand Identity: Types and Strategies",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Economies of Scale",
    "url": "https://www.investopedia.com/terms/e/economiesofscale.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/e/economiesofscale.asp",
-   "page_title": "Economies of Scale: What Are They and How Are They Used?",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Competitive Advantage",
    "url": "https://www.investopedia.com/terms/c/competitive_advantage.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/c/competitive_advantage.asp",
-   "page_title": "Competitive Advantage: Types, Examples, and Strategies",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Cloud Computing Explained",
@@ -6271,33 +6247,28 @@
    "title": "How Companies Make Money",
    "url": "https://www.investopedia.com/terms/b/businessmodel.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/b/businessmodel.asp",
-   "page_title": "Business Model: Definition and 13 Examples",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "The Marketing Mix (4 Ps)",
    "url": "https://www.investopedia.com/terms/m/marketing-mix.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/m/marketing-mix.asp",
-   "page_title": "Marketing Mix: The 4 Ps of Marketing and How to Use Them",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "What Is a Startup?",
    "url": "https://www.investopedia.com/terms/s/startup.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/s/startup.asp",
-   "page_title": "Understanding Startups: How to Successfully Launch a New Business",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Why Some Products Become Popular",
@@ -6306,7 +6277,7 @@
    "status": 403,
    "final": "https://www.britannica.com/topic/consumer-behavior",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=False"
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Inflation Explained",
@@ -6321,12 +6292,10 @@
    "title": "What Is a Recession?",
    "url": "https://www.investopedia.com/terms/r/recession.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/r/recession.asp",
-   "page_title": "How Recessions Happen: Causes and Real-World Examples",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "The Invisible Hand",
@@ -6351,11 +6320,10 @@
    "title": "Compound Interest",
    "url": "https://www.investopedia.com/terms/c/compoundinterest.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/c/compoundinterest.asp",
-   "page_title": "The Power of Compound Interest: Calculations and Examples",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Leadership Styles Explained",
@@ -6462,34 +6430,28 @@
    "title": "Darwin's 200-year-old jars, opened without opening them",
    "url": "https://www.iflscience.com/whats-the-secret-to-darwins-200-year-old-pickling-technique-we-just-found-out-without-opening-a-single-jar-82252",
    "kind": "article",
-   "status": 202,
+   "status": 403,
    "final": "https://www.iflscience.com/whats-the-secret-to-darwins-200-year-old-pickling-technique-we-just-found-out-without-opening-a-single-jar-82252",
-   "page_title": "",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Why nature keeps reinventing the crab",
    "url": "https://www.iflscience.com/why-does-evolution-turn-everything-into-crabs-81849",
    "kind": "article",
-   "status": 202,
+   "status": 403,
    "final": "https://www.iflscience.com/why-does-evolution-turn-everything-into-crabs-81849",
-   "page_title": "",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Seals have a weird way of saying hello",
    "url": "https://www.iflscience.com/why-do-seals-slap-their-belly-81767",
    "kind": "article",
-   "status": 202,
+   "status": 403,
    "final": "https://www.iflscience.com/why-do-seals-slap-their-belly-81767",
-   "page_title": "",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "What DNA actually stands for",
@@ -7083,55 +7045,11 @@
    "note": "title unrelated"
   },
   {
-   "title": "How Hydraulic Machines Work",
-   "url": "https://science.howstuffworks.com/hydraulics.htm",
-   "kind": "article",
-   "status": 202,
-   "final": "https://science.howstuffworks.com/hydraulics.htm",
-   "page_title": "",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
-  },
-  {
-   "title": "How Cranes Work",
-   "url": "https://science.howstuffworks.com/transport/engines-equipment/crane.htm",
-   "kind": "article",
-   "status": 202,
-   "final": "https://science.howstuffworks.com/transport/engines-equipment/crane.htm",
-   "page_title": "",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
-  },
-  {
    "title": "How Lifts Work",
    "url": "https://science.howstuffworks.com/transport/engines-equipment/elevator.htm",
    "kind": "article",
    "status": 202,
    "final": "https://science.howstuffworks.com/transport/engines-equipment/elevator.htm",
-   "page_title": "",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
-  },
-  {
-   "title": "How Catapults Work",
-   "url": "https://science.howstuffworks.com/transport/engines-equipment/catapult.htm",
-   "kind": "article",
-   "status": 202,
-   "final": "https://science.howstuffworks.com/transport/engines-equipment/catapult.htm",
-   "page_title": "",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
-  },
-  {
-   "title": "How Steam Engines Work",
-   "url": "https://science.howstuffworks.com/transport/engines-equipment/steam-engine.htm",
-   "kind": "article",
-   "status": 202,
-   "final": "https://science.howstuffworks.com/transport/engines-equipment/steam-engine.htm",
    "page_title": "",
    "overlap": 0.0,
    "v": "MISMATCH",
@@ -7174,40 +7092,19 @@
    "title": "What Is a Franchise?",
    "url": "https://www.investopedia.com/terms/f/franchise.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/f/franchise.asp",
-   "page_title": "Understanding Franchises: How They Work and Their Benefits",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "What Is a Business Model?",
    "url": "https://www.investopedia.com/terms/b/businessmodel.asp",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.investopedia.com/terms/b/businessmodel.asp",
-   "page_title": "Business Model: Definition and 13 Examples",
-   "overlap": 0.67,
-   "v": "OK"
-  },
-  {
-   "title": "Why Do Prices Change?",
-   "url": "https://www.economicshelp.org/blog/12136/economics/price-mechanism/",
-   "kind": "article",
-   "status": 520,
-   "final": "https://www.economicshelp.org/blog/12136/economics/price-mechanism/",
-   "v": "DEAD",
-   "note": "HTTP 520"
-  },
-  {
-   "title": "What Is Opportunity Cost?",
-   "url": "https://www.economicshelp.org/blog/11979/economics/opportunity-cost/",
-   "kind": "article",
-   "status": 520,
-   "final": "https://www.economicshelp.org/blog/11979/economics/opportunity-cost/",
-   "v": "DEAD",
-   "note": "HTTP 520"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "The 17th-Century Language that Divided Everything in the Universe into 40 Categories",
@@ -7599,12 +7496,10 @@
    "title": "Powerhouses of cells could be hotter than the summer in Death Valley",
    "url": "https://www.iflscience.com/environment/powerhouses-cells-could-be-hotter-summer-death-valley/",
    "kind": "article",
-   "status": 202,
+   "status": 403,
    "final": "https://www.iflscience.com/environment/powerhouses-cells-could-be-hotter-summer-death-valley/",
-   "page_title": "",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=False"
   },
   {
    "title": "Bacteria can live in snake and spider venom",
@@ -7630,11 +7525,10 @@
    "title": "The island of stone money",
    "url": "https://www.npr.org/sections/money/2011/02/15/131934618/The-island-of-stone-money",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.npr.org/sections/money/2011/02/15/131934618/The-island-of-stone-money",
-   "page_title": "The Island Of Stone Money",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Why does popcorn at the films cost so much?",
@@ -7660,11 +7554,10 @@
    "title": "Zimbabwe 100 trillion hyperinflation note",
    "url": "https://www.pcgs.com/news/zimbabwe-100-trillion-hyperinflation-note",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.pcgs.com/news/zimbabwe-100-trillion-hyperinflation-note",
-   "page_title": "Noteworthy Notes: Zimbabwe $100 Trillion Hyperinflation Note",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "How McDonald's became a fast food giant",
@@ -7789,21 +7682,19 @@
    "title": "40 Years Ago, The First Sony Walkman Went On Sale",
    "url": "https://www.npr.org/2019/07/01/737535442/40-years-ago-the-first-sony-walkman-went-on-sale",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.npr.org/2019/07/01/737535442/40-years-ago-the-first-sony-walkman-went-on-sale",
-   "page_title": "40 Years Ago: The 1st Sony Walkman Went On Sale",
-   "overlap": 0.83,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "T. Percy Spencer, sweets bar, radar, magnetron, microwave oven",
    "url": "https://scienceblog.com/t-percy-spencer-candy-bar-radar-magnetron-microwave-oven/",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://scienceblog.com/t-percy-spencer-candy-bar-radar-magnetron-microwave-oven/",
-   "page_title": "In 1945, Raytheon engineer Percy Spencer noticed a candy bar melting in his pocket while he worked near a radar magnetron. Instead of dismissing the accident, h",
-   "overlap": 0.86,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Behind the Unceasing Allure of the Rubik\u2019s Cube",
@@ -7899,12 +7790,10 @@
    "title": "10 of the strangest and most fascinating languages ever used on earth",
    "url": "https://iflscience.com/10-of-the-strangest-and-most-fascinating-languages-ever-used-on-earth-72299",
    "kind": "article",
-   "status": 202,
+   "status": 403,
    "final": "https://www.iflscience.com/10-of-the-strangest-and-most-fascinating-languages-ever-used-on-earth-72299",
-   "page_title": "",
-   "overlap": 0.0,
-   "v": "MISMATCH",
-   "note": "title unrelated"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "The Medieval Court Cases That Put Animals on Trial",
@@ -7920,10 +7809,11 @@
    "title": "That Time When The Supreme Court Had to Decide Whether Tomatoes Are Fruits or Vegetables",
    "url": "https://www.amusingplanet.com/2023/06/that-time-when-supreme-court-had-to.html",
    "kind": "article",
-   "status": 403,
+   "status": 200,
    "final": "https://www.amusingplanet.com/2023/06/that-time-when-supreme-court-had-to.html",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "That Time When The Supreme Court Had to Decide Whether Tomatoes Are Fruits or Vegetables",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Kangaroo (and Pig and Monkey and Dog and Donkey) Courts",
@@ -7949,11 +7839,10 @@
    "title": "Loss of Spy Plane Sabotaged 1960 Summit",
    "url": "https://www.npr.org/2005/05/16/4653988/loss-of-spy-plane-sabotaged-1960-summit",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.npr.org/2005/05/16/4653988/loss-of-spy-plane-sabotaged-1960-summit",
-   "page_title": "Loss of Spy Plane Sabotaged 1960 Summit",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Interesting Facts About 10 National Anthems",
@@ -7969,10 +7858,11 @@
    "title": "Pheasant Island: The Island That Changes Sovereignty Every Six Months",
    "url": "https://www.amusingplanet.com/2016/10/pheasant-island-island-that-changes.html",
    "kind": "article",
-   "status": 403,
+   "status": 200,
    "final": "https://www.amusingplanet.com/2016/10/pheasant-island-island-that-changes.html",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "Pheasant Island: The Island That Changes Sovereignty Every Six Months",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "The Whisky War: A Tale of Peaceful Resolution over Hans Island",
@@ -8089,11 +7979,10 @@
    "title": "The History Of Cheating In Chess",
    "url": "https://www.chess.com/article/view/chess-cheating-history",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.chess.com/article/view/chess-cheating-history",
-   "page_title": "The History Of Cheating In Chess",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "The Longest Game",
@@ -8260,11 +8149,10 @@
    "title": "Phenomena: The Eye of the Sahara",
    "url": "https://geographical.co.uk/science-environment/phenomena-the-eye-of-the-sahara",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://geographical.co.uk/science-environment/phenomena-the-eye-of-the-sahara",
-   "page_title": "Phenomena: The Eye of the Sahara",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "US lawsuit over 'monkey selfie' copyright settled",
@@ -8290,11 +8178,10 @@
    "title": "Ibn Sina, Biruni, and the Lost Enlightenment",
    "url": "https://www.worldhistory.org/article/2260/ibn-sina-biruni-and-the-lost-enlightenment/",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.worldhistory.org/article/2260/ibn-sina-biruni-and-the-lost-enlightenment/",
-   "page_title": "Ibn Sina, Biruni, and the Lost Enlightenment",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Even the Ancient Egyptians Had Homework, Preserved Tablet Shows",
@@ -8411,11 +8298,10 @@
    "title": "These scientists explain the power of music to spark awe",
    "url": "https://www.npr.org/sections/health-shots/2023/07/29/1190374074/these-scientists-explain-the-power-of-music-to-spark-awe",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.npr.org/sections/health-shots/2023/07/29/1190374074/these-scientists-explain-the-power-of-music-to-spark-awe",
-   "page_title": "These scientists explain the power of music to spark awe",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Why Do We Really Blush? Brain Scans Reveal It's Not What You Think.",
@@ -8523,7 +8409,7 @@
    "kind": "article",
    "status": 200,
    "final": "https://www.tastingtable.com/1518585/hersheys-kisses-name-origin/",
-   "page_title": "The Fascinating Theory Of How Hershey",
+   "page_title": "The Fascinating Theory Of How Hershey's Kisses Got Their Name - Tasting Table",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -8801,10 +8687,11 @@
    "title": "Remembering the San Francisco Conference That Created the U.N.",
    "url": "https://www.worldpoliticsreview.com/remembering-the-san-francisco-conference-that-created-the-u-n/",
    "kind": "article",
-   "status": 403,
+   "status": 200,
    "final": "https://www.worldpoliticsreview.com/remembering-the-san-francisco-conference-that-created-the-u-n/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "Remembering the San Francisco Conference That Created the U.N.",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "The Trans-Siberian Railway",
@@ -8850,11 +8737,10 @@
    "title": "A Cup's Adventures And Oddities On Ice: 140 Years Of Hockey Trivia",
    "url": "https://www.npr.org/2015/05/09/405303396/a-cups-adventures-and-oddities-on-ice-140-years-of-hockey-trivia",
    "kind": "article",
-   "status": 200,
+   "status": 403,
    "final": "https://www.npr.org/2015/05/09/405303396/a-cups-adventures-and-oddities-on-ice-140-years-of-hockey-trivia",
-   "page_title": "A Cup's Adventures And Oddities On Ice: 140 Years Of Hockey Trivia",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Sixty years on, the ball that won England the World Cup gives up its secrets",
@@ -9013,7 +8899,7 @@
    "status": 403,
    "final": "https://plus.maths.org/spaghetti-breakthrough",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=False"
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Wastewater Bacteria Can Break Down Plastic for Food",
@@ -9080,7 +8966,7 @@
    "url": "https://thedebrief.org/lidar-imagery-reveals-more-than-6500-unexplored-ancient-mayan-settlements-including-pyramids/",
    "kind": "article",
    "status": 200,
-   "final": "https://thedebrief.org/lidar-imagery-reveals-more-than-6500-unexplored-ancient-mayan-settlements-including-pyramids/",
+   "final": "https://thedebrief.org/archaeology/lidar-imagery-reveals-more-than-6500-unexplored-ancient-mayan-settlements-including-pyramids",
    "page_title": "Lidar Imagery Reveals More Than 6,500 Unexplored Ancient Mayan Settlements, Including Pyramids",
    "overlap": 1.0,
    "v": "OK"
@@ -9100,7 +8986,7 @@
    "url": "https://www.damninteresting.com/the-history-of-sealand",
    "kind": "article",
    "status": 200,
-   "final": "https://www.damninteresting.com/the-history-of-sealand/",
+   "final": "https://www.damninteresting.com/the-history-of-sealand",
    "page_title": "The History of Sealand",
    "overlap": 1.0,
    "v": "OK"
@@ -9212,7 +9098,7 @@
    "kind": "instrument",
    "status": 200,
    "final": "https://lab.patrickheintzmann.com/demo/demoFormula",
-   "page_title": "Formula \u00b7 Patrick Heintzmann Lab",
+   "page_title": "Formula \u00b7 Lab by Patrick Heintzmann",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -9272,7 +9158,7 @@
    "kind": "instrument",
    "status": 200,
    "final": "https://www.lonelywiki.com/",
-   "page_title": "LonelyWiki",
+   "page_title": "LonelyWiki \u2014 One forgotten Wikipedia article every day",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -9384,11 +9270,10 @@
    "title": "Merriam-Webster Time Traveler",
    "url": "https://www.merriam-webster.com/time-traveler/2025",
    "kind": "instrument",
-   "status": 200,
+   "status": 403,
    "final": "https://www.merriam-webster.com/time-traveler/2025",
-   "page_title": "Time Traveler by Merriam-Webster: Words from 2025",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Who Was Alive?",
@@ -9421,11 +9306,10 @@
    "title": "ImportYeti",
    "url": "https://www.importyeti.com/",
    "kind": "instrument",
-   "status": 200,
+   "status": 403,
    "final": "https://www.importyeti.com/",
-   "page_title": "Home: ImportYeti - Find Quality Suppliers",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "McBroken",
@@ -9501,10 +9385,11 @@
    "url": "https://stellarium-web.org/",
    "kind": "instrument",
    "status": 200,
-   "final": "https://stellarium-web.org/",
+   "final": "https://stellarium.com/sky/",
    "page_title": "Stellarium Web Online Star Map",
    "overlap": 1.0,
-   "v": "OK"
+   "v": "CHECK",
+   "note": "redirects to another domain"
   },
   {
    "title": "Wolfram Alpha",
@@ -9550,10 +9435,11 @@
    "title": "Terraink",
    "url": "https://terraink.app/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://terraink.app/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "Terraink: Free Map Poster & Wallpaper Creator",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Coolors",
@@ -9568,10 +9454,11 @@
    "title": "Pattern Monster",
    "url": "https://pattern.monster/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://pattern.monster/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "Pattern Monster - SVG Pattern Generator",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Lucide",
@@ -9587,11 +9474,10 @@
    "title": "remove.bg",
    "url": "https://www.remove.bg/",
    "kind": "instrument",
-   "status": 200,
-   "final": "https://www.remove.bg/",
-   "page_title": "Remove Background from Image for Free \u2013 remove.bg",
-   "overlap": 1.0,
-   "v": "OK"
+   "status": 403,
+   "final": "https://www.canva.com/features/background-remover/?utm_source=removebg&utm_medium=acquisitions&utm_campaign=remove_bg_sunsetting",
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Clipdrop",
@@ -9657,10 +9543,11 @@
    "title": "TheToolBus",
    "url": "https://www.thetoolbus.ai/free-tools/all",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://www.thetoolbus.ai/free-tools/all",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=False"
+   "page_title": "All 162 Free Tools: No Signup | TheToolBus",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "FreeSewing",
@@ -9706,10 +9593,11 @@
    "title": "Supercook",
    "url": "https://www.supercook.com/#/desktop",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://www.supercook.com/#/desktop",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "SuperCook - Zero Waste Recipe Generator",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Javalab",
@@ -9736,7 +9624,7 @@
    "kind": "instrument",
    "status": 200,
    "final": "https://www.worldmonitor.app/dashboard?zoom=1.00&view=global&timeRange=7d&layers=conflicts%2Cbases%2Chotspots%2Cnuclear%2Csanctions%2Cweather%2Ceconomic%2Cwaterways%2Coutages%2Cmilitary%2Cnatural",
-   "page_title": "World Monitor - Real-Time Global Intelligence Dashboard",
+   "page_title": "Live World Map: Conflicts, Flights and Ships | World Monitor",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -10105,11 +9993,10 @@
    "title": "Chess.com Puzzles",
    "url": "https://www.chess.com/puzzles",
    "kind": "instrument",
-   "status": 200,
+   "status": 403,
    "final": "https://www.chess.com/puzzles",
-   "page_title": "Chess Puzzles - 500k+ Problems to Improve Your Tactics",
-   "overlap": 1.0,
-   "v": "OK"
+   "v": "BLOCKED",
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Old Bailey Online",
@@ -10213,10 +10100,11 @@
    "title": "PubMed",
    "url": "https://pubmed.ncbi.nlm.nih.gov/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://pubmed.ncbi.nlm.nih.gov/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "PubMed",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Cell",
@@ -10231,10 +10119,11 @@
    "title": "LinguaVine",
    "url": "https://www.linguavine.com/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://www.linguavine.com/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=False"
+   "page_title": "LinguaVine | Interactive Language Family Tree",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Etymology Map",
@@ -10252,7 +10141,7 @@
    "kind": "instrument",
    "status": 200,
    "final": "https://ling.fixie.tools/languages",
-   "page_title": "Language Family Tree Explorer - Interactive World Languages | Fixie Tools",
+   "page_title": "Language Family Tree Explorer - Interactive World Languages | Linxie",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -10411,7 +10300,7 @@
    "status": 403,
    "final": "https://www.oldmapsonline.org/en/World#position=0.783/0/90.1&year=1621",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=False"
+   "note": "HTTP 403 wayback=True"
   },
   {
    "title": "Eat This Much",
@@ -10469,7 +10358,7 @@
    "kind": "instrument",
    "status": 200,
    "final": "https://mynoise.net/",
-   "page_title": "Custom Soundscapes for Focus, Relaxation & Sleep | myNoise \u00ae",
+   "page_title": "myNoise: Soundscapes for Focus, Sleep & Calm",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -10637,25 +10526,19 @@
    "kind": "instrument",
    "status": 200,
    "final": "https://sciencesimulations.com/",
-   "page_title": "170+ Free Interactive Science Simulations, Aligned to NGSS",
+   "page_title": "Science Simulations \u2014 Free NGSS Simulations",
    "overlap": 1.0,
    "v": "OK"
-  },
-  {
-   "title": "3JCN Physics Simulation",
-   "url": "https://3jcn.com/",
-   "kind": "instrument",
-   "v": "DEAD",
-   "note": "network: ConnectionError: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))"
   },
   {
    "title": "Neutron STEM Lab",
    "url": "https://neutronstemlab.com/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://neutronstemlab.com/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=False"
+   "page_title": "Free STEM Calculators, Engineering Simulators & Science Tools | Neutron STEM Lab",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "EngForge",
@@ -10693,7 +10576,7 @@
    "kind": "instrument",
    "status": 200,
    "final": "https://atomurus.com/",
-   "page_title": "Atomurus: Interactive Chemistry Lab \u2014 Periodic Table, 3D Models, Calculators and Articles",
+   "page_title": "Atomurus: Chemistry Lab \u2014 Periodic Table and 3D Models",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -10741,10 +10624,11 @@
    "title": "ShowMeClass",
    "url": "https://showmeclass.com/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://showmeclass.com/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=False"
+   "page_title": "ShowMeClass \u2014 Free 3D Visualizations for AP & STEM",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Dust to Cosmos",
@@ -10752,7 +10636,7 @@
    "kind": "instrument",
    "status": 200,
    "final": "https://dust2cosmos.com/",
-   "page_title": "Dust to Cosmos 3.0 \u2014 Space Exploration for iPhone & iPad",
+   "page_title": "Dust to Cosmos: 3D Space App \u2014 Moon Landing, ISS & Mars",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -10760,10 +10644,11 @@
    "title": "Wanderstar",
    "url": "https://wanderstar.space/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://wanderstar.space/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "Interactive 3D Solar System Simulator | Wanderstar",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "GeoGeeker",
@@ -11099,10 +10984,11 @@
    "title": "8gWiFi Physics Labs",
    "url": "https://8gwifi.org/physics/labs/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://8gwifi.org/physics/labs/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "Physics Labs \u2014 39 Interactive Simulations | 8gwifi.org",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "PrepOK",
@@ -11125,21 +11011,12 @@
    "v": "OK"
   },
   {
-   "title": "SciFunLab",
-   "url": "https://scifunlab.com/",
-   "kind": "instrument",
-   "status": 403,
-   "final": "https://scifunlab.com/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
-  },
-  {
    "title": "WarmerGames",
    "url": "https://warmergames.com/",
    "kind": "instrument",
    "status": 200,
    "final": "https://warmergames.com/",
-   "page_title": "Daily Country Guessing Game, Single or Multiplayer \u00b7 Warmer",
+   "page_title": "Country Guessing Game: Daily Geography, Hot or Cold \u00b7 Warmer",
    "overlap": 0.0,
    "v": "OK"
   },
@@ -11167,10 +11044,11 @@
    "title": "FTB Football Tactics Board",
    "url": "https://ftb.kindoapps.com/football-tactics-board",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://ftb.kindoapps.com/football-tactics-board",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=False"
+   "page_title": "Free Football Tactics Board | FTB",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "CISO Simulator",
@@ -11197,8 +11075,8 @@
    "url": "https://editor.pascal.app/",
    "kind": "instrument",
    "status": 200,
-   "final": "https://editor.pascal.app/",
-   "page_title": "Pascal Editor \u2014 Free Open-Source 3D Building Editor",
+   "final": "https://www.pascal.app/editor",
+   "page_title": "Pascal Editor: Free Open-Source 3D Building Editor | Pascal",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -11266,10 +11144,11 @@
    "title": "ElectraSim",
    "url": "https://www.electrasim.com/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://www.electrasim.com/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "Electrical Wiring Simulator \u2014 Free Online Lab | ElectraSim",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Physion",
@@ -11285,10 +11164,11 @@
    "title": "Mechanical Gear Train Simulator",
    "url": "https://neutronstemlab.com/tools/mechanical/gear-train-simulator/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://neutronstemlab.com/tools/mechanical/gear-train-simulator/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=False"
+   "page_title": "Free Gear Train Simulator \u00e2\u0080\u0094 Gear Ratio, Speed & Torque | Neutron STEM Lab",
+   "overlap": 0.75,
+   "v": "OK"
   },
   {
    "title": "A320 Interactive Cockpit Simulator",
@@ -11316,7 +11196,7 @@
    "kind": "instrument",
    "status": 200,
    "final": "https://vectorheavy.com/",
-   "page_title": "VectorHeavy - Free ATC Simulator in Your Browser",
+   "page_title": "VectorHeavy: Free Air Traffic Control Simulator Game in Your Browser",
    "overlap": 1.0,
    "v": "OK"
   },
@@ -11344,10 +11224,11 @@
    "title": "Etymap",
    "url": "https://etymap.wiki/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://etymap.wiki/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "Etymology Map \u00e2\u0080\u0094 Explore PIE roots across languages",
+   "overlap": 0.0,
+   "v": "OK"
   },
   {
    "title": "WhatWorksWhat",
@@ -11383,10 +11264,11 @@
    "title": "Fitectra",
    "url": "https://www.fitectra.com/",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://www.fitectra.com/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=False"
+   "page_title": "Fitectra - Complete Fitness & Nutrition Planner",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Muscle Map",
@@ -11422,10 +11304,11 @@
    "title": "OSIRIS",
    "url": "https://osirisai.live",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://osirisai.live/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "OSIRIS \u2014 The Open-Source Palantir Alternative | Live Flights, CCTV, Satellites & OSINT Tools",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "NOBOOK Virtual Laboratory",
@@ -11528,13 +11411,6 @@
    "v": "OK"
   },
   {
-   "title": "FloodMap",
-   "url": "https://flood.firetree.net",
-   "kind": "instrument",
-   "v": "DEAD",
-   "note": "ssl: HTTPSConnectionPool(host='flood.firetree.net', port=443): Max retries exceeded w"
-  },
-  {
    "title": "Global Forest Watch",
    "url": "https://www.globalforestwatch.org/map/",
    "kind": "instrument",
@@ -11592,7 +11468,7 @@
    "status": 403,
    "final": "https://www.mindat.org/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "RSC Periodic Table",
@@ -11621,7 +11497,7 @@
    "status": 403,
    "final": "https://volcano.si.edu/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Apollo in Real Time",
@@ -11731,7 +11607,7 @@
    "status": 403,
    "final": "https://www.allaboutbirds.org/cams/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "DNA Learning Center",
@@ -11830,16 +11706,17 @@
    "status": 403,
    "final": "https://app.electricitymaps.com/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Engineering Toolbox",
    "url": "https://www.engineeringtoolbox.com",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://www.engineeringtoolbox.com/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "The Engineering ToolBox",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Explain That Stuff",
@@ -11918,7 +11795,7 @@
    "status": 403,
    "final": "https://www.craiyon.com/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "ArchDaily",
@@ -11937,7 +11814,7 @@
    "status": 403,
    "final": "https://www.artic.edu/collection",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Canon Creative Park",
@@ -11976,7 +11853,7 @@
    "status": 403,
    "final": "https://www.britishpathe.com/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Cambridge Digital Library",
@@ -11992,10 +11869,10 @@
    "title": "Chronicling America",
    "url": "https://chroniclingamerica.loc.gov",
    "kind": "instrument",
-   "status": 429,
-   "final": "https://www.loc.gov/chroniclingamerica/",
+   "status": 403,
+   "final": "https://www.loc.gov/collections/chronicling-america/",
    "v": "BLOCKED",
-   "note": "HTTP 429 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Digital Giza Project",
@@ -12011,10 +11888,11 @@
    "title": "DocsTeach",
    "url": "https://www.docsteach.org",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://docsteach.org/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "DocsTeach",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Encyclopedia Titanica",
@@ -12073,7 +11951,7 @@
    "status": 403,
    "final": "https://www.perseus.tufts.edu/hopper/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Silk Road Seattle",
@@ -12190,7 +12068,7 @@
    "url": "https://www.skylinewebcams.com",
    "kind": "instrument",
    "status": 200,
-   "final": "https://www.skylinewebcams.com/",
+   "final": "https://www.skylinewebcams.com/en.html",
    "page_title": "\u25b6\ufe0f Live HD Cams from the World! - SkylineWebcams",
    "overlap": 1.0,
    "v": "OK"
@@ -12222,7 +12100,7 @@
    "status": 403,
    "final": "https://aviation-safety.net/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Fold N Fly",
@@ -12241,7 +12119,7 @@
    "status": 403,
    "final": "https://www.liveatc.net/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "SKYbrary",
@@ -12260,7 +12138,7 @@
    "status": 403,
    "final": "https://www.chessgames.com/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "csTimer",
@@ -12279,7 +12157,7 @@
    "status": 403,
    "final": "https://liquipedia.net/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Olympedia",
@@ -12298,7 +12176,7 @@
    "status": 403,
    "final": "https://stadiumdb.com/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Strength Level",
@@ -12374,10 +12252,11 @@
    "title": "Economics Observatory",
    "url": "https://www.economicsobservatory.com",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://www.economicsobservatory.com/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "Economics Observatory | Insights on the UK and global economy",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Ads of the World",
@@ -12415,7 +12294,7 @@
    "url": "https://branddb.wipo.int",
    "kind": "instrument",
    "status": 200,
-   "final": "https://branddb.wipo.int/",
+   "final": "https://branddb.wipo.int/en",
    "page_title": "",
    "overlap": 0.0,
    "v": "OK"
@@ -12447,7 +12326,7 @@
    "status": 403,
    "final": "https://www.justia.com/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Lex.uz",
@@ -12476,7 +12355,7 @@
    "status": 403,
    "final": "http://www.worldlii.org/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "AllSides",
@@ -12485,7 +12364,7 @@
    "status": 403,
    "final": "https://www.allsides.com/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Best Delegate",
@@ -12528,10 +12407,11 @@
    "title": "World Happiness Report",
    "url": "https://worldhappiness.report",
    "kind": "instrument",
-   "status": 403,
+   "status": 200,
    "final": "https://www.worldhappiness.report/",
-   "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "page_title": "Home",
+   "overlap": 1.0,
+   "v": "OK"
   },
   {
    "title": "Endangered Languages Project",
@@ -12618,7 +12498,7 @@
    "url": "http://www.foddy.net/Athletics.html",
    "kind": "instrument",
    "status": 200,
-   "final": "http://www.foddy.net/legacy/Athletics.html",
+   "final": "https://foddy.net/legacy/Athletics.html",
    "page_title": "QWOP",
    "overlap": 1.0,
    "v": "OK"
@@ -12650,7 +12530,7 @@
    "status": 403,
    "final": "https://doaj.org/",
    "v": "BLOCKED",
-   "note": "HTTP 403 wayback=True"
+   "note": "HTTP 403 wayback=None"
   },
   {
    "title": "Folger Shakespeare",
