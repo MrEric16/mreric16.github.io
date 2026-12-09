@@ -480,10 +480,8 @@ def render_direct_quote(sp, dtext, order):
 
 
 def blank_direct(sp, order):
-    head = clause_head(sp)
-    if order == 'A':
-        return '"___," ' + clause_head(sp, False) + '.'
-    return head + ', "___"'
+    # one clear frame for every reported -> direct item: 'Speaker verb, "___"' (no dangling quote after a full stop)
+    return clause_head(sp) + ', "___"'
 
 
 # ---------------------------------------------------------------- spec generation
@@ -589,7 +587,7 @@ def gen_spec(level, tense, kind=None, shift_only=False, allow_compound=True):
         if cands:
             roll = RNG.random()
             want = 1 if roll < (.3 if level == 'easy' else .5) else 0
-            if shift_only:
+            if shift_only or tense in ('fp', 'fpc'):
                 want = 1
             if level == 'hard' and tense in ('pp', 'pap') and RNG.random() < .3:
                 want = 2
@@ -608,6 +606,9 @@ def gen_spec(level, tense, kind=None, shift_only=False, allow_compound=True):
         if kd == 'wh' and wh == 'when':
             advs = [a for a in advs if a['pos'] == 'mid']
         if tense == 'fpc' and not advs:
+            continue
+        # a bare future perfect ("You will have painted the fence") is unnatural: always give it a time frame
+        if tense == 'fp' and not advs and not (kd == 'wh' and wh == 'when'):
             continue
         if shift_only and not any(a['shift'] for a in advs) and not pr['sh']:
             continue
