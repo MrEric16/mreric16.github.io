@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T20:49:37.909916Z",
+  "generatedAt": "2026-12-09T21:04:41.031372Z",
   "standings": {
     "PL": [
       {
@@ -2396,37 +2396,6 @@
             "name": "Primera Division"
           },
           "venue": null
-        },
-        {
-          "utcDate": "2026-12-14T20:00:00Z",
-          "status": "TIMED",
-          "matchday": 16,
-          "homeTeam": {
-            "id": 80,
-            "name": "RCD Espanyol de Barcelona",
-            "shortName": "Espanyol"
-          },
-          "awayTeam": {
-            "id": 558,
-            "name": "RC Celta de Vigo",
-            "shortName": "Celta"
-          },
-          "score": {
-            "winner": null,
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": null,
-              "away": null
-            },
-            "halfTime": {
-              "home": null,
-              "away": null
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
         }
       ],
       "results": [
@@ -2445,15 +2414,15 @@
             "shortName": "Athletic"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
               "away": 5
             },
             "halfTime": {
-              "home": 0,
-              "away": 2
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2888,6 +2857,37 @@
             "halfTime": {
               "home": 0,
               "away": 2
+            }
+          },
+          "competition": {
+            "name": "Primera Division"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-11-29T17:30:00Z",
+          "status": "FINISHED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 558,
+            "name": "RC Celta de Vigo",
+            "shortName": "Celta"
+          },
+          "awayTeam": {
+            "id": 94,
+            "name": "Villarreal CF",
+            "shortName": "Villarreal"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 2
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
@@ -5261,11 +5261,11 @@
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
-              "away": 3
+              "away": 4
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 4
             }
           },
           "competition": {
@@ -5288,15 +5288,15 @@
             "shortName": "Inter"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             }
           },
           "competition": {
@@ -5326,8 +5326,8 @@
               "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             }
           },
           "competition": {
@@ -5357,8 +5357,8 @@
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             }
           },
           "competition": {
@@ -5388,8 +5388,8 @@
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 0
             }
           },
           "competition": {
@@ -5419,8 +5419,8 @@
               "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             }
           },
           "competition": {
@@ -5450,8 +5450,8 @@
               "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             }
           },
           "competition": {
