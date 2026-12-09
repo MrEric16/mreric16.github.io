@@ -283,9 +283,14 @@ function practice(kind){
       h += '<input class="wf-in" id="wfIn" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Type the form"><button class="v-btn" id="wfGo">Check</button><div id="vFb"></div>';
       app.innerHTML = h;
       var inp = document.getElementById('wfIn'); inp.focus();
+      var wfCanon = function(w){ w = String(w).toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim();
+        w = w.replace(/\b(\w{3,})iz(e|es|ed|ing|ation|ations|er|ers)\b/g, '$1is$2').replace(/\b(\w{3,})yz(e|es|ed|ing)\b/g, '$1ys$2');
+        w = w.replace(/^(colo|favo|neighbo|hono|humo|flavo|labo|behavio|harbo|rumo|vapo|savo)r(s|ed|ing|ite|ites|ful|less|able|ably)?$/, '$1ur$2');
+        w = w.replace(/^(cent|theat|met|fib|lit)er(s)?$/, '$1re$2').replace(/^(travel|cancel|label|model|fuel|signal|counsel|marvel|level|total|equal|dial|enrol|fulfil)l?(ed|ing|er|ers)$/, '$1l$2');
+        return w; };
       var check = function(){
         if(busy) return; var v = inp.value.trim().toLowerCase(); if(!v) return; busy = true;
-        var ok = v === it.fam.f[it.p].toLowerCase(); inp.classList.add(ok ? 'ok' : 'bad'); inp.readOnly = true;
+        var ok = wfCanon(v) === wfCanon(it.fam.f[it.p]); inp.classList.add(ok ? 'ok' : 'bad'); inp.readOnly = true;
         if(ok){ score++; award(2, 'wf'); } else { inp.value = v + '  →  ' + it.fam.f[it.p]; amend(it); }
         document.getElementById('wfGo').style.display = 'none'; done(it);
       };
