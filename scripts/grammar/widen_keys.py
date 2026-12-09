@@ -60,6 +60,23 @@ for f in sorted(glob.glob('data/grammar/*.json')):
                     add(b,['must'],'have to/must')
                 if base=='modals-obligation' and low==['must'] and re.search(r'\b(I|we|you|they)\s*$',pre.strip(),re.I) and not re.search(r'\b(be|deduc)',q,re.I):
                     add(b,['have to'],'must/have to')
+                # R6 used to -> would (habitual action verbs only, not states)
+                STAT=r'(?:be|have|has|had|like|love|hate|know|live|want|own|believe|belong|need|prefer|seem|look|understand|mean|remember|think|feel|smell|taste|sound|cost|owe|fit|exist|hear|see)'
+                post=re.sub(r'^\s*','',q[[m.end() for m in re.finditer(r'___',q)][i]:]) if i<len(list(re.finditer(r'___',q))) else ''
+                nxt=post.split(' ')[0].strip('.,?!').lower() if post else ''
+                if len(b)==1 and re.fullmatch(r'used to',b[0],re.I) and nxt and not re.fullmatch(STAT,nxt) and not re.match(r'\(',post) and re.search(r'when|as a (child|kid)|every|often|always|used',q,re.I) and not re.search(r"didn't|did not|\?|Did ",q):
+                    add(b,['would'],'used to/would')
+                if len(b)==1 and re.fullmatch(r'used to ([a-z]+)',b[0],re.I) and not re.fullmatch(r'used to '+STAT,b[0],re.I) and re.search(r'when|as a (child|kid)|every|often|always',q,re.I) and not re.search(r"didn't|did not|\?",q):
+                    add(b,['would '+b[0][8:]],'used to/would')
+                # R7 can/could -> be able to
+                if len(b)==1 and b[0].lower() in('can','could') and base in('modals-ability','modals-all') and '?' not in q and not re.search(r"since|for \d|already|yet|ever|just|n't|not|\bnever",q,re.I):
+                    sub=pre.strip().split(' ')[-1] if pre.strip() else ''
+                    if sub.lower()=='i': ab={'can':'am able to','could':'was able to'}
+                    elif sub.lower() in('he','she','it') or re.fullmatch(r'\{[mf]\d\}',sub): ab={'can':'is able to','could':'was able to'}
+                    elif sub.lower() in('you','we','they'): ab={'can':'are able to','could':'were able to'}
+                    else: ab=None
+                    if ab and (b[0].lower()=='can') == bool(re.search(r'\b(now|today|at the moment|every|usually|can)\b',q+' can')) or (ab and b[0].lower()=='could' and re.search(r'ago|when I was|when he was|when she was|last|yesterday|as a child|little',q,re.I)):
+                        add(b,[ab[b[0].lower()]],'can/be able to')
                 if len(b)!=n0: ch=True
     if ch and not DRY:
         json.dump(d,open(f,'w'),ensure_ascii=False,separators=(',',':'))
