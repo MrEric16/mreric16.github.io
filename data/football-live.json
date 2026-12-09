@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T21:04:41.031372Z",
+  "generatedAt": "2026-12-09T21:19:46.732321Z",
   "standings": {
     "PL": [
       {
@@ -993,6 +993,16 @@
         "pts": 15
       },
       {
+        "name": "Liverpool",
+        "pld": 6,
+        "w": 5,
+        "d": 0,
+        "l": 1,
+        "gf": 18,
+        "ga": 10,
+        "pts": 15
+      },
+      {
         "name": "PSG",
         "pld": 6,
         "w": 4,
@@ -1010,16 +1020,6 @@
         "l": 1,
         "gf": 20,
         "ga": 6,
-        "pts": 13
-      },
-      {
-        "name": "Liverpool",
-        "pld": 6,
-        "w": 4,
-        "d": 1,
-        "l": 1,
-        "gf": 17,
-        "ga": 10,
         "pts": 13
       },
       {
@@ -1060,16 +1060,6 @@
         "l": 1,
         "gf": 11,
         "ga": 8,
-        "pts": 11
-      },
-      {
-        "name": "Fenerbahçe",
-        "pld": 6,
-        "w": 3,
-        "d": 2,
-        "l": 1,
-        "gf": 8,
-        "ga": 11,
         "pts": 11
       },
       {
@@ -1143,6 +1133,16 @@
         "pts": 9
       },
       {
+        "name": "Fenerbahçe",
+        "pld": 6,
+        "w": 2,
+        "d": 3,
+        "l": 1,
+        "gf": 8,
+        "ga": 12,
+        "pts": 9
+      },
+      {
         "name": "Bayern",
         "pld": 6,
         "w": 2,
@@ -1173,13 +1173,13 @@
         "pts": 7
       },
       {
-        "name": "Porto",
+        "name": "LASK",
         "pld": 6,
         "w": 2,
         "d": 1,
         "l": 3,
-        "gf": 7,
-        "ga": 7,
+        "gf": 11,
+        "ga": 11,
         "pts": 7
       },
       {
@@ -1239,7 +1239,7 @@
         "d": 1,
         "l": 3,
         "gf": 5,
-        "ga": 11,
+        "ga": 12,
         "pts": 7
       },
       {
@@ -1253,13 +1253,13 @@
         "pts": 6
       },
       {
-        "name": "LASK",
+        "name": "Porto",
         "pld": 6,
         "w": 2,
         "d": 0,
         "l": 4,
-        "gf": 10,
-        "ga": 11,
+        "gf": 7,
+        "ga": 8,
         "pts": 6
       },
       {
@@ -1268,7 +1268,7 @@
         "w": 2,
         "d": 0,
         "l": 4,
-        "gf": 7,
+        "gf": 8,
         "ga": 19,
         "pts": 6
       },
@@ -2445,15 +2445,15 @@
             "shortName": "Athletic"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
               "away": 5
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 2
             }
           },
           "competition": {
@@ -2888,37 +2888,6 @@
             "halfTime": {
               "home": 0,
               "away": 2
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-11-29T17:30:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 558,
-            "name": "RC Celta de Vigo",
-            "shortName": "Celta"
-          },
-          "awayTeam": {
-            "id": 94,
-            "name": "Villarreal CF",
-            "shortName": "Villarreal"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 2
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 1
             }
           },
           "competition": {
