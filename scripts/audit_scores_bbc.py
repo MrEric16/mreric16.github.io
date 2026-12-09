@@ -53,6 +53,23 @@ def fix(bad, bbc):
             n += 1
         json.dump(d, open(fn, 'w', encoding='utf-8'), ensure_ascii=False, **({'separators': (',', ':')} if fn.endswith('full.json') else {'indent': 2}))
         print(f'fix: {fn} updated {n}')
+def topup_live():
+    """Keep every league at 10 fixtures after reconcile moved finished games out of the list."""
+    fl, ff = 'data/football-live.json', 'data/football-full.json'
+    L = json.load(open(fl, encoding='utf-8')); F = json.load(open(ff, encoding='utf-8'))
+    k = lambda m: (m['utcDate'], m['homeTeam'].get('id'))
+    n = 0
+    for code, v in L['matches'].items():
+        fx = v['fixtures']
+        if len(fx) >= 10 or code not in F['matches']: continue
+        have = {k(m) for m in fx}; last = fx[-1]['utcDate'] if fx else ''
+        ex = sorted([m for m in F['matches'][code]['fixtures'] if k(m) not in have
+                     and m['status'] not in ('FINISHED', 'POSTPONED', 'CANCELLED', 'SUSPENDED') and m['utcDate'] >= last], key=lambda m: m['utcDate'])
+        add = ex[:10 - len(fx)]
+        if add: v['fixtures'] = fx + add; n += len(add)
+    if n:
+        json.dump(L, open(fl, 'w', encoding='utf-8'), indent=2, ensure_ascii=False)
+        print(f'topup: {n} fixtures added to live')
 def main():
     days = 10
     if '--days' in sys.argv: days = int(sys.argv[sys.argv.index('--days') + 1])
@@ -85,6 +102,7 @@ def main():
                 bad.append(('STALE (kick-off long past)', code, h['shortName'], a['shortName'], m['utcDate'], m['status'], b['st']))
     if '--fix' in sys.argv and bad:
         fix(bad, bbc)
+    if '--fix' in sys.argv: topup_live()
     print(f'checked {checked}, findings {len(bad)}')
     for x in bad: print(*x)
     sys.exit(1 if bad and '--warn' not in sys.argv else 0)
