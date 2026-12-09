@@ -86,7 +86,7 @@
   .gg-wide{display:block; width:100%; margin:8px 0 0;}
   /* Direct and reported speech (all tenses): answers run to ~10 words, so the bar is long enough to show them */
   #ggExercise.gg-long .gg-inp:not(.gg-wide){width:38em; max-width:100%; min-width:min(100%,26em);}
-  @media (max-width:560px){ #ggExercise.gg-long .gg-inp:not(.gg-wide){display:block; width:100%; margin:6px 0; font-size:15px;} }
+  @media (max-width:560px){ #ggExercise.gg-long .gg-inp:not(.gg-wide){display:inline-block; width:calc(100% - 1.3em); min-width:0; margin:6px 0; font-size:15px;} }
   .gg-inp.gg-ok{border-color:var(--teal); background:rgba(107,122,61,.18);}
   .gg-inp.gg-bad{border-color:#B3261E; background:rgba(179,38,30,.12);}
   body.dark-mode .gg-inp{background:rgba(0,0,0,.25);}
@@ -272,16 +272,35 @@ function ggCanon(s){
   // apostrophes are optional: "isnt", "doesnt", "im", "theyre" etc. count the same as the contracted form
   s = s.replace(/\b(is|are|was|were|do|does|did|has|have|had|could|would|should|must|need)nt\b/g, '$1 not')
        .replace(/\bcant\b/g, 'cannot').replace(/\bwont\b/g, 'will not').replace(/\bshant\b/g, 'shall not')
-       .replace(/\bim\b/g, 'i am').replace(/\b(you|we|they)re\b/g, '$1 are').replace(/\b(you|we|they)ve\b/g, '$1 have')
+       .replace(/\bim\b/g, 'i am').replace(/\b(you|they)re\b/g, '$1 are').replace(/\b(you|we|they)ve\b/g, '$1 have')
        .replace(/\b(he|she|that|there|what|who|where|how)s\b/g, '$1 is');
   s = s.replace(/\b(\w{3,})iz(e|es|ed|ing|ation|ations)\b/g, '$1is$2').replace(/\b(\w{3,})yz(e|es|ed|ing)\b/g, '$1ys$2');
   s = s.replace(/\b(colo|favo|neighbo|hono|humo|flavo|labo|behavio|harbo|rumo|vapo|savo|odo|armo)r(s|ed|ing|ite|ites|ful|less|able)?\b/g, '$1ur$2');
   s = s.replace(/\b(cent|theat|met|fib|lit)er(s|ed|ing)?\b/g, '$1re$2');
   s = s.replace(/\b(travel|cancel|label|model|fuel|signal|counsel|marvel|quarrel|level|total|equal|dial|enrol|fulfil)l?(ed|ing|er|ers)\b/g, '$1l$2');
   s = s.replace(/\b(burn|spill|learn|dream|smell|spell|lean|leap)t\b/g, '$1ed');
+  s = s.replace(/\bo'clock\b/g, 'oclock').replace(/(\w)'(?=\w)/g, '$1');
   s = s.replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  s = s.replace(/\bo clock\b/g, 'oclock');
   s = s.replace(/\b[a-z]+\b/g, w => GG_VOCAB[w] || w);
+  if(GG_DRS) s = ggDrsMerge(s);
   return ggNums(s);
+}
+// Direct/reported topics: who is speaking about whom is not what is being tested, so a name, a pronoun
+// or a possessive all count the same, and be/have/do agreement is not punished either.
+var GG_DRS = false, GG_NAMES = null;
+var GG_PRON = { i:1, me:1, my:1, mine:1, myself:1, you:1, your:1, yours:1, yourself:1, he:1, him:1, his:1, himself:1, she:1, her:1, hers:1, herself:1,
+  we:1, us:1, our:1, ours:1, they:1, them:1, their:1, theirs:1, themselves:1, it:0 };
+function ggDrsMerge(s){
+  if(!GG_NAMES){ GG_NAMES = {}; ['m','f'].forEach(function(k){ ((POOLS && POOLS[k]) || []).concat((FALLBACK && FALLBACK[k]) || []).forEach(function(n){ GG_NAMES[String(n).toLowerCase()] = 1; }); }); }
+  return s.replace(/\b[a-z0-9]+\b/g, function(w){
+    if(GG_PRON[w] === 1 || GG_NAMES[w] === 1) return 'ppp';
+    if(w === 'am' || w === 'is' || w === 'are') return 'be0';
+    if(w === 'was' || w === 'were') return 'be1';
+    if(w === 'has' || w === 'have') return 'hv0';
+    if(w === 'does' || w === 'do') return 'do0';
+    return w;
+  });
 }
 // Extra forgiveness: a leading "that" is optional and whether = if (applied to typed and key alike).
 function ggLoose(c){
@@ -398,6 +417,7 @@ function ggWireExercise(app, bank, topicId, level){
   const lv = GG_LEVELS.find(l => l.key === level);
   const root = app.querySelector('#ggExercise');
   if(root) root.classList.toggle('gg-long', /^drs-/.test(topicId));
+  GG_DRS = /^drs-/.test(topicId); GG_NAMES = null;
   if(!topic || !lv || !(topic.levels[level] || []).length){ root.innerHTML = '<div class="empty-card">Exercise not found.</div>'; return; }
   let st = ggLoad(topicId, level);
   const valid = st && Array.isArray(st.items) && st.items.length && Array.isArray(st.ans) && st.items.length === st.ans.length;
