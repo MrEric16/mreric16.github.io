@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T20:43:32.856148Z",
+  "generatedAt": "2026-12-11T20:58:43.935519Z",
   "standings": {
     "PL": [
       {
@@ -2140,8 +2140,8 @@
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             }
           },
           "competition": {
@@ -3682,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-11T19:45:00Z",
-          "status": "PAUSED",
+          "status": "IN_PLAY",
           "matchday": 15,
           "homeTeam": {
             "id": 115,
@@ -4476,11 +4476,11 @@
             "shortName": "Toulouse"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": 0,
