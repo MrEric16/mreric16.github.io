@@ -41,7 +41,7 @@
       try{ if(sessionStorage.getItem('greetSplashSeen1')) return; }catch(e){}
     }
     var s = document.createElement('div'); s.id = 'greetSplash'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', 'A message from Mr Eric');
-    s.innerHTML = '<div class="k">Merry Christmas &amp; Happy New Year</div><h1>A message from Mr Eric</h1><div class="v"></div><button type="button">Enter app</button>';
+    s.innerHTML = '<div class="k">Happy Holidays &amp; Happy New Year</div><h1>A message from Mr Eric</h1><div class="v"></div><button type="button">Enter app</button>';
     s.querySelector('.v').appendChild(frame());
     s.querySelector('button').addEventListener('click', function(){
       try{ sessionStorage.setItem('greetSplashSeen1', '1'); }catch(e){}
