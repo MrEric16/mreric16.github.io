@@ -22,7 +22,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mr Eric's Lounge</title>
-<meta name="app-build" content="20261211033759">
+<meta name="app-build" content="20261211034905">
 <script>
   // PWA update-detection: an installed home-screen app's standalone-mode navigation
   // cache can hold an old shell far longer than the CDN's 10-minute cache -
@@ -45269,7 +45269,7 @@ setInterval(function(){subtitle();ribbon();},30000);
 <script>
 /* Sindarov tribute card: home page only, text only, dismissible, live until 2026-12-14 08:36 Tashkent (3 days from 2026-12-11 08:36). */
 (function(){
-  var END = Date.parse('2026-12-14T08:36:00+05:00'), KEY = 'sindarovCardDismissed1';
+  var END = Date.parse('2026-12-14T08:36:00+05:00'), KEY = 'sindarovCardDismissed2';
   function dismissed(){ try{ return localStorage.getItem(KEY) === '1'; }catch(e){ return false; } }
   function mount(){
     var app = document.getElementById('app');
@@ -45280,10 +45280,25 @@ setInterval(function(){subtitle();ribbon();},30000);
     if(ex && ex.parentNode === app && app.firstChild === ex) return;
     if(ex) ex.remove();
     var c = document.createElement('div'); c.id = 'sindarovCard';
-    c.style.cssText = 'position:relative;margin:10px 0 14px;padding:14px 44px 14px 16px;border-radius:14px;background:var(--card,#FBF5EA);color:var(--ink,#3D2A22);border:1.5px solid var(--gold,#D4AF37);box-shadow:0 2px 10px rgba(0,0,0,.12);font-family:inherit;line-height:1.35';
-    c.innerHTML = '<div style="font-weight:800;font-size:1.05em">Javokhir Sindarov \u2014 World Chess Champion</div>'
-      + '<div style="margin-top:4px;font-size:.92em">Uzbekistan\u2019s grandmaster beat Gukesh to win the 2026 world title. <a href="https://www.espn.com/chess/story/_/id/50740555/gukesh-sindarov-live-fide-world-chess-championship-2026-game-13-latest-updates" target="_blank" rel="noopener" style="color:var(--coral,#7A2E35);font-weight:700">Read more</a></div>'
-      + '<button type="button" aria-label="Close" style="position:absolute;top:6px;right:8px;width:34px;height:34px;border:0;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer">\u00d7</button>';
+    // Uzbek flag, drawn as vector (blue / white / green with red fimbriation, crescent + 12 stars)
+    function star(cx, cy, r){ var pts = []; for(var i = 0; i < 10; i++){ var rr = i % 2 ? r * 0.4 : r, an = -Math.PI / 2 + i * Math.PI / 5; pts.push((cx + rr * Math.cos(an)).toFixed(2) + ',' + (cy + rr * Math.sin(an)).toFixed(2)); } return '<polygon points="' + pts.join(' ') + '" fill="#fff"/>'; }
+    var st = ''; [[8, [62, 72, 82]], [17, [57, 67, 77, 87]], [26, [52, 62, 72, 82, 92]]].forEach(function(r){ r[1].forEach(function(x){ st += star(x, r[0], 3.4); }); });
+    var flag = '<svg viewBox="0 0 200 100" width="104" height="52" style="flex:none;border-radius:4px;box-shadow:0 0 0 1.5px #D4AF37,0 3px 10px rgba(0,0,0,.45)" aria-label="Flag of Uzbekistan">'
+      + '<rect width="200" height="100" fill="#fff"/><rect width="200" height="32" fill="#0099B5"/><rect y="68" width="200" height="32" fill="#1EB53A"/>'
+      + '<rect y="32" width="200" height="2" fill="#CE1126"/><rect y="66" width="200" height="2" fill="#CE1126"/>'
+      + '<circle cx="30" cy="16" r="10" fill="#fff"/><circle cx="34" cy="16" r="8.6" fill="#0099B5"/>' + st + '</svg>';
+    // Tile-work border: gold eight-pointed stars on deep blue, repeated along the top and bottom edges
+    var motif = "<svg xmlns='http://www.w3.org/2000/svg' width='22' height='14' viewBox='0 0 22 14'><rect width='22' height='14' fill='#0b2f4a'/><g fill='none' stroke='#D4AF37' stroke-width='1'><rect x='6' y='2' width='10' height='10'/><rect x='6' y='2' width='10' height='10' transform='rotate(45 11 7)'/></g><circle cx='11' cy='7' r='1.6' fill='#0099B5'/></svg>";
+    var border = "url(data:image/svg+xml," + encodeURIComponent(motif).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29') + ") repeat-x";
+    c.style.cssText = 'position:relative;margin:10px 0 16px;border-radius:16px;overflow:hidden;color:#fff;font-family:inherit;line-height:1.3;border:2px solid #D4AF37;box-shadow:0 0 0 1px #0b2f4a,0 6px 18px rgba(0,0,0,.4);background:linear-gradient(135deg,#0b3b5c 0%,#0a4a52 55%,#0f5a35 100%)';
+    c.innerHTML = '<div style="height:14px;background:' + border + '"></div>'
+      + '<div style="display:flex;align-items:center;gap:14px;padding:14px 44px 12px 14px">' + flag
+      + '<div style="min-width:0"><div style="font-size:.72em;letter-spacing:.14em;text-transform:uppercase;color:#E9CF72;font-weight:700">Pride of Uzbekistan</div>'
+      + '<div style="font-weight:800;font-size:1.22em;margin-top:2px">Javokhir Sindarov</div>'
+      + '<div style="color:#E9CF72;font-weight:700;font-size:.98em">World Chess Champion</div></div></div>'
+      + '<div style="padding:0 16px 12px;font-size:.9em;opacity:.95">Jahon shaxmat chempioni. He beat Gukesh to win the 2026 world title. <a href="https://www.espn.com/chess/story/_/id/50740555/gukesh-sindarov-live-fide-world-chess-championship-2026-game-13-latest-updates" target="_blank" rel="noopener" style="color:#E9CF72;font-weight:700">Read more</a></div>'
+      + '<div style="height:14px;background:' + border + '"></div>'
+      + '<button type="button" aria-label="Close" style="position:absolute;top:18px;right:6px;width:36px;height:36px;border:0;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer">×</button>';
     c.querySelector('button').addEventListener('click', function(){ try{ localStorage.setItem(KEY, '1'); }catch(e){} c.remove(); });
     app.insertBefore(c, app.firstChild);
   }
