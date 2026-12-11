@@ -2,12 +2,12 @@
 var APP=document.getElementById('app');
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 var LEVELS=[['easy','Easy'],['medium','Medium'],['hard','Hard']];
-var LVSUB={easy:"o'clock, half, quarter",medium:'every 5 minutes',hard:'any minute, noon, midnight'};
+var LVSUB={easy:"o'clock, half, quarter",medium:'every 5 minutes',hard:'any minute'};
 function lsGet(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-function skey(ex,lv){ return 'tt_'+ex+'_'+lv; }
+function skey(ex,lv){ return 'tt2_'+ex+'_'+lv; }
 function doneCount(ex,lv){ var s=lsGet(skey(ex,lv)); if(!s||!s.d) return 1; return 1+Object.keys(s.d).filter(function(k){return +k>0;}).length; }
-var SEEDV='v1';
+var SEEDV='v2';
 var CACHE={};
 function items(ex,lv){ var k=ex+lv; return CACHE[k]||(CACHE[k]=GEN[ex](RNG('tt'+ex+lv+SEEDV),lv)); }
 function gameIcon(kind){
@@ -17,7 +17,7 @@ function gameIcon(kind){
 }
 function viewHome(){
   var h='<a class="back-link" href="grammar.html">\u2190 Back to Grammar Practice</a><div class="section-head"><h2>Telling the time</h2></div>';
-  h+='<p class="tt-sub">14 exercises, 20 items each. The first item in every set is solved for you. Times use am and pm only (no 24-hour clock).</p><div class="tt-grid">';
+  h+='<p class="tt-sub">14 exercises, 20 items each. The first item in every set is solved for you. </p><div class="tt-grid">';
   for(var ex=1;ex<=14;ex++){
     h+='<div class="tt-card"><h3><i>'+ex+'</i>'+esc(EX[ex].t)+'</h3><p>'+esc(EX[ex].d)+'</p><div class="tt-pills">';
     LEVELS.forEach(function(L){ var c=doneCount(ex,L[0]); h+='<a class="tt-pill'+(c>=N_PER?' full':'')+'" href="#ex'+ex+'/'+L[0]+'">'+L[1]+'<small>'+c+' / '+N_PER+'</small></a>'; });

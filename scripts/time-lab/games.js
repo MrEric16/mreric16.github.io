@@ -2,7 +2,7 @@
 var raf=null;
 function stopRaf(){ if(raf){ cancelAnimationFrame(raf); raf=null; } }
 function gamePicker(){ return LEVELS.map(function(L){return L[0];}); }
-function targetsFor(lv,seed){ var r=RNG('game'+lv+seed); return pickTimes(r,lv,10,{not0:false,special:false}); }
+function targetsFor(lv,seed){ var r=RNG('game'+lv+seed); return pickTimes(r,lv,10,{not0:false}); }
 function endScreen(kind,lv,score){
   var key='tt_best_'+kind+'_'+lv, best=lsGet(key); if(best==null||score>best){ lsSet(key,score); }
   var msg=score>=90?'Bang on time! Brilliant.':score>=70?'Very good. You read clocks well.':score>=40?'Good start. Play again to beat it.':'Keep practising. Try the Easy level first.';
@@ -21,7 +21,7 @@ function viewBang(lv){
   function draw(){ var hd=((now/60)%12)*30, md=(now%60)*6; stage.innerHTML=clock(0,{hourDeg:hd,minDeg:md,label:'running clock'}); }
   function start(){
     tgt=T[turn]; var off=rr.int(BANG[lv].off[0],BANG[lv].off[1]); now=((tgt-off)%1440+1440)%1440; last=0; running=true;
-    words.innerHTML='It’s '+say(tgt,{special:lv==='hard'})+'<small>Stop the clock at this time</small>'; res.textContent=''; btn.textContent='STOP THE CLOCK'; btn.className='tt-stop';
+    words.innerHTML='It’s '+say(tgt)+'<small>Stop the clock at this time</small>'; res.textContent=''; btn.textContent='STOP THE CLOCK'; btn.className='tt-stop';
     document.getElementById('bgTurn').textContent=(turn+1)+' / 10'; stopRaf(); raf=requestAnimationFrame(tick);
   }
   function tick(ts){ if(!running) return; if(!last) last=ts; var dt=Math.min(ts-last,100); last=ts; now+=BANG[lv].speed*dt/1000; draw();
@@ -71,7 +71,7 @@ function viewSet(lv){
   }
   function begin(){
     checked=false; hd=0; md=0; setSel('m'); var tgt=T[turn]; btn.textContent='CHECK'; btn.className='tt-stop next'; res.textContent='';
-    words.innerHTML='It’s '+say(tgt,{special:lv==='hard'})+'<small>'+(tgt===0||tgt===720?'':clue(tgt))+'</small>'; document.getElementById('stTurn').textContent=(turn+1)+' / 10'; draw();
+    words.innerHTML='It’s '+say(tgt); document.getElementById('stTurn').textContent=(turn+1)+' / 10'; draw();
   }
   btn.addEventListener('click',function(){
     var tgt=T[turn];

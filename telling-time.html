@@ -276,7 +276,7 @@ function H12(tm){ return (Math.floor(tm/60)%12)||12; }
 function MM(tm){ return tm%60; }
 function PER(tm){ return tm<720?'am':'pm'; }
 function pad2(n){ return (n<10?'0':'')+n; }
-function dig(tm){ return H12(tm)+':'+pad2(MM(tm))+' '+PER(tm); }
+function dig(tm){ return H12(tm)+':'+pad2(MM(tm)); }
 function nw(n){ if(n<20) return N0[n]; var u=n%10; return TENS[Math.floor(n/10)]+(u?'-'+N0[u]:''); }
 function nextH(h){ return (h%12)+1; }
 function say(tm,o){
@@ -288,7 +288,8 @@ function say(tm,o){
   if(m<30) return (m%5===0? nw(m) : nw(m)+' minute'+(m>1?'s':''))+' past '+N0[h];
   var r=60-m; return (r%5===0? nw(r) : nw(r)+' minute'+(r>1?'s':''))+' to '+N0[nextH(h)];
 }
-function clue(tm){
+function clue(tm){ return '';
+  /* am/pm and parts of the day are not used */
   if(tm===0) return 'at midnight'; if(tm===720) return 'at noon';
   if(tm<300) return 'at night'; if(tm<720) return 'in the morning';
   if(tm<1080) return 'in the afternoon'; if(tm<1260) return 'in the evening'; return 'at night';
@@ -360,8 +361,6 @@ function parseWords(raw){
 function eqTime(p,tm){
   if(!p||p.bad) return false;
   if(p.h12!==H12(tm)||p.m!==MM(tm)) return false;
-  if(p.period==='am'||p.period==='pm') return p.period===PER(tm);
-  if(p.period==='night') return clue(tm)==='at night'||tm===0;
   return true;
 }
 // "just after five", "nearly six", "almost half past four"
@@ -429,30 +428,24 @@ function minutesPool(level){ return level==='easy'?[0,15,30,45]:level==='medium'
 function pickTimes(r,level,n,o){
   o=o||{}; var out=[],seen={},tries=0,pool=minutesPool(level);
   while(out.length<n && tries++<9000){
-    var tm;
-    if(level==='hard'){
-      var hr=r.next()<.15?r.int(0,4):r.int(5,23), m=r.next()<.2?r.pick([0,15,30,45]):r.int(0,59); tm=hr*60+m;
-    } else tm=r.int(5,23)*60+r.pick(pool);
-    if(o.not0&&MM(tm)===0) continue;
-    if(o.onlyPast30&&MM(tm)>=30) continue;
-    if(level!=='hard'&&tm===720) continue;
-    if(level==='hard'&&!o.special&&(tm===0||tm===720)) continue;
+    var hr=r.int(1,12), m;
+    if(level==='hard') m=r.next()<.2?r.pick([0,15,30,45]):r.int(0,59); else m=r.pick(pool);
+    var tm=(hr%12)*60+m;
+    if(o.not0&&m===0) continue;
     if(seen[tm]) continue; seen[tm]=1; out.push(tm);
   }
-  if(level==='hard'&&o.special&&!o.not0){ [[7,720],[14,0]].forEach(function(p){ if(!seen[p[1]]){ delete seen[out[p[0]]]; out[p[0]]=p[1]; seen[p[1]]=1; } }); }
   return out;
 }
-function sayL(tm,level){ return say(tm,{special:level==='hard'}); }
+function sayL(tm,level){ return say(tm); }
 
 /* ---------- checkers ---------- */
 function chkDig(tm){
   return function(raw){
     var p=parseDig(raw);
-    if(!p){ if(parseWords(raw)) return {ok:false,msg:'Use digits here, like 7:10 pm.'}; return {ok:false,msg:'Write the time with digits, like 7:10 pm.'}; }
-    if(p.bad) return {ok:false,msg:'Use the 12-hour clock with am or pm (not 24-hour).'};
-    if(!p.period) return {ok:false,msg:'Add am or pm.'};
-    if(p.h12===H12(tm)&&p.m===MM(tm)) return p.period===PER(tm)?{ok:true}:{ok:false,msg:'The time is right. Check am or pm.'};
-    return {ok:false,msg:'Not quite. Look at the hands again.'};
+    if(!p){ if(parseWords(raw)) return {ok:false,msg:'Use digits here, like 7:10.'}; return {ok:false,msg:'Write the time with digits, like 7:10.'}; }
+    if(p.bad) return {ok:false,msg:'Use the 12-hour clock (1 to 12).'};
+    if(p.h12===H12(tm)&&p.m===MM(tm)) return {ok:true};
+    return {ok:false,msg:'Not quite. Look again.'};
   };
 }
 function chkWords(tm,approx){
@@ -461,7 +454,6 @@ function chkWords(tm,approx){
     var p=parseWords(raw);
     if(p){
       if(eqTime(p,tm)) return {ok:true};
-      if(p.h12===H12(tm)&&p.m===MM(tm)) return {ok:false,msg:'The time is right. Check morning, afternoon, evening or night.'};
       return {ok:false,msg:'Not quite. Look at the hands again.'};
     }
     if(approx&&approxOK(raw,tm)) return {ok:true};
@@ -488,7 +480,7 @@ function WK(parts){ return parts; }
 /* ---------- item builders ---------- */
 function typeItem(o){ o.kind='type'; return o; }
 function choiceItem(o){ o.kind='choice'; return o; }
-function clockPrompt(tm){ return '<div class="tt-prompt">'+clock(tm)+'<div class="tt-ptxt">What time is it?<span class="tt-clue">'+clue(tm)+'</span></div></div>'; }
+function clockPrompt(tm){ return '<div class="tt-prompt">'+clock(tm)+'<div class="tt-ptxt">What time is it?</div></div>'; }
 function clockOptions(r,tm){
   var h=H12(tm)%12, m=MM(tm), c=[], key=function(x){return (Math.floor(x/60)%12)+':'+(x%60);}, seen={}; seen[key(tm)]=1;
   var cand=[ ((Math.round(m/5)%12)*60)+(h*5)%60, h*60+(60-m)%60, ((h+1)%12)*60+m, ((h+11)%12)*60+m, h*60+(m+30)%60, ((h+1)%12)*60+(60-m)%60, ((h+11)%12)*60+(60-m)%60 ];
@@ -500,23 +492,23 @@ function clockOptions(r,tm){
 
 /* ---------- the 14 exercises ---------- */
 var GEN={};
-GEN[1]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ return typeItem({
+GEN[1]=function(r,lv){ return pickTimes(r,lv,N_PER,{}).map(function(tm){ return typeItem({
   prompt:clockPrompt(tm), ph:'e.g. '+dig(tm).replace(/\d+:\d+/,'7:10'), check:chkDig(tm), show:dig(tm),
-  worked:handsText(tm)+'So the time is '+H12(tm)+':'+pad2(MM(tm))+'. It is '+clue(tm).replace(/^at /,'').replace(/^in the /,'in the ')+', so we write <b>'+dig(tm)+'</b>.'}); }); };
-GEN[2]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){
+  worked:handsText(tm)+'So the time is <b>'+dig(tm)+'</b>.'}); }); };
+GEN[2]=function(r,lv){ return pickTimes(r,lv,N_PER,{}).map(function(tm){
   var ap=lv==='hard'&&MM(tm)!==0&&MM(tm)%5!==0&&r.next()<.5?0:0;
   return typeItem({prompt:clockPrompt(tm), ph:'e.g. ten past seven', check:chkWords(tm,lv==='hard'), show:sayL(tm,lv),
-  worked:handsText(tm)+wordsText(tm,lv)+'(You may add '+clue(tm)+'.)'}); }); };
-GEN[3]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ return typeItem({
+  worked:handsText(tm)+wordsText(tm,lv)}); }); };
+GEN[3]=function(r,lv){ return pickTimes(r,lv,N_PER,{}).map(function(tm){ return typeItem({
   prompt:'<div class="tt-prompt"><div class="tt-big">'+dig(tm)+'</div><div class="tt-ptxt">Say it in words.</div></div>', ph:'e.g. ten past seven', check:chkWords(tm,false), show:sayL(tm,lv),
   worked:'Minutes 1–30: we say <i>past</i> the hour. Minutes 31–59: we say <i>to</i> the next hour. '+wordsText(tm,lv)}); }); };
-GEN[4]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ return typeItem({
-  prompt:'<div class="tt-prompt"><div class="tt-ptxt"><span class="tt-big" style="font-size:24px">'+sayL(tm,lv)+'</span><span class="tt-clue">'+(tm===0||tm===720?'':clue(tm))+'</span></div></div>', ph:'e.g. 7:10 pm', check:chkDig(tm), show:dig(tm),
-  worked:'<i>Past</i>: the minutes come after the hour. <i>To</i>: the minutes are left until the next hour, so take them away from 60. '+(MM(tm)>30?'Here: '+(60-MM(tm))+' to '+nextH(H12(tm))+' means '+H12(tm)+':'+pad2(MM(tm))+'. ':'')+'It is '+clue(tm)+', so write <b>'+dig(tm)+'</b>.'}); }); };
-GEN[5]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ var co=clockOptions(r,tm); return choiceItem({
-  prompt:'<div class="tt-prompt"><div class="tt-ptxt">Which clock shows <b>'+sayL(tm,lv)+'</b>?'+(tm===0||tm===720?'':'<span class="tt-clue">'+clue(tm)+'</span>')+'</div></div>', opts:co.opts, correct:co.correct, grid:true, show:sayL(tm,lv),
+GEN[4]=function(r,lv){ return pickTimes(r,lv,N_PER,{}).map(function(tm){ return typeItem({
+  prompt:'<div class="tt-prompt"><div class="tt-ptxt"><span class="tt-big" style="font-size:24px">'+sayL(tm,lv)+'</span></div></div>', ph:'e.g. 7:10', check:chkDig(tm), show:dig(tm),
+  worked:'<i>Past</i>: the minutes come after the hour. <i>To</i>: the minutes are left until the next hour, so take them away from 60. '+(MM(tm)>30?'Here: '+(60-MM(tm))+' to '+nextH(H12(tm))+' means '+H12(tm)+':'+pad2(MM(tm))+'. ':'')+'So write <b>'+dig(tm)+'</b>.'}); }); };
+GEN[5]=function(r,lv){ return pickTimes(r,lv,N_PER,{}).map(function(tm){ var co=clockOptions(r,tm); return choiceItem({
+  prompt:'<div class="tt-prompt"><div class="tt-ptxt">Which clock shows <b>'+sayL(tm,lv)+'</b>?'+'</div></div>', opts:co.opts, correct:co.correct, grid:true, show:sayL(tm,lv),
   worked:'<b>'+sayL(tm,lv)+'</b> = '+H12(tm)+':'+pad2(MM(tm))+'. The short hand is near the '+H12(tm)+(MM(tm)>=30?' (it has moved on, past the half):':':')+' the long hand points to '+(MM(tm)%5===0?(MM(tm)/5||12):'about '+Math.round(MM(tm)/5||12))+'.'}); }); };
-GEN[6]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ var co=clockOptions(r,tm); return choiceItem({
+GEN[6]=function(r,lv){ return pickTimes(r,lv,N_PER,{}).map(function(tm){ var co=clockOptions(r,tm); return choiceItem({
   prompt:'<div class="tt-prompt"><div class="tt-ptxt">Which clock shows <span class="tt-big" style="font-size:26px">'+dig(tm)+'</span> ?</div></div>', opts:co.opts, correct:co.correct, grid:true, show:dig(tm),
   worked:'The hour is '+H12(tm)+' (short hand'+(MM(tm)>=40?': it is almost at '+nextH(H12(tm))+' but the hour is still '+H12(tm):'')+'). The minutes are '+MM(tm)+(MM(tm)%5===0?' = '+(MM(tm)/5||12)+' on the clock (long hand).':' (long hand, between two numbers).')}); }); };
 GEN[7]=function(r,lv){ return pickTimes(r,lv,N_PER,{not0:true}).map(function(tm){
@@ -529,33 +521,27 @@ GEN[7]=function(r,lv){ return pickTimes(r,lv,N_PER,{not0:true}).map(function(tm)
   worked:'We can say the same time in different ways: <b>'+s+'</b> = <b>'+alt(tm,s)+'</b>.'}); }); };
 function alt(tm,s){ var h=H12(tm), m=MM(tm); if(m===30) return 'thirty minutes past '+N0[h]; if(m===15) return 'fifteen minutes past '+N0[h]; if(m===45) return 'fifteen minutes to '+N0[nextH(h)];
   if(m<30) return N0[h]+' '+(m<10?'oh '+N0[m]:nw(m)); return nw(60-m)+(60-m===1?' minute':' minutes')+' to '+N0[nextH(h)]; }
-// am or pm
-var AMPM=[
- ['You wake up at {t}.','am',[5.5,8]],['You have breakfast at {t}.','am',[6.5,9]],['The first lesson starts at {t}.','am',[8,9.5]],['The school bus arrives at {t}.','am',[7,8.5]],
- ['The sun rises at {t}.','am',[5,7]],['Morning break starts at {t}.','am',[10,11.5]],['Your dad leaves for work at {t}.','am',[6.5,8.5]],['The market opens at {t}.','am',[6,9]],
- ['You have lunch at {t}.','pm',[12,14]],['School finishes at {t}.','pm',[13,15.5]],['You do your homework at {t}.','pm',[16,19]],['You have dinner at {t}.','pm',[18,20.5]],
- ['Your favourite programme starts at {t}.','pm',[19,21.5]],['You go to bed at {t}.','pm',[21,23.5]],['Football training starts at {t}.','pm',[16,18]],['The sun sets at {t}.','pm',[17,19.5]],
- ['The shop closes at {t}.','pm',[17,21]],['The evening news starts at {t}.','pm',[19,21]],['You get home from school at {t}.','pm',[14,17]],['The cinema shows the last film at {t}.','pm',[20,22.5]]];
-GEN[8]=function(r,lv){ var pool=minutesPool(lv), items=[], used={}; var specials=lv==='hard'?[['The New Year fireworks start at {t}.','am',0],['The night shift starts at {t}.','am',0],['The school canteen opens at {t}.','pm',750]]:[];
-  var order=r.shuffle(AMPM);
-  order.slice(0,N_PER-(lv==='hard'?2:0)).forEach(function(a){ var lo=Math.ceil(a[2][0]*60), hi=Math.floor(a[2][1]*60), tm; var g=0;
-    do{ tm=r.int(lo,hi); if(pool) tm=Math.round(tm/(lv==='easy'?15:5))*(lv==='easy'?15:5); else if(r.next()<.15) tm=Math.round(tm/15)*15; g++; }while((tm<lo||tm>hi||(a[1]==='am'&&tm>=720)||(a[1]==='pm'&&(tm<720||tm>=1440)))&&g<50);
-    if(a[1]==='pm'&&tm<720) tm+=720; if(tm>=1440) tm=1439;
-    if(a[1]==='am'&&tm>=720) tm-=720;
-    var real=a[1]==='pm'&&tm<720?tm+720:tm; items.push({s:a[0],tm:real}); });
-  if(lv==='hard'){ items.splice(6,0,{s:specials[0][0],tm:0},{s:specials[1][0],tm:0}); items.splice(13,0,{s:specials[2][0].replace('opens','opens for lunch'),tm:750}); items=items.slice(0,N_PER); }
-  items=items.slice(0,N_PER);
-  return items.map(function(it){ var tm=it.tm, t=H12(tm)+':'+pad2(MM(tm)), sent=it.s.replace('{t}','<b>'+t+' ___</b>');
-    return choiceItem({prompt:'<div class="tt-prompt"><div class="tt-ptxt">'+sent+'</div></div>', opts:['am','pm'], correct:PER(tm)==='am'?0:1, show:PER(tm),
-      worked:'am = from midnight to noon (morning). pm = from noon to midnight (afternoon, evening, night). '+it.s.replace('{t}',t).replace(/\.$/,'')+(tm===0?' — 12:00 am is midnight.':tm===720?' — 12:00 pm is noon.':' — so it is <b>'+PER(tm)+'</b>.')}); }); };
-GEN[9]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ var spoken=sayL(tm,lv)+(tm===0||tm===720?'':' '+clue(tm));
-  return typeItem({listen:spoken,prompt:'', ph:'e.g. '+'7:10 pm', check:chkDig(tm), show:dig(tm),
-  worked:'You hear: <i>“'+spoken+'”</i>. Write the time with digits and am or pm: <b>'+dig(tm)+'</b>.'}); }); };
+// which is later?
+GEN[8]=function(r,lv){ var out=[], seen={}, g=0;
+  while(out.length<N_PER&&g++<2000){
+    var h1=r.int(1,11), h2=r.int(1,11), pool=minutesPool(lv);
+    var m1=pool?r.pick(pool):r.int(0,59), m2=pool?r.pick(pool):r.int(0,59);
+    var a=h1*60+m1, b=h2*60+m2; if(a===b||Math.abs(a-b)<(lv==='hard'?4:lv==='medium'?20:25)) continue;
+    var k=a+'-'+b; if(seen[k]) continue; seen[k]=1;
+    var f1=r.next()<.5?'dig':'words', f2=f1==='dig'?'words':(r.next()<.5?'dig':'words');
+    function show(x,f){ return f==='dig'?dig(x):say(x); }
+    var later=Math.max(a,b), first=a>b?0:1;
+    out.push(choiceItem({prompt:'<div class="tt-prompt"><div class="tt-ptxt">Which time is <b>later</b>?</div></div>', opts:[show(a,f1),show(b,f2)], correct:a>b?0:1, show:'', 
+      worked:'Compare the hours first. If the hours are the same, compare the minutes. Here <b>'+dig(later)+'</b> ('+say(later)+') is later.'}));
+  } return out; };
+GEN[9]=function(r,lv){ return pickTimes(r,lv,N_PER,{}).map(function(tm){ var spoken=sayL(tm,lv);
+  return typeItem({listen:spoken,prompt:'', ph:'e.g. 7:10', check:chkDig(tm), show:dig(tm),
+  worked:'You hear: <i>“'+spoken+'”</i>. Write the time with digits: <b>'+dig(tm)+'</b>.'}); }); };
 GEN[10]=function(r,lv){ var fm=['dig','words','clock'];
   return pickTimes(r,lv,N_PER,{not0:lv!=='hard'}).map(function(tm){
     var h=H12(tm),m=MM(tm),dh,dm;
     if(m!==0&&m!==30&&r.next()<.6){ dh=h; dm=60-m; } else if(m===0||m===30){ dh=nextH(h); dm=m; } else { dh=nextH(h); dm=m; }
-    var dtm=(dh%12)*60+dm+(PER(tm)==='pm'?720:0);
+    var dtm=(dh%12)*60+dm;
     var ft=r.shuffle(fm), fo=r.pick(fm);
     function show(x,f){ return f==='dig'?'<span>'+dig(x)+'</span>':f==='words'?'<span style="font-size:15px;line-height:1.2">'+say(x)+'</span>':clock(x); }
     var arr=[{h:show(tm,ft[0]),odd:0},{h:show(tm,ft[1]),odd:0},{h:show(tm,ft[2]),odd:0},{h:show(dtm,fo),odd:1}]; arr=r.shuffle(arr);
@@ -577,11 +563,11 @@ GEN[11]=function(r,lv){ var out=[];
     var it;
     if(lv==='hard') it=typeItem({prompt:'<div class="tt-ptxt"><b>'+st.n+'</b></div>'+tbl+'<div class="tt-ptxt">How long is it from <b>'+evs[lo2]+'</b> to <b>'+evs[hi2]+'</b>?</div>', ph:'e.g. 1 hour 45 minutes', check:chkDur(mins), show:durText(mins), worked:'Count from '+dig(tms[lo2])+' to '+dig(tms[hi2])+': '+durText(mins)+'.'});
     else if(lv==='medium') it=typeItem({prompt:'<div class="tt-ptxt"><b>'+st.n+'</b></div>'+tbl+'<div class="tt-ptxt">Say the time of <b>'+evs[a]+'</b> in words.</div>', ph:'e.g. ten past seven', check:chkWords(tms[a],false), show:say(tms[a]), worked:'Find <b>'+evs[a]+'</b> in the table: '+dig(tms[a])+'. In words: <b>'+say(tms[a])+'</b>.'});
-    else it=typeItem({prompt:'<div class="tt-ptxt"><b>'+st.n+'</b></div>'+tbl+'<div class="tt-ptxt">What time is <b>'+evs[a]+'</b>? Write it with digits and am or pm.</div>', ph:'e.g. 7:10 pm', check:chkDig(tms[a]), show:dig(tms[a]), worked:'Find <b>'+evs[a]+'</b> in the table and read the time: <b>'+dig(tms[a])+'</b>.'});
+    else it=typeItem({prompt:'<div class="tt-ptxt"><b>'+st.n+'</b></div>'+tbl+'<div class="tt-ptxt">What time is <b>'+evs[a]+'</b>? Write it with digits.</div>', ph:'e.g. 7:10', check:chkDig(tms[a]), show:dig(tms[a]), worked:'Find <b>'+evs[a]+'</b> in the table and read the time: <b>'+dig(tms[a])+'</b>.'});
     out.push(it); }
   return out; };
 GEN[12]=function(r,lv){ var out=[];
-  if(lv==='hard'){ var T=pickTimes(r,'hard',N_PER*2,{not0:false}).filter(function(x){return x>=360&&x<=1200;});
+  if(lv==='hard'){ var T=pickTimes(r,'hard',N_PER*2,{not0:false});
     for(var i=0;i<N_PER;i++){ var s=T[i], d=r.int(25,290); var ev=r.pick(['The film','The football match','The lesson','The concert','The exam','The train journey']); var verb=ev==='The train journey'?['leaves','arrives']:['starts','finishes'];
       out.push(typeItem({prompt:'<div class="tt-ptxt">'+ev+' '+verb[0]+' at <b>'+dig(s)+'</b> and '+(verb[1]==='arrives'?'':'')+verb[1]+' at <b>'+dig(s+d)+'</b>.<br>How long is it?</div>', ph:'e.g. 1 hour 45 minutes', check:chkDur(d), show:durText(d), worked:'From '+dig(s)+' to '+dig(s+d)+': '+durText(d)+'.'})); }
     return out; }
@@ -589,12 +575,12 @@ GEN[12]=function(r,lv){ var out=[];
   var DUR=lv==='easy'?[15,30,45,60,90,120]:[10,20,25,35,40,50,70,80,100,130];
   T2.forEach(function(s,i){ var d=r.pick(DUR), back=lv==='medium'&&i%3===2; var tm=back?s-d:s+d; if(tm<0||tm>=1440){ back=!back; tm=back?s-d:s+d; if(tm<0||tm>=1440){ tm=s; d=0; } }
     var when=durText(d);
-    out.push(typeItem({prompt:'<div class="tt-ptxt">It is <b>'+dig(s)+'</b>. What time '+(back?'was it <b>'+when+' ago</b>?':'will it be in <b>'+when+'</b>?')+'</div>', ph:'e.g. 7:10 pm', check:chkDig(tm), show:dig(tm),
-      worked:'Start at '+dig(s)+' and '+(back?'go back ':'go on ')+when+': <b>'+dig(tm)+'</b>. Watch out when you pass 12: noon and midnight change am and pm.'})); });
+    out.push(typeItem({prompt:'<div class="tt-ptxt">It is <b>'+dig(s)+'</b>. What time '+(back?'was it <b>'+when+' ago</b>?':'will it be in <b>'+when+'</b>?')+'</div>', ph:'e.g. 7:10', check:chkDig(tm), show:dig(tm),
+      worked:'Start at '+dig(s)+' and '+(back?'go back ':'go on ')+when+': <b>'+dig(tm)+'</b>. Watch out when you pass 12: after 12:59 comes 1:00.'})); });
   return out; };
 GEN[13]=function(r,lv){ var ts=pickTimes(r,lv,N_PER,{not0:true,special:false}), out=[];
-  ts.forEach(function(tm,i){ var h=H12(tm), m=MM(tm), type, wh, wm, wp=PER(tm);
-    var types=lv==='easy'?['half','qpast','qto','ampm']:lv==='medium'?['to','past','half','qto','ampm']:['to','past','ampm','to','past'];
+  ts.forEach(function(tm,i){ var h=H12(tm), m=MM(tm), type, wh, wm;
+    var types=lv==='easy'?['half','qpast','qto','half']:lv==='medium'?['to','past','half','qto','past']:['to','past','to','past','to'];
     type=types[i%types.length];
     if(m===30) type='half'; else if(m===15) type=lv==='hard'?'past':'qpast'; else if(m===45) type=lv==='hard'?'to':'qto'; else if(m<30&&(type==='half'||type==='qpast'||type==='qto')) type='past'; else if(m>30&&(type==='half'||type==='qpast'||type==='qto')) type='to';
     if(type==='to'&&m<30) type='past'; if(type==='past'&&m>30) type='to';
@@ -603,11 +589,9 @@ GEN[13]=function(r,lv){ var ts=pickTimes(r,lv,N_PER,{not0:true,special:false}), 
     else if(type==='qto'){ wh=nextH(h); wm=15; }
     else if(type==='to'){ wh=nextH(h); wm=60-m; }
     else if(type==='past'){ wh=h; wm=60-m; }
-    else { wh=h; wm=m; wp=PER(tm)==='am'?'pm':'am'; }
-    if(type==='ampm'&&m%1===0){} 
-    var wrong=wh+':'+pad2(wm)+' '+wp, sentence=say(tm)+(type==='ampm'?' '+clue(tm):'');
-    out.push(typeItem({prompt:'<div class="tt-ptxt">A student wrote:<br><b>“'+sentence+'” = '+wrong+'</b><br>That is wrong. Write the correct time.</div>', ph:'e.g. 7:10 pm', check:chkDig(tm), show:dig(tm),
-      worked:(type==='ampm'?'The hour and minutes are right, but it is '+clue(tm)+', so it must be <b>'+PER(tm)+'</b>: <b>'+dig(tm)+'</b>.':'<b>'+say(tm)+'</b> is <b>'+dig(tm)+'</b>. The student mixed up <i>past</i> and <i>to</i> (or the hour), so '+wrong+' is wrong.')})); });
+    var wrong=wh+':'+pad2(wm), sentence=say(tm);
+    out.push(typeItem({prompt:'<div class="tt-ptxt">A student wrote:<br><b>“'+sentence+'” = '+wrong+'</b><br>That is wrong. Write the correct time.</div>', ph:'e.g. 7:10', check:chkDig(tm), show:dig(tm),
+      worked:('<b>'+say(tm)+'</b> is <b>'+dig(tm)+'</b>. The student mixed up <i>past</i> and <i>to</i> (or the hour), so '+wrong+' is wrong.')})); });
   return out; };
 // prepositions
 var PREP={
@@ -629,14 +613,14 @@ GEN[14]=function(r,lv){ var P=PREP[lv], out=[], times=pickTimes(r,lv,N_PER,{not0
   return out; };
 var EX=[
  null,
- {t:'Read the clock: digital',d:'Look at the clock and write the time with digits and am or pm.'},
+ {t:'Read the clock: digital',d:'Look at the clock and write the time with digits.'},
  {t:'Read the clock: words',d:'Look at the clock and say the time in words.'},
- {t:'Digital to words',d:'7:10 pm becomes ten past seven.'},
- {t:'Words to digital',d:'ten past seven in the evening becomes 7:10 pm.'},
+ {t:'Digital to words',d:'7:10 becomes ten past seven.'},
+ {t:'Words to digital',d:'ten past seven becomes 7:10.'},
  {t:'Words to clock',d:'Read the time in words, then pick the right clock.'},
  {t:'Digital to clock',d:'Read the digits, then pick the right clock.'},
  {t:'Say it two ways',d:'Half past five is also thirty minutes past five.'},
- {t:'am or pm?',d:'Choose am or pm from what is happening.'},
+ {t:'Which is later?',d:'Compare two times and pick the later one.'},
  {t:'Listen and type',d:'Listen to the time and type it with digits.'},
  {t:'Odd one out',d:'Three show the same time. Find the different one.'},
  {t:'Timetable',d:'Read times from a timetable.'},
@@ -648,12 +632,12 @@ var EX=[
 var APP=document.getElementById('app');
 function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 var LEVELS=[['easy','Easy'],['medium','Medium'],['hard','Hard']];
-var LVSUB={easy:"o'clock, half, quarter",medium:'every 5 minutes',hard:'any minute, noon, midnight'};
+var LVSUB={easy:"o'clock, half, quarter",medium:'every 5 minutes',hard:'any minute'};
 function lsGet(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
 function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
-function skey(ex,lv){ return 'tt_'+ex+'_'+lv; }
+function skey(ex,lv){ return 'tt2_'+ex+'_'+lv; }
 function doneCount(ex,lv){ var s=lsGet(skey(ex,lv)); if(!s||!s.d) return 1; return 1+Object.keys(s.d).filter(function(k){return +k>0;}).length; }
-var SEEDV='v1';
+var SEEDV='v2';
 var CACHE={};
 function items(ex,lv){ var k=ex+lv; return CACHE[k]||(CACHE[k]=GEN[ex](RNG('tt'+ex+lv+SEEDV),lv)); }
 function gameIcon(kind){
@@ -663,7 +647,7 @@ function gameIcon(kind){
 }
 function viewHome(){
   var h='<a class="back-link" href="grammar.html">\u2190 Back to Grammar Practice</a><div class="section-head"><h2>Telling the time</h2></div>';
-  h+='<p class="tt-sub">14 exercises, 20 items each. The first item in every set is solved for you. Times use am and pm only (no 24-hour clock).</p><div class="tt-grid">';
+  h+='<p class="tt-sub">14 exercises, 20 items each. The first item in every set is solved for you. </p><div class="tt-grid">';
   for(var ex=1;ex<=14;ex++){
     h+='<div class="tt-card"><h3><i>'+ex+'</i>'+esc(EX[ex].t)+'</h3><p>'+esc(EX[ex].d)+'</p><div class="tt-pills">';
     LEVELS.forEach(function(L){ var c=doneCount(ex,L[0]); h+='<a class="tt-pill'+(c>=N_PER?' full':'')+'" href="#ex'+ex+'/'+L[0]+'">'+L[1]+'<small>'+c+' / '+N_PER+'</small></a>'; });
@@ -744,7 +728,7 @@ function speak(text,rate,el){
 var raf=null;
 function stopRaf(){ if(raf){ cancelAnimationFrame(raf); raf=null; } }
 function gamePicker(){ return LEVELS.map(function(L){return L[0];}); }
-function targetsFor(lv,seed){ var r=RNG('game'+lv+seed); return pickTimes(r,lv,10,{not0:false,special:false}); }
+function targetsFor(lv,seed){ var r=RNG('game'+lv+seed); return pickTimes(r,lv,10,{not0:false}); }
 function endScreen(kind,lv,score){
   var key='tt_best_'+kind+'_'+lv, best=lsGet(key); if(best==null||score>best){ lsSet(key,score); }
   var msg=score>=90?'Bang on time! Brilliant.':score>=70?'Very good. You read clocks well.':score>=40?'Good start. Play again to beat it.':'Keep practising. Try the Easy level first.';
@@ -763,7 +747,7 @@ function viewBang(lv){
   function draw(){ var hd=((now/60)%12)*30, md=(now%60)*6; stage.innerHTML=clock(0,{hourDeg:hd,minDeg:md,label:'running clock'}); }
   function start(){
     tgt=T[turn]; var off=rr.int(BANG[lv].off[0],BANG[lv].off[1]); now=((tgt-off)%1440+1440)%1440; last=0; running=true;
-    words.innerHTML='It’s '+say(tgt,{special:lv==='hard'})+'<small>Stop the clock at this time</small>'; res.textContent=''; btn.textContent='STOP THE CLOCK'; btn.className='tt-stop';
+    words.innerHTML='It’s '+say(tgt)+'<small>Stop the clock at this time</small>'; res.textContent=''; btn.textContent='STOP THE CLOCK'; btn.className='tt-stop';
     document.getElementById('bgTurn').textContent=(turn+1)+' / 10'; stopRaf(); raf=requestAnimationFrame(tick);
   }
   function tick(ts){ if(!running) return; if(!last) last=ts; var dt=Math.min(ts-last,100); last=ts; now+=BANG[lv].speed*dt/1000; draw();
@@ -813,7 +797,7 @@ function viewSet(lv){
   }
   function begin(){
     checked=false; hd=0; md=0; setSel('m'); var tgt=T[turn]; btn.textContent='CHECK'; btn.className='tt-stop next'; res.textContent='';
-    words.innerHTML='It’s '+say(tgt,{special:lv==='hard'})+'<small>'+(tgt===0||tgt===720?'':clue(tgt))+'</small>'; document.getElementById('stTurn').textContent=(turn+1)+' / 10'; draw();
+    words.innerHTML='It’s '+say(tgt); document.getElementById('stTurn').textContent=(turn+1)+' / 10'; draw();
   }
   btn.addEventListener('click',function(){
     var tgt=T[turn];

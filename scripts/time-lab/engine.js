@@ -6,7 +6,7 @@ function H12(tm){ return (Math.floor(tm/60)%12)||12; }
 function MM(tm){ return tm%60; }
 function PER(tm){ return tm<720?'am':'pm'; }
 function pad2(n){ return (n<10?'0':'')+n; }
-function dig(tm){ return H12(tm)+':'+pad2(MM(tm))+' '+PER(tm); }
+function dig(tm){ return H12(tm)+':'+pad2(MM(tm)); }
 function nw(n){ if(n<20) return N0[n]; var u=n%10; return TENS[Math.floor(n/10)]+(u?'-'+N0[u]:''); }
 function nextH(h){ return (h%12)+1; }
 function say(tm,o){
@@ -18,7 +18,8 @@ function say(tm,o){
   if(m<30) return (m%5===0? nw(m) : nw(m)+' minute'+(m>1?'s':''))+' past '+N0[h];
   var r=60-m; return (r%5===0? nw(r) : nw(r)+' minute'+(r>1?'s':''))+' to '+N0[nextH(h)];
 }
-function clue(tm){
+function clue(tm){ return '';
+  /* am/pm and parts of the day are not used */
   if(tm===0) return 'at midnight'; if(tm===720) return 'at noon';
   if(tm<300) return 'at night'; if(tm<720) return 'in the morning';
   if(tm<1080) return 'in the afternoon'; if(tm<1260) return 'in the evening'; return 'at night';
@@ -90,8 +91,6 @@ function parseWords(raw){
 function eqTime(p,tm){
   if(!p||p.bad) return false;
   if(p.h12!==H12(tm)||p.m!==MM(tm)) return false;
-  if(p.period==='am'||p.period==='pm') return p.period===PER(tm);
-  if(p.period==='night') return clue(tm)==='at night'||tm===0;
   return true;
 }
 // "just after five", "nearly six", "almost half past four"
