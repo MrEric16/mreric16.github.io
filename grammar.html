@@ -211,13 +211,13 @@ function hexToRgba(hex, a){ var h = hex.replace('#',''); return 'rgba(' + parseI
 function ggKey(topic, level){ return 'ggs_' + topic + '_' + level; }
 function ggLoad(topic, level){ try{ var raw = localStorage.getItem(ggKey(topic, level)); if(raw) return JSON.parse(raw); }catch(e){} return null; }
 function ggSave(topic, level, st){ st.t = Date.now(); try{ localStorage.setItem(ggKey(topic, level), JSON.stringify(st)); }catch(e){} }
-var DATA_V = '5c640acb4b';
+var DATA_V = '070eb81c14';
 function getJson(u){ return fetch(u + '?v=' + DATA_V).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 var INDEX_P = null, TOPIC_P = {};
 function loadIndex(){ if(!INDEX_P) INDEX_P = getJson('data/grammar/index.json').then(function(ix){ ix.topics.forEach(function(t){ if(t.parent) GG_PAR[t.id] = t.parent; }); return ix; }).catch(function(e){ INDEX_P = null; throw e; }); return INDEX_P; }
 var GG_PAR = {};
 // Topics with a parent live inside a group tile (e.g. Direct and reported speech); the main grid shows only the group.
-function ggOrder(ix, id){ var cur = ix.topics.filter(function(t){ return t.id === id; })[0], par = cur && cur.parent; return ix.topics.filter(function(t){ return par ? t.parent === par : (!t.parent && !t.group); }); }
+function ggOrder(ix, id){ var cur = ix.topics.filter(function(t){ return t.id === id; })[0], par = cur && cur.parent; return ix.topics.filter(function(t){ return par ? t.parent === par : (!t.parent && !t.group && !t.href); }); }
 var FALLBACK = { m:['Tom','Aziz','Ali','Sam','Karim'], f:['Anna','Dilya','Malika','Sara','Kim'], s:['Karimov','Smith','Garcia'], c:['London','Paris','Tashkent','Rome'], k:['Spain','Japan','Brazil'], l:['Spanish','French','German'], p:['park','library','station','hotel'], j:['teacher','doctor','pilot','nurse'] };
 var POOLS_P = null;
 function loadPools(){ if(!POOLS_P) POOLS_P = getJson('data/grammar/pools.json').catch(function(){ return FALLBACK; }); return POOLS_P; }
@@ -560,11 +560,11 @@ function showTopics(findQ, findIds){
     var cont = document.getElementById('ggCont');
     if(best && cont) cont.innerHTML = '<a class="gg-cont" href="#' + best.t.id + '/' + best.l.key + '"><b>Continue</b><span>' + escapeHtml(best.t.name) + ' \u00b7 ' + best.l.label + ' \u00b7 ' + ggFilled(best.s) + '/' + GG_PER_SET + '</span></a>';
     var st = ggTileStyle();
-    grid.innerHTML = ix.topics.map(function(t, ti){ return { t:t, ti:ti }; }).filter(function(x){ return !x.t.parent; }).map(function(x){
+    grid.innerHTML = ix.topics.map(function(t, ti){ return { t:t, ti:ti }; }).filter(function(x){ return !x.t.parent && !(x.t.href && /braintrain/i.test(location.hostname)); }).map(function(x){
       var t = x.t, ti = x.ti, busy = false;
       var kids = ix.topics.filter(function(k){ return k.parent === t.id; });
       [t].concat(kids).forEach(function(tt){ GG_LEVELS.forEach(function(l){ var s = ggLoad(tt.id, l.key); if(s && !s.checked && ggFilled(s) > 0) busy = true; }); });
-      return '<a class="sport-hub-tile gg-tile" href="#' + t.id + '" data-id="' + t.id + '" data-kids="' + kids.map(function(k){ return k.id; }).join(',') + '" data-name="' + escapeHtml((t.name + ' ' + kids.map(function(k){ return k.name; }).join(' ')).toLowerCase()) + '" data-no="' + (ti + 1) + '"' + st.tint + '>' +
+      return '<a class="sport-hub-tile gg-tile" href="' + (t.href ? t.href : '#' + t.id) + '" data-id="' + t.id + '" data-kids="' + kids.map(function(k){ return k.id; }).join(',') + '" data-name="' + escapeHtml((t.name + ' ' + kids.map(function(k){ return k.name; }).join(' ')).toLowerCase()) + '" data-no="' + (ti + 1) + '"' + st.tint + '>' +
         '<span class="name"><span class="gg-no">' + (ti + 1) + '</span>' + escapeHtml(t.name) + (busy ? ' <span class="gg-dot" title="In progress"></span>' : '') + '</span></a>';
     }).join('') + '<div class="empty-card" id="ggNone" style="grid-column:1/-1;display:none;">No topic matches.</div>';
     var applyQ = function(){

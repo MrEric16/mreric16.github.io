@@ -14,7 +14,7 @@ function pointsFor(d){ return d===0?10:d<=1?8:d<=2?6:d<=4?3:d<=7?1:0; }
 function viewBang(lv){
   if(!BANG[lv]){ location.hash=''; return; }
   var seed=Date.now()%100000, T=targetsFor(lv,seed), turn=0, score=0, now=0, running=false, last=0, tgt=0, rr=RNG('bang'+seed);
-  var h='<a class="back-link" href="#">← All exercises</a><div class="section-head"><h2>Bang on Time</h2></div><div class="tt-lv">'+LEVELS.map(function(L){ return '<a class="'+(L[0]===lv?'on':'')+'" href="#bang/'+L[0]+'">'+L[1]+'</a>'; }).join('')+'</div>';
+  var h='<a class="back-link" href="#">← Telling the time</a><div class="section-head"><h2>Bang on Time</h2></div><div class="tt-lv">'+LEVELS.map(function(L){ return '<a class="'+(L[0]===lv?'on':'')+'" href="#bang/'+L[0]+'">'+L[1]+'</a>'; }).join('')+'</div>';
   h+='<div class="tt-boxes"><div class="tt-box"><b>Score</b><span id="bgScore">0</span></div><div class="tt-box"><b>Turn</b><span id="bgTurn">1 / 10</span></div></div><div class="tt-stage" id="bgStage"></div><div class="tt-words" id="bgWords"></div><div class="tt-res" id="bgRes"></div><button type="button" class="tt-stop" id="bgBtn">STOP THE CLOCK</button><div id="bgEnd"></div>';
   APP.innerHTML=h;
   var stage=document.getElementById('bgStage'), words=document.getElementById('bgWords'), res=document.getElementById('bgRes'), btn=document.getElementById('bgBtn');
@@ -51,7 +51,7 @@ var SETT={easy:{mt:15,ht:13},medium:{mt:15,ht:12},hard:{mt:9,ht:9}};
 function viewSet(lv){
   if(!SETT[lv]){ location.hash=''; return; }
   var seed=Date.now()%100000, T=targetsFor(lv,seed), turn=0, score=0, hd=0, md=0, sel='m', checked=false;
-  var h='<a class="back-link" href="#">← All exercises</a><div class="section-head"><h2>Set the Time</h2></div><div class="tt-lv">'+LEVELS.map(function(L){ return '<a class="'+(L[0]===lv?'on':'')+'" href="#set/'+L[0]+'">'+L[1]+'</a>'; }).join('')+'</div>';
+  var h='<a class="back-link" href="#">← Telling the time</a><div class="section-head"><h2>Set the Time</h2></div><div class="tt-lv">'+LEVELS.map(function(L){ return '<a class="'+(L[0]===lv?'on':'')+'" href="#set/'+L[0]+'">'+L[1]+'</a>'; }).join('')+'</div>';
   h+='<div class="tt-boxes"><div class="tt-box"><b>Score</b><span id="stScore">0</span></div><div class="tt-box"><b>Turn</b><span id="stTurn">1 / 10</span></div></div><div class="tt-words" id="stWords"></div><div class="tt-sw"><button type="button" data-h="m" class="on">Minute hand</button><button type="button" data-h="h">Hour hand</button></div><div class="tt-stage" id="stStage"></div><div class="tt-res" id="stRes"></div><button type="button" class="tt-stop next" id="stBtn">CHECK</button><div id="stEnd"></div>';
   APP.innerHTML=h;
   var stage=document.getElementById('stStage'), words=document.getElementById('stWords'), res=document.getElementById('stRes'), btn=document.getElementById('stBtn');
@@ -90,6 +90,7 @@ function route(){
   document.title='Telling the time (lab) | Mr Eric’s Lounge';
   if((m=h.match(/^ex(\d+)\/(\w+)$/))) viewEx(+m[1],m[2]);
   else if((m=h.match(/^ex(\d+)$/))) location.hash='ex'+m[1]+'/easy';
+  else if(h==='bang'||h==='set') location.hash=h+'/easy';
   else if((m=h.match(/^bang\/(\w+)$/))) viewBang(m[1]);
   else if((m=h.match(/^set\/(\w+)$/))) viewSet(m[1]);
   else viewHome();

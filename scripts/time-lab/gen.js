@@ -33,7 +33,7 @@ function sayL(tm,level){ return say(tm,{special:level==='hard'}); }
 function chkDig(tm){
   return function(raw){
     var p=parseDig(raw);
-    if(!p){ if(parseWords(raw)) return {ok:false,msg:'Use digits here, like '+dig(tm)+'.'}; return {ok:false,msg:'Write the time with digits, like '+dig(tm)+'.'}; }
+    if(!p){ if(parseWords(raw)) return {ok:false,msg:'Use digits here, like 7:10 pm.'}; return {ok:false,msg:'Write the time with digits, like 7:10 pm.'}; }
     if(p.bad) return {ok:false,msg:'Use the 12-hour clock with am or pm (not 24-hour).'};
     if(!p.period) return {ok:false,msg:'Add am or pm.'};
     if(p.h12===H12(tm)&&p.m===MM(tm)) return p.period===PER(tm)?{ok:true}:{ok:false,msg:'The time is right. Check am or pm.'};
@@ -42,7 +42,7 @@ function chkDig(tm){
 }
 function chkWords(tm,approx){
   return function(raw){
-    if(parseDig(raw)&&!parseWords(raw)) return {ok:false,msg:'Write it in words, like: '+say(tm)+'.'};
+    if(parseDig(raw)&&!parseWords(raw)) return {ok:false,msg:'Write it in words, like: ten past seven.'};
     var p=parseWords(raw);
     if(p){
       if(eqTime(p,tm)) return {ok:true};
@@ -50,7 +50,7 @@ function chkWords(tm,approx){
       return {ok:false,msg:'Not quite. Look at the hands again.'};
     }
     if(approx&&approxOK(raw,tm)) return {ok:true};
-    return {ok:false,msg:'I cannot read that. Try: '+say(tm)+'.'};
+    return {ok:false,msg:'I cannot read that. Write it like: ten past seven.'};
   };
 }
 function chkDur(mins){
@@ -107,7 +107,7 @@ GEN[6]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(
 GEN[7]=function(r,lv){ return pickTimes(r,lv,N_PER,{not0:true}).map(function(tm){
   var s=say(tm);
   return typeItem({prompt:'<div class="tt-prompt"><div class="tt-ptxt">Say it another way:<br><span class="tt-big" style="font-size:24px">'+s+'</span></div></div>', ph:'type another way', show:alt(tm,s),
-  check:function(raw){ var p=parseWords(raw); if(!p) return {ok:false,msg:'I cannot read that. Try: '+alt(tm,s)+'.'};
+  check:function(raw){ var p=parseWords(raw); if(!p) return {ok:false,msg:'I cannot read that. Write it like: thirty minutes past seven.'};
     if(!eqTime(p,tm)) return {ok:false,msg:'That is a different time. Check it again.'};
     var a=raw.toLowerCase().replace(/[^a-z0-9]/g,''), b=s.replace(/[^a-z0-9]/g,'');
     if(a===b||a===('itis'+b)) return {ok:true,same:true,msg:'Same words! Say it a different way.'}; return {ok:true}; },

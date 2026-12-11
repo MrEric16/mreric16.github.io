@@ -1356,6 +1356,10 @@ def main():
     ix['topics'] = [t for t in ix['topics'] if t['id'] != GROUP_ID and not t['id'].startswith('drs-')]
     ix['topics'].append({'id': GROUP_ID, 'name': GROUP_NAME, 'group': True})
     ix['topics'] += topics_meta
+    ix['topics'] = [t for t in ix['topics'] if not t.get('href')]
+    ix['topics'] += [{'id': 'telling-the-time', 'name': 'Telling the time (clock, digital, words)', 'href': 'telling-time.html'},
+                     {'id': 'bang-on-time', 'name': 'Bang on Time (clock game)', 'href': 'telling-time.html#bang'},
+                     {'id': 'set-the-time', 'name': 'Set the Time (clock game)', 'href': 'telling-time.html#set'}]
     with open(ix_path, 'w', encoding='utf-8') as f:
         json.dump(ix, f, ensure_ascii=False, separators=(',', ':'))
     print('index topics:', len(ix['topics']))

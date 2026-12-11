@@ -22,7 +22,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mr Eric's Lounge</title>
-<meta name="app-build" content="20261211034905">
+<meta name="app-build" content="20261211174040">
 <script>
   // PWA update-detection: an installed home-screen app's standalone-mode navigation
   // cache can hold an old shell far longer than the CDN's 10-minute cache -
@@ -26326,7 +26326,7 @@ function gramCats(id){
 function loadGrammarList(done){
   if(!GRAM_P){
     GRAM_P = fetch('data/grammar/index.json').then(r => r.ok ? r.json() : null).then(d => {
-      if(d && d.topics) GRAM_LIST = d.topics.map((t, i) => ({ name: t.name, id: t.id, no: i + 1, url: 'grammar.html#' + t.id, desc: t.id.replace(/-/g, ' ') + ' ' + gramCats(t.id) }));
+      if(d && d.topics) GRAM_LIST = d.topics.map((t, i) => ({ name: t.name, id: t.id, no: i + 1, url: t.href || ('grammar.html#' + t.id), desc: t.id.replace(/-/g, ' ') + ' ' + gramCats(t.id) }));
     }).catch(() => { GRAM_P = null; });
   }
   GRAM_P.then(() => { if(done) done(); });

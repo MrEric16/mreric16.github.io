@@ -16,7 +16,7 @@ function gameIcon(kind){
    : '<svg viewBox="-104 -104 208 208" aria-hidden="true"><circle r="96" fill="var(--cream)" stroke="var(--ink)" stroke-width="8"/><line y2="-50" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" transform="rotate(-30)"/><line y2="-78" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" transform="rotate(120)"/><circle cx="0" cy="-78" r="12" fill="var(--gold)" stroke="var(--ink)" stroke-width="4" transform="rotate(120)"/><circle r="9" fill="var(--ink)"/></svg>';
 }
 function viewHome(){
-  var h='<div class="section-head"><h2>Telling the time</h2></div><div class="tt-labnote">Test page. Nothing here is live in the app yet. Try everything and tell Mr Eric what to change.</div>';
+  var h='<a class="back-link" href="grammar.html">\u2190 Back to Grammar Practice</a><div class="section-head"><h2>Telling the time</h2></div>';
   h+='<p class="tt-sub">14 exercises, 20 items each. The first item in every set is solved for you. Times use am and pm only (no 24-hour clock).</p><div class="tt-grid">';
   for(var ex=1;ex<=14;ex++){
     h+='<div class="tt-card"><h3><i>'+ex+'</i>'+esc(EX[ex].t)+'</h3><p>'+esc(EX[ex].d)+'</p><div class="tt-pills">';
@@ -33,25 +33,26 @@ function viewHome(){
 }
 function esc2(x){ return x; }
 function itemHtml(it,i,st){
-  var n=i+1, d=st.d[i], cls='tt-item'+(i===0?' ws':d===1?' ok':d===2?' bad':'');
+  var n=i+1, d=st.d[i], cls='tt-item'+(i===0?' ws':d===1?' ok':d===3?' ok':'');
   var h='<div class="'+cls+'" data-i="'+i+'"><span class="tt-num">'+n+'</span><div class="tt-main">';
   if(i===0) h+='<div class="tt-example"><b>Worked example.</b> '+it.worked+'</div>';
   if(it.prompt) h+=it.prompt;
   if(it.listen) h+='<div class="tt-prompt"><button type="button" class="tt-play" data-say="'+esc(it.listen)+'" data-rate="0.85">&#9654; Listen</button><button type="button" class="tt-play slow" data-say="'+esc(it.listen)+'" data-rate="0.6">Slowly</button></div><div class="tt-fb tt-nov" style="display:none"></div>';
   if(it.kind==='type'){
-    var val=(i===0||d===2)?it.show:(d===1?(st.v&&st.v[i]||it.show):'');
-    var locked=(i===0||d===1||d===2);
-    h+='<div class="tt-row"><input type="text" class="gg-inp tt-inp" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+esc(it.ph||'')+'" value="'+esc(val)+'"'+(locked?' readonly':'')+' aria-label="Your answer"><button type="button" class="gg-ichk tt-chk"'+(locked?' style="display:none"':'')+'>Check</button></div><div class="tt-fb">'+(d===2?'Answer: <span class="a">'+esc(it.show)+'</span>':'')+'</div>';
+    var val=i===0?it.show:(d===1?(st.v&&st.v[i]||it.show):'');
+    var locked=(i===0||d===1);
+    h+='<div class="tt-row"><input type="text" class="gg-inp tt-inp" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+esc(it.ph||'')+'" value="'+esc(val)+'"'+(locked?' readonly':'')+' aria-label="Your answer"><button type="button" class="gg-ichk tt-chk"'+(locked?' style="display:none"':'')+'>Check</button></div><div class="tt-fb"></div>';
   } else {
-    h+='<div class="tt-opts'+(it.grid?'':' row')+'">'+it.opts.map(function(o,k){ var c='tt-opt'; var ch=st.c&&st.c[i];
-      if(i===0&&k===it.correct) c+=' right'; else if(d!==undefined&&i>0){ if(k===it.correct) c+=' right'; else if(ch===k) c+=' wrong'; }
-      return '<button type="button" class="'+c+'" data-k="'+k+'"'+((i===0||d!==undefined)?' disabled':'')+'>'+o+'</button>'; }).join('')+'</div><div class="tt-fb"></div>';
+    var wr=(st.w&&st.w[i])||[];
+    h+='<div class="tt-opts'+(it.grid?'':' row')+'">'+it.opts.map(function(o,k){ var c='tt-opt', dis=(i===0||d!==undefined);
+      if(i===0&&k===it.correct) c+=' right'; else if(d!==undefined&&k===it.correct) c+=' right'; else if(wr.indexOf(k)>-1){ c+=' wrong'; dis=true; }
+      return '<button type="button" class="'+c+'" data-k="'+k+'"'+(dis?' disabled':'')+'>'+o+'</button>'; }).join('')+'</div><div class="tt-fb"></div>';
   }
   return h+'</div></div>';
 }
 function viewEx(ex,lv){
   if(!EX[ex]||!minutesLevel(lv)){ location.hash=''; return; }
-  var list=items(ex,lv), st=lsGet(skey(ex,lv))||{d:{},v:{},c:{}}; st.d=st.d||{}; st.v=st.v||{}; st.c=st.c||{};
+  var list=items(ex,lv), st=lsGet(skey(ex,lv))||{d:{},v:{},w:{}}; st.d=st.d||{}; st.v=st.v||{}; st.w=st.w||{};
   function save(){ lsSet(skey(ex,lv),st); }
   var h='<a class="back-link" href="#">← All exercises</a><div class="section-head"><h2>'+ex+'. '+esc(EX[ex].t)+'</h2></div>';
   h+='<div class="tt-lv">'+LEVELS.map(function(L){ return '<a class="'+(L[0]===lv?'on':'')+'" href="#ex'+ex+'/'+L[0]+'">'+L[1]+'</a>'; }).join('')+'</div>';
@@ -71,13 +72,12 @@ function viewEx(ex,lv){
     if(res.ok&&!res.same){ st.d[i]=1; st.v[i]=v; save(); rerender(i); var nx=root.querySelector('[data-i="'+(i+1)+'"] input:not([readonly])'); if(nx) nx.focus(); return; }
     if(res.ok&&res.same){ fb.textContent=res.msg; return; }
     fails[i]=(fails[i]||0)+1; el.classList.add('bad'); inp.classList.add('gg-bad');
-    fb.innerHTML=esc(res.msg||'Not quite.')+(fails[i]>=2?' <button type="button" class="tt-link tt-show">Show the answer</button>':'');
+    fb.textContent=res.msg||'Not quite.';
   }
   root.addEventListener('click',function(e){
     var t=e.target.closest('button'); if(!t) return; var el=t.closest('.tt-item'); if(!el) return; var i=+el.getAttribute('data-i');
     if(t.classList.contains('tt-chk')) checkType(i);
-    else if(t.classList.contains('tt-show')){ st.d[i]=2; save(); rerender(i); }
-    else if(t.classList.contains('tt-opt')){ var k=+t.getAttribute('data-k'); st.c[i]=k; st.d[i]=(k===list[i].correct)?1:2; save(); rerender(i); }
+    else if(t.classList.contains('tt-opt')){ var k=+t.getAttribute('data-k'); if(k===list[i].correct){ st.d[i]=((st.w[i]||[]).length?3:1); } else { (st.w[i]=st.w[i]||[]).push(k); } save(); rerender(i); }
     else if(t.classList.contains('tt-play')) speak(t.getAttribute('data-say'),+t.getAttribute('data-rate'),el);
   });
   root.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.target.readOnly){ e.preventDefault(); checkType(+e.target.closest('.tt-item').getAttribute('data-i')); } });
