@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head><!--XMAS-PG--><script src="xmas-pages.js"></script><!--/XMAS-PG-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Telling the time (lab)</title>
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#3D2A22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700&family=Nunito:wght@400;600;700;800&display=swap"></noscript>
+<style>
+
+  :root{
+    --cream:#F3EADD; --cream-2:#E9D9C5; --card:#FBF5EA; --ink:#3D2A22; --ink-soft:#6A5644;
+    --coral:#7A2E35; --coral-dark:#5C2530; --teal:#6B7A3D; --gold:#B5862B; --line:#E0CBA4;
+    --ff-accent:var(--coral-dark); --f-des:#85389F;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{background:var(--cream); color:var(--ink); font-family:'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-font-smoothing:antialiased; -webkit-text-size-adjust:100%;}
+  h1,h2,h3{font-family:'Baloo 2', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; margin:0;}
+  a{color:inherit;}
+  .wrap{max-width:720px; margin:0 auto; padding:18px 16px 48px;}
+  .section-head{display:flex; align-items:center; gap:10px; margin-bottom:18px;}
+  .section-head h2{min-width:0; font-size:22px; color:var(--ink);}
+  .section-head .emoji{display:inline-flex; align-items:center;} .section-head .emoji svg{width:22px;height:22px;}
+  .back-link{display:inline-flex; align-items:center; gap:6px; font-weight:700; font-size:14px; color:var(--ff-accent); text-decoration:none; cursor:pointer; margin-bottom:6px;}
+  .back-link:hover{text-decoration:underline;}
+  .sport-hub-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px;}
+  .sport-hub-tile{background:var(--card); border:none; border-radius:18px; box-shadow:0 3px 0 rgba(58,42,30,.08); font-family:'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; text-decoration:none; color:var(--ink); height:100px; display:flex; align-items:center; justify-content:center; text-align:center; padding:12px; -webkit-tap-highlight-color:transparent;}
+  .sport-hub-tile:active{transform:translateY(1px);}
+  .gg-tile{position:relative; padding-top:20px;}
+  .gg-no{position:absolute; top:7px; left:9px; min-width:1.6em; padding:0 6px; border-radius:999px; background:rgba(133,56,159,.16); color:#85389F; font-size:11px; font-weight:800; line-height:1.6; text-align:center;}
+  body.dark-mode .gg-no{color:#d9a8ec; background:rgba(217,168,236,.16);}
+  .sport-hub-tile .name{font-weight:700; font-size:15px; line-height:1.25; display:flex; align-items:center; justify-content:center; gap:8px; flex-wrap:wrap;}
+  .hub-icon{display:inline-flex; align-items:center; justify-content:center;}
+  .hub-icon svg{width:20px;height:20px;}
+  .search-input{width:100%; padding:14px 16px; border-radius:16px; border:none; background:var(--card); color:var(--ink); font-family:'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size:16px; box-shadow:0 3px 0 rgba(58,42,30,.08);}
+  .search-input:focus{outline:2px solid var(--coral);}
+  .ivb-search-wrap{position:relative; margin-bottom:12px;}
+  .ivb-search-wrap .search-input{padding-left:42px;}
+  .ivb-search-icon{position:absolute; left:14px; top:50%; transform:translateY(-50%); width:18px; height:18px; opacity:.55; pointer-events:none;}
+  .empty-card{background:var(--card); border-radius:18px; padding:34px 20px; text-align:center; color:var(--ink-soft); font-weight:600; font-size:14px;}
+  @media (min-width:560px){ .sport-hub-grid:not(.gg-levels){grid-template-columns:repeat(3,1fr);} }
+
+  /* - Grammar Gym (Brain Train style tiles + typed exercise list) - */
+  .gg-dot{display:inline-block; width:9px; height:9px; border-radius:50%; background:var(--coral); margin-left:4px; vertical-align:middle;}
+  .gg-levels{grid-template-columns:1fr;}
+  .gg-sec{margin:16px 2px 8px; font-size:13px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft);}
+  .gg-note{margin:0 2px 4px; font-size:13px; color:var(--ink-soft); line-height:1.45;}
+  .gg-sub{font-weight:600; font-size:12px; color:var(--ink-soft);}
+  .gg-bar{position:sticky; top:0; z-index:20; background:var(--cream); padding:6px 0 8px; margin:0 0 6px;}
+  .gg-bar-row{display:flex; align-items:center; gap:8px;}
+  .gg-top{flex:none; display:inline-flex; align-items:center; gap:4px; min-height:42px; padding:0 12px; border-radius:12px; background:var(--card); box-shadow:0 2px 0 rgba(58,42,30,.08); font-weight:800; font-size:14px; color:var(--ff-accent); text-decoration:none;}
+  .gg-nav{flex:1; min-width:0; display:flex; align-items:center; gap:6px;}
+  .gg-arr{flex:none; width:42px; height:42px; border-radius:12px; background:var(--card); display:grid; place-items:center; font-size:22px; font-weight:800; line-height:1; color:var(--ink); text-decoration:none; box-shadow:0 2px 0 rgba(58,42,30,.08);}
+  .gg-arr.off{opacity:.3; pointer-events:none;}
+  .gg-tn{flex:1; min-width:0; text-align:center; font-weight:800; font-size:14px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .gg-tabs{display:flex; gap:6px; margin-top:8px;}
+  .gg-tab{flex:1; text-align:center; padding:10px 0; border-radius:12px; background:var(--card); box-shadow:0 2px 0 rgba(58,42,30,.08); font-weight:800; font-size:14px; color:var(--ink-soft); text-decoration:none;}
+  .gg-tab.on{background:var(--coral); color:#fff;}
+  .gg-next{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;}
+  .gg-next a{flex:1 1 140px; text-align:center; padding:14px 12px; border-radius:14px; font-weight:800; font-size:15px; text-decoration:none; background:var(--card); color:var(--ink); box-shadow:0 2px 0 rgba(58,42,30,.08);}
+  .gg-next a.main{background:var(--coral); color:#fff;}
+  .gg-cont{display:flex; flex-direction:column; gap:2px; margin:0 0 12px; padding:12px 16px; border-radius:16px; background:var(--coral); color:#fff; text-decoration:none; box-shadow:0 3px 0 rgba(58,42,30,.12);}
+  .gg-cont b{font-size:12px; letter-spacing:.4px; text-transform:uppercase; opacity:.85;}
+  .gg-cont span{font-weight:800; font-size:16px;}
+  .gg-meta{display:flex; justify-content:space-between; align-items:center; margin:2px 2px 12px; font-size:13px; font-weight:700; color:var(--ink-soft);}
+  .gg-lvl{background:var(--coral); color:#fff; border-radius:999px; padding:3px 12px; font-size:12px; font-weight:800;}
+  .gg-banner{border-radius:14px; padding:12px 14px; margin-bottom:12px; font-weight:800; font-size:15px;}
+  .gg-banner-ok{background:rgba(107,122,61,.22); color:var(--ink);}
+  .gg-banner-mid{background:rgba(179,38,30,.14); color:var(--ink);}
+  .gg-list{display:flex; flex-direction:column; gap:10px;}
+  .gg-item{background:var(--card); border-radius:14px; padding:12px 14px; display:flex; gap:10px; align-items:flex-start; box-shadow:0 2px 0 rgba(58,42,30,.08); border:2px solid transparent;}
+  .gg-item-ok{border-color:var(--teal);}
+  .gg-item-bad{border-color:#B3261E;}
+  .gg-num{font-weight:800; color:var(--ink-soft); min-width:22px; padding-top:5px; font-size:14px;}
+  .gg-q{flex:1; min-width:0; line-height:2.2; font-size:16px; color:var(--ink);}
+  .gg-q-block{line-height:1.5;}
+  .gg-instr{font-weight:400; color:var(--ink); font-size:15px;}
+  .gg-sent{font-weight:800; font-size:17px; letter-spacing:.15px; color:var(--gg-sent, var(--ink));}
+  .gg-inp{font-family:'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size:16px; width:11em; max-width:100%; padding:4px 9px; margin:0 3px; border-radius:9px; border:2px solid rgba(133,111,92,.4); background:rgba(255,255,255,.55); color:var(--ink);}
+  .gg-inp:focus{outline:2px solid var(--coral); border-color:var(--coral);}
+  .gg-wide{display:block; width:100%; margin:8px 0 0;}
+  /* Direct and reported speech (all tenses): answers run to ~10 words, so the bar is long enough to show them */
+  #ggExercise.gg-long .gg-inp:not(.gg-wide){width:38em; max-width:100%; min-width:min(100%,26em);}
+  @media (max-width:560px){ #ggExercise.gg-long .gg-inp:not(.gg-wide){display:inline-block; width:calc(100% - 1.3em); min-width:0; margin:6px 0; font-size:15px;} }
+  .gg-inp.gg-ok{border-color:var(--teal); background:rgba(107,122,61,.18);}
+  .gg-inp.gg-bad{border-color:#B3261E; background:rgba(179,38,30,.12);}
+  body.dark-mode .gg-inp{background:rgba(0,0,0,.25);}
+  body.dark-mode .gg-item-bad, body.dark-mode .gg-inp.gg-bad{border-color:#E57373;}
+  .gg-actions{display:flex; gap:10px; margin:16px 0 28px;}
+  .gg-btn{flex:1; border:none; border-radius:16px; padding:15px 12px; font-family:'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-weight:800; font-size:16px; cursor:pointer; background:var(--card); color:var(--ink); box-shadow:0 3px 0 rgba(58,42,30,.12);}
+  .gg-btn-main{background:var(--coral); color:#fff;}
+  .gg-body{flex:1; min-width:0; display:flex; flex-direction:column; align-items:stretch;}
+  .gg-ichk{align-self:flex-end; margin-top:6px; border:none; border-radius:12px; padding:7px 18px; font-family:inherit; font-weight:800; font-size:14px; cursor:pointer; background:var(--coral); color:#fff;}
+  .gg-ichk[disabled]{display:none;}
+  /* Colour themes: only the palette variables are carried over from the main app (no animations),
+     so the page matches the active theme and stays light on old phones. */
+body.dark-mode{--cream:#181110;--cream-2:#241A15;--card:#3A2B22;--ink:#EFE3D3;--ink-soft:#B8A48E;--line:#54402F;--coral-dark:#E8C766;--coral:#CC9544;--teal:#9CB06A;--gold:#E8C766;--board-bg:rgba(0,0,0,.4)}
+body.theme-firstday:not(.dark-mode){--cream:#EAF2F1;--cream-2:#D8E8E6;--card:#F7FBFA;--coral:#2E6F6B;--coral-dark:#1F4E4B;--gold:#D9A441;--teal:#3E7C6E;--line:#C7DEDA}
+body.theme-christmas:not(.dark-mode){--cream:#F5EDE3;--cream-2:#E9D9C5;--card:#FCF7EF;--coral:#8C2F39;--coral-dark:#6B1E27;--gold:#C9A227;--teal:#2F5D3A;--line:#E3CBAE}
+body.theme-newyear:not(.dark-mode){--cream:#EDEAF2;--cream-2:#D9D3E6;--card:#F8F6FB;--coral:#3B3268;--coral-dark:#241B4A;--gold:#D8B84A;--teal:#4A3F7A;--line:#CBC2DE}
+body.theme-ramadan:not(.dark-mode){--cream:#EDEBF5;--cream-2:#DAD5EC;--card:#F8F7FC;--coral:#2E2A5C;--coral-dark:#1D1A42;--gold:#D9A441;--teal:#4C4590;--line:#C7BEE0}
+body.theme-eidfitr:not(.dark-mode){--cream:#F1F6EC;--cream-2:#DEEBD2;--card:#F9FCF6;--coral:#3E7C4A;--coral-dark:#2A5A34;--gold:#D9A441;--teal:#5B9668;--line:#C9DFC0}
+body.theme-nowruz:not(.dark-mode){--cream:#F1F5E7;--cream-2:#DEE9C9;--card:#F9FBF3;--coral:#B23A2E;--coral-dark:#8A2A21;--gold:#D6A429;--teal:#6B8F3E;--line:#CFE0AE}
+body.theme-eidadha:not(.dark-mode){--cream:#F5EBDD;--cream-2:#E9D3B4;--card:#FCF6EC;--coral:#B5562E;--coral-dark:#8A3F1F;--gold:#D9A441;--teal:#8C6B3D;--line:#E3C89A}
+body.theme-nationalday:not(.dark-mode){--cream:#EAF2FE;--cream-2:#D6E6FD;--card:#FFFFFF;--coral:#0072CE;--coral-dark:#005092;--gold:#DA291C;--teal:#43B02A;--line:#C7DBFB;--board-bg:rgba(0,114,206,.35)}
+body.usertheme-vintage:not(.dark-mode){--cream:#F0F0F0;--cream-2:#E0E0E0;--card:#FFFFFF;--coral:#333333;--coral-dark:#000000;--gold:#666666;--teal:#999999;--line:#CCCCCC;--board-bg:rgba(0,0,0,.55)}
+body.usertheme-ihl:not(.dark-mode){--cream:#EEF1F7;--cream-2:#E0E4F1;--card:#FBFBFD;--coral:#304EA0;--coral-dark:#233873;--gold:#FF9E2C;--teal:#4D65A8;--line:#D1D8EA;--board-bg:rgba(48,78,160,.55)}
+body.usertheme-arsenal:not(.dark-mode){--cream:#FEFEFE;--cream-2:#FEFEFE;--card:#FEFEFE;--coral:#EC0024;--coral-dark:#CE0041;--gold:#99824C;--teal:#113476;--line:rgba(153,130,76,.35);--board-bg:rgba(17,52,118,.62)}
+body.usertheme-arsenal2:not(.dark-mode){--cream:#2E375D;--cream-2:#2E375D;--card:#4A5480;--ink:#FEFEFE;--ink-soft:#C9A542;--coral:#2E375D;--coral-dark:#1B2033;--gold:#C9A542;--teal:#BB2C38;--line:rgba(201,165,66,.35);--board-bg:rgba(46,55,93,.62)}
+body.usertheme-uzbekistan2:not(.dark-mode){--cream:#1F6DAE;--cream-2:#1F6DAE;--card:#1F6DAE;--ink:#FEFEFE;--ink-soft:#F7EBCF;--coral:#07093B;--coral-dark:#F7EBCF;--gold:#FDECC8;--teal:#D6F2E6;--line:rgba(247,235,207,.35);--board-bg:rgba(7,9,59,.55)}
+body.usertheme-soviet:not(.dark-mode){--cream:#E8DCC0;--cream-2:#E8DCC0;--card:#E8DCC0;--ink:#2B1D0E;--ink-soft:#6B1D1D;--coral:#AE352F;--coral-dark:#363636;--gold:#A54200;--teal:#6B1D1D;--line:rgba(43,29,14,.25);--board-bg:rgba(211,64,57,.55)}
+body.usertheme-bazaar:not(.dark-mode){--cream:#2B1D14;--cream-2:#2B1D14;--card:#2B1D14;--ink:#FEFEFE;--ink-soft:#F0D6A0;--coral:#6C0D07;--coral-dark:#F0D6A0;--gold:#F0D6A0;--teal:#F0D6A0;--line:rgba(240,214,160,.3);--board-bg:rgba(197,81,11,.55)}
+body.usertheme-hacker:not(.dark-mode){--cream:#0A0A0A;--cream-2:#0A0A0A;--card:#0A3D18;--ink:#33FF33;--ink-soft:#2ABF4E;--coral:#0F5C24;--coral-dark:#33FF33;--gold:#33FF33;--teal:#33FF33;--line:rgba(51,255,51,.3);--board-bg:rgba(0,204,65,.55)}
+body.usertheme-nebula:not(.dark-mode){--cream:#06040F;--cream-2:#06040F;--card:#1C2958;--ink:#FEFEFE;--ink-soft:#E0C8FF;--coral:#3D0A66;--coral-dark:#E0C8FF;--gold:#E0C8FF;--teal:#E0C8FF;--line:rgba(224,200,255,.3);--board-bg:rgba(61,10,102,.55)}
+body.usertheme-synthwave:not(.dark-mode){--cream:#170B2E;--cream-2:#170B2E;--card:#2A1450;--ink:#FEFEFE;--ink-soft:#9FF7FF;--coral:#9D00FF;--coral-dark:#9FF7FF;--gold:#9FF7FF;--teal:#9FF7FF;--line:rgba(159,247,255,.3);--board-bg:rgba(157,0,255,.55)}
+body.usertheme-bauhaus:not(.dark-mode){--cream:#F2EFE4;--cream-2:#F2EFE4;--card:#F2EFE4;--ink:#1A1A1A;--ink-soft:#0056A4;--coral:#D4141E;--coral-dark:#1A1A1A;--gold:#FFD100;--teal:#0056A4;--line:rgba(26,26,26,.3);--board-bg:rgba(212,20,30,.55)}
+body.dark-mode.usertheme-d1{--cream:#1B1512;--cream-2:#271E18;--card:#3A2C22;--ink:#F0E3D2;--ink-soft:#C2A98C;--coral:#CC9142;--coral-dark:#E8B355;--gold:#D6C171;--teal:#9FB06A;--line:#544031}
+body.dark-mode.usertheme-dvintage{--cream:#141414;--cream-2:#1E1E1E;--card:#262626;--ink:#EDEDED;--ink-soft:#B0B0B0;--coral:#CCCCCC;--coral-dark:#999999;--gold:#888888;--teal:#666666;--line:#3A3A3A}
+body.dark-mode.usertheme-dihl{--cream:#0D162D;--cream-2:#111C3A;--card:#16244A;--ink:#E4E8F2;--ink-soft:#B8C1DC;--coral:#687CB5;--coral-dark:#304EA0;--gold:#FF9E2C;--teal:#4D65A8;--line:#1A2B58}
+body.dark-mode.usertheme-darsenal{--cream:#113476;--cream-2:#113476;--card:#CE0041;--ink:#FEFEFE;--ink-soft:#99824C;--coral:#EC0024;--coral-dark:#CE0041;--gold:#99824C;--teal:#EC0024;--line:rgba(153,130,76,.35)}
+body.usertheme-arsenal2:not(.dark-mode){--ff-accent:var(--ink)}
+body.dark-mode.usertheme-darsenal{--ff-accent:var(--ink)}
+body.dark-mode.usertheme-dihl{--ff-accent:var(--gold)}
+  /* ---- Telling the time lab ---- */
+  .tt-sub{font-size:14px;color:var(--ink-soft);margin:2px 0 14px;line-height:1.45}
+  .tt-labnote{border:2px dashed var(--gold);border-radius:12px;padding:8px 12px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:14px}
+  .tt-grid{display:flex;flex-direction:column;gap:10px}
+  .tt-card{background:var(--card);border-radius:16px;padding:12px 14px;box-shadow:0 2px 0 rgba(58,42,30,.08)}
+  .tt-card h3{font-size:17px;color:var(--ink);display:flex;gap:8px;align-items:baseline}
+  .tt-card h3 i{font-style:normal;font-family:'Nunito',sans-serif;font-weight:800;font-size:13px;color:var(--ink-soft);min-width:22px}
+  .tt-card p{margin:3px 0 8px;font-size:13.5px;color:var(--ink-soft);line-height:1.4}
+  .tt-pills{display:flex;gap:6px}
+  .tt-pill{flex:1;text-align:center;padding:9px 4px;border-radius:12px;background:var(--cream-2);color:var(--ink);font-weight:800;font-size:13px;text-decoration:none;line-height:1.25}
+  .tt-pill small{display:block;font-weight:700;font-size:11px;color:var(--ink-soft)}
+  .tt-pill.full{background:var(--teal);color:#fff}.tt-pill.full small{color:#fff}
+  .tt-h{font-family:'Baloo 2',sans-serif;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-soft);margin:18px 0 8px}
+  .tt-game{display:flex;gap:12px;align-items:center}
+  .tt-game svg{width:54px;height:54px;flex:none}
+  .tt-item{background:var(--card);border-radius:14px;padding:12px 14px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 2px 0 rgba(58,42,30,.08);border:2px solid transparent}
+  .tt-item.ok{border-color:var(--teal)}.tt-item.bad{border-color:#B3261E}.tt-item.ws{border-color:var(--gold)}
+  .tt-num{font-weight:800;color:var(--ink-soft);min-width:22px;padding-top:4px;font-size:14px}
+  .tt-main{flex:1;min-width:0}
+  .tt-prompt{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+  .tt-prompt svg.tt-clock{width:128px;height:128px;flex:none}
+  .tt-ptxt{font-size:16px;font-weight:700;line-height:1.5;color:var(--ink)}
+  .tt-big{font-family:'Baloo 2',sans-serif;font-size:30px;line-height:1.1;color:var(--ink)}
+  .tt-clue{display:block;font-size:14px;font-weight:700;color:var(--ink-soft);font-style:italic}
+  .tt-row{display:flex;gap:8px;align-items:center}
+  .tt-inp{flex:1;min-width:0;width:auto;margin:0;padding:8px 10px;font-size:16px}
+  .tt-chk{align-self:auto;margin:0;padding:10px 16px}
+  .tt-fb{font-size:14px;font-weight:700;min-height:0;margin-top:6px;color:var(--ink)}
+  .tt-fb:empty{display:none}
+  .tt-fb .a{color:var(--teal)}body.dark-mode .tt-fb .a{color:var(--gold)}
+  .tt-link{background:none;border:none;color:var(--ff-accent);font-weight:800;font-family:inherit;font-size:13px;cursor:pointer;text-decoration:underline;padding:4px 0}
+  .tt-example{background:rgba(107,122,61,.16);border-radius:12px;padding:9px 12px;font-size:14px;line-height:1.5;margin:0 0 10px;font-weight:600}
+  .tt-example b{font-weight:800}
+  .tt-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .tt-opts.row{grid-template-columns:repeat(auto-fit,minmax(70px,1fr))}
+  .tt-opt{border:2px solid var(--line);background:var(--cream);color:var(--ink);border-radius:14px;padding:8px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;min-height:48px}
+  .tt-opt svg{width:100%;max-width:124px;height:auto;display:block}
+  .tt-opt:active{transform:scale(.97)}
+  .tt-opt.right{border-color:var(--teal);background:rgba(107,122,61,.25)}
+  .tt-opt.wrong{border-color:#B3261E;background:rgba(179,38,30,.14)}
+  .tt-opt[disabled]{cursor:default}
+  .tt-tbl{border-collapse:collapse;margin:0 0 4px;font-size:15px;font-weight:700}
+  .tt-tbl td{padding:4px 12px 4px 0;color:var(--ink)}.tt-tbl td:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tt-play{display:inline-flex;align-items:center;gap:6px;border:none;border-radius:12px;background:var(--coral);color:#fff;padding:10px 16px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  .tt-play.slow{background:var(--cream-2);color:var(--ink)}
+  .tt-lv{display:flex;gap:6px;margin:6px 0 10px}
+  .tt-lv a{flex:1;text-align:center;padding:10px 0;border-radius:12px;background:var(--card);box-shadow:0 2px 0 rgba(58,42,30,.08);font-weight:800;font-size:14px;color:var(--ink-soft);text-decoration:none}
+  .tt-lv a.on{background:var(--coral);color:#fff}
+  .tt-bar{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--ink-soft);margin:0 2px 12px}
+  .tt-done{background:rgba(107,122,61,.22);border-radius:14px;padding:12px 14px;margin:12px 0;font-weight:800}
+  .tt-act{display:flex;gap:10px;margin:16px 0 28px}
+  .tt-btn{flex:1;border:none;border-radius:16px;padding:15px 12px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;background:var(--cream-2);color:var(--ink);text-align:center;text-decoration:none}
+  .tt-btn.main{background:var(--coral);color:#fff}
+  /* games */
+  .tt-boxes{display:flex;gap:10px;margin-bottom:10px}
+  .tt-box{flex:1;background:var(--card);border-radius:14px;padding:8px 12px;text-align:center;box-shadow:0 2px 0 rgba(58,42,30,.08)}
+  .tt-box b{display:block;font-size:12px;letter-spacing:.5px;text-transform:uppercase;color:var(--ink-soft)}
+  .tt-box span{font-family:'Baloo 2',sans-serif;font-size:26px;color:var(--ink)}
+  .tt-stage{display:flex;justify-content:center;margin:6px 0}
+  .tt-stage svg{width:min(78vw,340px);height:auto;touch-action:none;user-select:none;-webkit-user-select:none}
+  .tt-words{text-align:center;font-family:'Baloo 2',sans-serif;font-size:26px;line-height:1.2;color:var(--ink);margin:8px 0 12px;min-height:34px}
+  .tt-words small{display:block;font-family:'Nunito',sans-serif;font-size:14px;font-weight:700;font-style:italic;color:var(--ink-soft)}
+  .tt-stop{display:block;width:100%;border:none;border-radius:18px;padding:20px 12px;background:#B3261E;color:#fff;font-family:'Baloo 2',sans-serif;font-size:26px;letter-spacing:.5px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.22)}
+  .tt-stop:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.22)}
+  .tt-stop.next{background:var(--coral)}
+  .tt-res{text-align:center;font-weight:800;font-size:16px;min-height:44px;margin:4px 0 10px;color:var(--ink);line-height:1.4}
+  .tt-sw{display:flex;gap:8px;margin:0 0 10px}
+  .tt-sw button{flex:1;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:11px 6px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+  .tt-sw button.on{background:var(--coral);border-color:var(--coral);color:#fff}
+  body.dark-mode .tt-opt{background:rgba(0,0,0,.25)}
+  #app{padding-bottom:96px}
+
+</style>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="theme-pages.css">
+</head>
+<body>
+<script src="backnav.js"></script>
+<script src="lounge-core.js"></script>
+<script src="me-theme.js"></script>
+<script src="contrast-guard.js"></script>
+<script src="navbar.js"></script>
+<script>
+// Applies whatever theme/dark-mode the main app currently has active, read straight
+// from the same-origin localStorage key it writes to. Mirrors applyThemeState() and
+// applySeasonalTheme() in index.html exactly (including the "no explicit choice yet
+// -> fall back to the date-driven seasonal theme" case), minus the bits that don't
+// apply to this page (persisting, the toggle icon, the title-color DOM hack, National
+// Day's one-time fireworks/centering - none of them have anything to act on here).
+// Runs synchronously before any content below is parsed, so there's no flash of the
+// wrong theme.
+(function(){
+  function tashkentEffectiveDay(){
+    var parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Tashkent', year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', hour12:false
+    }).formatToParts(new Date());
+    function get(t){ for(var i=0;i<parts.length;i++){ if(parts[i].type===t) return parts[i].value; } }
+    var y = +get('year'), mo = +get('month'), d = +get('day'), h = +get('hour');
+    var dayObj = new Date(Date.UTC(y, mo-1, d));
+    if(h < 4){ dayObj.setUTCDate(dayObj.getUTCDate() - 1); }
+    return dayObj.toISOString().slice(0,10);
+  }
+  var SEASONAL_THEMES = [
+    { key:'firstday',  start:'2026-08-29', end:'2026-08-31' },
+    { key:'christmas', start:'2026-12-24', end:'2026-12-26' },
+    { key:'newyear',   start:'2026-12-31', end:'2027-01-02' },
+    { key:'ramadan',   start:'2027-02-08', end:'2027-03-09' },
+    { key:'eidfitr',   start:'2027-03-10', end:'2027-03-12' },
+    { key:'nowruz',    start:'2027-03-20', end:'2027-03-22' },
+    { key:'eidadha',   start:'2027-05-15', end:'2027-05-17' },
+  ];
+  var USER_THEME_KEYS = ['ihl','arsenal','arsenal2','uzbekistan2','soviet','bazaar','hacker','nebula','synthwave','bauhaus','chalkboard','notebook','me','dme','vintage','d1','dihl','darsenal','dvintage'];
+  var body = document.body;
+  var key = null;
+  try{ key = localStorage.getItem('themeChoice'); }catch(e){}
+  if(key === null){
+    var today = tashkentEffectiveDay();
+    var active = null;
+    for(var i=0;i<SEASONAL_THEMES.length;i++){
+      var t = SEASONAL_THEMES[i];
+      if(today >= t.start && today <= t.end){ active = t; break; }
+    }
+    if(active) body.classList.add('theme-' + active.key);
+    return;
+  }
+  if(key === 'dhalloween') key = 'dihl';
+  if(key !== 'default' && key !== 'nationalday' && USER_THEME_KEYS.indexOf(key) === -1){
+    key = 'default';
+  }
+  var isDark = key !== 'default' && key !== 'nationalday' && key.charAt(0) === 'd';
+  if(isDark) body.classList.add('dark-mode');
+  if(key === 'nationalday'){
+    body.classList.add('theme-nationalday');
+  } else if(key !== 'default'){
+    body.classList.add('usertheme-' + key);
+  }
+})();
+</script>
+<div class="wrap" id="app"><div class="empty-card">Loading…</div></div>
+<noscript><div class="wrap"><div class="empty-card">This page needs JavaScript.</div></div></noscript>
+<script>
+(function(){
+/* ---------- time maths ---------- */
+var N0=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+var TENS=['','','twenty','thirty','forty','fifty'];
+var NUMW={}; N0.forEach(function(w,i){NUMW[w]=i;}); TENS.forEach(function(w,i){ if(w) NUMW[w]=i*10; }); NUMW['fourty']=40;
+function H12(tm){ return (Math.floor(tm/60)%12)||12; }
+function MM(tm){ return tm%60; }
+function PER(tm){ return tm<720?'am':'pm'; }
+function pad2(n){ return (n<10?'0':'')+n; }
+function dig(tm){ return H12(tm)+':'+pad2(MM(tm))+' '+PER(tm); }
+function nw(n){ if(n<20) return N0[n]; var u=n%10; return TENS[Math.floor(n/10)]+(u?'-'+N0[u]:''); }
+function nextH(h){ return (h%12)+1; }
+function say(tm,o){
+  var h=H12(tm), m=MM(tm);
+  if(m===0){ if(o&&o.special&&tm===0) return 'midnight'; if(o&&o.special&&tm===720) return 'noon'; return N0[h]+" o'clock"; }
+  if(m===15) return 'quarter past '+N0[h];
+  if(m===30) return 'half past '+N0[h];
+  if(m===45) return 'quarter to '+N0[nextH(h)];
+  if(m<30) return (m%5===0? nw(m) : nw(m)+' minute'+(m>1?'s':''))+' past '+N0[h];
+  var r=60-m; return (r%5===0? nw(r) : nw(r)+' minute'+(r>1?'s':''))+' to '+N0[nextH(h)];
+}
+function clue(tm){
+  if(tm===0) return 'at midnight'; if(tm===720) return 'at noon';
+  if(tm<300) return 'at night'; if(tm<720) return 'in the morning';
+  if(tm<1080) return 'in the afternoon'; if(tm<1260) return 'in the evening'; return 'at night';
+}
+function angDiff(a,b){ var d=Math.abs(a-b)%360; return d>180?360-d:d; }
+
+/* ---------- reading what the student typed ---------- */
+// digital: "7:10 pm", "7.10pm", "7:10 p.m.", "7 pm"
+function parseDig(raw){
+  var s=String(raw==null?'':raw).trim().toLowerCase().replace(/\s+/g,' ');
+  var m=s.match(/^(\d{1,2}) ?[:.] ?(\d{2}) ?(?:([ap])\.? ?m\.?)?$/), h, mi, per=null;
+  if(m){ h=+m[1]; mi=+m[2]; per=m[3]?m[3]+'m':null; }
+  else { m=s.match(/^(\d{1,2}) ?([ap])\.? ?m\.?$/); if(!m) return null; h=+m[1]; mi=0; per=m[2]+'m'; }
+  if(mi>59) return null;
+  if(h>12||h<1) return {bad:true};
+  return {h12:h,m:mi,period:per};
+}
+// words: "ten past seven", "20 to 6", "half past five in the evening", "five forty", "twelve noon", "midnight"
+function parseWords(raw){
+  var s=String(raw==null?'':raw).toLowerCase().replace(/[’`]/g,"'"), per=null;
+  s=s.replace(/o'?\s?clock/g,' oclock ');
+  s=s.replace(/\b(in the )?morning\b/g,function(){per='am';return ' ';})
+     .replace(/\b(in the )?(afternoon|evening)\b/g,function(){per='pm';return ' ';})
+     .replace(/\b(at |in the )?night\b/g,function(){per='night';return ' ';})
+     .replace(/\bp\.? ?m\b\.?/g,function(){per='pm';return ' ';})
+     .replace(/\ba\.? ?m\b\.?/g,function(){per='am';return ' ';});
+  s=s.replace(/\b(it's|its|it is|the time is|time is|it|is|at|exactly|precisely|sharp|on the dot|the|about|around)\b/g,' ');
+  s=s.replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+  var t=s?s.split(' '):[];
+  t=t.filter(function(w,i){ return !(w==='a' && (t[i+1]==='quarter'||t[i+1]==='minute')); });
+  if(!t.length) return null;
+  function res(h,m,p){ if(h<1||h>12||m<0||m>59) return null; return {h12:h,m:m,period:p!==undefined?p:per}; }
+  if(t.indexOf('midnight')>-1 && t.length===1) return res(12,0,'am');
+  if((t[0]==='noon'||t[0]==='midday') && t.length===1) return res(12,0,'pm');
+  if(t.length===2 && (t[1]==='noon'||t[1]==='midday') && (t[0]==='twelve'||t[0]==='12')) return res(12,0,'pm');
+  if(t.length===2 && t[1]==='midnight' && (t[0]==='twelve'||t[0]==='12')) return res(12,0,'am');
+  // number at index i -> [value,len]
+  function num(i){ var w=t[i]; if(w===undefined) return null;
+    if(/^\d{1,2}$/.test(w)) return [+w,1];
+    if(NUMW[w]===undefined) return null;
+    var v=NUMW[w];
+    if(v>=20 && v%10===0 && t[i+1] && NUMW[t[i+1]]!==undefined && NUMW[t[i+1]]>=1 && NUMW[t[i+1]]<=9) return [v+NUMW[t[i+1]],2];
+    return [v,1];
+  }
+  function hour(i){ var n=num(i); if(!n||n[0]<1||n[0]>12) return null; return n; }
+  function endAt(i){ return i===t.length; }
+  var n,h,i;
+  if(t[0]==='half'&&t[1]==='past'){ h=hour(2); return h&&endAt(2+h[1])?res(h[0],30):null; }
+  if(t[0]==='quarter'&&(t[1]==='past'||t[1]==='to')){
+    h=hour(2); if(!h||!endAt(2+h[1])) return null;
+    return t[1]==='past'?res(h[0],15):res(h[0]===1?12:h[0]-1,45);
+  }
+  n=num(0);
+  if(n){
+    i=n[1]; if(t[i]==='minute'||t[i]==='minutes') i++;
+    if((t[i]==='past'||t[i]==='to') && n[0]>=1 && n[0]<=59){
+      h=hour(i+1); if(!h||!endAt(i+1+h[1])) return null;
+      return t[i]==='past'?res(h[0],n[0]):res(h[0]===1?12:h[0]-1,60-n[0]);
+    }
+    if(n[0]>=1&&n[0]<=12){            // "five oclock"  /  "five forty"  /  "five oh five"
+      var hv=n[0]; i=n[1];
+      if(t[i]==='oclock'&&endAt(i+1)) return res(hv,0);
+      if(t[i]==='oh'){ var o=num(i+1); if(o&&o[0]>=1&&o[0]<=9&&endAt(i+1+o[1])) return res(hv,o[0]); return null; }
+      var mn=num(i); if(mn&&mn[0]>=10&&mn[0]<=59&&endAt(i+mn[1])) return res(hv,mn[0]);
+    }
+  }
+  return null;
+}
+function eqTime(p,tm){
+  if(!p||p.bad) return false;
+  if(p.h12!==H12(tm)||p.m!==MM(tm)) return false;
+  if(p.period==='am'||p.period==='pm') return p.period===PER(tm);
+  if(p.period==='night') return clue(tm)==='at night'||tm===0;
+  return true;
+}
+// "just after five", "nearly six", "almost half past four"
+function approxOK(raw,tm){
+  var s=String(raw).toLowerCase().replace(/[’`]/g,"'").trim();
+  var m=s.match(/^(?:it'?s |it is )?(just after|just gone|just past|a little after|a bit after|a little past|a bit past|nearly|almost|just before|just under) (.+)$/);
+  if(!m) return false;
+  var after=/after|gone|past/.test(m[1]), p=parseWords(m[2])||parseWords(m[2]+' oclock');
+  if(!p) return false;
+  for(var d=1;d<=4;d++){ var base=((after?tm-d:tm+d)+1440)%1440; if(eqTime(p,base)) return true; }
+  return false;
+}
+// durations: "1 hour 45 minutes", "1h45", "105 minutes", "an hour and a half", "1:45"
+function parseDur(raw){
+  var s=String(raw).toLowerCase().replace(/-/g,' ');
+  Object.keys(NUMW).sort(function(a,b){return b.length-a.length;}).forEach(function(w){ s=s.replace(new RegExp('\\b'+w+'\\b','g'),' '+NUMW[w]+' '); });
+  s=s.replace(/\s+/g,' ');
+  s=s.replace(/(\d+) +(\d)\b(?! *(h|m))/g,function(x,a,b){ return (+a>=20&&+a%10===0&&+b<10)?String(+a+ +b):x; });
+  s=s.replace(/\ban hour\b/g,'1 hour').replace(/\bhalf an hour\b/g,'30 minutes').replace(/\band a half\b/g,' 30 minutes ');
+  var h=0,m=0,mm;
+  if((mm=s.match(/(\d+) ?(?:h|hr|hrs|hour|hours)\b/))) h=+mm[1];
+  if((mm=s.match(/(\d+) ?(?:m|min|mins|minute|minutes)\b/))) m=+mm[1];
+  if(h===0&&m===0){ if((mm=s.trim().match(/^(\d+):(\d{2})$/))){ h=+mm[1]; m=+mm[2]; } else if((mm=s.trim().match(/^(\d+) ?h ?(\d+)$/))){ h=+mm[1]; m=+mm[2]; } else return null; }
+  return h*60+m;
+}
+
+/* ---------- drawing a clock ---------- */
+function clock(tm,o){
+  o=o||{};
+  var hd=o.hourDeg!=null?o.hourDeg:(H12(tm)%12)*30+MM(tm)*0.5, md=o.minDeg!=null?o.minDeg:MM(tm)*6;
+  var s='<svg class="tt-clock" viewBox="-104 -104 208 208" role="img" aria-label="'+(o.label||'analogue clock')+'" xmlns="http://www.w3.org/2000/svg">';
+  s+='<circle r="98" fill="var(--cream)" stroke="var(--ink)" stroke-width="5"/>';
+  for(var i=0;i<60;i++){
+    var a=i*6*Math.PI/180, big=i%5===0, r1=big?80:88, r2=94, sn=Math.sin(a), cs=-Math.cos(a);
+    s+='<line x1="'+(r1*sn).toFixed(1)+'" y1="'+(r1*cs).toFixed(1)+'" x2="'+(r2*sn).toFixed(1)+'" y2="'+(r2*cs).toFixed(1)+'" stroke="var(--ink)" stroke-width="'+(big?3:1.2)+'" stroke-linecap="round"/>';
+  }
+  for(var n=1;n<=12;n++){
+    var b=n*30*Math.PI/180;
+    s+='<text x="'+(64*Math.sin(b)).toFixed(1)+'" y="'+(-64*Math.cos(b)).toFixed(1)+'" text-anchor="middle" dominant-baseline="central" font-family="Baloo 2,Nunito,sans-serif" font-weight="700" font-size="21" fill="var(--ink)">'+n+'</text>';
+  }
+  if(o.ghost){ s+='<g opacity=".38" stroke-dasharray="5 5"><line y2="-44" stroke="var(--teal)" stroke-width="8" stroke-linecap="round" transform="rotate('+o.ghost.h+')"/><line y2="-72" stroke="var(--teal)" stroke-width="4.5" stroke-linecap="round" transform="rotate('+o.ghost.m+')"/></g>'; }
+  s+='<line class="hh" y2="-44" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" transform="rotate('+hd+')"/>';
+  s+='<line class="mh" y2="-72" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round" transform="rotate('+md+')"/>';
+  if(o.handles){
+    s+='<circle class="th" cx="0" cy="-44" r="'+(o.sel==='h'?13:10)+'" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5" transform="rotate('+hd+')"/>';
+    s+='<circle class="tm" cx="0" cy="-72" r="'+(o.sel==='m'?13:10)+'" fill="var(--gold)" stroke="var(--ink)" stroke-width="2.5" transform="rotate('+md+')"/>';
+  }
+  s+='<circle r="6" fill="var(--ink)"/></svg>';
+  return s;
+}
+
+/* ---------- seeded random ---------- */
+function RNG(str){
+  var h=1779033703^str.length; for(var i=0;i<str.length;i++){ h=Math.imul(h^str.charCodeAt(i),3432918353); h=h<<13|h>>>19; }
+  var a=h>>>0;
+  var r={ next:function(){ a|=0; a=a+0x6D2B79F5|0; var t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; } };
+  r.int=function(lo,hi){ return lo+Math.floor(r.next()*(hi-lo+1)); };
+  r.pick=function(arr){ return arr[Math.floor(r.next()*arr.length)]; };
+  r.shuffle=function(arr){ arr=arr.slice(); for(var i=arr.length-1;i>0;i--){ var j=Math.floor(r.next()*(i+1)); var x=arr[i]; arr[i]=arr[j]; arr[j]=x; } return arr; };
+  return r;
+}
+var N_PER=20;
+function minutesPool(level){ return level==='easy'?[0,15,30,45]:level==='medium'?[0,5,10,15,20,25,30,35,40,45,50,55]:null; }
+// n distinct clock times, kept to sensible hours (hard also has a few night hours, noon and midnight)
+function pickTimes(r,level,n,o){
+  o=o||{}; var out=[],seen={},tries=0,pool=minutesPool(level);
+  while(out.length<n && tries++<9000){
+    var tm;
+    if(level==='hard'){
+      var hr=r.next()<.15?r.int(0,4):r.int(5,23), m=r.next()<.2?r.pick([0,15,30,45]):r.int(0,59); tm=hr*60+m;
+    } else tm=r.int(5,23)*60+r.pick(pool);
+    if(o.not0&&MM(tm)===0) continue;
+    if(o.onlyPast30&&MM(tm)>=30) continue;
+    if(level!=='hard'&&tm===720) continue;
+    if(level==='hard'&&!o.special&&(tm===0||tm===720)) continue;
+    if(seen[tm]) continue; seen[tm]=1; out.push(tm);
+  }
+  if(level==='hard'&&o.special&&!o.not0){ [[7,720],[14,0]].forEach(function(p){ if(!seen[p[1]]){ delete seen[out[p[0]]]; out[p[0]]=p[1]; seen[p[1]]=1; } }); }
+  return out;
+}
+function sayL(tm,level){ return say(tm,{special:level==='hard'}); }
+
+/* ---------- checkers ---------- */
+function chkDig(tm){
+  return function(raw){
+    var p=parseDig(raw);
+    if(!p){ if(parseWords(raw)) return {ok:false,msg:'Use digits here, like '+dig(tm)+'.'}; return {ok:false,msg:'Write the time with digits, like '+dig(tm)+'.'}; }
+    if(p.bad) return {ok:false,msg:'Use the 12-hour clock with am or pm (not 24-hour).'};
+    if(!p.period) return {ok:false,msg:'Add am or pm.'};
+    if(p.h12===H12(tm)&&p.m===MM(tm)) return p.period===PER(tm)?{ok:true}:{ok:false,msg:'The time is right. Check am or pm.'};
+    return {ok:false,msg:'Not quite. Look at the hands again.'};
+  };
+}
+function chkWords(tm,approx){
+  return function(raw){
+    if(parseDig(raw)&&!parseWords(raw)) return {ok:false,msg:'Write it in words, like: '+say(tm)+'.'};
+    var p=parseWords(raw);
+    if(p){
+      if(eqTime(p,tm)) return {ok:true};
+      if(p.h12===H12(tm)&&p.m===MM(tm)) return {ok:false,msg:'The time is right. Check morning, afternoon, evening or night.'};
+      return {ok:false,msg:'Not quite. Look at the hands again.'};
+    }
+    if(approx&&approxOK(raw,tm)) return {ok:true};
+    return {ok:false,msg:'I cannot read that. Try: '+say(tm)+'.'};
+  };
+}
+function chkDur(mins){
+  return function(raw){ var v=parseDur(raw); if(v===null) return {ok:false,msg:'Write it like this: 1 hour 45 minutes.'}; return v===mins?{ok:true}:{ok:false,msg:'Not quite. Count the hours first, then the minutes.'}; };
+}
+function durText(mins){ var h=Math.floor(mins/60), m=mins%60; var a=[]; if(h) a.push(h+' hour'+(h>1?'s':'')); if(m) a.push(m+' minute'+(m>1?'s':'')); return a.join(' ')||'0 minutes'; }
+
+/* ---------- worked-example text ---------- */
+function handsText(tm){
+  var h=H12(tm), m=MM(tm), n;
+  var s='The short hand shows the hour ('+h+'). ';
+  if(m%5===0){ n=m/5||12; s+='The long hand points to '+n+(m? ', and '+n+' × 5 = '+m+' minutes. ':', so it is exactly on the hour. '); }
+  else s+='The long hand is '+m+' minutes past the 12. ';
+  if(m>=40) s+='(The short hand is almost at '+nextH(h)+', but the hour is still '+h+'.) ';
+  return s;
+}
+function wordsText(tm,lv){ var m=MM(tm); var s='In words: <b>'+sayL(tm,lv)+'</b>'; if(m>30) s+=' (after half past we count the minutes <i>to</i> the next hour)'; return s+'. '; }
+function WK(parts){ return parts; }
+
+/* ---------- item builders ---------- */
+function typeItem(o){ o.kind='type'; return o; }
+function choiceItem(o){ o.kind='choice'; return o; }
+function clockPrompt(tm){ return '<div class="tt-prompt">'+clock(tm)+'<div class="tt-ptxt">What time is it?<span class="tt-clue">'+clue(tm)+'</span></div></div>'; }
+function clockOptions(r,tm){
+  var h=H12(tm)%12, m=MM(tm), c=[], key=function(x){return (Math.floor(x/60)%12)+':'+(x%60);}, seen={}; seen[key(tm)]=1;
+  var cand=[ ((Math.round(m/5)%12)*60)+(h*5)%60, h*60+(60-m)%60, ((h+1)%12)*60+m, ((h+11)%12)*60+m, h*60+(m+30)%60, ((h+1)%12)*60+(60-m)%60, ((h+11)%12)*60+(60-m)%60 ];
+  cand=r.shuffle(cand.slice(0,4)).concat(cand.slice(4));
+  cand.forEach(function(x){ var d=Math.min(angDiff((Math.floor(x/60)%12)*30+(x%60)*.5,(H12(tm)%12)*30+m*.5),999); if(!seen[key(x)] && c.length<3 && (d>=14||x%60!==m)){ seen[key(x)]=1; c.push(x); } });
+  var all=r.shuffle([tm].concat(c)), ix=all.indexOf(tm);
+  return {opts:all.map(function(x){ return clock(x); }), correct:ix, cls:''};
+}
+
+/* ---------- the 14 exercises ---------- */
+var GEN={};
+GEN[1]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ return typeItem({
+  prompt:clockPrompt(tm), ph:'e.g. '+dig(tm).replace(/\d+:\d+/,'7:10'), check:chkDig(tm), show:dig(tm),
+  worked:handsText(tm)+'So the time is '+H12(tm)+':'+pad2(MM(tm))+'. It is '+clue(tm).replace(/^at /,'').replace(/^in the /,'in the ')+', so we write <b>'+dig(tm)+'</b>.'}); }); };
+GEN[2]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){
+  var ap=lv==='hard'&&MM(tm)!==0&&MM(tm)%5!==0&&r.next()<.5?0:0;
+  return typeItem({prompt:clockPrompt(tm), ph:'e.g. ten past seven', check:chkWords(tm,lv==='hard'), show:sayL(tm,lv),
+  worked:handsText(tm)+wordsText(tm,lv)+'(You may add '+clue(tm)+'.)'}); }); };
+GEN[3]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ return typeItem({
+  prompt:'<div class="tt-prompt"><div class="tt-big">'+dig(tm)+'</div><div class="tt-ptxt">Say it in words.</div></div>', ph:'e.g. ten past seven', check:chkWords(tm,false), show:sayL(tm,lv),
+  worked:'Minutes 1–30: we say <i>past</i> the hour. Minutes 31–59: we say <i>to</i> the next hour. '+wordsText(tm,lv)}); }); };
+GEN[4]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ return typeItem({
+  prompt:'<div class="tt-prompt"><div class="tt-ptxt"><span class="tt-big" style="font-size:24px">'+sayL(tm,lv)+'</span><span class="tt-clue">'+(tm===0||tm===720?'':clue(tm))+'</span></div></div>', ph:'e.g. 7:10 pm', check:chkDig(tm), show:dig(tm),
+  worked:'<i>Past</i>: the minutes come after the hour. <i>To</i>: the minutes are left until the next hour, so take them away from 60. '+(MM(tm)>30?'Here: '+(60-MM(tm))+' to '+nextH(H12(tm))+' means '+H12(tm)+':'+pad2(MM(tm))+'. ':'')+'It is '+clue(tm)+', so write <b>'+dig(tm)+'</b>.'}); }); };
+GEN[5]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ var co=clockOptions(r,tm); return choiceItem({
+  prompt:'<div class="tt-prompt"><div class="tt-ptxt">Which clock shows <b>'+sayL(tm,lv)+'</b>?'+(tm===0||tm===720?'':'<span class="tt-clue">'+clue(tm)+'</span>')+'</div></div>', opts:co.opts, correct:co.correct, grid:true, show:sayL(tm,lv),
+  worked:'<b>'+sayL(tm,lv)+'</b> = '+H12(tm)+':'+pad2(MM(tm))+'. The short hand is near the '+H12(tm)+(MM(tm)>=30?' (it has moved on, past the half):':':')+' the long hand points to '+(MM(tm)%5===0?(MM(tm)/5||12):'about '+Math.round(MM(tm)/5||12))+'.'}); }); };
+GEN[6]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ var co=clockOptions(r,tm); return choiceItem({
+  prompt:'<div class="tt-prompt"><div class="tt-ptxt">Which clock shows <span class="tt-big" style="font-size:26px">'+dig(tm)+'</span> ?</div></div>', opts:co.opts, correct:co.correct, grid:true, show:dig(tm),
+  worked:'The hour is '+H12(tm)+' (short hand'+(MM(tm)>=40?': it is almost at '+nextH(H12(tm))+' but the hour is still '+H12(tm):'')+'). The minutes are '+MM(tm)+(MM(tm)%5===0?' = '+(MM(tm)/5||12)+' on the clock (long hand).':' (long hand, between two numbers).')}); }); };
+GEN[7]=function(r,lv){ return pickTimes(r,lv,N_PER,{not0:true}).map(function(tm){
+  var s=say(tm);
+  return typeItem({prompt:'<div class="tt-prompt"><div class="tt-ptxt">Say it another way:<br><span class="tt-big" style="font-size:24px">'+s+'</span></div></div>', ph:'type another way', show:alt(tm,s),
+  check:function(raw){ var p=parseWords(raw); if(!p) return {ok:false,msg:'I cannot read that. Try: '+alt(tm,s)+'.'};
+    if(!eqTime(p,tm)) return {ok:false,msg:'That is a different time. Check it again.'};
+    var a=raw.toLowerCase().replace(/[^a-z0-9]/g,''), b=s.replace(/[^a-z0-9]/g,'');
+    if(a===b||a===('itis'+b)) return {ok:true,same:true,msg:'Same words! Say it a different way.'}; return {ok:true}; },
+  worked:'We can say the same time in different ways: <b>'+s+'</b> = <b>'+alt(tm,s)+'</b>.'}); }); };
+function alt(tm,s){ var h=H12(tm), m=MM(tm); if(m===30) return 'thirty minutes past '+N0[h]; if(m===15) return 'fifteen minutes past '+N0[h]; if(m===45) return 'fifteen minutes to '+N0[nextH(h)];
+  if(m<30) return N0[h]+' '+(m<10?'oh '+N0[m]:nw(m)); return nw(60-m)+(60-m===1?' minute':' minutes')+' to '+N0[nextH(h)]; }
+// am or pm
+var AMPM=[
+ ['You wake up at {t}.','am',[5.5,8]],['You have breakfast at {t}.','am',[6.5,9]],['The first lesson starts at {t}.','am',[8,9.5]],['The school bus arrives at {t}.','am',[7,8.5]],
+ ['The sun rises at {t}.','am',[5,7]],['Morning break starts at {t}.','am',[10,11.5]],['Your dad leaves for work at {t}.','am',[6.5,8.5]],['The market opens at {t}.','am',[6,9]],
+ ['You have lunch at {t}.','pm',[12,14]],['School finishes at {t}.','pm',[13,15.5]],['You do your homework at {t}.','pm',[16,19]],['You have dinner at {t}.','pm',[18,20.5]],
+ ['Your favourite programme starts at {t}.','pm',[19,21.5]],['You go to bed at {t}.','pm',[21,23.5]],['Football training starts at {t}.','pm',[16,18]],['The sun sets at {t}.','pm',[17,19.5]],
+ ['The shop closes at {t}.','pm',[17,21]],['The evening news starts at {t}.','pm',[19,21]],['You get home from school at {t}.','pm',[14,17]],['The cinema shows the last film at {t}.','pm',[20,22.5]]];
+GEN[8]=function(r,lv){ var pool=minutesPool(lv), items=[], used={}; var specials=lv==='hard'?[['The New Year fireworks start at {t}.','am',0],['The night shift starts at {t}.','am',0],['The school canteen opens at {t}.','pm',750]]:[];
+  var order=r.shuffle(AMPM);
+  order.slice(0,N_PER-(lv==='hard'?2:0)).forEach(function(a){ var lo=Math.ceil(a[2][0]*60), hi=Math.floor(a[2][1]*60), tm; var g=0;
+    do{ tm=r.int(lo,hi); if(pool) tm=Math.round(tm/(lv==='easy'?15:5))*(lv==='easy'?15:5); else if(r.next()<.15) tm=Math.round(tm/15)*15; g++; }while((tm<lo||tm>hi||(a[1]==='am'&&tm>=720)||(a[1]==='pm'&&(tm<720||tm>=1440)))&&g<50);
+    if(a[1]==='pm'&&tm<720) tm+=720; if(tm>=1440) tm=1439;
+    if(a[1]==='am'&&tm>=720) tm-=720;
+    var real=a[1]==='pm'&&tm<720?tm+720:tm; items.push({s:a[0],tm:real}); });
+  if(lv==='hard'){ items.splice(6,0,{s:specials[0][0],tm:0},{s:specials[1][0],tm:0}); items.splice(13,0,{s:specials[2][0].replace('opens','opens for lunch'),tm:750}); items=items.slice(0,N_PER); }
+  items=items.slice(0,N_PER);
+  return items.map(function(it){ var tm=it.tm, t=H12(tm)+':'+pad2(MM(tm)), sent=it.s.replace('{t}','<b>'+t+' ___</b>');
+    return choiceItem({prompt:'<div class="tt-prompt"><div class="tt-ptxt">'+sent+'</div></div>', opts:['am','pm'], correct:PER(tm)==='am'?0:1, show:PER(tm),
+      worked:'am = from midnight to noon (morning). pm = from noon to midnight (afternoon, evening, night). '+it.s.replace('{t}',t).replace(/\.$/,'')+(tm===0?' — 12:00 am is midnight.':tm===720?' — 12:00 pm is noon.':' — so it is <b>'+PER(tm)+'</b>.')}); }); };
+GEN[9]=function(r,lv){ return pickTimes(r,lv,N_PER,{special:true}).map(function(tm){ var spoken=sayL(tm,lv)+(tm===0||tm===720?'':' '+clue(tm));
+  return typeItem({listen:spoken,prompt:'', ph:'e.g. '+'7:10 pm', check:chkDig(tm), show:dig(tm),
+  worked:'You hear: <i>“'+spoken+'”</i>. Write the time with digits and am or pm: <b>'+dig(tm)+'</b>.'}); }); };
+GEN[10]=function(r,lv){ var fm=['dig','words','clock'];
+  return pickTimes(r,lv,N_PER,{not0:lv!=='hard'}).map(function(tm){
+    var h=H12(tm),m=MM(tm),dh,dm;
+    if(m!==0&&m!==30&&r.next()<.6){ dh=h; dm=60-m; } else if(m===0||m===30){ dh=nextH(h); dm=m; } else { dh=nextH(h); dm=m; }
+    var dtm=(dh%12)*60+dm+(PER(tm)==='pm'?720:0);
+    var ft=r.shuffle(fm), fo=r.pick(fm);
+    function show(x,f){ return f==='dig'?'<span>'+dig(x)+'</span>':f==='words'?'<span style="font-size:15px;line-height:1.2">'+say(x)+'</span>':clock(x); }
+    var arr=[{h:show(tm,ft[0]),odd:0},{h:show(tm,ft[1]),odd:0},{h:show(tm,ft[2]),odd:0},{h:show(dtm,fo),odd:1}]; arr=r.shuffle(arr);
+    return choiceItem({prompt:'<div class="tt-prompt"><div class="tt-ptxt">Three of these show the <b>same time</b>. Which one is different?</div></div>', opts:arr.map(function(a){return a.h;}), correct:arr.findIndex(function(a){return a.odd;}), grid:true, show:'the odd one',
+      worked:'Work out each one. Here three of them are <b>'+dig(tm)+'</b> ('+say(tm)+'), and one is <b>'+dig(dtm)+'</b>. The different one is the odd one out.'}); }); };
+var STAGES=[
+ {n:'Your school day',w:[8,14.5],ev:['Maths','Break','English','Physics','History','Lunch','Chemistry','Sports','Biology','Computing']},
+ {n:'Tashkent train station',w:[6,22],ev:['Samarkand train','Bukhara train','Andijan train','Namangan train','Khiva train','Karshi train']},
+ {n:'Cinema today',w:[12,22],ev:['Cartoon','Comedy','Football film','Adventure','Horror film','Space film']},
+ {n:'Sports club',w:[16,20.5],ev:['Football','Swimming','Tennis','Chess club','Basketball','Gym']}];
+GEN[11]=function(r,lv){ var out=[];
+  for(var k=0;k<N_PER;k++){ var st=STAGES[k%4], lo=st.w[0]*60, hi=st.w[1]*60, tms=[], g=0;
+    var step=lv==='easy'?30:lv==='medium'?5:1; var evs=r.shuffle(st.ev).slice(0,4);
+    while(tms.length<4&&g++<400){ var tm=Math.round(r.int(lo,hi)/(lv==='hard'?1:(lv==='easy'?15:5)))*(lv==='hard'?1:(lv==='easy'?15:5)); if(lv==='easy'&&MM(tm)%30!==0&&MM(tm)!==15&&MM(tm)!==45) continue; if(tms.every(function(x){return Math.abs(x-tm)>=25;})) tms.push(tm); }
+    if(tms.length<4){ tms=[lo,lo+50,lo+110,lo+170]; } tms.sort(function(a,b){return a-b;});
+    var tbl='<table class="tt-tbl">'+evs.map(function(e,i){ return '<tr><td>'+e+'</td><td>'+dig(tms[i])+'</td></tr>'; }).join('')+'</table>';
+    var a=r.int(0,3), b; do{ b=r.int(0,3); }while(b===a);
+    var lo2=Math.min(a,b), hi2=Math.max(a,b), mins=tms[hi2]-tms[lo2];
+    var it;
+    if(lv==='hard') it=typeItem({prompt:'<div class="tt-ptxt"><b>'+st.n+'</b></div>'+tbl+'<div class="tt-ptxt">How long is it from <b>'+evs[lo2]+'</b> to <b>'+evs[hi2]+'</b>?</div>', ph:'e.g. 1 hour 45 minutes', check:chkDur(mins), show:durText(mins), worked:'Count from '+dig(tms[lo2])+' to '+dig(tms[hi2])+': '+durText(mins)+'.'});
+    else if(lv==='medium') it=typeItem({prompt:'<div class="tt-ptxt"><b>'+st.n+'</b></div>'+tbl+'<div class="tt-ptxt">Say the time of <b>'+evs[a]+'</b> in words.</div>', ph:'e.g. ten past seven', check:chkWords(tms[a],false), show:say(tms[a]), worked:'Find <b>'+evs[a]+'</b> in the table: '+dig(tms[a])+'. In words: <b>'+say(tms[a])+'</b>.'});
+    else it=typeItem({prompt:'<div class="tt-ptxt"><b>'+st.n+'</b></div>'+tbl+'<div class="tt-ptxt">What time is <b>'+evs[a]+'</b>? Write it with digits and am or pm.</div>', ph:'e.g. 7:10 pm', check:chkDig(tms[a]), show:dig(tms[a]), worked:'Find <b>'+evs[a]+'</b> in the table and read the time: <b>'+dig(tms[a])+'</b>.'});
+    out.push(it); }
+  return out; };
+GEN[12]=function(r,lv){ var out=[];
+  if(lv==='hard'){ var T=pickTimes(r,'hard',N_PER*2,{not0:false}).filter(function(x){return x>=360&&x<=1200;});
+    for(var i=0;i<N_PER;i++){ var s=T[i], d=r.int(25,290); var ev=r.pick(['The film','The football match','The lesson','The concert','The exam','The train journey']); var verb=ev==='The train journey'?['leaves','arrives']:['starts','finishes'];
+      out.push(typeItem({prompt:'<div class="tt-ptxt">'+ev+' '+verb[0]+' at <b>'+dig(s)+'</b> and '+(verb[1]==='arrives'?'':'')+verb[1]+' at <b>'+dig(s+d)+'</b>.<br>How long is it?</div>', ph:'e.g. 1 hour 45 minutes', check:chkDur(d), show:durText(d), worked:'From '+dig(s)+' to '+dig(s+d)+': '+durText(d)+'.'})); }
+    return out; }
+  var pool=minutesPool(lv), T2=pickTimes(r,lv,N_PER,{});
+  var DUR=lv==='easy'?[15,30,45,60,90,120]:[10,20,25,35,40,50,70,80,100,130];
+  T2.forEach(function(s,i){ var d=r.pick(DUR), back=lv==='medium'&&i%3===2; var tm=back?s-d:s+d; if(tm<0||tm>=1440){ back=!back; tm=back?s-d:s+d; if(tm<0||tm>=1440){ tm=s; d=0; } }
+    var when=durText(d);
+    out.push(typeItem({prompt:'<div class="tt-ptxt">It is <b>'+dig(s)+'</b>. What time '+(back?'was it <b>'+when+' ago</b>?':'will it be in <b>'+when+'</b>?')+'</div>', ph:'e.g. 7:10 pm', check:chkDig(tm), show:dig(tm),
+      worked:'Start at '+dig(s)+' and '+(back?'go back ':'go on ')+when+': <b>'+dig(tm)+'</b>. Watch out when you pass 12: noon and midnight change am and pm.'})); });
+  return out; };
+GEN[13]=function(r,lv){ var ts=pickTimes(r,lv,N_PER,{not0:true,special:false}), out=[];
+  ts.forEach(function(tm,i){ var h=H12(tm), m=MM(tm), type, wh, wm, wp=PER(tm);
+    var types=lv==='easy'?['half','qpast','qto','ampm']:lv==='medium'?['to','past','half','qto','ampm']:['to','past','ampm','to','past'];
+    type=types[i%types.length];
+    if(m===30) type='half'; else if(m===15) type=lv==='hard'?'past':'qpast'; else if(m===45) type=lv==='hard'?'to':'qto'; else if(m<30&&(type==='half'||type==='qpast'||type==='qto')) type='past'; else if(m>30&&(type==='half'||type==='qpast'||type==='qto')) type='to';
+    if(type==='to'&&m<30) type='past'; if(type==='past'&&m>30) type='to';
+    if(type==='half'){ wh=nextH(h); wm=30; }
+    else if(type==='qpast'){ wh=h; wm=45; }
+    else if(type==='qto'){ wh=nextH(h); wm=15; }
+    else if(type==='to'){ wh=nextH(h); wm=60-m; }
+    else if(type==='past'){ wh=h; wm=60-m; }
+    else { wh=h; wm=m; wp=PER(tm)==='am'?'pm':'am'; }
+    if(type==='ampm'&&m%1===0){} 
+    var wrong=wh+':'+pad2(wm)+' '+wp, sentence=say(tm)+(type==='ampm'?' '+clue(tm):'');
+    out.push(typeItem({prompt:'<div class="tt-ptxt">A student wrote:<br><b>“'+sentence+'” = '+wrong+'</b><br>That is wrong. Write the correct time.</div>', ph:'e.g. 7:10 pm', check:chkDig(tm), show:dig(tm),
+      worked:(type==='ampm'?'The hour and minutes are right, but it is '+clue(tm)+', so it must be <b>'+PER(tm)+'</b>: <b>'+dig(tm)+'</b>.':'<b>'+say(tm)+'</b> is <b>'+dig(tm)+'</b>. The student mixed up <i>past</i> and <i>to</i> (or the hour), so '+wrong+' is wrong.')})); });
+  return out; };
+// prepositions
+var PREP={
+ easy:{opts:['at','in','on'],T:[['The lesson starts ___ {t}.','at'],['I wake up ___ {t}.','at'],['We have lunch ___ {t}.','at'],['The film begins ___ {t}.','at'],['The bus leaves ___ {t}.','at'],
+   ['I do my homework ___ the evening.','in'],['I have breakfast ___ the morning.','in'],['My brother plays football ___ the afternoon.','in'],['We go to bed ___ night.','at'],['Meet me ___ noon.','at'],['The fireworks start ___ midnight.','at'],
+   ['The party is ___ Saturday.','on'],['We have English ___ Monday.','on'],['I play chess ___ Friday evening.','on'],['The test is ___ Tuesday morning.','on'],['I read a book ___ the evening.','in']]},
+ medium:{opts:['at','in','by','on'],T:[['The train leaves ___ 20 minutes.','in'],['Be home ___ {t} at the latest.','by'],['I will call you ___ five minutes.','in'],['Hand in your homework ___ {t}.','by'],['Dinner is ___ {t}.','at'],
+   ['The shop opens ___ the morning.','in'],['The match starts ___ half past seven.','at'],['I must finish this ___ {t}.','by'],['We have a quiz ___ Wednesday at {t}.','on'],['The bell rings ___ quarter to nine.','at'],
+   ['See you ___ an hour.','in'],['I arrive ___ ten past six.','at'],['It gets dark ___ the evening.','in'],['Please be ready ___ {t}.','by'],['The lesson ends ___ {t}.','at'],['The shop is quiet ___ night.','at']]},
+ hard:{opts:['for','since','until','by','in','at'],T:[['I have been waiting ___ {t}.','since'],['We waited ___ two hours.','for'],['Stay here ___ I come back.','until'],['Send it ___ midnight at the latest.','by'],['The bus leaves ___ ten minutes.','in'],
+   ['She has been asleep ___ {t}.','since'],['I will wait ___ {t}, then I will go.','until'],['The film lasts ___ 90 minutes.','for'],['Finish the test ___ {t}.','by'],['He has been studying ___ three hours.','for'],
+   ['The shop is closed ___ {t}.','until'],['We have been here ___ the morning.','since'],['It starts ___ half an hour.','in'],['The bell rings ___ five to eight.','at'],['I have not eaten ___ breakfast.','since'],['Wait ___ ten minutes, please.','for']]}};
+GEN[14]=function(r,lv){ var P=PREP[lv], out=[], times=pickTimes(r,lv,N_PER,{not0:false}), seen={}, k=0, safety=0;
+  while(out.length<N_PER&&safety++<400){ var t=P.T[k%P.T.length], tm=times[out.length]; k++;
+    var s=t[0].replace('{t}',lv==='hard'?'<b>'+dig(tm)+'</b>':'<b>'+dig(tm)+'</b>');
+    if(!/\{t\}/.test(t[0])&&seen[t[0]]) continue; if(seen[s]) continue; seen[s]=1;
+    out.push(choiceItem({prompt:'<div class="tt-prompt"><div class="tt-ptxt">'+s.replace('___','<b>___</b>')+'</div></div>', opts:P.opts, correct:P.opts.indexOf(t[1]), show:t[1],
+      worked:{at:'<b>at</b> + a clock time or noon/midnight.',in:'<b>in</b> + a part of the day (in the morning) or a time from now (in 20 minutes).',on:'<b>on</b> + a day (on Saturday).',by:'<b>by</b> = not later than.',for:'<b>for</b> + how long.',since:'<b>since</b> + the start point.',until:'<b>until</b> = up to that time.'}[t[1]]})); }
+  return out; };
+var EX=[
+ null,
+ {t:'Read the clock: digital',d:'Look at the clock and write the time with digits and am or pm.'},
+ {t:'Read the clock: words',d:'Look at the clock and say the time in words.'},
+ {t:'Digital to words',d:'7:10 pm becomes ten past seven.'},
+ {t:'Words to digital',d:'ten past seven in the evening becomes 7:10 pm.'},
+ {t:'Words to clock',d:'Read the time in words, then pick the right clock.'},
+ {t:'Digital to clock',d:'Read the digits, then pick the right clock.'},
+ {t:'Say it two ways',d:'Half past five is also thirty minutes past five.'},
+ {t:'am or pm?',d:'Choose am or pm from what is happening.'},
+ {t:'Listen and type',d:'Listen to the time and type it with digits.'},
+ {t:'Odd one out',d:'Three show the same time. Find the different one.'},
+ {t:'Timetable',d:'Read times from a timetable.'},
+ {t:'How long? What time?',d:'Add or take away minutes and hours.'},
+ {t:'Fix the mistake',d:'A student got it wrong. Write the right time.'},
+ {t:'at, by, in, for, since',d:'Choose the right word for time sentences.'}];
+
+/* ---------- app ---------- */
+var APP=document.getElementById('app');
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+var LEVELS=[['easy','Easy'],['medium','Medium'],['hard','Hard']];
+var LVSUB={easy:"o'clock, half, quarter",medium:'every 5 minutes',hard:'any minute, noon, midnight'};
+function lsGet(k){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):null; }catch(e){ return null; } }
+function lsSet(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
+function skey(ex,lv){ return 'tt_'+ex+'_'+lv; }
+function doneCount(ex,lv){ var s=lsGet(skey(ex,lv)); if(!s||!s.d) return 1; return 1+Object.keys(s.d).filter(function(k){return +k>0;}).length; }
+var SEEDV='v1';
+var CACHE={};
+function items(ex,lv){ var k=ex+lv; return CACHE[k]||(CACHE[k]=GEN[ex](RNG('tt'+ex+lv+SEEDV),lv)); }
+function gameIcon(kind){
+  return kind==='bang'
+   ? '<svg viewBox="-104 -104 208 208" aria-hidden="true"><circle r="96" fill="var(--cream)" stroke="var(--ink)" stroke-width="8"/><line y2="-52" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" transform="rotate(150)"/><line y2="-78" stroke="#B3261E" stroke-width="7" stroke-linecap="round" transform="rotate(40)"/><circle r="9" fill="var(--ink)"/></svg>'
+   : '<svg viewBox="-104 -104 208 208" aria-hidden="true"><circle r="96" fill="var(--cream)" stroke="var(--ink)" stroke-width="8"/><line y2="-50" stroke="var(--ink)" stroke-width="12" stroke-linecap="round" transform="rotate(-30)"/><line y2="-78" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" transform="rotate(120)"/><circle cx="0" cy="-78" r="12" fill="var(--gold)" stroke="var(--ink)" stroke-width="4" transform="rotate(120)"/><circle r="9" fill="var(--ink)"/></svg>';
+}
+function viewHome(){
+  var h='<div class="section-head"><h2>Telling the time</h2></div><div class="tt-labnote">Test page. Nothing here is live in the app yet. Try everything and tell Mr Eric what to change.</div>';
+  h+='<p class="tt-sub">14 exercises, 20 items each. The first item in every set is solved for you. Times use am and pm only (no 24-hour clock).</p><div class="tt-grid">';
+  for(var ex=1;ex<=14;ex++){
+    h+='<div class="tt-card"><h3><i>'+ex+'</i>'+esc(EX[ex].t)+'</h3><p>'+esc(EX[ex].d)+'</p><div class="tt-pills">';
+    LEVELS.forEach(function(L){ var c=doneCount(ex,L[0]); h+='<a class="tt-pill'+(c>=N_PER?' full':'')+'" href="#ex'+ex+'/'+L[0]+'">'+L[1]+'<small>'+c+' / '+N_PER+'</small></a>'; });
+    h+='</div></div>';
+  }
+  h+='</div><div class="tt-h">Games</div><div class="tt-grid">';
+  [['bang','Bang on Time','Read the time in words. Stop the clock exactly when the hands show it. 10 turns.'],['set','Set the Time','Read the time in words. Put the hour hand and the minute hand in the right places. 10 turns.']].forEach(function(g){
+    h+='<div class="tt-card"><div class="tt-game">'+gameIcon(g[0])+'<div><h3>'+g[1]+'</h3><p>'+g[2]+'</p></div></div><div class="tt-pills">';
+    LEVELS.forEach(function(L){ var b=lsGet('tt_best_'+g[0]+'_'+L[0]); h+='<a class="tt-pill" href="#'+g[0]+'/'+L[0]+'">'+L[1]+'<small>'+(b!=null?'best '+b+' / 100':LVSUB[L[0]])+'</small></a>'; });
+    h+='</div></div>';
+  });
+  APP.innerHTML=h+'</div>';
+}
+function esc2(x){ return x; }
+function itemHtml(it,i,st){
+  var n=i+1, d=st.d[i], cls='tt-item'+(i===0?' ws':d===1?' ok':d===2?' bad':'');
+  var h='<div class="'+cls+'" data-i="'+i+'"><span class="tt-num">'+n+'</span><div class="tt-main">';
+  if(i===0) h+='<div class="tt-example"><b>Worked example.</b> '+it.worked+'</div>';
+  if(it.prompt) h+=it.prompt;
+  if(it.listen) h+='<div class="tt-prompt"><button type="button" class="tt-play" data-say="'+esc(it.listen)+'" data-rate="0.85">&#9654; Listen</button><button type="button" class="tt-play slow" data-say="'+esc(it.listen)+'" data-rate="0.6">Slowly</button></div><div class="tt-fb tt-nov" style="display:none"></div>';
+  if(it.kind==='type'){
+    var val=(i===0||d===2)?it.show:(d===1?(st.v&&st.v[i]||it.show):'');
+    var locked=(i===0||d===1||d===2);
+    h+='<div class="tt-row"><input type="text" class="gg-inp tt-inp" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="'+esc(it.ph||'')+'" value="'+esc(val)+'"'+(locked?' readonly':'')+' aria-label="Your answer"><button type="button" class="gg-ichk tt-chk"'+(locked?' style="display:none"':'')+'>Check</button></div><div class="tt-fb">'+(d===2?'Answer: <span class="a">'+esc(it.show)+'</span>':'')+'</div>';
+  } else {
+    h+='<div class="tt-opts'+(it.grid?'':' row')+'">'+it.opts.map(function(o,k){ var c='tt-opt'; var ch=st.c&&st.c[i];
+      if(i===0&&k===it.correct) c+=' right'; else if(d!==undefined&&i>0){ if(k===it.correct) c+=' right'; else if(ch===k) c+=' wrong'; }
+      return '<button type="button" class="'+c+'" data-k="'+k+'"'+((i===0||d!==undefined)?' disabled':'')+'>'+o+'</button>'; }).join('')+'</div><div class="tt-fb"></div>';
+  }
+  return h+'</div></div>';
+}
+function viewEx(ex,lv){
+  if(!EX[ex]||!minutesLevel(lv)){ location.hash=''; return; }
+  var list=items(ex,lv), st=lsGet(skey(ex,lv))||{d:{},v:{},c:{}}; st.d=st.d||{}; st.v=st.v||{}; st.c=st.c||{};
+  function save(){ lsSet(skey(ex,lv),st); }
+  var h='<a class="back-link" href="#">← All exercises</a><div class="section-head"><h2>'+ex+'. '+esc(EX[ex].t)+'</h2></div>';
+  h+='<div class="tt-lv">'+LEVELS.map(function(L){ return '<a class="'+(L[0]===lv?'on':'')+'" href="#ex'+ex+'/'+L[0]+'">'+L[1]+'</a>'; }).join('')+'</div>';
+  h+='<div class="tt-bar"><span>'+LVSUB[lv]+'</span><span id="ttScore"></span></div><div class="gg-list" id="ttList">'+list.map(function(it,i){ return itemHtml(it,i,st); }).join('')+'</div><div id="ttEnd"></div>';
+  h+='<div class="tt-act"><a class="tt-btn" href="#ex'+ex+'/'+lv+'" id="ttReset">Start this level again</a>'+(ex<14?'<a class="tt-btn main" href="#ex'+(ex+1)+'/'+lv+'">Next exercise →</a>':'<a class="tt-btn main" href="#">All exercises</a>')+'</div>';
+  APP.innerHTML=h;
+  var root=document.getElementById('ttList');
+  function score(){ var ok=0,dn=1; for(var k in st.d){ dn++; if(st.d[k]===1) ok++; } ok+=1;
+    document.getElementById('ttScore').textContent=ok+' correct · '+dn+' / '+N_PER+' done';
+    document.getElementById('ttEnd').innerHTML=dn>=N_PER?'<div class="tt-done">Level finished: '+ok+' / '+N_PER+' correct.'+(ok===N_PER?' Perfect!':'')+'</div>':''; }
+  function rerender(i){ var el=root.querySelector('[data-i="'+i+'"]'); var tmp=document.createElement('div'); tmp.innerHTML=itemHtml(list[i],i,st); el.replaceWith(tmp.firstChild); score(); }
+  var fails={};
+  function checkType(i){
+    var el=root.querySelector('[data-i="'+i+'"]'), inp=el.querySelector('input'), fb=el.querySelector('.tt-fb:not(.tt-nov)'), it=list[i];
+    var v=inp.value.trim(); if(!v){ inp.focus(); return; }
+    var res=it.check(v);
+    if(res.ok&&!res.same){ st.d[i]=1; st.v[i]=v; save(); rerender(i); var nx=root.querySelector('[data-i="'+(i+1)+'"] input:not([readonly])'); if(nx) nx.focus(); return; }
+    if(res.ok&&res.same){ fb.textContent=res.msg; return; }
+    fails[i]=(fails[i]||0)+1; el.classList.add('bad'); inp.classList.add('gg-bad');
+    fb.innerHTML=esc(res.msg||'Not quite.')+(fails[i]>=2?' <button type="button" class="tt-link tt-show">Show the answer</button>':'');
+  }
+  root.addEventListener('click',function(e){
+    var t=e.target.closest('button'); if(!t) return; var el=t.closest('.tt-item'); if(!el) return; var i=+el.getAttribute('data-i');
+    if(t.classList.contains('tt-chk')) checkType(i);
+    else if(t.classList.contains('tt-show')){ st.d[i]=2; save(); rerender(i); }
+    else if(t.classList.contains('tt-opt')){ var k=+t.getAttribute('data-k'); st.c[i]=k; st.d[i]=(k===list[i].correct)?1:2; save(); rerender(i); }
+    else if(t.classList.contains('tt-play')) speak(t.getAttribute('data-say'),+t.getAttribute('data-rate'),el);
+  });
+  root.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.target.readOnly){ e.preventDefault(); checkType(+e.target.closest('.tt-item').getAttribute('data-i')); } });
+  root.addEventListener('input',function(e){ if(e.target.tagName==='INPUT'){ e.target.classList.remove('gg-bad'); } });
+  document.getElementById('ttReset').addEventListener('click',function(e){ e.preventDefault(); try{ localStorage.removeItem(skey(ex,lv)); }catch(_){} viewEx(ex,lv); window.scrollTo(0,0); });
+  score();
+}
+function minutesLevel(lv){ return lv==='easy'||lv==='medium'||lv==='hard'; }
+function speak(text,rate,el){
+  var nov=el.querySelector('.tt-nov');
+  if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){ nov.style.display='block'; nov.textContent='This device cannot speak. The teacher says: “'+text+'”'; return; }
+  try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(text); u.lang='en-GB'; u.rate=rate||.85;
+    var vs=speechSynthesis.getVoices().filter(function(v){ return /^en[-_]GB/i.test(v.lang); }); if(vs[0]) u.voice=vs[0];
+    speechSynthesis.speak(u); }catch(e){ nov.style.display='block'; nov.textContent='Could not speak. The teacher says: “'+text+'”'; }
+}
+
+/* ---------- games ---------- */
+var raf=null;
+function stopRaf(){ if(raf){ cancelAnimationFrame(raf); raf=null; } }
+function gamePicker(){ return LEVELS.map(function(L){return L[0];}); }
+function targetsFor(lv,seed){ var r=RNG('game'+lv+seed); return pickTimes(r,lv,10,{not0:false,special:false}); }
+function endScreen(kind,lv,score){
+  var key='tt_best_'+kind+'_'+lv, best=lsGet(key); if(best==null||score>best){ lsSet(key,score); }
+  var msg=score>=90?'Bang on time! Brilliant.':score>=70?'Very good. You read clocks well.':score>=40?'Good start. Play again to beat it.':'Keep practising. Try the Easy level first.';
+  return '<div class="tt-done" style="text-align:center"><span style="font-family:\'Baloo 2\',sans-serif;font-size:34px">'+score+' / 100</span><br>'+msg+(best!=null&&score<=best?'<br><small>Your best: '+best+'</small>':'<br><small>New best!</small>')+'</div>';
+}
+/* ===== Bang on Time ===== */
+var BANG={easy:{speed:3,off:[20,50]},medium:{speed:4.5,off:[25,60]},hard:{speed:6,off:[30,75]}};
+function pointsFor(d){ return d===0?10:d<=1?8:d<=2?6:d<=4?3:d<=7?1:0; }
+function viewBang(lv){
+  if(!BANG[lv]){ location.hash=''; return; }
+  var seed=Date.now()%100000, T=targetsFor(lv,seed), turn=0, score=0, now=0, running=false, last=0, tgt=0, rr=RNG('bang'+seed);
+  var h='<a class="back-link" href="#">← All exercises</a><div class="section-head"><h2>Bang on Time</h2></div><div class="tt-lv">'+LEVELS.map(function(L){ return '<a class="'+(L[0]===lv?'on':'')+'" href="#bang/'+L[0]+'">'+L[1]+'</a>'; }).join('')+'</div>';
+  h+='<div class="tt-boxes"><div class="tt-box"><b>Score</b><span id="bgScore">0</span></div><div class="tt-box"><b>Turn</b><span id="bgTurn">1 / 10</span></div></div><div class="tt-stage" id="bgStage"></div><div class="tt-words" id="bgWords"></div><div class="tt-res" id="bgRes"></div><button type="button" class="tt-stop" id="bgBtn">STOP THE CLOCK</button><div id="bgEnd"></div>';
+  APP.innerHTML=h;
+  var stage=document.getElementById('bgStage'), words=document.getElementById('bgWords'), res=document.getElementById('bgRes'), btn=document.getElementById('bgBtn');
+  function draw(){ var hd=((now/60)%12)*30, md=(now%60)*6; stage.innerHTML=clock(0,{hourDeg:hd,minDeg:md,label:'running clock'}); }
+  function start(){
+    tgt=T[turn]; var off=rr.int(BANG[lv].off[0],BANG[lv].off[1]); now=((tgt-off)%1440+1440)%1440; last=0; running=true;
+    words.innerHTML='It’s '+say(tgt,{special:lv==='hard'})+'<small>Stop the clock at this time</small>'; res.textContent=''; btn.textContent='STOP THE CLOCK'; btn.className='tt-stop';
+    document.getElementById('bgTurn').textContent=(turn+1)+' / 10'; stopRaf(); raf=requestAnimationFrame(tick);
+  }
+  function tick(ts){ if(!running) return; if(!last) last=ts; var dt=Math.min(ts-last,100); last=ts; now+=BANG[lv].speed*dt/1000; draw();
+    var over=(((now-tgt)%1440)+1440)%1440; if(over>12&&over<720){ finish(true); return; } raf=requestAnimationFrame(tick); }
+  function finish(late){
+    if(!running) return; running=false; stopRaf();
+    var diff=(((now-tgt+720)%1440)+1440)%1440-720, d=Math.round(Math.abs(diff)), pts=late?0:pointsFor(d);
+    // show the exact minute the player stopped on
+    var shown=((Math.round(now)%1440)+1440)%1440; now=shown; draw();
+    score+=pts; document.getElementById('bgScore').textContent=score;
+    var m=late?'Too late! The clock went past '+say(tgt)+'.':d===0?'BANG ON TIME! +'+pts:'You stopped at '+say(shown)+'. That is '+d+' minute'+(d>1?'s':'')+(diff<0?' early':' late')+'. +'+pts;
+    res.textContent=m; turn++;
+    if(turn>=10){ btn.textContent='See my score'; btn.className='tt-stop next'; } else { btn.textContent='Next turn'; btn.className='tt-stop next'; }
+  }
+  var first=true;
+  btn.addEventListener('click',function(){
+    if(first){ first=false; start(); return; }
+    if(running) finish(false);
+    else if(turn>=10){ btn.style.display='none'; res.textContent=''; words.textContent=''; document.getElementById('bgEnd').innerHTML=endScreen('bang',lv,score)+'<div class="tt-act"><a class="tt-btn main" href="#bang/'+lv+'" id="bgAgain">Play again</a><a class="tt-btn" href="#">All exercises</a></div>'; document.getElementById('bgAgain').addEventListener('click',function(e){ e.preventDefault(); viewBang(lv); }); }
+    else start();
+  });
+  document.addEventListener('keydown',bangKey); window.__bangKey=bangKey; function bangKey(e){ if(!document.getElementById('bgBtn')){ document.removeEventListener('keydown',bangKey); return; } if(e.code==='Space'&&e.target.tagName!=='A'){ e.preventDefault(); btn.click(); } }
+  draw(); words.innerHTML='Ready?<small>Read the time in words. When the hands show it, tap STOP.</small>'; btn.textContent='START'; btn.className='tt-stop next';
+}
+/* ===== Set the Time ===== */
+var SETT={easy:{mt:15,ht:13},medium:{mt:15,ht:12},hard:{mt:9,ht:9}};
+function viewSet(lv){
+  if(!SETT[lv]){ location.hash=''; return; }
+  var seed=Date.now()%100000, T=targetsFor(lv,seed), turn=0, score=0, hd=0, md=0, sel='m', checked=false;
+  var h='<a class="back-link" href="#">← All exercises</a><div class="section-head"><h2>Set the Time</h2></div><div class="tt-lv">'+LEVELS.map(function(L){ return '<a class="'+(L[0]===lv?'on':'')+'" href="#set/'+L[0]+'">'+L[1]+'</a>'; }).join('')+'</div>';
+  h+='<div class="tt-boxes"><div class="tt-box"><b>Score</b><span id="stScore">0</span></div><div class="tt-box"><b>Turn</b><span id="stTurn">1 / 10</span></div></div><div class="tt-words" id="stWords"></div><div class="tt-sw"><button type="button" data-h="m" class="on">Minute hand</button><button type="button" data-h="h">Hour hand</button></div><div class="tt-stage" id="stStage"></div><div class="tt-res" id="stRes"></div><button type="button" class="tt-stop next" id="stBtn">CHECK</button><div id="stEnd"></div>';
+  APP.innerHTML=h;
+  var stage=document.getElementById('stStage'), words=document.getElementById('stWords'), res=document.getElementById('stRes'), btn=document.getElementById('stBtn');
+  function draw(ghost){ stage.innerHTML=clock(0,{hourDeg:hd,minDeg:md,handles:!checked,sel:sel,ghost:ghost,label:'clock to set'}); var svg=stage.querySelector('svg'); wire(svg); }
+  function setSel(s){ sel=s; Array.prototype.forEach.call(document.querySelectorAll('.tt-sw button'),function(b){ b.classList.toggle('on',b.getAttribute('data-h')===s); }); }
+  document.querySelector('.tt-sw').addEventListener('click',function(e){ var b=e.target.closest('button'); if(!b||checked) return; setSel(b.getAttribute('data-h')); draw(); });
+  function ang(svg,e){ var r=svg.getBoundingClientRect(), s=r.width/208, cx=r.left+r.width/2, cy=r.top+r.height/2; var dx=e.clientX-cx, dy=e.clientY-cy; return {a:(Math.atan2(dx,-dy)*180/Math.PI+360)%360, d:Math.sqrt(dx*dx+dy*dy)/s}; }
+  function wire(svg){
+    var dragging=false;
+    function tipDist(deg,len,e){ var r=svg.getBoundingClientRect(), s=r.width/208; var x=r.left+r.width/2+Math.sin(deg*Math.PI/180)*len*s, y=r.top+r.height/2-Math.cos(deg*Math.PI/180)*len*s; return Math.hypot(e.clientX-x,e.clientY-y)/s; }
+    svg.addEventListener('pointerdown',function(e){ if(checked) return; e.preventDefault(); var dm=tipDist(md,72,e), dh=tipDist(hd,44,e); if(dm<22||dh<22){ if(dm<=dh) setSel('m'); else setSel('h'); }
+      dragging=true; try{ svg.setPointerCapture(e.pointerId); }catch(_){} move(e); });
+    svg.addEventListener('pointermove',function(e){ if(dragging) move(e); });
+    function end(){ dragging=false; }
+    svg.addEventListener('pointerup',end); svg.addEventListener('pointercancel',end);
+    function move(e){ var p=ang(svg,e); if(p.d<8) return; if(sel==='m') md=p.a; else hd=p.a; var g=svg.querySelector(sel==='m'?'.mh':'.hh'), t=svg.querySelector(sel==='m'?'.tm':'.th'); if(g) g.setAttribute('transform','rotate('+p.a+')'); if(t) t.setAttribute('transform','rotate('+p.a+')'); }
+  }
+  function begin(){
+    checked=false; hd=0; md=0; setSel('m'); var tgt=T[turn]; btn.textContent='CHECK'; btn.className='tt-stop next'; res.textContent='';
+    words.innerHTML='It’s '+say(tgt,{special:lv==='hard'})+'<small>'+(tgt===0||tgt===720?'':clue(tgt))+'</small>'; document.getElementById('stTurn').textContent=(turn+1)+' / 10'; draw();
+  }
+  btn.addEventListener('click',function(){
+    var tgt=T[turn];
+    if(checked){ turn++; if(turn>=10){ btn.style.display='none'; stage.innerHTML=''; words.textContent=''; res.textContent=''; document.querySelector('.tt-sw').style.display='none'; document.getElementById('stEnd').innerHTML=endScreen('set',lv,score)+'<div class="tt-act"><a class="tt-btn main" href="#set/'+lv+'" id="stAgain">Play again</a><a class="tt-btn" href="#">All exercises</a></div>'; document.getElementById('stAgain').addEventListener('click',function(e){ e.preventDefault(); viewSet(lv); }); } else begin(); return; }
+    var eh=(H12(tgt)%12)*30+MM(tgt)*0.5, em=MM(tgt)*6, dM=angDiff(md,em), dH=angDiff(hd,eh), okM=dM<=SETT[lv].mt, okH=dH<=SETT[lv].ht;
+    checked=true; var pts=(okM?5:0)+(okH?5:0); score+=pts*1; document.getElementById('stScore').textContent=score;
+    res.innerHTML=(okM&&okH)?'Correct! +10':(!okM&&!okH)?'Both hands are in the wrong place. +0':!okM?'The hour hand is right. The minute hand is not. +5':'The minute hand is right. The hour hand is not. +5';
+    if(!(okM&&okH)) res.innerHTML+='<br><small style="font-weight:700">The faint hands show the right answer. Remember: the hour hand moves a little as the minutes pass.</small>';
+    draw({h:eh,m:em}); btn.textContent=turn>=9?'See my score':'Next turn';
+  });
+  begin();
+}
+/* ---------- router ---------- */
+function route(){
+  stopRaf(); var h=location.hash.replace(/^#/,''), m;
+  document.title='Telling the time (lab) | Mr Eric’s Lounge';
+  if((m=h.match(/^ex(\d+)\/(\w+)$/))) viewEx(+m[1],m[2]);
+  else if((m=h.match(/^ex(\d+)$/))) location.hash='ex'+m[1]+'/easy';
+  else if((m=h.match(/^bang\/(\w+)$/))) viewBang(m[1]);
+  else if((m=h.match(/^set\/(\w+)$/))) viewSet(m[1]);
+  else viewHome();
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);
+window.TT={H12:H12,MM:MM,PER:PER,dig:dig,say:say,clue:clue,parseDig:parseDig,parseWords:parseWords,eqTime:eqTime,approxOK:approxOK,parseDur:parseDur,GEN:GEN,RNG:RNG};
+route();
+
+})();
+</script>
+</body>
+</html>
