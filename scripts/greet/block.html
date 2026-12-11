@@ -1,0 +1,82 @@
+<!--GREET-START-->
+<script>
+/* Greeting video: opening splash + permanent in-app player. Window (Tashkent): 26 Dec 2026 23:59 -> 10 Jan 2027 23:59. */
+(function(){
+  var CFG = { id: '__VIDEO_ID__', start: Date.parse('2026-12-26T23:59:00+05:00'), end: Date.parse('2027-01-10T23:59:59+05:00') };
+  var LAB = !!window.GREET_LAB, qs = new URLSearchParams(location.search);
+  if(LAB && qs.get('v')) CFG.id = qs.get('v');
+  function now(){
+    var sim = LAB ? qs.get('sim') : null;
+    if(sim === 'before') return CFG.start - 3600e3;
+    if(sim === 'in') return CFG.start + 3600e3;
+    if(sim === 'after') return CFG.end + 3600e3;
+    return Date.now();
+  }
+  function active(){ var n = now(); return n >= CFG.start && n <= CFG.end; }
+  var SRC = 'https://www.youtube-nocookie.com/embed/' + CFG.id + '?rel=0&playsinline=1&modestbranding=1';
+  var css = document.createElement('style');
+  css.textContent =
+    '#greetSplash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px 14px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;color:#fff;font-family:inherit;text-align:center;'
+    + 'background:url(xmas/wall-aurora.svg) top/100% 55% no-repeat,url(xmas/wall-garland.svg) top/auto 30vh repeat-x,url(xmas/wall-night.svg) 0 0/auto 62vh,#0A1838;opacity:0;transition:opacity .45s}'
+    + '#greetSplash.in{opacity:1}'
+    + '#greetSplash .k{font-size:clamp(11px,2.6vw,14px);letter-spacing:.2em;text-transform:uppercase;color:#E9CF72;font-weight:700}'
+    + '#greetSplash h1{margin:0;font-size:clamp(24px,6vw,44px);line-height:1.1;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.5)}'
+    + '#greetSplash .v{width:min(92vw,880px,calc((100vh - 270px) * 16 / 9));aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:2px solid #D4AF37;box-shadow:0 10px 40px rgba(0,0,0,.6),0 0 0 6px rgba(212,175,55,.15);background:#000}'
+    + '#greetSplash iframe,#greetBox iframe{width:100%;height:100%;border:0;display:block}'
+    + '#greetSplash button{appearance:none;border:0;border-radius:999px;padding:14px 40px;font:800 18px/1 system-ui,sans-serif;background:#D4AF37;color:#2a1a08;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.45);min-height:48px}'
+    + '#greetSplash button:active{transform:scale(.97)}'
+    + '#greetBox{margin:10px 0 16px;aspect-ratio:16/9;width:100%;border-radius:14px;overflow:hidden;border:2px solid #D4AF37;background:#000;box-shadow:0 6px 20px rgba(0,0,0,.35)}'
+    + '#greetLab{position:fixed;left:8px;bottom:8px;z-index:2147483100;background:rgba(0,0,0,.78);color:#fff;font:600 12px/1.2 system-ui,sans-serif;border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;max-width:260px}'
+    + '#greetLab b{width:100%;color:#E9CF72}#greetLab button,#greetLab a{background:#333;color:#fff;border:1px solid #666;border-radius:6px;padding:6px 8px;font:inherit;text-decoration:none;cursor:pointer}';
+  document.head.appendChild(css);
+
+  function frame(){ var f = document.createElement('iframe'); f.src = SRC; f.title = 'A message from Mr Eric'; f.loading = 'eager';
+    f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share'; f.setAttribute('allowfullscreen', ''); f.referrerPolicy = 'strict-origin-when-cross-origin'; return f; }
+
+  /* ---- opening splash ---- */
+  function splash(force){
+    if(document.getElementById('greetSplash')) return;
+    if(!force){
+      if(!active()) return;
+      try{ if(sessionStorage.getItem('greetSplashSeen1')) return; }catch(e){}
+    }
+    var s = document.createElement('div'); s.id = 'greetSplash'; s.setAttribute('role', 'dialog'); s.setAttribute('aria-label', 'A message from Mr Eric');
+    s.innerHTML = '<div class="k">Merry Christmas &amp; Happy New Year</div><h1>A message from Mr Eric</h1><div class="v"></div><button type="button">Enter app</button>';
+    s.querySelector('.v').appendChild(frame());
+    s.querySelector('button').addEventListener('click', function(){
+      try{ sessionStorage.setItem('greetSplashSeen1', '1'); }catch(e){}
+      s.classList.remove('in'); setTimeout(function(){ s.remove(); }, 450);
+    });
+    document.body.appendChild(s); requestAnimationFrame(function(){ requestAnimationFrame(function(){ s.classList.add('in'); }); });
+  }
+
+  /* ---- in-app player, top of home, no close / collapse / drag ---- */
+  function mount(){
+    var app = document.getElementById('app'); if(!app) return;
+    var ex = document.getElementById('greetBox');
+    var home = !location.hash || location.hash === '#';
+    if(!active() || !home){ if(ex) ex.remove(); return; }
+    if(ex && ex.parentNode === app && app.firstChild === ex) return;
+    if(ex) ex.remove();
+    var b = document.createElement('div'); b.id = 'greetBox'; b.appendChild(frame());
+    app.insertBefore(b, app.firstChild);
+  }
+  function start(){
+    var app = document.getElementById('app');
+    if(app){ new MutationObserver(mount).observe(app, {childList: true}); window.addEventListener('hashchange', function(){ setTimeout(mount, 50); }); mount(); }
+    splash(LAB && qs.get('nosplash') == null && (!qs.get('sim') || qs.get('sim') === 'in'));
+    if(LAB){
+      var p = document.createElement('div'); p.id = 'greetLab';
+      p.innerHTML = '<b data-a="tog" style="cursor:pointer">Lab &#9662;</b><span id="greetLabBody" style="display:none;flex-wrap:wrap;gap:6px"><button data-a="splash">Replay splash</button><a href="?sim=before">Before window</a><a href="?sim=in">In window</a><a href="?sim=after">After window</a><a href="?nosplash=1&sim=in">In window, no splash</a>'
+        + '<span style="width:100%">Video id: <input id="greetVid" value="' + CFG.id + '" size="12" style="font:inherit"> <button data-a="vid">Load</button></span></span>';
+      p.addEventListener('click', function(e){ var a = e.target.getAttribute && e.target.getAttribute('data-a');
+        if(a === 'tog'){ var bd = document.getElementById('greetLabBody'); bd.style.display = bd.style.display === 'none' ? 'flex' : 'none'; }
+        if(a === 'splash'){ var o = document.getElementById('greetSplash'); if(o) o.remove(); try{ sessionStorage.removeItem('greetSplashSeen1'); }catch(x){} splash(true); }
+        if(a === 'vid'){ var v = document.getElementById('greetVid').value.trim(); var m = v.match(/[?&]v=([\w-]{11})/) || v.match(/youtu\.be\/([\w-]{11})/); location.search = '?v=' + (m ? m[1] : v) + (qs.get('sim') ? '&sim=' + qs.get('sim') : '&sim=in'); } });
+      document.body.appendChild(p);
+    }
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+<!--GREET-END-->
