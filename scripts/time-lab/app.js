@@ -17,8 +17,8 @@ function gameIcon(kind){
 }
 function viewHome(){
   var h='<a class="back-link" href="grammar.html">\u2190 Back to Grammar Practice</a><div class="section-head"><h2>Telling the time</h2></div>';
-  h+='<p class="tt-sub">14 exercises, 20 items each. The first item in every set is solved for you. </p><div class="tt-grid">';
-  for(var ex=1;ex<=14;ex++){
+  h+='<p class="tt-sub">13 exercises, 20 items each. The first item in every set is solved for you. </p><div class="tt-grid">';
+  for(var ex=1;ex<=13;ex++){
     h+='<div class="tt-card"><h3><i>'+ex+'</i>'+esc(EX[ex].t)+'</h3><p>'+esc(EX[ex].d)+'</p><div class="tt-pills">';
     LEVELS.forEach(function(L){ var c=doneCount(ex,L[0]); h+='<a class="tt-pill'+(c>=N_PER?' full':'')+'" href="#ex'+ex+'/'+L[0]+'">'+L[1]+'<small>'+c+' / '+N_PER+'</small></a>'; });
     h+='</div></div>';
@@ -57,7 +57,7 @@ function viewEx(ex,lv){
   var h='<a class="back-link" href="#">← All exercises</a><div class="section-head"><h2>'+ex+'. '+esc(EX[ex].t)+'</h2></div>';
   h+='<div class="tt-lv">'+LEVELS.map(function(L){ return '<a class="'+(L[0]===lv?'on':'')+'" href="#ex'+ex+'/'+L[0]+'">'+L[1]+'</a>'; }).join('')+'</div>';
   h+='<div class="tt-bar"><span>'+LVSUB[lv]+'</span><span id="ttScore"></span></div><div class="gg-list" id="ttList">'+list.map(function(it,i){ return itemHtml(it,i,st); }).join('')+'</div><div id="ttEnd"></div>';
-  h+='<div class="tt-act"><a class="tt-btn" href="#ex'+ex+'/'+lv+'" id="ttReset">Start this level again</a>'+(ex<14?'<a class="tt-btn main" href="#ex'+(ex+1)+'/'+lv+'">Next exercise →</a>':'<a class="tt-btn main" href="#">All exercises</a>')+'</div>';
+  h+='<div class="tt-act"><a class="tt-btn" href="#ex'+ex+'/'+lv+'" id="ttReset">Start this level again</a>'+(ex<13?'<a class="tt-btn main" href="#ex'+(ex+1)+'/'+lv+'">Next exercise →</a>':'<a class="tt-btn main" href="#">All exercises</a>')+'</div>';
   APP.innerHTML=h;
   var root=document.getElementById('ttList');
   function score(){ var ok=0,dn=1; for(var k in st.d){ dn++; if(st.d[k]===1) ok++; } ok+=1;
