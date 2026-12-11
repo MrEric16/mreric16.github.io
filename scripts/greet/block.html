@@ -6,7 +6,7 @@
   var LAB = !!window.GREET_LAB, qs = new URLSearchParams(location.search);
   if(LAB && qs.get('v')) CFG.id = qs.get('v');
   function now(){
-    var sim = LAB ? qs.get('sim') : null;
+    var sim = LAB ? (qs.get('sim') || 'in') : null;   /* the lab defaults to 'inside the window' so both pieces are visible */
     if(sim === 'before') return CFG.start - 3600e3;
     if(sim === 'in') return CFG.start + 3600e3;
     if(sim === 'after') return CFG.end + 3600e3;
