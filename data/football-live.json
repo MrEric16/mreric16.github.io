@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T21:13:49.335681Z",
+  "generatedAt": "2026-12-11T21:27:28.697158Z",
   "standings": {
     "PL": [
       {
@@ -512,7 +512,7 @@
         "w": 5,
         "d": 1,
         "l": 7,
-        "gf": 12,
+        "gf": 13,
         "ga": 28,
         "pts": 16
       },
@@ -563,7 +563,7 @@
         "d": 4,
         "l": 7,
         "gf": 9,
-        "ga": 20,
+        "ga": 21,
         "pts": 10
       },
       {
@@ -641,12 +641,12 @@
       {
         "name": "Frosinone",
         "pld": 15,
-        "w": 8,
-        "d": 3,
+        "w": 7,
+        "d": 4,
         "l": 4,
         "gf": 34,
-        "ga": 25,
-        "pts": 27
+        "ga": 26,
+        "pts": 25
       },
       {
         "name": "Juventus",
@@ -749,6 +749,16 @@
         "pts": 12
       },
       {
+        "name": "Udinese",
+        "pld": 15,
+        "w": 2,
+        "d": 4,
+        "l": 9,
+        "gf": 16,
+        "ga": 32,
+        "pts": 10
+      },
+      {
         "name": "Venezia FC",
         "pld": 14,
         "w": 3,
@@ -766,16 +776,6 @@
         "l": 9,
         "gf": 17,
         "ga": 33,
-        "pts": 9
-      },
-      {
-        "name": "Udinese",
-        "pld": 15,
-        "w": 2,
-        "d": 3,
-        "l": 10,
-        "gf": 15,
-        "ga": 32,
         "pts": 9
       },
       {
@@ -2917,7 +2917,7 @@
             "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 3
             },
             "halfTime": {
@@ -3682,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-11T19:45:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 15,
           "homeTeam": {
             "id": 115,
@@ -3695,15 +3695,15 @@
             "shortName": "Frosinone"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 2
             }
           },
           "competition": {
@@ -4463,7 +4463,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-11T19:45:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 14,
           "homeTeam": {
             "id": 519,
@@ -4476,15 +4476,15 @@
             "shortName": "Toulouse"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             }
           },
           "competition": {
