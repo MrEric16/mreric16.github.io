@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T22:59:42.816642Z",
+  "generatedAt": "2026-12-11T23:14:43.169033Z",
   "standings": {
     "PL": [
       {
@@ -4007,15 +4007,15 @@
             "shortName": "Frosinone"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 3
             },
             "halfTime": {
-              "home": 1,
-              "away": 2
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -4449,6 +4449,37 @@
             },
             "halfTime": {
               "home": 3,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-11-29T14:00:00Z",
+          "status": "FINISHED",
+          "matchday": 13,
+          "homeTeam": {
+            "id": 471,
+            "name": "US Sassuolo Calcio",
+            "shortName": "Sassuolo"
+          },
+          "awayTeam": {
+            "id": 113,
+            "name": "SSC Napoli",
+            "shortName": "Napoli"
+          },
+          "score": {
+            "winner": "DRAW",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 0,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 0,
               "away": 0
             }
           },
