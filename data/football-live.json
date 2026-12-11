@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:51:16.000584Z",
+  "generatedAt": "2026-12-11T20:43:32.856148Z",
   "standings": {
     "PL": [
       {
@@ -246,13 +246,13 @@
       },
       {
         "name": "Sevilla FC",
-        "pld": 15,
+        "pld": 16,
         "w": 7,
-        "d": 4,
+        "d": 5,
         "l": 4,
         "gf": 28,
         "ga": 23,
-        "pts": 25
+        "pts": 26
       },
       {
         "name": "Athletic",
@@ -386,13 +386,13 @@
       },
       {
         "name": "Elche",
-        "pld": 15,
+        "pld": 16,
         "w": 2,
-        "d": 5,
+        "d": 6,
         "l": 8,
         "gf": 17,
         "ga": 26,
-        "pts": 11
+        "pts": 12
       },
       {
         "name": "Málaga",
@@ -508,12 +508,12 @@
       },
       {
         "name": "HSV",
-        "pld": 12,
+        "pld": 13,
         "w": 5,
         "d": 1,
-        "l": 6,
+        "l": 7,
         "gf": 12,
-        "ga": 25,
+        "ga": 28,
         "pts": 16
       },
       {
@@ -558,13 +558,13 @@
       },
       {
         "name": "Schalke",
-        "pld": 12,
-        "w": 1,
+        "pld": 13,
+        "w": 2,
         "d": 4,
         "l": 7,
-        "gf": 6,
+        "gf": 9,
         "ga": 20,
-        "pts": 7
+        "pts": 10
       },
       {
         "name": "Union Berlin",
@@ -640,13 +640,13 @@
       },
       {
         "name": "Frosinone",
-        "pld": 14,
-        "w": 7,
+        "pld": 15,
+        "w": 8,
         "d": 3,
         "l": 4,
-        "gf": 32,
-        "ga": 24,
-        "pts": 24
+        "gf": 34,
+        "ga": 25,
+        "pts": 27
       },
       {
         "name": "Juventus",
@@ -770,12 +770,12 @@
       },
       {
         "name": "Udinese",
-        "pld": 14,
+        "pld": 15,
         "w": 2,
         "d": 3,
-        "l": 9,
-        "gf": 14,
-        "ga": 30,
+        "l": 10,
+        "gf": 15,
+        "ga": 32,
         "pts": 9
       },
       {
@@ -891,22 +891,22 @@
         "pts": 19
       },
       {
+        "name": "Toulouse",
+        "pld": 14,
+        "w": 4,
+        "d": 6,
+        "l": 4,
+        "gf": 19,
+        "ga": 19,
+        "pts": 18
+      },
+      {
         "name": "RC Lens",
         "pld": 13,
         "w": 5,
         "d": 2,
         "l": 6,
         "gf": 23,
-        "ga": 19,
-        "pts": 17
-      },
-      {
-        "name": "Toulouse",
-        "pld": 13,
-        "w": 4,
-        "d": 5,
-        "l": 4,
-        "gf": 19,
         "ga": 19,
         "pts": 17
       },
@@ -932,13 +932,13 @@
       },
       {
         "name": "Auxerre",
-        "pld": 13,
+        "pld": 14,
         "w": 3,
-        "d": 3,
+        "d": 4,
         "l": 7,
         "gf": 15,
         "ga": 28,
-        "pts": 12
+        "pts": 13
       },
       {
         "name": "Troyes",
@@ -2120,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-11T20:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 285,
@@ -2133,11 +2133,11 @@
             "shortName": "Sevilla FC"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -2901,7 +2901,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-11T19:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 13,
           "homeTeam": {
             "id": 7,
@@ -2914,15 +2914,15 @@
             "shortName": "Schalke"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 3
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 3
             }
           },
           "competition": {
@@ -3682,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-11T19:45:00Z",
-          "status": "TIMED",
+          "status": "PAUSED",
           "matchday": 15,
           "homeTeam": {
             "id": 115,
@@ -3695,15 +3695,15 @@
             "shortName": "Frosinone"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 2
             }
           },
           "competition": {
@@ -4463,7 +4463,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-11T19:45:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 14,
           "homeTeam": {
             "id": 519,
@@ -4476,15 +4476,15 @@
             "shortName": "Toulouse"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             }
           },
           "competition": {
