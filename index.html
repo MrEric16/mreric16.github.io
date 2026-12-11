@@ -22,7 +22,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mr Eric's Lounge</title>
-<meta name="app-build" content="20261209210133">
+<meta name="app-build" content="20261211033759">
 <script>
   // PWA update-detection: an installed home-screen app's standalone-mode navigation
   // cache can hold an old shell far longer than the CDN's 10-minute cache -
@@ -45264,6 +45264,36 @@ window.__uaeChoose=function(v){try{localStorage.setItem('uaeChoice',v?'uae':'oth
 apply();
 
 setInterval(function(){subtitle();ribbon();},30000);
+})();
+</script>
+<script>
+/* Sindarov tribute card: home page only, text only, dismissible, live until 2026-12-14 08:36 Tashkent (3 days from 2026-12-11 08:36). */
+(function(){
+  var END = Date.parse('2026-12-14T08:36:00+05:00'), KEY = 'sindarovCardDismissed1';
+  function dismissed(){ try{ return localStorage.getItem(KEY) === '1'; }catch(e){ return false; } }
+  function mount(){
+    var app = document.getElementById('app');
+    if(!app || Date.now() >= END || dismissed()) { var o = document.getElementById('sindarovCard'); if(o) o.remove(); return; }
+    var home = !location.hash || location.hash === '#';
+    var ex = document.getElementById('sindarovCard');
+    if(!home){ if(ex) ex.remove(); return; }
+    if(ex && ex.parentNode === app && app.firstChild === ex) return;
+    if(ex) ex.remove();
+    var c = document.createElement('div'); c.id = 'sindarovCard';
+    c.style.cssText = 'position:relative;margin:10px 0 14px;padding:14px 44px 14px 16px;border-radius:14px;background:var(--card,#FBF5EA);color:var(--ink,#3D2A22);border:1.5px solid var(--gold,#D4AF37);box-shadow:0 2px 10px rgba(0,0,0,.12);font-family:inherit;line-height:1.35';
+    c.innerHTML = '<div style="font-weight:800;font-size:1.05em">Javokhir Sindarov \u2014 World Chess Champion</div>'
+      + '<div style="margin-top:4px;font-size:.92em">Uzbekistan\u2019s grandmaster beat Gukesh to win the 2026 world title. <a href="https://www.espn.com/chess/story/_/id/50740555/gukesh-sindarov-live-fide-world-chess-championship-2026-game-13-latest-updates" target="_blank" rel="noopener" style="color:var(--coral,#7A2E35);font-weight:700">Read more</a></div>'
+      + '<button type="button" aria-label="Close" style="position:absolute;top:6px;right:8px;width:34px;height:34px;border:0;background:transparent;color:inherit;font-size:22px;line-height:1;cursor:pointer">\u00d7</button>';
+    c.querySelector('button').addEventListener('click', function(){ try{ localStorage.setItem(KEY, '1'); }catch(e){} c.remove(); });
+    app.insertBefore(c, app.firstChild);
+  }
+  function start(){
+    var app = document.getElementById('app'); if(!app) return;
+    new MutationObserver(function(){ mount(); }).observe(app, {childList:true});
+    window.addEventListener('hashchange', function(){ setTimeout(mount, 50); });
+    mount();
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 <!--XMAS-JS-START-->
