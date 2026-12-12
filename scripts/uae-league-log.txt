@@ -178,7 +178,7 @@ TSDB_FALLBACK_FAILED
 [uae-tsdb] UNMAPPED team name: 'Dibba Al Fujairah'
 [uae-tsdb] UNMAPPED team name: 'Al Bataeh'
 [uae-tsdb] UNMAPPED team name: 'Dibba Al Fujairah'
-[uae-365] fixtures: paging={"previousPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866893&direction=-1", "nextPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866881&direction=1"}
+[uae-365] fixtures: paging={"previousPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866893&direction=-1", "nextPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866883&direction=1"}
 [uae-365]   game Baniyas -1.0--1.0 Shabab Al Ahly 2026-12-12T17:45:00+05:00 st=2/Sched.
 [uae-365]   game Al Ain -1.0--1.0 Hatta Club 2026-12-12T17:45:00+05:00 st=2/Sched.
 [uae-365]   game Al Wasl -1.0--1.0 Sharjah SC 2026-12-12T20:30:00+05:00 st=2/Sched.
@@ -191,7 +191,9 @@ TSDB_FALLBACK_FAILED
 [uae-365]   game Ajman Club -1.0--1.0 Al Wasl 2026-12-23T20:35:00+05:00 st=2/Sched.
 [uae-365]   game Al Nasr Dubai -1.0--1.0 Khor Fakkan 2026-12-24T17:50:00+05:00 st=2/Sched.
 [uae-365]   game Sharjah SC -1.0--1.0 Al Ain 2026-12-24T20:35:00+05:00 st=2/Sched.
-[uae-365] fixtures: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=12
+[uae-365]   game Jazira Abu Dhabi -1.0--1.0 Al Dhafra 2026-12-25T17:50:00+05:00 st=2/Sched.
+[uae-365]   game Shabab Al Ahly -1.0--1.0 Al-Wahda 2026-12-25T20:35:00+05:00 st=2/Sched.
+[uae-365] fixtures: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=14
 [uae-365]   sample: {"startTime": "2026-12-12T17:45:00+05:00", "statusGroup": 2, "statusText": "Scheduled", "shortStatusText": "Sched."} home=Baniyas -1.0 away=Shabab Al Ahly -1.0
 [uae-365] verified current
 [uae-365] wrote data/uae-league-live.json: 64 results, 60 fixtures, 0 new
