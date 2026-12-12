@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T14:30:40.841077Z",
+  "generatedAt": "2026-12-12T14:45:49.571823Z",
   "standings": {
     "PL": [
       {
@@ -450,11 +450,11 @@
         "name": "RB Leipzig",
         "pld": 13,
         "w": 7,
-        "d": 2,
-        "l": 4,
+        "d": 1,
+        "l": 5,
         "gf": 35,
-        "ga": 19,
-        "pts": 23
+        "ga": 20,
+        "pts": 22
       },
       {
         "name": "Augsburg",
@@ -507,6 +507,16 @@
         "pts": 16
       },
       {
+        "name": "1. FC Köln",
+        "pld": 13,
+        "w": 4,
+        "d": 4,
+        "l": 5,
+        "gf": 17,
+        "ga": 17,
+        "pts": 16
+      },
+      {
         "name": "HSV",
         "pld": 13,
         "w": 5,
@@ -525,16 +535,6 @@
         "gf": 19,
         "ga": 22,
         "pts": 15
-      },
-      {
-        "name": "1. FC Köln",
-        "pld": 13,
-        "w": 3,
-        "d": 5,
-        "l": 5,
-        "gf": 16,
-        "ga": 17,
-        "pts": 14
       },
       {
         "name": "SC Paderborn",
@@ -2120,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-12T13:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 88,
@@ -2133,15 +2133,15 @@
             "shortName": "Alavés"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 3,
+              "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 0
             }
           },
           "competition": {
