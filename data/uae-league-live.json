@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T12:32:54.814298+00:00",
+  "generatedAt": "2026-12-12T20:15:18.739064+00:00",
   "teams": [
     "Al Jazira Club",
     "Al Ain FC",
@@ -19,13 +19,24 @@
   "standings": [
     {
       "team": "Al Wasl",
+      "played": 11,
+      "won": 7,
+      "drawn": 2,
+      "lost": 2,
+      "gf": 27,
+      "ga": 13,
+      "gd": 14,
+      "points": 23
+    },
+    {
+      "team": "Shabab Al Ahli Club",
       "played": 10,
       "won": 7,
       "drawn": 1,
       "lost": 2,
-      "gf": 26,
-      "ga": 12,
-      "gd": 14,
+      "gf": 19,
+      "ga": 9,
+      "gd": 10,
       "points": 22
     },
     {
@@ -41,36 +52,25 @@
     },
     {
       "team": "Sharjah FC",
-      "played": 9,
+      "played": 10,
       "won": 6,
-      "drawn": 1,
+      "drawn": 2,
       "lost": 2,
-      "gf": 20,
-      "ga": 10,
+      "gf": 21,
+      "ga": 11,
       "gd": 10,
-      "points": 19
-    },
-    {
-      "team": "Shabab Al Ahli Club",
-      "played": 9,
-      "won": 6,
-      "drawn": 1,
-      "lost": 2,
-      "gf": 16,
-      "ga": 8,
-      "gd": 8,
-      "points": 19
+      "points": 20
     },
     {
       "team": "Al Ain FC",
-      "played": 9,
-      "won": 5,
+      "played": 10,
+      "won": 6,
       "drawn": 2,
       "lost": 2,
-      "gf": 15,
+      "gf": 19,
       "ga": 10,
-      "gd": 5,
-      "points": 17
+      "gd": 9,
+      "points": 20
     },
     {
       "team": "Al Wahda",
@@ -129,13 +129,13 @@
     },
     {
       "team": "Baniyas SC",
-      "played": 9,
+      "played": 10,
       "won": 2,
       "drawn": 2,
-      "lost": 5,
-      "gf": 9,
-      "ga": 14,
-      "gd": -5,
+      "lost": 6,
+      "gf": 10,
+      "ga": 17,
+      "gd": -7,
       "points": 8
     },
     {
@@ -150,17 +150,6 @@
       "points": 8
     },
     {
-      "team": "Hatta Club",
-      "played": 9,
-      "won": 2,
-      "drawn": 0,
-      "lost": 7,
-      "gf": 9,
-      "ga": 18,
-      "gd": -9,
-      "points": 6
-    },
-    {
       "team": "Al Dhafra",
       "played": 10,
       "won": 2,
@@ -170,26 +159,20 @@
       "ga": 20,
       "gd": -11,
       "points": 6
+    },
+    {
+      "team": "Hatta Club",
+      "played": 10,
+      "won": 2,
+      "drawn": 0,
+      "lost": 8,
+      "gf": 9,
+      "ga": 22,
+      "gd": -13,
+      "points": 6
     }
   ],
   "fixtures": [
-    {
-      "home": "Al Ain FC",
-      "away": "Hatta Club",
-      "start": "2026-12-12T14:45:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "Al Wasl",
-      "away": "Sharjah FC",
-      "start": "2026-12-12T17:30:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "Baniyas SC",
-      "away": "Shabab Al Ahli Club",
-      "start": "2026-12-12T17:45:00+05:00"
-    },
     {
       "home": "Ittihad Kalba FC",
       "away": "Al Wahda",
@@ -1078,6 +1061,30 @@
       "away": "Baniyas SC",
       "start": "2026-12-05T20:25:00+05:00",
       "homeScore": 0,
+      "awayScore": 1,
+      "finished": true
+    },
+    {
+      "home": "Baniyas SC",
+      "away": "Shabab Al Ahli Club",
+      "start": "2026-12-12T17:45:00+05:00",
+      "homeScore": 1,
+      "awayScore": 3,
+      "finished": true
+    },
+    {
+      "home": "Al Ain FC",
+      "away": "Hatta Club",
+      "start": "2026-12-12T17:45:00+05:00",
+      "homeScore": 4,
+      "awayScore": 0,
+      "finished": true
+    },
+    {
+      "home": "Al Wasl",
+      "away": "Sharjah FC",
+      "start": "2026-12-12T20:30:00+05:00",
+      "homeScore": 1,
       "awayScore": 1,
       "finished": true
     }
