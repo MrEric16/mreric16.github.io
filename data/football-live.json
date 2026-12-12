@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:31:07.657442Z",
+  "generatedAt": "2026-12-12T15:46:16.450222Z",
   "standings": {
     "PL": [
       {
@@ -255,6 +255,16 @@
         "pts": 26
       },
       {
+        "name": "Villarreal",
+        "pld": 16,
+        "w": 7,
+        "d": 3,
+        "l": 6,
+        "gf": 25,
+        "ga": 20,
+        "pts": 24
+      },
+      {
         "name": "Athletic",
         "pld": 15,
         "w": 6,
@@ -263,16 +273,6 @@
         "gf": 25,
         "ga": 16,
         "pts": 23
-      },
-      {
-        "name": "Villarreal",
-        "pld": 16,
-        "w": 6,
-        "d": 4,
-        "l": 6,
-        "gf": 24,
-        "ga": 20,
-        "pts": 22
       },
       {
         "name": "Real Sociedad",
@@ -315,16 +315,6 @@
         "pts": 19
       },
       {
-        "name": "Rayo Vallecano",
-        "pld": 16,
-        "w": 5,
-        "d": 4,
-        "l": 7,
-        "gf": 18,
-        "ga": 28,
-        "pts": 19
-      },
-      {
         "name": "Deportivo",
         "pld": 15,
         "w": 4,
@@ -332,6 +322,16 @@
         "l": 5,
         "gf": 19,
         "ga": 23,
+        "pts": 18
+      },
+      {
+        "name": "Rayo Vallecano",
+        "pld": 16,
+        "w": 5,
+        "d": 3,
+        "l": 8,
+        "gf": 18,
+        "ga": 29,
         "pts": 18
       },
       {
@@ -413,7 +413,7 @@
         "d": 3,
         "l": 1,
         "gf": 23,
-        "ga": 9,
+        "ga": 10,
         "pts": 30
       },
       {
@@ -492,7 +492,7 @@
         "w": 5,
         "d": 3,
         "l": 5,
-        "gf": 29,
+        "gf": 30,
         "ga": 25,
         "pts": 18
       },
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-12T15:00:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 15,
           "homeTeam": {
             "id": 349,
@@ -1352,11 +1352,11 @@
             "shortName": "Newcastle"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
-              "away": 3
+              "home": null,
+              "away": null
             },
             "halfTime": {
               "home": null,
@@ -1370,7 +1370,7 @@
         },
         {
           "utcDate": "2026-12-12T15:00:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 15,
           "homeTeam": {
             "id": 64,
@@ -1383,11 +1383,11 @@
             "shortName": "Leeds United"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
-              "away": 0
+              "home": null,
+              "away": null
             },
             "halfTime": {
               "home": null,
@@ -1401,7 +1401,7 @@
         },
         {
           "utcDate": "2026-12-12T15:00:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 15,
           "homeTeam": {
             "id": 63,
@@ -1414,11 +1414,11 @@
             "shortName": "Brentford"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
-              "away": 2
+              "home": null,
+              "away": null
             },
             "halfTime": {
               "home": null,
@@ -2164,10 +2164,10 @@
             "shortName": "Rayo Vallecano"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "halfTime": {
@@ -2932,7 +2932,7 @@
         },
         {
           "utcDate": "2026-12-12T14:30:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 13,
           "homeTeam": {
             "id": 29,
@@ -2945,15 +2945,15 @@
             "shortName": "Elversberg"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
-              "away": 2
+              "home": null,
+              "away": null
             },
             "halfTime": {
-              "home": 0,
-              "away": 2
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2963,7 +2963,7 @@
         },
         {
           "utcDate": "2026-12-12T14:30:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 13,
           "homeTeam": {
             "id": 10,
@@ -2976,15 +2976,15 @@
             "shortName": "Union Berlin"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 1,
-              "away": 0
+              "home": null,
+              "away": null
             },
             "halfTime": {
-              "home": 1,
-              "away": 0
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2994,7 +2994,7 @@
         },
         {
           "utcDate": "2026-12-12T14:30:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 13,
           "homeTeam": {
             "id": 4,
@@ -3007,15 +3007,15 @@
             "shortName": "Augsburg"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 4,
-              "away": 0
+              "home": null,
+              "away": null
             },
             "halfTime": {
-              "home": 4,
-              "away": 0
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -3025,7 +3025,7 @@
         },
         {
           "utcDate": "2026-12-12T14:30:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 13,
           "homeTeam": {
             "id": 1,
@@ -3038,15 +3038,15 @@
             "shortName": "RB Leipzig"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 3,
-              "away": 1
+              "home": null,
+              "away": null
             },
             "halfTime": {
-              "home": 3,
-              "away": 1
+              "home": null,
+              "away": null
             }
           },
           "competition": {
