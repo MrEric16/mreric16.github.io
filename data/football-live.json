@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:16:02.659211Z",
+  "generatedAt": "2026-12-12T15:31:07.657442Z",
   "standings": {
     "PL": [
       {
@@ -38,7 +38,7 @@
         "w": 6,
         "d": 7,
         "l": 2,
-        "gf": 27,
+        "gf": 28,
         "ga": 13,
         "pts": 25
       },
@@ -88,7 +88,7 @@
         "w": 6,
         "d": 4,
         "l": 5,
-        "gf": 20,
+        "gf": 21,
         "ga": 20,
         "pts": 22
       },
@@ -159,7 +159,7 @@
         "d": 7,
         "l": 6,
         "gf": 15,
-        "ga": 19,
+        "ga": 20,
         "pts": 13
       },
       {
@@ -179,7 +179,7 @@
         "d": 3,
         "l": 9,
         "gf": 18,
-        "ga": 30,
+        "ga": 31,
         "pts": 12
       },
       {
@@ -265,6 +265,16 @@
         "pts": 23
       },
       {
+        "name": "Villarreal",
+        "pld": 16,
+        "w": 6,
+        "d": 4,
+        "l": 6,
+        "gf": 24,
+        "ga": 20,
+        "pts": 22
+      },
+      {
         "name": "Real Sociedad",
         "pld": 16,
         "w": 7,
@@ -273,16 +283,6 @@
         "gf": 26,
         "ga": 34,
         "pts": 22
-      },
-      {
-        "name": "Villarreal",
-        "pld": 15,
-        "w": 6,
-        "d": 3,
-        "l": 6,
-        "gf": 24,
-        "ga": 20,
-        "pts": 21
       },
       {
         "name": "Alavés",
@@ -315,6 +315,16 @@
         "pts": 19
       },
       {
+        "name": "Rayo Vallecano",
+        "pld": 16,
+        "w": 5,
+        "d": 4,
+        "l": 7,
+        "gf": 18,
+        "ga": 28,
+        "pts": 19
+      },
+      {
         "name": "Deportivo",
         "pld": 15,
         "w": 4,
@@ -322,16 +332,6 @@
         "l": 5,
         "gf": 19,
         "ga": 23,
-        "pts": 18
-      },
-      {
-        "name": "Rayo Vallecano",
-        "pld": 15,
-        "w": 5,
-        "d": 3,
-        "l": 7,
-        "gf": 18,
-        "ga": 28,
         "pts": 18
       },
       {
@@ -412,7 +412,7 @@
         "w": 9,
         "d": 3,
         "l": 1,
-        "gf": 22,
+        "gf": 23,
         "ga": 9,
         "pts": 30
       },
@@ -452,7 +452,7 @@
         "w": 7,
         "d": 1,
         "l": 5,
-        "gf": 35,
+        "gf": 36,
         "ga": 22,
         "pts": 22
       },
@@ -464,6 +464,16 @@
         "l": 3,
         "gf": 25,
         "ga": 20,
+        "pts": 19
+      },
+      {
+        "name": "Elversberg",
+        "pld": 13,
+        "w": 6,
+        "d": 1,
+        "l": 6,
+        "gf": 24,
+        "ga": 26,
         "pts": 19
       },
       {
@@ -483,7 +493,7 @@
         "d": 3,
         "l": 5,
         "gf": 29,
-        "ga": 24,
+        "ga": 25,
         "pts": 18
       },
       {
@@ -497,23 +507,13 @@
         "pts": 17
       },
       {
-        "name": "Elversberg",
-        "pld": 13,
-        "w": 5,
-        "d": 2,
-        "l": 6,
-        "gf": 22,
-        "ga": 26,
-        "pts": 17
-      },
-      {
         "name": "1. FC Köln",
         "pld": 13,
         "w": 4,
         "d": 4,
         "l": 5,
         "gf": 19,
-        "ga": 17,
+        "ga": 18,
         "pts": 16
       },
       {
@@ -540,11 +540,11 @@
         "name": "SC Paderborn",
         "pld": 13,
         "w": 3,
-        "d": 5,
-        "l": 5,
+        "d": 4,
+        "l": 6,
         "gf": 16,
-        "ga": 17,
-        "pts": 14
+        "ga": 19,
+        "pts": 13
       },
       {
         "name": "Hoffenheim",
@@ -1356,7 +1356,7 @@
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 2
+              "away": 3
             },
             "halfTime": {
               "home": null,
@@ -1418,7 +1418,7 @@
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 1
+              "away": 2
             },
             "halfTime": {
               "home": null,
@@ -2151,7 +2151,7 @@
         },
         {
           "utcDate": "2026-12-12T15:15:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 94,
@@ -2164,11 +2164,11 @@
             "shortName": "Rayo Vallecano"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -2945,15 +2945,15 @@
             "shortName": "Elversberg"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 2
             }
           },
           "competition": {
@@ -2983,8 +2983,8 @@
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             }
           },
           "competition": {
@@ -3014,8 +3014,8 @@
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 4,
+              "away": 0
             }
           },
           "competition": {
@@ -3042,11 +3042,11 @@
             "duration": "REGULAR",
             "fullTime": {
               "home": 3,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 3,
+              "away": 1
             }
           },
           "competition": {
@@ -3681,6 +3681,37 @@
     "SA": {
       "fixtures": [
         {
+          "utcDate": "2026-12-11T19:45:00Z",
+          "status": "TIMED",
+          "matchday": 15,
+          "homeTeam": {
+            "id": 115,
+            "name": "Udinese Calcio",
+            "shortName": "Udinese"
+          },
+          "awayTeam": {
+            "id": 470,
+            "name": "Frosinone Calcio",
+            "shortName": "Frosinone"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
+        {
           "utcDate": "2026-12-12T14:00:00Z",
           "status": "IN_PLAY",
           "matchday": 15,
@@ -3958,71 +3989,9 @@
             "name": "Serie A"
           },
           "venue": null
-        },
-        {
-          "utcDate": "2026-12-18T17:30:00Z",
-          "status": "TIMED",
-          "matchday": 16,
-          "homeTeam": {
-            "id": 470,
-            "name": "Frosinone Calcio",
-            "shortName": "Frosinone"
-          },
-          "awayTeam": {
-            "id": 110,
-            "name": "SS Lazio",
-            "shortName": "Lazio"
-          },
-          "score": {
-            "winner": null,
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": null,
-              "away": null
-            },
-            "halfTime": {
-              "home": null,
-              "away": null
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
         }
       ],
       "results": [
-        {
-          "utcDate": "2026-12-11T19:45:00Z",
-          "status": "FINISHED",
-          "matchday": 15,
-          "homeTeam": {
-            "id": 115,
-            "name": "Udinese Calcio",
-            "shortName": "Udinese"
-          },
-          "awayTeam": {
-            "id": 470,
-            "name": "Frosinone Calcio",
-            "shortName": "Frosinone"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 3
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 2
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
         {
           "utcDate": "2026-12-07T19:45:00Z",
           "status": "FINISHED",
@@ -4449,6 +4418,37 @@
             },
             "halfTime": {
               "home": 3,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-11-29T14:00:00Z",
+          "status": "FINISHED",
+          "matchday": 13,
+          "homeTeam": {
+            "id": 471,
+            "name": "US Sassuolo Calcio",
+            "shortName": "Sassuolo"
+          },
+          "awayTeam": {
+            "id": 113,
+            "name": "SSC Napoli",
+            "shortName": "Napoli"
+          },
+          "score": {
+            "winner": "DRAW",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 0,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 0,
               "away": 0
             }
           },
