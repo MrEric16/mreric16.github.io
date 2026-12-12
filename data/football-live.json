@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T13:00:01.186802Z",
+  "generatedAt": "2026-12-12T13:15:10.986630Z",
   "standings": {
     "PL": [
       {
@@ -288,11 +288,11 @@
         "name": "Alavés",
         "pld": 16,
         "w": 5,
-        "d": 6,
-        "l": 5,
+        "d": 5,
+        "l": 6,
         "gf": 22,
-        "ga": 21,
-        "pts": 21
+        "ga": 22,
+        "pts": 20
       },
       {
         "name": "Santander",
@@ -355,6 +355,16 @@
         "pts": 16
       },
       {
+        "name": "Levante",
+        "pld": 16,
+        "w": 3,
+        "d": 6,
+        "l": 7,
+        "gf": 20,
+        "ga": 27,
+        "pts": 15
+      },
+      {
         "name": "Celta",
         "pld": 15,
         "w": 2,
@@ -362,16 +372,6 @@
         "l": 6,
         "gf": 13,
         "ga": 18,
-        "pts": 13
-      },
-      {
-        "name": "Levante",
-        "pld": 16,
-        "w": 2,
-        "d": 7,
-        "l": 7,
-        "gf": 19,
-        "ga": 27,
         "pts": 13
       },
       {
@@ -2151,7 +2151,7 @@
         },
         {
           "utcDate": "2026-12-12T13:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 88,
@@ -2164,11 +2164,11 @@
             "shortName": "Alavés"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             },
             "halfTime": {
               "home": null,
