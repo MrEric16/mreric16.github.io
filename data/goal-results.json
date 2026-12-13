@@ -1,72 +1,6 @@
 {
-  "generatedAt": "2026-12-13T18:28:50.578436Z",
+  "generatedAt": "2026-12-13T18:58:16.246234Z",
   "results": [
-    {
-      "url": "https://www.goal.com/en/match/parma-calcio-1913-vs-roma/czd7DVLpxVf3VeXm6-7NO",
-      "date": "2026-11-21",
-      "home": "Parma Calcio 1913",
-      "away": "Roma",
-      "htHome": 0,
-      "htAway": 1,
-      "ftHome": 1,
-      "ftAway": 5,
-      "homeGoals": [
-        {
-          "scorer": "N. Elphege",
-          "minute": 54
-        }
-      ],
-      "awayGoals": [
-        {
-          "scorer": "D. Malen",
-          "minute": 39
-        },
-        {
-          "scorer": "R. Mora",
-          "minute": 71
-        }
-      ],
-      "competition": "SA"
-    },
-    {
-      "url": "https://www.goal.com/en/match/roma-vs-real-madrid/ZMWyPYqUXPK2W_Em4w1va",
-      "date": "2026-10-14",
-      "home": "Roma",
-      "away": "Real Madrid",
-      "htHome": 1,
-      "htAway": 1,
-      "ftHome": 3,
-      "ftAway": 4,
-      "homeGoals": [
-        {
-          "scorer": "M. de Roon",
-          "minute": 20
-        },
-        {
-          "scorer": "D. Malen",
-          "minute": 51
-        }
-      ],
-      "awayGoals": [
-        {
-          "scorer": "K. Mbappe",
-          "minute": 25
-        },
-        {
-          "scorer": "C. Espi",
-          "minute": 82
-        },
-        {
-          "scorer": "Endrick",
-          "minute": 85
-        },
-        {
-          "scorer": "A. Ruediger",
-          "minute": 90
-        }
-      ],
-      "competition": "real-madrid"
-    },
     {
       "url": "https://www.goal.com/en/match/real-betis-vs-barcelona/Z849VlOow-YRBNHA3Il2v",
       "date": "2026-10-17",
@@ -7953,6 +7887,51 @@
         }
       ],
       "competition": "BL1"
+    },
+    {
+      "url": "https://www.goal.com/en/match/hoffenheim-vs-bayern-munich/wrWmN7yoMiWJHJiSblEw7",
+      "date": "2026-12-13",
+      "home": "Hoffenheim",
+      "away": "Bayern Munich",
+      "htHome": 1,
+      "htAway": 1,
+      "ftHome": 3,
+      "ftAway": 1,
+      "homeGoals": [
+        {
+          "scorer": "A. Hlozek",
+          "minute": 19
+        },
+        {
+          "scorer": "F. Asllani",
+          "minute": 85
+        }
+      ],
+      "awayGoals": [
+        {
+          "scorer": "N. Brown",
+          "minute": 29
+        }
+      ],
+      "competition": "BL1"
+    },
+    {
+      "url": "https://www.goal.com/en/match/parma-calcio-1913-vs-fiorentina/rhtjBD0dhTrdYktXoNPTJ",
+      "date": "2026-12-13",
+      "home": "Parma Calcio 1913",
+      "away": "Fiorentina",
+      "htHome": 1,
+      "htAway": 0,
+      "ftHome": 1,
+      "ftAway": 0,
+      "homeGoals": [
+        {
+          "scorer": "N. Elphege",
+          "minute": 38
+        }
+      ],
+      "awayGoals": [],
+      "competition": "SA"
     }
   ],
   "scorerParseRetryCounts": {
@@ -7981,8 +7960,7 @@
     "https://www.goal.com/en/match/sevilla-vs-malaga/zIclSM9HFL234weoLsjVG": 1,
     "https://www.goal.com/en/match/venezia-vs-sassuolo/z1WgJyLMzwA1KXepYESFr": 1,
     "https://www.goal.com/en/match/fiorentina-vs-cagliari/Tlwsbk_yYNvtoY_OQie68": 1,
-    "https://www.goal.com/en/match/coventry-city-vs-aston-villa/zivO_aqoij070vzcYsvIa": 1,
-    "https://www.goal.com/en/match/hoffenheim-vs-bayern-munich/wrWmN7yoMiWJHJiSblEw7": 2,
-    "https://www.goal.com/en/match/rennes-vs-monaco/g4r4kLSAMx3LBbqpQkxYM": 1
+    "https://www.goal.com/en/match/coventry-city-vs-aston-villa/zivO_aqoij070vzcYsvIa": 2,
+    "https://www.goal.com/en/match/rennes-vs-monaco/g4r4kLSAMx3LBbqpQkxYM": 2
   }
 }
