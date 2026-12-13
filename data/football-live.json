@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-13T20:58:28.374983Z",
+  "generatedAt": "2026-12-13T21:13:30.519122Z",
   "standings": {
     "PL": [
       {
@@ -614,8 +614,8 @@
         "w": 10,
         "d": 4,
         "l": 1,
-        "gf": 30,
-        "ga": 14,
+        "gf": 31,
+        "ga": 15,
         "pts": 34
       },
       {
@@ -674,8 +674,8 @@
         "w": 5,
         "d": 5,
         "l": 5,
-        "gf": 19,
-        "ga": 15,
+        "gf": 20,
+        "ga": 16,
         "pts": 20
       },
       {
@@ -2113,37 +2113,6 @@
             "name": "Premier League"
           },
           "venue": null
-        },
-        {
-          "utcDate": "2026-12-05T15:00:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 341,
-            "name": "Leeds United FC",
-            "shortName": "Leeds United"
-          },
-          "awayTeam": {
-            "id": 349,
-            "name": "Ipswich Town FC",
-            "shortName": "Ipswich Town"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
         }
       ]
     },
@@ -2151,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-13T20:00:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 16,
           "homeTeam": {
             "id": 86,
@@ -2164,15 +2133,15 @@
             "shortName": "Osasuna"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 1,
-              "away": 0
+              "home": null,
+              "away": null
             },
             "halfTime": {
-              "home": 1,
-              "away": 0
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2476,15 +2445,15 @@
             "shortName": "Getafe"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 0
             },
             "halfTime": {
-              "home": 1,
-              "away": 0
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2507,15 +2476,15 @@
             "shortName": "Athletic"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 1,
               "away": 1
             },
             "halfTime": {
-              "home": 1,
-              "away": 0
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2538,15 +2507,15 @@
             "shortName": "Valencia"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 2
             },
             "halfTime": {
-              "home": 2,
-              "away": 2
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2919,6 +2888,99 @@
             "halfTime": {
               "home": 1,
               "away": 0
+            }
+          },
+          "competition": {
+            "name": "Primera Division"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-05T17:30:00Z",
+          "status": "FINISHED",
+          "matchday": 15,
+          "homeTeam": {
+            "id": 94,
+            "name": "Villarreal CF",
+            "shortName": "Villarreal"
+          },
+          "awayTeam": {
+            "id": 92,
+            "name": "Real Sociedad de Fútbol",
+            "shortName": "Real Sociedad"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 3,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 0,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Primera Division"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-05T15:15:00Z",
+          "status": "FINISHED",
+          "matchday": 15,
+          "homeTeam": {
+            "id": 87,
+            "name": "Rayo Vallecano de Madrid",
+            "shortName": "Rayo Vallecano"
+          },
+          "awayTeam": {
+            "id": 88,
+            "name": "Levante UD",
+            "shortName": "Levante"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 2,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Primera Division"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-05T13:00:00Z",
+          "status": "FINISHED",
+          "matchday": 15,
+          "homeTeam": {
+            "id": 5335,
+            "name": "Real Racing Club de Santander",
+            "shortName": "Santander"
+          },
+          "awayTeam": {
+            "id": 560,
+            "name": "RC Deportivo La Coruña",
+            "shortName": "Deportivo"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 2
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
@@ -3726,10 +3788,10 @@
             "shortName": "Milan"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 1
             },
             "halfTime": {
@@ -4131,15 +4193,15 @@
             "shortName": "Bologna"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 1
             },
             "halfTime": {
-              "home": 0,
-              "away": 1
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -4162,15 +4224,15 @@
             "shortName": "Sassuolo"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
               "away": 1
             },
             "halfTime": {
-              "home": 0,
-              "away": 1
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -4193,15 +4255,15 @@
             "shortName": "Venezia FC"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
               "away": 0
             },
             "halfTime": {
-              "home": 0,
-              "away": 0
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -4224,15 +4286,15 @@
             "shortName": "Frosinone"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 3
             },
             "halfTime": {
-              "home": 1,
-              "away": 2
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -4481,6 +4543,130 @@
             "halfTime": {
               "home": 4,
               "away": 1
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-05T14:00:00Z",
+          "status": "FINISHED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 5911,
+            "name": "AC Monza",
+            "shortName": "Monza"
+          },
+          "awayTeam": {
+            "id": 7397,
+            "name": "Como 1907",
+            "shortName": "Como 1907"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 2,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-04T19:45:00Z",
+          "status": "FINISHED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 103,
+            "name": "Bologna FC 1909",
+            "shortName": "Bologna"
+          },
+          "awayTeam": {
+            "id": 100,
+            "name": "AS Roma",
+            "shortName": "Roma"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-11-30T19:45:00Z",
+          "status": "FINISHED",
+          "matchday": 13,
+          "homeTeam": {
+            "id": 104,
+            "name": "Cagliari Calcio",
+            "shortName": "Cagliari"
+          },
+          "awayTeam": {
+            "id": 98,
+            "name": "AC Milan",
+            "shortName": "Milan"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 0,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 0,
+              "away": 1
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-11-30T17:30:00Z",
+          "status": "FINISHED",
+          "matchday": 13,
+          "homeTeam": {
+            "id": 5890,
+            "name": "US Lecce",
+            "shortName": "Lecce"
+          },
+          "awayTeam": {
+            "id": 102,
+            "name": "Atalanta BC",
+            "shortName": "Atalanta"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 2
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 2
             }
           },
           "competition": {
