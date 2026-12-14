@@ -4,9 +4,9 @@
 [scrape] calendar 2026-12-15: 4 new event URLs discovered
 [scrape] calendar 2026-12-16: 5 new event URLs discovered
 [scrape] calendar 2026-12-17: 5 new event URLs discovered
-[scrape] calendar 2026-12-18: 11 new event URLs discovered
+[scrape] calendar 2026-12-18: 12 new event URLs discovered
 [scrape] calendar 2026-12-19: 13 new event URLs discovered
-[scrape] calendar 2026-12-20: 5 new event URLs discovered
+[scrape] calendar 2026-12-20: 7 new event URLs discovered
 [scrape] calendar 2026-12-21: 1 new event URLs discovered
 [scrape] calendar 2026-12-22: 3 new event URLs discovered
 [scrape] calendar 2026-12-23: 3 new event URLs discovered
@@ -14,8 +14,8 @@
 [scrape] exhibitions listing page (supplementary): 8 new event URLs discovered, 19 total exhibition links seen on page
 [scrape]   TARGET CHECK 'our-heritage': NOT FOUND in any href on the rendered page
 [scrape]   TARGET CHECK 'photo-chronicle-xx': NOT FOUND in any href on the rendered page
-[scrape] calendar discovery complete: 73 unique event URLs to check
-[scrape]   DROP DIAG https://www.afisha.uz/ru/concerts/2026/09/18/strauss26 title='Концерт Vienna Strauss Philharmonie Orchestra' title_hits=[] text_hits=["'кино' ...' сентября\\n·\\n1\\xa0797\\nв\\xa0национальном дворце киноискусства «панорама» выступит vienna'"]
+[scrape] calendar discovery complete: 76 unique event URLs to check
+[scrape]   DROP DIAG https://www.afisha.uz/ru/concerts/2026/09/18/strauss26 title='Концерт Vienna Strauss Philharmonie Orchestra' title_hits=[] text_hits=["'кино' ...' сентября\\n·\\n1\\xa0899\\nв\\xa0национальном дворце киноискусства «панорама» выступит vienna'"]
 [scrape]   'Выставка Бахрома Сабирова «Между сном и явью»': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Выставка UWIQ': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Выставка «Там, где тепло»': no dates found in window (no schedule/date-range parsed) -- kept 0 events
@@ -23,15 +23,16 @@
 [scrape]   'Выставка Interflows в галерее ARTepa': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Выставка Hikmah в CCA Tashkent': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   DROP DIAG https://www.afisha.uz/ru/children/2026/12/02/elki-ribamb title='Новогодние елки в Ribambelle' title_hits=[] text_hits=["'квест' ...' детей от\\xa04 лет подготовили вечеринки с\\xa0квестами, испытаниями и\\xa0мастер-классами,'"]
+[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/14/new-year-corporate title='Новогодние корпоративы и праздничные вечера в ресторане «Коттедж»' title_hits=[] text_hits=[]
 [scrape]   DROP DIAG https://www.afisha.uz/ru/concerts/2026/12/01/hogwarts title='Концерт Candle Fire — Hogwarts Melody' title_hits=[] text_hits=["'кино' ...'ast, dumbledore’s army и\\xa0другие темы из\\xa0киносаги.\\nпродолжительность\\xa0— 1 час 37 м'"]
-[scrape]   DROP DIAG https://www.afisha.uz/ru/concerts/2026/10/26/harry-potter title='Концерт Harry Potter and wizards of Tynda Music' title_hits=[] text_hits=["'кино' ...'6 октября\\n·\\n868\\nво\\xa0дворце национального киноискусства узбекистана пройдет концер'"]
+[scrape]   'Предновогодние вечера в ресторане Alpina': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Узбекистан привезет Заамин на Венецианскую биеннале 2027 года': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Бухарская биеннале 2027 объявила тему второго сезона и первых участников': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'В Ташкенте проходит выставка «Кто мы?», посвященная 30-летию работы Британского совета': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   '«По женской линии»: в пространстве Zanmakon открылась выставка Робии Кадыровой': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Бесплатно в музей: в Узбекистане стартовала Неделя музеев': no dates found in window (no schedule/date-range parsed) -- kept 0 events
-[scrape] calendar detail pass complete: 101 events kept from 73 pages checked
-[scrape] calendar detail pass drops: {'checked': 73, 'no_title': 0, 'excluded_or_banned': 14}
+[scrape] calendar detail pass complete: 101 events kept from 76 pages checked
+[scrape] calendar detail pass drops: {'checked': 76, 'no_title': 0, 'excluded_or_banned': 16}
 [scrape] special-tracked: FAILED to fetch or failed content check for https://www.afisha.uz/ru/cinema/2026/07/16/kinoprazdnik-v-sredu
 [scrape] iticket.uz cat=concert: 0 events kept
 [scrape] iticket.uz cat=theatre: 0 events kept
@@ -43,4 +44,4 @@
 [scrape]   DEDUP: 0 target entries survived Pass 2 (final)
 [scrape] TOTAL before dedup: 101  |  after dedup: 89
 [scrape] Wrote data/events-tashkent.json
-[scrape] translation cache: 425 titles
+[scrape] translation cache: 426 titles
