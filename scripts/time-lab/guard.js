@@ -39,8 +39,8 @@ function ttGuard(inp, accept){
 }
 // Anti-screenshot: each word is drawn as two complementary halves shown alternately (~30 Hz). The eye merges them; a single screenshot or photo catches only one half.
 // The text is also hidden whenever the page loses focus or a screenshot shortcut is pressed.
-var FF_IO = null, FF_MOTION = true;
-try{ FF_MOTION = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+var FF_IO = null, FF_MOTION = false; /* flicker switched off: unreadable live. Set true to re-enable */
+try{ if(false) FF_MOTION = !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
 function ffSplit(full, w, h, wrap){
   wrap.classList.add('ff'); wrap.style.width = w + 'px'; wrap.style.height = h + 'px';
   full.style.width = w + 'px'; full.style.height = h + 'px';
