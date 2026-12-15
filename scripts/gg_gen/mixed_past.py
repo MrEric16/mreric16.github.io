@@ -13,7 +13,7 @@ for lv in ('easy', 'medium', 'hard'):
     out.append('@' + lv)
     pools = []
     for t in SRC:
-        d = json.load(open(os.path.join(ROOT, 'data/grammar', t + '.json'), encoding='utf-8'))
+        d = json.load(open(os.path.join(ROOT, '_src/grammar', t + '.json'), encoding='utf-8'))
         arr = d['levels'][lv]
         if t == 'irregular-verbs': arr = [x for x in arr if not PERF.search(x['q'])]
         arr = [x for x in arr if '|' not in x['q'] and ' => ' not in x['q'] and all('|' not in y and ';;' not in y for g in x['a'] for y in g)]

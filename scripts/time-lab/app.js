@@ -32,12 +32,13 @@ function viewHome(){
   APP.innerHTML=h+'</div>';
 }
 function esc2(x){ return x; }
+function ttSid(s){ var k=TTSAY.indexOf(s); return k<0?TTSAY.push(s)-1:k; }
 function itemHtml(it,i,st){
   var n=i+1, d=st.d[i], cls='tt-item'+(i===0?' ws':d===1?' ok':d===3?' ok':'');
   var h='<div class="'+cls+'" data-i="'+i+'"><span class="tt-num">'+n+'</span><div class="tt-main">';
   if(i===0) h+='<div class="tt-example"><b>Worked example.</b> '+it.worked+'</div>';
   if(it.prompt) h+=it.prompt;
-  if(it.listen) h+='<div class="tt-prompt"><button type="button" class="tt-play" data-say="'+esc(it.listen)+'" data-rate="0.85">&#9654; Listen</button><button type="button" class="tt-play slow" data-say="'+esc(it.listen)+'" data-rate="0.6">Slowly</button></div><div class="tt-fb tt-nov" style="display:none"></div>';
+  if(it.listen) h+='<div class="tt-prompt"><button type="button" class="tt-play" data-say="'+ttSid(it.listen)+'" data-rate="0.85">&#9654; Listen</button><button type="button" class="tt-play slow" data-say="'+ttSid(it.listen)+'" data-rate="0.6">Slowly</button></div><div class="tt-fb tt-nov" style="display:none"></div>';
   if(it.kind==='type'){
     var val=i===0?it.show:(d===1?(st.v&&st.v[i]||it.show):'');
     var locked=(i===0||d===1);
@@ -60,14 +61,16 @@ function viewEx(ex,lv){
   h+='<div class="tt-act"><a class="tt-btn" href="#ex'+ex+'/'+lv+'" id="ttReset">Start this level again</a>'+(ex<13?'<a class="tt-btn main" href="#ex'+(ex+1)+'/'+lv+'">Next exercise →</a>':'<a class="tt-btn main" href="#">All exercises</a>')+'</div>';
   APP.innerHTML=h;
   var root=document.getElementById('ttList');
+  function arm(scope){ ttPaint(scope); scope.querySelectorAll('input').forEach(function(inp){ if(!inp.readOnly) ttGuard(inp,function(){ inp.classList.remove('gg-bad'); }); }); }
+  arm(root);
   function score(){ var ok=0,dn=1; for(var k in st.d){ dn++; if(st.d[k]===1) ok++; } ok+=1;
     document.getElementById('ttScore').textContent=ok+' correct · '+dn+' / '+N_PER+' done';
     document.getElementById('ttEnd').innerHTML=dn>=N_PER?'<div class="tt-done">Level finished: '+ok+' / '+N_PER+' correct.'+(ok===N_PER?' Perfect!':'')+'</div>':''; }
-  function rerender(i){ var el=root.querySelector('[data-i="'+i+'"]'); var tmp=document.createElement('div'); tmp.innerHTML=itemHtml(list[i],i,st); el.replaceWith(tmp.firstChild); score(); }
+  function rerender(i){ var el=root.querySelector('[data-i="'+i+'"]'); var tmp=document.createElement('div'); tmp.innerHTML=itemHtml(list[i],i,st); var nel=tmp.firstChild; el.replaceWith(nel); arm(nel); score(); }
   var fails={};
   function checkType(i){
     var el=root.querySelector('[data-i="'+i+'"]'), inp=el.querySelector('input'), fb=el.querySelector('.tt-fb:not(.tt-nov)'), it=list[i];
-    var v=inp.value.trim(); if(!v){ inp.focus(); return; }
+    var v=(inp._g?inp._g.sh:inp.value).trim(); if(!v){ inp.focus(); return; }
     var res=it.check(v);
     if(res.ok&&!res.same){ st.d[i]=1; st.v[i]=v; save(); rerender(i); var nx=root.querySelector('[data-i="'+(i+1)+'"] input:not([readonly])'); if(nx) nx.focus(); return; }
     if(res.ok&&res.same){ fb.textContent=res.msg; return; }
@@ -75,12 +78,13 @@ function viewEx(ex,lv){
     fb.textContent=res.msg||'Not quite.';
   }
   root.addEventListener('click',function(e){
+    if(!e.isTrusted) return;
     var t=e.target.closest('button'); if(!t) return; var el=t.closest('.tt-item'); if(!el) return; var i=+el.getAttribute('data-i');
     if(t.classList.contains('tt-chk')) checkType(i);
     else if(t.classList.contains('tt-opt')){ var k=+t.getAttribute('data-k'); if(k===list[i].correct){ st.d[i]=((st.w[i]||[]).length?3:1); } else { (st.w[i]=st.w[i]||[]).push(k); } save(); rerender(i); }
-    else if(t.classList.contains('tt-play')) speak(t.getAttribute('data-say'),+t.getAttribute('data-rate'),el);
+    else if(t.classList.contains('tt-play')) speak(TTSAY[+t.getAttribute('data-say')],+t.getAttribute('data-rate'),el);
   });
-  root.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.target.readOnly){ e.preventDefault(); checkType(+e.target.closest('.tt-item').getAttribute('data-i')); } });
+  root.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.isTrusted&&e.target.tagName==='INPUT'&&!e.target.readOnly){ e.preventDefault(); checkType(+e.target.closest('.tt-item').getAttribute('data-i')); } });
   root.addEventListener('input',function(e){ if(e.target.tagName==='INPUT'){ e.target.classList.remove('gg-bad'); } });
   document.getElementById('ttReset').addEventListener('click',function(e){ e.preventDefault(); try{ localStorage.removeItem(skey(ex,lv)); }catch(_){} viewEx(ex,lv); window.scrollTo(0,0); });
   score();

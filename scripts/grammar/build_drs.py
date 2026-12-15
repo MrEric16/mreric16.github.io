@@ -9,7 +9,7 @@ Writes data/grammar/drs-*.json and updates data/grammar/index.json.
 import json, random, os, re, sys
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
-OUT = os.path.join(ROOT, 'data', 'grammar')
+OUT = os.path.join(ROOT, '_src', 'grammar')
 RNG = random.Random(20261126)
 PER_LEVEL = 260
 

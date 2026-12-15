@@ -79,6 +79,9 @@
   .gg-num{font-weight:800; color:var(--ink-soft); min-width:22px; padding-top:5px; font-size:14px;}
   .gg-q{flex:1; min-width:0; line-height:2.2; font-size:16px; color:var(--ink);}
   .gg-q-block{line-height:1.5;}
+  .gg-cv{user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
+  .gg-cv canvas{display:inline-block; pointer-events:none;}
+  .gg-note{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:99999; background:#B3261E; color:#fff; font:700 14px/1.3 'Nunito',sans-serif; padding:10px 16px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.3); max-width:90vw; text-align:center;}
   .gg-instr{font-weight:400; color:var(--ink); font-size:15px;}
   .gg-sent{font-weight:800; font-size:17px; letter-spacing:.15px; color:var(--gg-sent, var(--ink));}
   .gg-inp{font-family:'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size:16px; width:11em; max-width:100%; padding:4px 9px; margin:0 3px; border-radius:9px; border:2px solid rgba(133,111,92,.4); background:rgba(255,255,255,.55); color:var(--ink);}
@@ -209,9 +212,9 @@ function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt
 function hexToRgba(hex, a){ var h = hex.replace('#',''); return 'rgba(' + parseInt(h.slice(0,2),16) + ',' + parseInt(h.slice(2,4),16) + ',' + parseInt(h.slice(4,6),16) + ',' + a + ')'; }
 // Same localStorage keys the main app used (ggs_<topic>_<level>), so saved progress carries over.
 function ggKey(topic, level){ return 'ggs_' + topic + '_' + level; }
-function ggLoad(topic, level){ try{ var raw = localStorage.getItem(ggKey(topic, level)); if(raw) return JSON.parse(raw); }catch(e){} return null; }
+function ggLoad(topic, level){ try{ var raw = localStorage.getItem(ggKey(topic, level)); if(raw){ var o = JSON.parse(raw); if(o && o.v === 2) return o; } }catch(e){} return null; }
 function ggSave(topic, level, st){ st.t = Date.now(); try{ localStorage.setItem(ggKey(topic, level), JSON.stringify(st)); }catch(e){} }
-var DATA_V = '070eb81c14';
+var DATA_V = '0d7ec74310';
 function getJson(u){ return fetch(u + '?v=' + DATA_V).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 var INDEX_P = null, TOPIC_P = {};
 function loadIndex(){ if(!INDEX_P) INDEX_P = getJson('data/grammar/index.json').then(function(ix){ ix.topics.forEach(function(t){ if(t.parent) GG_PAR[t.id] = t.parent; }); return ix; }).catch(function(e){ INDEX_P = null; throw e; }); return INDEX_P; }
@@ -227,8 +230,8 @@ var POOLS = FALLBACK;
 function ggFill(it){
   var found = {}, order = [];
   function scan(s){ String(s).replace(/\{([mfscklpj])(\d)\}/g, function(t){ if(!found[t]){ found[t] = 1; order.push(t); } return t; }); }
-  scan(it.q); it.a.forEach(function(g){ g.forEach(scan); });
-  if(!order.length) return { q: it.q, a: it.a };
+  scan(it.q);
+  if(!order.length) return { q: it.q, a: it.a, v: {} };
   var val = {}, usedPerCat = {}, usedNames = [];
   order.forEach(function(t){
     var cat = t.charAt(1), arr = POOLS[cat] || FALLBACK[cat], pool = (cat === 'm' || cat === 'f') ? usedNames : (usedPerCat[cat] = usedPerCat[cat] || []), v = arr[0];
@@ -236,7 +239,7 @@ function ggFill(it){
     pool.push(v); val[t] = v;
   });
   function sub(s){ return String(s).replace(/\{([mfscklpj])(\d)\}/g, function(t){ return val[t] != null ? val[t] : t; }); }
-  return { q: sub(it.q), a: it.a.map(function(g){ return g.map(sub); }) };
+  return { q: sub(it.q), a: it.a, v: val };
 }
 function loadTopic(id){ if(!TOPIC_P[id]) TOPIC_P[id] = getJson('data/grammar/' + encodeURIComponent(id) + '.json').catch(function(e){ delete TOPIC_P[id]; throw e; }); return TOPIC_P[id]; }
 
@@ -306,13 +309,51 @@ function ggDrsMerge(s){
 function ggLoose(c){
   return c.replace(/\bwhether\b/g, 'if').replace(/^that /, '').trim();
 }
-function ggBlankOk(typed, accepted){
-  const t = ggCanon(typed);
+// - hashed answer keys -
+// The served data holds only one-way hashes of the accepted answers (see scripts/grammar/hash_keys.js), never the answers themselves.
+// A typed answer is canonicalised exactly as before, then hashed and looked up. Random slot values ({m0}, {p0} ...) become tokens zzm0, zzp0 ...
+function ggSha(str){
+  var K = [0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+  var b = unescape(encodeURIComponent(str)), l = b.length, w = [], i, j;
+  for(i = 0; i < l; i++) w[i >> 2] |= b.charCodeAt(i) << (24 - (i % 4) * 8);
+  w[l >> 2] |= 0x80 << (24 - (l % 4) * 8);
+  w[((l + 64 >> 9) << 4) + 15] = l * 8;
+  var rot = function(x, n){ return (x >>> n) | (x << (32 - n)); };
+  for(i = 0; i < w.length; i += 16){
+    var W = new Array(64), a = H[0], bb = H[1], c = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+    for(j = 0; j < 64; j++){
+      if(j < 16) W[j] = w[i + j] | 0;
+      else { var s0 = rot(W[j-15], 7) ^ rot(W[j-15], 18) ^ (W[j-15] >>> 3), s1 = rot(W[j-2], 17) ^ rot(W[j-2], 19) ^ (W[j-2] >>> 10); W[j] = (W[j-16] + s0 + W[j-7] + s1) | 0; }
+      var S1 = rot(e, 6) ^ rot(e, 11) ^ rot(e, 25), ch = (e & f) ^ (~e & g), t1 = (h + S1 + ch + K[j] + W[j]) | 0;
+      var S0 = rot(a, 2) ^ rot(a, 13) ^ rot(a, 22), mj = (a & bb) ^ (a & c) ^ (bb & c), t2 = (S0 + mj) | 0;
+      h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = bb; bb = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + bb) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0; H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
+  }
+  return H.map(function(x){ return ('00000000' + (x >>> 0).toString(16)).slice(-8); }).join('');
+}
+var GG_TOPIC = '';
+function ggHashKey(canon){ return ggSha('gg1|' + GG_TOPIC + '|' + canon).slice(0, 16); }
+// typed answer: replace this item's random slot values by their tokens (names stay as typed in the speech topics, where ggDrsMerge handles them)
+function ggTokVal(s, vals){
+  var keys = Object.keys(vals || {}).sort(function(x, y){ return String(vals[y]).length - String(vals[x]).length; });
+  keys.forEach(function(t){
+    if(GG_DRS && /[mf]/.test(t.charAt(1))) return;
+    var v = String(vals[t]).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    s = s.replace(new RegExp('(^|[^A-Za-z0-9])' + v + '(?![A-Za-z0-9])', 'gi'), function(m, p){ return p + 'zz' + t.charAt(1) + t.charAt(2); });
+  });
+  return s;
+}
+// key variant (build time): {m0} -> zzm0 (or a fixed pool name in the speech topics)
+function ggKeyTok(s){
+  return String(s).replace(/\{([mfscklpj])(\d)\}/g, function(m, c, d){ return (GG_DRS && (c === 'm' || c === 'f')) ? 'Tom' : 'zz' + c + d; });
+}
+function ggKeyHash(variant){ return ggHashKey(ggLoose(ggCanon(ggKeyTok(variant)))); }
+function ggBlankOk(typed, accepted, vals){
+  const t = ggCanon(ggTokVal(String(typed == null ? '' : typed), vals));
   if(!t) return false;
-  for(let i = 0; i < accepted.length; i++){ if(ggCanon(accepted[i]) === t) return true; }
-  const tl = ggLoose(t);
-  for(let i = 0; i < accepted.length; i++){ if(ggLoose(ggCanon(accepted[i])) === tl) return true; }
-  return false;
+  return accepted.indexOf(ggHashKey(ggLoose(t))) >= 0;
 }
 
 
@@ -356,6 +397,7 @@ function ggDraw(topic, level, avoid){
     bl: pick.map(i => pool[i].a.map(function(){ return null; })), // per blank result
     checked: false,
     score: null,
+    v: 2,
     ts: Date.now(),
   };
 }
@@ -389,15 +431,89 @@ function ggSplitQ(q){
   if(!m || /^(I've|We've|My plan|[AB]$)/.test(m[1])) return ['', q];
   return [m[1] + ':', q.slice(m[0].length)];
 }
+// Question text is drawn on canvases (word by word), so it is never present as DOM text: nothing to copy, select or read from the page source.
+var CVT = [];
+function ggCv(cls, text){ return '<span class="' + cls + ' gg-cv" data-cv="' + (CVT.push(String(text)) - 1) + '"></span>'; }
+function ggPaint(root){
+  try{
+    root.querySelectorAll('.gg-cv').forEach(function(sp){
+      var text = CVT[+sp.getAttribute('data-cv')]; if(text == null) return;
+      while(sp.firstChild) sp.removeChild(sp.firstChild);
+      var cs = getComputedStyle(sp), font = cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily, dpr = window.devicePixelRatio || 1;
+      var m = document.createElement('canvas').getContext('2d'); m.font = font;
+      var ls = parseFloat(cs.letterSpacing) || 0;
+      text.split(' ').forEach(function(wd, k){
+        if(!wd) return;
+        if(k > 0) sp.appendChild(document.createTextNode(' '));
+        var tm = m.measureText(wd), asc = Math.ceil(tm.fontBoundingBoxAscent || parseFloat(cs.fontSize) * 0.95), desc = Math.ceil(tm.fontBoundingBoxDescent || parseFloat(cs.fontSize) * 0.3);
+        var w = Math.ceil(tm.width + ls * wd.length) + 1, h = asc + desc, c = document.createElement('canvas');
+        c.width = w * dpr; c.height = h * dpr; c.style.width = w + 'px'; c.style.height = h + 'px'; c.style.verticalAlign = (-desc) + 'px';
+        c.setAttribute('role', 'presentation');
+        var g = c.getContext('2d'); g.scale(dpr, dpr); g.font = font; g.fillStyle = cs.color; g.textBaseline = 'alphabetic';
+        if(ls){ var x = 0; for(var q = 0; q < wd.length; q++){ g.fillText(wd[q], x, asc); x += g.measureText(wd[q]).width + ls; } } else g.fillText(wd, 0, asc);
+        sp.appendChild(c);
+      });
+    });
+  }catch(e){}
+}
+var GG_REPAINT = null;
+(function(){
+  var tmr = 0;
+  function again(){ clearTimeout(tmr); tmr = setTimeout(function(){ if(GG_REPAINT) GG_REPAINT(); }, 60); }
+  try{
+    var mo = new MutationObserver(again);
+    mo.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
+    if(document.body) mo.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-theme', 'style'] });
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(again);
+    if(document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', again);
+  }catch(e){}
+})();
+// Typing guards: answers must be typed by a person. Paste, drop, scripted events, whole-answer insertions and machine-speed typing are refused.
+var GG_TOUCH = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+function ggNote(msg){
+  var d = document.getElementById('ggNote');
+  if(!d){ d = document.createElement('div'); d.id = 'ggNote'; d.className = 'gg-note'; document.body.appendChild(d); }
+  d.textContent = msg; d.style.display = '';
+  clearTimeout(d._t); d._t = setTimeout(function(){ d.style.display = 'none'; }, 3200);
+}
+function ggGuard(inp, accept){
+  var g = { sh: inp.value, ts: [], key: 0 };
+  function refuse(msg){ inp.value = g.sh; ggNote(msg); }
+  function wipe(msg){ inp.value = ''; g.sh = ''; g.ts = []; g.lock = performance.now() + 1500; ggNote(msg); accept(true); }
+  inp.addEventListener('keydown', function(e){ if(e.isTrusted) g.key = e.timeStamp; });
+  inp.addEventListener('beforeinput', function(e){
+    var t = e.inputType || '', d = e.data == null ? '' : String(e.data);
+    if(!e.isTrusted){ e.preventDefault(); return; }
+    if(g.lock && performance.now() < g.lock && /^insert/.test(t)){ e.preventDefault(); return; }
+    if(/^insertFrom(Paste|Drop|Yank)/.test(t) || t === 'insertFromPasteAsQuotation'){ e.preventDefault(); ggNote('Paste is switched off. Type the answer yourself.'); return; }
+    if(d.length > 14 && (t === 'insertText' || t === 'insertReplacementText' || t === 'insertCompositionText')){ e.preventDefault(); ggNote('Type the answer yourself, please.'); return; }
+    if(t === 'insertText' && d.length >= 3 && !GG_TOUCH && (e.timeStamp - g.key) > 400){ e.preventDefault(); ggNote('Type the answer yourself, please.'); }
+  });
+  inp.addEventListener('paste', function(e){ e.preventDefault(); ggNote('Paste is switched off. Type the answer yourself.'); });
+  inp.addEventListener('drop', function(e){ e.preventDefault(); });
+  inp.addEventListener('input', function(e){
+    if(!e.isTrusted){ refuse('Type the answer yourself, please.'); e.stopImmediatePropagation(); return; }
+    var now = e.timeStamp, grew = inp.value.length > g.sh.length;
+    if(grew){
+      g.ts.push(now); if(g.ts.length > 10) g.ts.shift();
+      var iv = []; for(var i = 1; i < g.ts.length; i++) iv.push(g.ts[i] - g.ts[i - 1]);
+      var fast = 0; for(var j = iv.length - 1; j >= 0 && iv[j] < 22; j--) fast++;
+      var robot = fast >= 3;
+      if(!robot && iv.length >= 8){ var mean = iv.reduce(function(a, b){ return a + b; }, 0) / iv.length, sd = Math.sqrt(iv.reduce(function(a, b){ return a + (b - mean) * (b - mean); }, 0) / iv.length); if(sd < 5 && mean < 250) robot = true; }
+      if(robot){ e.stopImmediatePropagation(); wipe('That was typed too fast to be a person. Type it yourself.'); return; }
+    }
+    g.sh = inp.value; g.key = 0;
+  }, true);
+  inp._g = g;
+}
 function ggItemHtml(it, n, ansRow, blRow, okVal){
   const sp = ggSplitQ(it.q), instr = sp[0], body = sp[1];
   const segs = body.split('___');
   const hasBlank = segs.length > 1;
-  let h = instr ? '<span class="gg-instr">' + escapeHtml(instr) + '</span><br>' : '';
-  const SN = '<span class="gg-sent">', SE = '</span>';
+  let h = instr ? ggCv('gg-instr', instr) + '<br>' : '';
   if(hasBlank){
     segs.forEach((seg, bi) => {
-      h += (seg ? SN + escapeHtml(seg) + SE : '');
+      h += (seg ? ggCv('gg-sent', seg) : '');
       if(bi < segs.length - 1){
         const v = ansRow[bi] || '';
         const cls = blRow[bi] === true ? ' gg-ok' : (blRow[bi] === false ? ' gg-bad' : '');
@@ -407,7 +523,7 @@ function ggItemHtml(it, n, ansRow, blRow, okVal){
   } else {
     const v = ansRow[0] || '';
     const cls = blRow[0] === true ? ' gg-ok' : (blRow[0] === false ? ' gg-bad' : '');
-    h += SN + escapeHtml(body) + SE + `<input type="text" class="gg-inp gg-wide${cls}" data-b="0" value="${escapeHtml(v)}"${okVal === true ? ' readonly' : ''} placeholder="Type the full sentence…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">`;
+    h += ggCv('gg-sent', body) + `<input type="text" class="gg-inp gg-wide${cls}" data-b="0" value="${escapeHtml(v)}"${okVal === true ? ' readonly' : ''} placeholder="Type the full sentence…" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="next">`;
   }
   const mark = okVal === true ? ' gg-item-ok' : (okVal === false ? ' gg-item-bad' : '');
   return `<div class="gg-item${mark}" data-i="${n}"><span class="gg-num">${n + 1}</span><div class="gg-body"><div class="gg-q${hasBlank ? '' : ' gg-q-block'}">${h}</div><button type="button" class="gg-ichk"${okVal === true ? ' disabled' : ''}>Check</button></div></div>`;
@@ -417,12 +533,13 @@ function ggWireExercise(app, bank, topicId, level){
   const lv = GG_LEVELS.find(l => l.key === level);
   const root = app.querySelector('#ggExercise');
   if(root) root.classList.toggle('gg-long', /^drs-/.test(topicId));
-  GG_DRS = /^drs-/.test(topicId); GG_NAMES = null;
+  GG_DRS = /^drs-/.test(topicId); GG_NAMES = null; GG_TOPIC = topicId;
   if(!topic || !lv || !(topic.levels[level] || []).length){ root.innerHTML = '<div class="empty-card">Exercise not found.</div>'; return; }
   let st = ggLoad(topicId, level);
   const valid = st && Array.isArray(st.items) && st.items.length && Array.isArray(st.ans) && st.items.length === st.ans.length;
   if(!valid){ st = ggDraw(topic, level, st && st.idx); ggSave(topicId, level, st); }
   function render(scrollTop){
+    CVT.length = 0;
     const done = st.checked && st.score === GG_PER_SET;
     root.innerHTML = `
       <div class="section-head"><span class="emoji">${icon('book')}</span><h2>${escapeHtml(topic.name)}</h2></div>
@@ -435,7 +552,8 @@ function ggWireExercise(app, bank, topicId, level){
       </div>
       <div class="gg-banner" id="ggBanner2" style="display:none;"></div>
       <div class="gg-next" id="ggNextBtns" style="display:none;"></div>`;
-    ggSentColour(root);
+    ggSentColour(root); ggPaint(root);
+    GG_REPAINT = function(){ if(!root.isConnected) return; ggSentColour(root); ggPaint(root); };
     updateProg(); showBanner();
     wire();
     if(scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -485,6 +603,7 @@ function ggWireExercise(app, bank, topicId, level){
   }
   function wire(){
     root.querySelectorAll('.gg-inp').forEach(inp => {
+      ggGuard(inp, () => { const item = inp.closest('.gg-item'); st.ans[+item.dataset.i][+inp.dataset.b] = inp.value; ggSave(topicId, level, st); updateProg(); });
       inp.addEventListener('input', () => {
         const item = inp.closest('.gg-item'), n = +item.dataset.i, b = +inp.dataset.b;
         st.ans[n][b] = inp.value;
@@ -495,6 +614,7 @@ function ggWireExercise(app, bank, topicId, level){
       inp.addEventListener('keydown', e => {
         if(e.key !== 'Enter') return;
         e.preventDefault();
+        if(!e.isTrusted) return;
         const item = inp.closest('.gg-item'), mine = Array.from(item.querySelectorAll('.gg-inp'));
         if(inp === mine[mine.length - 1]){ checkOne(+item.dataset.i); return; }
         const nxt = mine[mine.indexOf(inp) + 1]; if(nxt) nxt.focus();
@@ -502,7 +622,7 @@ function ggWireExercise(app, bank, topicId, level){
     });
     function gradeItem(n){
       let all = true;
-      st.items[n].a.forEach((acc, b) => { const r = ggBlankOk(st.ans[n][b], acc); st.bl[n][b] = r; if(!r) all = false; });
+      st.items[n].a.forEach((acc, b) => { const r = ggBlankOk(st.ans[n][b], acc, st.items[n].v); st.bl[n][b] = r; if(!r) all = false; });
       st.ok[n] = all;
     }
     function finish(prevOk){
@@ -523,8 +643,9 @@ function ggWireExercise(app, bank, topicId, level){
         if(nxt) nxt.focus(); else if(document.activeElement && document.activeElement.blur) document.activeElement.blur();
       }
     }
-    root.querySelectorAll('.gg-ichk').forEach(btn => btn.addEventListener('click', () => checkOne(+btn.closest('.gg-item').dataset.i)));
-    root.querySelector('#ggCheck').addEventListener('click', () => {
+    root.querySelectorAll('.gg-ichk').forEach(btn => btn.addEventListener('click', e => { if(e.isTrusted) checkOne(+btn.closest('.gg-item').dataset.i); }));
+    root.querySelector('#ggCheck').addEventListener('click', e => {
+      if(!e.isTrusted) return;
       const prevOk = st.ok.filter(x => x === true).length;
       st.items.forEach((it, n) => gradeItem(n));
       finish(prevOk);

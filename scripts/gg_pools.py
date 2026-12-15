@@ -63,4 +63,4 @@ if __name__ == '__main__':
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     d = build()
     print({k: len(v) for k, v in d.items()})
-    open(os.path.join(root, 'data/grammar/pools.json'), 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n')
+    open(os.path.join(root, '_src/grammar/pools.json'), 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, separators=(',', ':')) + '\n')

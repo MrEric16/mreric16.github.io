@@ -592,3 +592,8 @@ investigate that existing implementation first, same approach as every game in t
 section, before building a multiplayer version. Stick fight was also asked to have
 extended HP for longer rounds and best-of-3 for multiplayer specifically, not
 carried over from single-player as-is.
+
+## Grammar answer keys (anti-cheat, Dec 2026)
+- Plaintext banks live in `_src/grammar/` and are NEVER deployed (pages.yml builds `_site` without `_src`, `scripts`, `tests`).
+- `data/grammar/*.json` is GENERATED: every accepted answer is a one-way hash (`node scripts/grammar/hash_keys.js`; `gg_compile.py` calls it). Edit `_src`, then re-run the hasher. If the matcher in grammar.html (`ggCanon`, `ggLoose`, slot tokens) changes, re-run it too.
+- Question text is painted on canvas (`ggCv`/`ggPaint`); inputs are guarded (`ggGuard`). telling-time.html gets a copy of the guard via `scripts/build-time-lab.py` (`scripts/time-lab/guard.js`, regenerate it from grammar.html's guard block if that changes).

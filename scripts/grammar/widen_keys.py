@@ -21,7 +21,7 @@ def before_blank(q,i):
     ms=list(re.finditer(r'___',q))
     if i>=len(ms): return ''
     return q[:ms[i].start()]
-for f in sorted(glob.glob('data/grammar/*.json')):
+for f in sorted(glob.glob('_src/grammar/*.json')):
     base=os.path.basename(f)[:-5]
     if base in('index','pools') or base.startswith('drs-'): continue
     d=json.load(open(f))

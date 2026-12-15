@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile scripts/grammar-bank-src/t*.txt into data/grammar/ (index.json + one JSON per topic) (Grammar Practice).
+"""Compile scripts/grammar-bank-src/t*.txt into _src/grammar/ (index.json + one JSON per topic) (Grammar Practice).
 Format per line:  question with ___ per blank => accepted|alt ;; accepted for blank 2
 A line with no ___ is a whole-sentence answer (rewrite / correct the mistake). Contractions,
 capitalisation, punctuation and American spellings are forgiven by the app's checker."""
@@ -61,7 +61,7 @@ dependent-prepositions collocations-make-do-take-get-have word-formation key-wor
 relative-clauses-defining relative-clauses-non-defining participle-clauses linkers inversion question-tags so-neither-too-and-either
 prepositions-of-time prepositions-of-place prepositions-of-movement phrasal-verbs-separable-and-inseparable irregular-verbs subject-verb-agreement time-clauses for-since-ago-already-yet-still-just purpose-and-result wh-questions verbs-that-change-meaning verb-object-infinitive participle-adjectives commonly-confused-words would-rather-had-better-its-time-prefer future-in-the-past countable-and-uncountable-nouns'''.split()
 topics.sort(key=lambda t: ORDER.index(t['id']) if t['id'] in ORDER else len(ORDER))
-outdir = os.path.join(root, 'data/grammar')
+outdir = os.path.join(root, '_src/grammar')
 os.makedirs(outdir, exist_ok=True)
 for f in os.listdir(outdir):
     if f.endswith('.json'): os.remove(os.path.join(outdir, f))
@@ -73,11 +73,5 @@ pools = gg_pools.build()
 open(os.path.join(outdir, 'pools.json'), 'w', encoding='utf-8').write(dump(pools))
 import subprocess
 subprocess.check_call([sys.executable, os.path.join(root, 'scripts/grammar/build_drs.py')], stdout=subprocess.DEVNULL)  # direct and reported speech group (rule-generated)
-h = hashlib.sha1()
-for f in sorted(os.listdir(outdir)): h.update(open(os.path.join(outdir, f), 'rb').read())
-ver = h.hexdigest()[:10]
-gp = os.path.join(root, 'grammar.html')
-g = open(gp, encoding='utf-8').read()
-g2 = re.sub(r"var DATA_V = '[^']*';", "var DATA_V = '" + ver + "';", g, count=1)
-if g2 != g: open(gp, 'w', encoding='utf-8').write(g2)
+subprocess.check_call(['node', os.path.join(root, 'scripts/grammar/hash_keys.js')])  # served data = hashed keys (plaintext stays in _src/, never deployed)
 print(len(topics), 'topics written to data/grammar/ (one file each + index.json)')

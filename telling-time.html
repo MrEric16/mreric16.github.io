@@ -79,6 +79,9 @@
   .gg-num{font-weight:800; color:var(--ink-soft); min-width:22px; padding-top:5px; font-size:14px;}
   .gg-q{flex:1; min-width:0; line-height:2.2; font-size:16px; color:var(--ink);}
   .gg-q-block{line-height:1.5;}
+  .gg-cv{user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;}
+  .gg-cv canvas{display:inline-block; pointer-events:none;}
+  .gg-note{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:99999; background:#B3261E; color:#fff; font:700 14px/1.3 'Nunito',sans-serif; padding:10px 16px; border-radius:12px; box-shadow:0 6px 20px rgba(0,0,0,.3); max-width:90vw; text-align:center;}
   .gg-instr{font-weight:400; color:var(--ink); font-size:15px;}
   .gg-sent{font-weight:800; font-size:17px; letter-spacing:.15px; color:var(--gg-sent, var(--ink));}
   .gg-inp{font-family:'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; font-size:16px; width:11em; max-width:100%; padding:4px 9px; margin:0 3px; border-radius:9px; border:2px solid rgba(133,111,92,.4); background:rgba(255,255,255,.55); color:var(--ink);}
@@ -198,6 +201,10 @@ body.dark-mode.usertheme-dihl{--ff-accent:var(--gold)}
   body.dark-mode .tt-opt{background:rgba(0,0,0,.25)}
   #app{padding-bottom:96px}
 
+  .tt-cvw{display:inline-block;pointer-events:none;user-select:none;-webkit-user-select:none}
+  .tt-opt canvas{max-width:100%}
+  .gg-note{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:99999;background:#B3261E;color:#fff;font:700 14px/1.3 'Nunito',sans-serif;padding:10px 16px;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.3);max-width:90vw;text-align:center}
+
 </style>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="theme-pages.css">
@@ -268,6 +275,95 @@ body.dark-mode.usertheme-dihl{--ff-accent:var(--gold)}
 <noscript><div class="wrap"><div class="empty-card">This page needs JavaScript.</div></div></noscript>
 <script>
 (function(){
+/* ---------- anti-cheat: canvas text, typing guards (generated from grammar.html's guard block by build-time-lab.py) ---------- */
+var TT_TOUCH = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+function ttNote(msg){
+  var d = document.getElementById('ttNote');
+  if(!d){ d = document.createElement('div'); d.id = 'ttNote'; d.className = 'gg-note'; document.body.appendChild(d); }
+  d.textContent = msg; d.style.display = '';
+  clearTimeout(d._t); d._t = setTimeout(function(){ d.style.display = 'none'; }, 3200);
+}
+function ttGuard(inp, accept){
+  var g = { sh: inp.value, ts: [], key: 0 };
+  function refuse(msg){ inp.value = g.sh; ttNote(msg); }
+  function wipe(msg){ inp.value = ''; g.sh = ''; g.ts = []; g.lock = performance.now() + 1500; ttNote(msg); accept(true); }
+  inp.addEventListener('keydown', function(e){ if(e.isTrusted) g.key = e.timeStamp; });
+  inp.addEventListener('beforeinput', function(e){
+    var t = e.inputType || '', d = e.data == null ? '' : String(e.data);
+    if(!e.isTrusted){ e.preventDefault(); return; }
+    if(g.lock && performance.now() < g.lock && /^insert/.test(t)){ e.preventDefault(); return; }
+    if(/^insertFrom(Paste|Drop|Yank)/.test(t) || t === 'insertFromPasteAsQuotation'){ e.preventDefault(); ttNote('Paste is switched off. Type the answer yourself.'); return; }
+    if(d.length > 14 && (t === 'insertText' || t === 'insertReplacementText' || t === 'insertCompositionText')){ e.preventDefault(); ttNote('Type the answer yourself, please.'); return; }
+    if(t === 'insertText' && d.length >= 3 && !TT_TOUCH && (e.timeStamp - g.key) > 400){ e.preventDefault(); ttNote('Type the answer yourself, please.'); }
+  });
+  inp.addEventListener('paste', function(e){ e.preventDefault(); ttNote('Paste is switched off. Type the answer yourself.'); });
+  inp.addEventListener('drop', function(e){ e.preventDefault(); });
+  inp.addEventListener('input', function(e){
+    if(!e.isTrusted){ refuse('Type the answer yourself, please.'); e.stopImmediatePropagation(); return; }
+    var now = e.timeStamp, grew = inp.value.length > g.sh.length;
+    if(grew){
+      g.ts.push(now); if(g.ts.length > 10) g.ts.shift();
+      var iv = []; for(var i = 1; i < g.ts.length; i++) iv.push(g.ts[i] - g.ts[i - 1]);
+      var fast = 0; for(var j = iv.length - 1; j >= 0 && iv[j] < 22; j--) fast++;
+      var robot = fast >= 3;
+      if(!robot && iv.length >= 8){ var mean = iv.reduce(function(a, b){ return a + b; }, 0) / iv.length, sd = Math.sqrt(iv.reduce(function(a, b){ return a + (b - mean) * (b - mean); }, 0) / iv.length); if(sd < 5 && mean < 250) robot = true; }
+      if(robot){ e.stopImmediatePropagation(); wipe('That was typed too fast to be a person. Type it yourself.'); return; }
+    }
+    g.sh = inp.value; g.key = 0;
+  }, true);
+  inp._g = g;
+}
+
+var TTREG=[], TTSAY=[];
+function ttRoundWord(wd){ return wd; }
+function ttWords(node){
+  var txt=node.nodeValue; if(!txt||!txt.trim()) return;
+  var par=node.parentNode, cs0=par.nodeType===1?par:par.parentNode, frag=document.createElement('span'); frag.className='tt-cvs';
+  txt.split(/(\s+)/).forEach(function(part){
+    if(!part) return;
+    if(/^\s+$/.test(part)){ frag.appendChild(document.createTextNode(' ')); return; }
+    var c=document.createElement('canvas'); c.setAttribute('role','presentation'); c.className='tt-cvw';
+    frag.appendChild(c); TTREG.push({c:c,kind:'t',text:part,el:cs0}); ttDrawWord(TTREG[TTREG.length-1]);
+  });
+  par.replaceChild(frag,node);
+}
+function ttDrawWord(r){
+  var cs=getComputedStyle(r.el), font=cs.fontStyle+' '+cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily, dpr=window.devicePixelRatio||1;
+  var m=document.createElement('canvas').getContext('2d'); m.font=font; var tm=m.measureText(r.text);
+  var asc=Math.ceil(tm.fontBoundingBoxAscent||parseFloat(cs.fontSize)*.95), desc=Math.ceil(tm.fontBoundingBoxDescent||parseFloat(cs.fontSize)*.3), w=Math.ceil(tm.width)+1, h=asc+desc, c=r.c;
+  c.width=w*dpr; c.height=h*dpr; c.style.width=w+'px'; c.style.height=h+'px'; c.style.verticalAlign=(-desc)+'px';
+  var g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h); g.font=font; g.fillStyle=cs.color; g.textBaseline='alphabetic'; g.fillText(r.text,0,asc);
+}
+function ttSvgSrc(src){
+  var rs=getComputedStyle(document.documentElement);
+  return src.replace(/var\((--[a-z-]+)\)/g,function(m,v){ return rs.getPropertyValue(v).trim()||'#333'; }).replace(/font-family="[^"]*"/g,'font-family="Arial,Helvetica,sans-serif"');
+}
+function ttDrawSvg(r){
+  var w=r.w,h=r.h,dpr=window.devicePixelRatio||1,c=r.c; c.width=w*dpr; c.height=h*dpr; c.style.width=w+'px'; c.style.height=h+'px';
+  var img=new Image(); img.onload=function(){ var g=c.getContext('2d'); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,w,h); g.drawImage(img,0,0,w,h); };
+  img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(ttSvgSrc(r.src));
+}
+function ttPaint(scope){
+  var walker=document.createTreeWalker(scope,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode; if(!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
+    if(p.closest&&p.closest('.tt-fb,.tt-play,.tt-chk,input,svg,script,style,.tt-cvw')) return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT; }}), nodes=[], n;
+  while((n=walker.nextNode())) nodes.push(n);
+  nodes.forEach(ttWords);
+  scope.querySelectorAll('svg.tt-clock').forEach(function(s){
+    var b=s.getBoundingClientRect(), w=Math.round(b.width)||128, h=Math.round(b.height)||128, c=document.createElement('canvas');
+    c.className='tt-cvw'; c.setAttribute('role','presentation');
+    var src=new XMLSerializer().serializeToString(s).replace('<svg ','<svg width="'+w+'" height="'+h+'" ');
+    var r={c:c,kind:'s',src:src,w:w,h:h}; TTREG.push(r); s.parentNode.replaceChild(c,s); ttDrawSvg(r);
+  });
+}
+function ttRepaintAll(){
+  TTREG=TTREG.filter(function(r){ return r.c.isConnected; });
+  TTREG.forEach(function(r){ try{ if(r.kind==='t') ttDrawWord(r); else ttDrawSvg(r); }catch(e){} });
+}
+(function(){ var t=0; function again(){ clearTimeout(t); t=setTimeout(ttRepaintAll,60); }
+  try{ var mo=new MutationObserver(again); mo.observe(document.documentElement,{attributes:true,attributeFilter:['class','data-theme','style']}); if(document.body) mo.observe(document.body,{attributes:true,attributeFilter:['class','data-theme','style']}); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(again); }catch(e){} })();
+
 /* ---------- time maths ---------- */
 var N0=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
 var TENS=['','','twenty','thirty','forty','fifty'];
@@ -651,12 +747,13 @@ function viewHome(){
   APP.innerHTML=h+'</div>';
 }
 function esc2(x){ return x; }
+function ttSid(s){ var k=TTSAY.indexOf(s); return k<0?TTSAY.push(s)-1:k; }
 function itemHtml(it,i,st){
   var n=i+1, d=st.d[i], cls='tt-item'+(i===0?' ws':d===1?' ok':d===3?' ok':'');
   var h='<div class="'+cls+'" data-i="'+i+'"><span class="tt-num">'+n+'</span><div class="tt-main">';
   if(i===0) h+='<div class="tt-example"><b>Worked example.</b> '+it.worked+'</div>';
   if(it.prompt) h+=it.prompt;
-  if(it.listen) h+='<div class="tt-prompt"><button type="button" class="tt-play" data-say="'+esc(it.listen)+'" data-rate="0.85">&#9654; Listen</button><button type="button" class="tt-play slow" data-say="'+esc(it.listen)+'" data-rate="0.6">Slowly</button></div><div class="tt-fb tt-nov" style="display:none"></div>';
+  if(it.listen) h+='<div class="tt-prompt"><button type="button" class="tt-play" data-say="'+ttSid(it.listen)+'" data-rate="0.85">&#9654; Listen</button><button type="button" class="tt-play slow" data-say="'+ttSid(it.listen)+'" data-rate="0.6">Slowly</button></div><div class="tt-fb tt-nov" style="display:none"></div>';
   if(it.kind==='type'){
     var val=i===0?it.show:(d===1?(st.v&&st.v[i]||it.show):'');
     var locked=(i===0||d===1);
@@ -679,14 +776,16 @@ function viewEx(ex,lv){
   h+='<div class="tt-act"><a class="tt-btn" href="#ex'+ex+'/'+lv+'" id="ttReset">Start this level again</a>'+(ex<13?'<a class="tt-btn main" href="#ex'+(ex+1)+'/'+lv+'">Next exercise →</a>':'<a class="tt-btn main" href="#">All exercises</a>')+'</div>';
   APP.innerHTML=h;
   var root=document.getElementById('ttList');
+  function arm(scope){ ttPaint(scope); scope.querySelectorAll('input').forEach(function(inp){ if(!inp.readOnly) ttGuard(inp,function(){ inp.classList.remove('gg-bad'); }); }); }
+  arm(root);
   function score(){ var ok=0,dn=1; for(var k in st.d){ dn++; if(st.d[k]===1) ok++; } ok+=1;
     document.getElementById('ttScore').textContent=ok+' correct · '+dn+' / '+N_PER+' done';
     document.getElementById('ttEnd').innerHTML=dn>=N_PER?'<div class="tt-done">Level finished: '+ok+' / '+N_PER+' correct.'+(ok===N_PER?' Perfect!':'')+'</div>':''; }
-  function rerender(i){ var el=root.querySelector('[data-i="'+i+'"]'); var tmp=document.createElement('div'); tmp.innerHTML=itemHtml(list[i],i,st); el.replaceWith(tmp.firstChild); score(); }
+  function rerender(i){ var el=root.querySelector('[data-i="'+i+'"]'); var tmp=document.createElement('div'); tmp.innerHTML=itemHtml(list[i],i,st); var nel=tmp.firstChild; el.replaceWith(nel); arm(nel); score(); }
   var fails={};
   function checkType(i){
     var el=root.querySelector('[data-i="'+i+'"]'), inp=el.querySelector('input'), fb=el.querySelector('.tt-fb:not(.tt-nov)'), it=list[i];
-    var v=inp.value.trim(); if(!v){ inp.focus(); return; }
+    var v=(inp._g?inp._g.sh:inp.value).trim(); if(!v){ inp.focus(); return; }
     var res=it.check(v);
     if(res.ok&&!res.same){ st.d[i]=1; st.v[i]=v; save(); rerender(i); var nx=root.querySelector('[data-i="'+(i+1)+'"] input:not([readonly])'); if(nx) nx.focus(); return; }
     if(res.ok&&res.same){ fb.textContent=res.msg; return; }
@@ -694,12 +793,13 @@ function viewEx(ex,lv){
     fb.textContent=res.msg||'Not quite.';
   }
   root.addEventListener('click',function(e){
+    if(!e.isTrusted) return;
     var t=e.target.closest('button'); if(!t) return; var el=t.closest('.tt-item'); if(!el) return; var i=+el.getAttribute('data-i');
     if(t.classList.contains('tt-chk')) checkType(i);
     else if(t.classList.contains('tt-opt')){ var k=+t.getAttribute('data-k'); if(k===list[i].correct){ st.d[i]=((st.w[i]||[]).length?3:1); } else { (st.w[i]=st.w[i]||[]).push(k); } save(); rerender(i); }
-    else if(t.classList.contains('tt-play')) speak(t.getAttribute('data-say'),+t.getAttribute('data-rate'),el);
+    else if(t.classList.contains('tt-play')) speak(TTSAY[+t.getAttribute('data-say')],+t.getAttribute('data-rate'),el);
   });
-  root.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.target.readOnly){ e.preventDefault(); checkType(+e.target.closest('.tt-item').getAttribute('data-i')); } });
+  root.addEventListener('keydown',function(e){ if(e.key==='Enter'&&e.isTrusted&&e.target.tagName==='INPUT'&&!e.target.readOnly){ e.preventDefault(); checkType(+e.target.closest('.tt-item').getAttribute('data-i')); } });
   root.addEventListener('input',function(e){ if(e.target.tagName==='INPUT'){ e.target.classList.remove('gg-bad'); } });
   document.getElementById('ttReset').addEventListener('click',function(e){ e.preventDefault(); try{ localStorage.removeItem(skey(ex,lv)); }catch(_){} viewEx(ex,lv); window.scrollTo(0,0); });
   score();
