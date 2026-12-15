@@ -477,7 +477,9 @@ var GG_REPAINT = null;
 })();
 // Typing guards: answers must be typed by a person. Paste, drop, scripted events, whole-answer insertions and machine-speed typing are refused.
 var GG_TOUCH = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+var GG_BLK = 0;
 function ggNote(msg){
+  GG_BLK++;
   var d = document.getElementById('ggNote');
   if(!d){ d = document.createElement('div'); d.id = 'ggNote'; d.className = 'gg-note'; document.body.appendChild(d); }
   d.textContent = msg; d.style.display = '';
@@ -665,6 +667,7 @@ function ggWireExercise(app, bank, topicId, level){
       inp.addEventListener('input', () => {
         const item = inp.closest('.gg-item'), n = +item.dataset.i, b = +inp.dataset.b;
         st.ans[n][b] = inp.value;
+        { const T = tel(), now = Date.now(); if(!T.t0) T.t0 = now; if(!T.f[n]) T.f[n] = now; T.k++; }
         // editing a previously flagged blank clears its red mark; item stays unchecked until re-check
         if(st.bl[n][b] === false){ st.bl[n][b] = null; inp.classList.remove('gg-bad'); if(st.ok[n] === false){ st.ok[n] = null; item.classList.remove('gg-item-bad'); } }
         st.checked = allChecked(); ggSave(topicId, level, st); updateProg(); showBanner();
@@ -678,14 +681,29 @@ function ggWireExercise(app, bank, topicId, level){
         const nxt = mine[mine.indexOf(inp) + 1]; if(nxt) nxt.focus();
       });
     });
+    function tel(){ if(!st.tel) st.tel = { t0: 0, f: {}, d: {}, k: 0, w: 0 }; return st.tel; }
     function gradeItem(n){
       let all = true;
       st.items[n].a.forEach((acc, b) => { const r = ggBlankOk(st.ans[n][b], acc, st.items[n].v); st.bl[n][b] = r; if(!r) all = false; });
+      { const T = tel(); if(all){ if(T.d[n] == null) T.d[n] = Date.now() - (T.f[n] || Date.now()); } else if(st.ans[n].some(x => String(x).trim() !== '')) T.w++; }
       st.ok[n] = all;
     }
     function finish(prevOk){
       const score = st.ok.filter(x => x === true).length;
-      st.score = score; st.checked = allChecked(); ggSave(topicId, level, st);
+      st.score = score; st.checked = allChecked();
+      if(st.checked){ // teacher log: how this set was done (synced with the profile, read by Mr Eric only)
+        const T = tel();
+        if(!T.logged || (score === GG_PER_SET && !T.l20)){
+          T.logged = true; if(score === GG_PER_SET) T.l20 = true;
+          const ds = Object.keys(T.d).map(k => T.d[k]).sort((x, y) => x - y);
+          try{
+            const L = JSON.parse(localStorage.getItem('ggLog') || '[]');
+            L.push({ d: Date.now(), tp: topicId, lv: level, sc: score, dur: T.t0 ? Date.now() - T.t0 : 0, md: ds.length ? ds[ds.length >> 1] : 0, k: T.k, w: T.w, b: GG_BLK });
+            localStorage.setItem('ggLog', JSON.stringify(L.slice(-150)));
+          }catch(e){}
+        }
+      }
+      ggSave(topicId, level, st);
       if(window.LoungeXP){ const gain = Math.max(0, score - prevOk); if(gain) LoungeXP.award(gain, 'grammar'); if(score === GG_PER_SET && prevOk < GG_PER_SET) LoungeXP.award(10, 'perfect'); }
       applyResults();
     }
