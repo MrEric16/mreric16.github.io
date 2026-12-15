@@ -220,7 +220,7 @@ function hexToRgba(hex, a){ var h = hex.replace('#',''); return 'rgba(' + parseI
 function ggKey(topic, level){ return 'ggs_' + topic + '_' + level; }
 function ggLoad(topic, level){ try{ var raw = localStorage.getItem(ggKey(topic, level)); if(raw){ var o = JSON.parse(raw); if(o && o.v === 2) return o; } }catch(e){} return null; }
 function ggSave(topic, level, st){ st.t = Date.now(); try{ localStorage.setItem(ggKey(topic, level), JSON.stringify(st)); }catch(e){} }
-var DATA_V = '0d7ec74310';
+var DATA_V = '05cb2e2694';
 function getJson(u){ return fetch(u + '?v=' + DATA_V).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 var INDEX_P = null, TOPIC_P = {};
 function loadIndex(){ if(!INDEX_P) INDEX_P = getJson('data/grammar/index.json').then(function(ix){ ix.topics.forEach(function(t){ if(t.parent) GG_PAR[t.id] = t.parent; }); return ix; }).catch(function(e){ INDEX_P = null; throw e; }); return INDEX_P; }
@@ -300,8 +300,24 @@ function ggCanon(s){
 var GG_DRS = false, GG_NAMES = null;
 var GG_PRON = { i:1, me:1, my:1, mine:1, myself:1, you:1, your:1, yours:1, yourself:1, he:1, him:1, his:1, himself:1, she:1, her:1, hers:1, herself:1,
   we:1, us:1, our:1, ours:1, they:1, them:1, their:1, theirs:1, themselves:1, it:0 };
+// Direct/reported: time and place shifts, must/had to, command verbs and "please" are not what is being tested (same treatment for typed answer and key).
+function ggDrsPhrases(s){
+  s = ' ' + s + ' ';
+  s = s.replace(/\b(?:the )?(?:next|following) (day|week|month|year)\b|\bthe (day|week|month|year) after\b|\btomorrow\b/g, function(m, a, b){ var u = a || b || 'day'; return ' tmnext' + u + ' '; });
+  s = s.replace(/\bthe (?:previous|day before|week before|month before|year before) ?(day|week|month|year)?\b|\blast (week|month|year)\b|\byesterday\b/g, function(m, a, b){ var u = a || b || (/week/.test(m) ? 'week' : /month/.test(m) ? 'month' : /year/.test(m) ? 'year' : 'day'); return ' tmprev' + u + ' '; });
+  s = s.replace(/\bthe previous (day|week|month|year)\b/g, ' tmprev$1 ');
+  s = s.replace(/\b(?:that|this|the same) (day|week|month|year)\b|\btoday\b/g, function(m, a){ return ' tmthis' + (a || 'day') + ' '; });
+  s = s.replace(/\b(?:that|this|the same) night\b|\btonight\b/g, ' tmnight ');
+  s = s.replace(/\b(days?|weeks?|months?|years?|hours?|minutes?) (?:ago|before)\b/g, '$1 tmago');
+  s = s.replace(/\b(?:here|there)\b/g, ' tmplace ').replace(/\b(?:now|then)\b/g, ' tmnow ');
+  s = s.replace(/\b(?:must|had to|have to|has to)\b/g, ' tmmust ');
+  s = s.replace(/\b(?:told|asked|ordered|commanded|instructed|begged|urged|requested|reminded|warned|advised) ((?:\w+ )?(?:not )?to)\b/g, ' tmcmd $1 ');
+  s = s.replace(/\bto not\b/g, 'not to').replace(/\bplease\b/g, ' ');
+  return s.replace(/\s+/g, ' ').trim();
+}
 function ggDrsMerge(s){
   if(!GG_NAMES){ GG_NAMES = {}; ['m','f'].forEach(function(k){ ((POOLS && POOLS[k]) || []).concat((FALLBACK && FALLBACK[k]) || []).forEach(function(n){ GG_NAMES[String(n).toLowerCase()] = 1; }); }); }
+  s = ggDrsPhrases(s);
   return s.replace(/\b[a-z0-9]+\b/g, function(w){
     if(GG_PRON[w] === 1 || GG_NAMES[w] === 1) return 'ppp';
     if(w === 'am' || w === 'is' || w === 'are') return 'be0';

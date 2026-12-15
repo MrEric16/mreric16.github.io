@@ -13,6 +13,12 @@ const ctx = vm.createContext({ unescape, encodeURIComponent, POOLS: pools });
 vm.runInContext(fb + '\n' + region + '\nthis.api = { ggSha, ggKeyHash, setTopic(id){ GG_TOPIC = id; GG_DRS = /^drs-/.test(id); GG_NAMES = null; } };', ctx);
 const api = ctx.api;
 for (const s of ['', 'abc', 'gg1|x|was playing', 'café ünï 日本']) if (api.ggSha(s) !== crypto.createHash('sha256').update(s).digest('hex')) throw new Error('sha mismatch: ' + s);
+const TAIL = new Set('on in at even if because when while although though every for with after before during until since from by'.split(' '));
+function shortVariants(v) {
+  const w = v.trim().split(/\s+/), out = [];
+  for (let i = 4; i < w.length; i++) if (TAIL.has(w[i].toLowerCase().replace(/[^a-z]/g, ''))) out.push(w.slice(0, i).join(' ').replace(/[,;:]+$/, ''));
+  return out;
+}
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(OUT)) fs.unlinkSync(path.join(OUT, f));
 let n = 0, fixed = 0;
@@ -38,6 +44,7 @@ for (const f of fs.readdirSync(SRC).sort()) {
         });
         return [out];
       }));
+      if (/^drs-/.test(d.id)) vars = vars.concat(...vars.map(shortVariants)); // "keep it short": cut before a trailing detail
       const h = [...new Set(vars.map(v => api.ggKeyHash(v)))].sort();
       return h;
     });
