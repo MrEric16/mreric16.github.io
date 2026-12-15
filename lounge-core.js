@@ -21,7 +21,7 @@
   function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]; }); }
 
   /* ---------- which keys sync ---------- */
-  var SYNC_RE = /(Best|best|Streak|Wins|Played$|Moves)|^(homeOrder$|amendments$|vocabSaved|vocabBest_|bookmarks$|readArticles$|watchedVideos$|visitedFaculties$|unlockedBadges$|longestStreak$|totalActiveTimeMs$|siteOpenCount$|facultyVisitCount$|ggs_|lang_|xp\.)/;
+  var SYNC_RE = /(Best|best|Streak|Wins|Played$|Moves)|^(homeOrder$|amendments$|vocabSaved|vocabBest_|bookmarks$|readArticles$|watchedVideos$|visitedFaculties$|unlockedBadges$|longestStreak$|totalActiveTimeMs$|siteOpenCount$|facultyVisitCount$|ggReset$|ggs_|lang_|xp\.)/;
   function isSynced(k){
     if(k === 'syncCode' || k === 'syncMeta' || k === 'xp.dev' || k === 'themeChoice' || k === 'darkMode') return false;
     if(/State_v1$/.test(k) || /LastPlayedDate$/.test(k)) return false;
@@ -96,6 +96,15 @@
         var remote = (res && res.data) || {};
         applying = true;
         try{
+          // teacher reset: a newer ggReset stamp on the profile wipes this device's grammar sets once
+          var rr = +remote.ggReset || 0, seen = +rawGet('ggResetSeen') || 0;
+          if(rr > seen){
+            var gone = [];
+            for(var gi = 0; gi < ls.length; gi++){ var gk = ls.key(gi); if(/^ggs_/.test(gk)) gone.push(gk); }
+            gone.forEach(function(gk){ rawRemove(gk); });
+            rawSet('ggResetSeen', String(rr));
+            if(gone.length) setTimeout(function(){ if(/grammar\.html/.test(location.pathname)) location.reload(); }, 300);
+          }
           Object.keys(remote).forEach(function(k){
             if(!isSynced(k)) return;
             var merged = mergeKey(k, rawGet(k), remote[k]);
