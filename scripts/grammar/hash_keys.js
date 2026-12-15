@@ -19,6 +19,20 @@ function shortVariants(v) {
   for (let i = 4; i < w.length; i++) if (TAIL.has(w[i].toLowerCase().replace(/[^a-z]/g, ''))) out.push(w.slice(0, i).join(' ').replace(/[,;:]+$/, ''));
   return out;
 }
+const VERBS = new Set(JSON.parse(fs.readFileSync(path.join(__dirname, 'verb_forms.json'), 'utf8')));
+const AUX = new Set('am is are was were be been being have has had do does did will would can could shall should may might must ought to not never always just also still'.split(' '));
+const DET = new Set('a an the my your his her our their its this that these those some any every each no another'.split(' '));
+// "cut off at the verb": subject + verb phrase up to and including the first content verb (needs at least two words)
+function verbCut(v) {
+  const w = v.trim().split(/\s+/);
+  for (let i = 1; i < w.length; i++) {
+    const x = w[i].toLowerCase().replace(/[^a-z']/g, '');
+    if (AUX.has(x) || !VERBS.has(x)) continue;
+    if (DET.has((w[i - 1] || '').toLowerCase())) continue;
+    return i + 1 < w.length ? w.slice(0, i + 1).join(' ').replace(/[,;:?.!]+$/, '') : null;
+  }
+  return null;
+}
 fs.mkdirSync(OUT, { recursive: true });
 for (const f of fs.readdirSync(OUT)) fs.unlinkSync(path.join(OUT, f));
 let n = 0, fixed = 0;
@@ -44,7 +58,7 @@ for (const f of fs.readdirSync(SRC).sort()) {
         });
         return [out];
       }));
-      if (/^drs-/.test(d.id)) vars = vars.concat(...vars.map(shortVariants)); // "keep it short": cut before a trailing detail
+      if (/^drs-/.test(d.id)) vars = vars.concat(...vars.map(shortVariants), vars.map(verbCut).filter(Boolean)); // "keep it short": cut before a trailing detail
       const h = [...new Set(vars.map(v => api.ggKeyHash(v)))].sort();
       return h;
     });

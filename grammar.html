@@ -220,7 +220,7 @@ function hexToRgba(hex, a){ var h = hex.replace('#',''); return 'rgba(' + parseI
 function ggKey(topic, level){ return 'ggs_' + topic + '_' + level; }
 function ggLoad(topic, level){ try{ var raw = localStorage.getItem(ggKey(topic, level)); if(raw){ var o = JSON.parse(raw); if(o && o.v === 2) return o; } }catch(e){} return null; }
 function ggSave(topic, level, st){ st.t = Date.now(); try{ localStorage.setItem(ggKey(topic, level), JSON.stringify(st)); }catch(e){} }
-var DATA_V = '05cb2e2694';
+var DATA_V = '70d7bdcbb4';
 function getJson(u){ return fetch(u + '?v=' + DATA_V).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }); }
 var INDEX_P = null, TOPIC_P = {};
 function loadIndex(){ if(!INDEX_P) INDEX_P = getJson('data/grammar/index.json').then(function(ix){ ix.topics.forEach(function(t){ if(t.parent) GG_PAR[t.id] = t.parent; }); return ix; }).catch(function(e){ INDEX_P = null; throw e; }); return INDEX_P; }
@@ -373,9 +373,11 @@ function ggKeyTok(s){
 }
 function ggKeyHash(variant){ return ggHashKey(ggLoose(ggCanon(ggKeyTok(variant)))); }
 function ggBlankOk(typed, accepted, vals){
-  const t = ggCanon(ggTokVal(String(typed == null ? '' : typed), vals));
+  const raw = String(typed == null ? '' : typed), t = ggCanon(ggTokVal(raw, vals));
   if(!t) return false;
-  return accepted.indexOf(ggHashKey(ggLoose(t))) >= 0;
+  if(accepted.indexOf(ggHashKey(ggLoose(t))) >= 0) return true;
+  const u = ggCanon(raw); // a key may contain the same word literally (e.g. "school") that this item's random slot also happens to hold
+  return u !== t && accepted.indexOf(ggHashKey(ggLoose(u))) >= 0;
 }
 
 
