@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T09:44:59.776633Z",
+  "generatedAt": "2026-12-15T10:00:04.048962Z",
   "standings": {
     "PL": [
       {
@@ -1664,15 +1664,15 @@
             "shortName": "Tottenham"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 0
             }
           },
           "competition": {
@@ -2106,37 +2106,6 @@
             },
             "halfTime": {
               "home": 0,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-05T16:35:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 66,
-            "name": "Manchester United FC",
-            "shortName": "Man United"
-          },
-          "awayTeam": {
-            "id": 1076,
-            "name": "Coventry City FC",
-            "shortName": "Coventry City"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 3,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 3,
               "away": 0
             }
           },
