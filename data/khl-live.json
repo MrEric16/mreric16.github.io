@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T18:28:56.790324+00:00",
+  "generatedAt": "2026-12-16T18:44:30.574330+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -88,14 +88,14 @@
     {
       "team": "Severstal",
       "played": 42,
-      "won": 35,
+      "won": 36,
       "otWon": 16,
       "soWon": 1,
       "soLost": 3,
       "otLost": 1,
       "lost": 0,
-      "gf": 87,
-      "points": 108
+      "gf": 89,
+      "points": 110
     },
     {
       "team": "Neftekhimik",
@@ -146,6 +146,18 @@
       "points": 103
     },
     {
+      "team": "Dinamo Mn",
+      "played": 39,
+      "won": 35,
+      "otWon": 13,
+      "soWon": 2,
+      "soLost": 1,
+      "otLost": 3,
+      "lost": 0,
+      "gf": 88,
+      "points": 104
+    },
+    {
       "team": "Amur",
       "played": 38,
       "won": 34,
@@ -156,18 +168,6 @@
       "lost": 0,
       "gf": 72,
       "points": 103
-    },
-    {
-      "team": "Dinamo Mn",
-      "played": 37,
-      "won": 34,
-      "otWon": 12,
-      "soWon": 2,
-      "soLost": 1,
-      "otLost": 3,
-      "lost": 0,
-      "gf": 85,
-      "points": 100
     },
     {
       "team": "Barys",
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Dynamo Minsk",
-      "away": "Severstal",
-      "start": "2026-12-16T21:10:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Ak Bars",
       "away": "Salavat Yulaev",
@@ -2477,6 +2471,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Dynamo Minsk",
+      "away": "Severstal",
+      "start": "2026-12-16T21:10:00+05:00",
+      "homeScore": 3,
+      "awayScore": 2,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Avtomobilist",
       "away": "Neftekhimik",
