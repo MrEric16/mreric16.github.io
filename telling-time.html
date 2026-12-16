@@ -418,15 +418,40 @@ function ggLockNow(why){
   }
   function scan(){ if(GG_LOCKED) return; var w = signals(); if(w) ggLockNow(w); }
   setInterval(scan, 1200); setTimeout(scan, 300);
-  // a real mouse click on an answer box or button is preceded by a path of mouse moves; a scripted click appears from nowhere
-  var mv = [];
-  document.addEventListener('mousemove', function(e){ if(!e.isTrusted) return; mv.push([e.timeStamp, e.clientX, e.clientY]); if(mv.length > 14) mv.shift(); }, true);
+  // Mouse clicks: a person moves the pointer to get somewhere. A scripted click jumps to a new spot with no trail.
+  // No time limit (pausing to think is normal); touch screens and smart boards are exempt.
+  var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
+  var moves = 0, last = null;
+  document.addEventListener('mousemove', function(e){ if(e.isTrusted) moves++; }, true);
   document.addEventListener('pointerdown', function(e){
-    if(GG_LOCKED || e.pointerType !== 'mouse' || !e.isTrusted) return;
-    var t = e.target; if(!t || !t.closest || !t.closest('input,.gg-ichk,#ggCheck,.tt-opt,.tt-chk')) return;
-    var r = mv.filter(function(m){ return e.timeStamp - m[0] < 1800; }), d = 0;
-    for(var i = 1; i < r.length; i++) d += Math.abs(r[i][1] - r[i - 1][1]) + Math.abs(r[i][2] - r[i - 1][2]);
-    if(r.length < 4 || d < 30) ggLockNow('click without mouse path');
+    if(GG_LOCKED || !e.isTrusted) return;
+    var far = !last || Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]) > 40, n = moves;
+    moves = 0; last = [e.clientX, e.clientY];
+    if(touch || e.pointerType !== 'mouse' || !far || n >= 3) return;
+    var t = e.target; if(t && t.closest && t.closest('.gg-inp,.gg-ichk,#ggCheck,.tt-opt,.tt-chk')) ggLockNow('click without mouse path');
+  }, true);
+  function box(e){ var t = e.target; return t && t.classList && t.classList.contains('gg-inp') ? t : null; }
+  // a script writing into a box
+  document.addEventListener('input', function(e){ if(box(e) && !e.isTrusted) ggLockNow('script filled a box'); }, true);
+  // automated typing releases each key almost instantly; fingers do not
+  var down = {}, holds = [], lastKey = -1e9;
+  document.addEventListener('keydown', function(e){ if(!e.isTrusted) return; lastKey = e.timeStamp; if(box(e) && !e.repeat) down[e.code || e.key] = e.timeStamp; }, true);
+  document.addEventListener('keyup', function(e){
+    var k = e.code || e.key; if(touch || !e.isTrusted || !box(e) || down[k] == null) return;
+    holds.push(e.timeStamp - down[k]); delete down[k]; if(holds.length > 6) holds.shift();
+    if(holds.length === 6 && holds.every(function(h){ return h < 8; })) ggLockNow('keys released instantly');
+  }, true);
+  // text that arrives with no key press at all (computers only)
+  document.addEventListener('beforeinput', function(e){
+    if(!touch && box(e) && e.inputType === 'insertText' && e.timeStamp - lastKey > 400) e.preventDefault();
+  }, true);
+  // nobody starts six different answers within six seconds
+  var starts = [];
+  document.addEventListener('input', function(e){
+    var t = box(e); if(!t || !e.isTrusted) return;
+    var now = e.timeStamp; starts = starts.filter(function(x){ return now - x[1] < 6000; });
+    if(starts.some(function(x){ return x[0] === t; })) return;
+    starts.push([t, now]); if(starts.length >= 6) ggLockNow('answers entered too quickly');
   }, true);
 })();
 
