@@ -33,7 +33,7 @@ function ttGuard(inp, accept){
       var robot = fast >= 3;
       if(!robot && iv.length >= 6){ var m6 = iv.slice(-6).reduce(function(a, b){ return a + b; }, 0) / 6; if(m6 < 45) robot = true; }
       if(!robot && iv.length >= 8){ var mean = iv.reduce(function(a, b){ return a + b; }, 0) / iv.length, sd = Math.sqrt(iv.reduce(function(a, b){ return a + (b - mean) * (b - mean); }, 0) / iv.length); if(sd < 5 && mean < 250) robot = true; }
-      if(robot){ e.stopImmediatePropagation(); wipe('That was typed too fast to be a person. Type it yourself.'); return; }
+      if(robot){ e.stopImmediatePropagation(); wipe('That was typed too fast to be a person. Type it yourself.'); ggLockNow('typed too fast'); return; }
     }
     g.sh = inp.value; g.key = 0;
   }, true);
@@ -89,7 +89,7 @@ function ffSplit(full, w, h, wrap){
   document.addEventListener('keyup', function(e){ if(e.key === 'PrintScreen'){ lock = Date.now() + 2500; chk(); setTimeout(chk, 2600); } }, true);
   setInterval(chk, 300); chk();
 })();
-// Automation lock: browser agents, scripted browsers and "mouse-less" clicking lock the page (2 h, synced) and leave a flag Mr Eric can read.
+// Automation lock: browser agents, scripted browsers and "mouse-less" clicking lock the page (1 h, synced) and leave a flag Mr Eric can read.
 var GG_LOCKED = false;
 function ggShowLock(){
   GG_LOCKED = true;
@@ -102,7 +102,7 @@ function ggShowLock(){
 function ggLockNow(why){
   if(GG_LOCKED) return;
   try{
-    localStorage.setItem('ggLock', String(Date.now() + 2 * 3600 * 1000));
+    localStorage.setItem('ggLock', String(Date.now() + 3600 * 1000));
     var L = JSON.parse(localStorage.getItem('ggFlag') || '[]'); L.push({ d: Date.now(), w: why, p: String(location.hash).slice(1, 50) });
     localStorage.setItem('ggFlag', JSON.stringify(L.slice(-30)));
   }catch(e){}
