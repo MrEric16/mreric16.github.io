@@ -82,12 +82,38 @@ def get(url):
     return r.json()
 
 
+def load_kickoff_overrides():
+    """Officially announced kick-offs that football-data.org still lists as 00:00Z placeholders.
+    Key: CODE|home shortName|away shortName|placeholder date. Ignored once the API has a real time."""
+    try:
+        with open("data/kickoff-overrides.json", encoding="utf-8") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return {}
+
+
+KICKOFF_OVERRIDES = load_kickoff_overrides()
+
+
+def kickoff(m):
+    utc = m.get("utcDate")
+    if not utc or not utc.endswith("T00:00:00Z"):
+        return utc
+    key = "|".join([
+        (m.get("competition") or {}).get("code") or "",
+        (m.get("homeTeam") or {}).get("shortName") or "",
+        (m.get("awayTeam") or {}).get("shortName") or "",
+        utc[:10],
+    ])
+    return KICKOFF_OVERRIDES.get(key, utc)
+
+
 def trim_match(m):
     home = m.get("homeTeam") or {}
     away = m.get("awayTeam") or {}
     comp = m.get("competition") or {}
     return {
-        "utcDate": m.get("utcDate"),
+        "utcDate": kickoff(m),
         "status": m.get("status"),
         "matchday": m.get("matchday"),
         "homeTeam": {"id": home.get("id"), "name": home.get("name"), "shortName": home.get("shortName")},

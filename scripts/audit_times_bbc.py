@@ -17,7 +17,7 @@ def fetch_day(ymd):
 def norm(t):
     t=t.lower()
     for a in ('fc','afc','ac','as','sc','cf','ud','rc','rcd','cd','1.','1899','sv','vfl','vfb','fsv','tsg','hotspur','and','hove','albion','de','the'): t=re.sub(r'\b'+re.escape(a)+r'\b',' ',t)
-    t=t.replace('manchester','man').replace('internazionale','inter').replace('paris saint-germain','psg').replace('atlético','atletico')
+    t=t.replace('stade rennais','rennes').replace('pae aek','aek athens').replace('manchester','man').replace('internazionale','inter').replace('paris saint-germain','psg').replace('atlético','atletico')
     t=re.sub(r'[^a-z0-9 ]',' ',t); return ' '.join(t.split())
 def same(a,b):
     a,b=norm(a),norm(b)
