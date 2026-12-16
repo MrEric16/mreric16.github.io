@@ -1,11 +1,11 @@
 {
- "generated": "2026-12-09T08:47:31Z",
+ "generated": "2026-12-16T09:28:54Z",
  "summary": {
-  "OK": 325,
-  "MISMATCH": 45,
-  "ARCHIVED_OK": 69,
-  "DEAD": 2,
-  "REDIRECT": 16,
+  "OK": 315,
+  "MISMATCH": 46,
+  "ARCHIVED_OK": 74,
+  "DEAD": 4,
+  "REDIRECT": 18,
   "BLOCKED": 3
  },
  "results": [
@@ -1438,13 +1438,13 @@
   },
   {
    "headline": "Sleep and Learning",
-   "url": "https://www.sleepfoundation.org/how-sleep-works/how-sleep-affects-learning",
-   "status": 404,
-   "final_url": "https://www.sleepfoundation.org/how-sleep-works/how-sleep-affects-learning",
-   "canonical": "",
-   "title": "",
-   "verdict": "DEAD",
-   "note": "HTTP 404"
+   "url": "https://www.sleepfoundation.org/how-sleep-works/memory-and-sleep",
+   "status": 200,
+   "final_url": "https://www.sleepfoundation.org/how-sleep-works/memory-and-sleep",
+   "canonical": "https://www.sleepfoundation.org/how-sleep-works/memory-and-sleep",
+   "title": "Sleep and Memory",
+   "verdict": "OK",
+   "note": "title overlap 0.50"
   },
   {
    "headline": "Why Habits Matter",
@@ -1512,12 +1512,13 @@
   {
    "headline": "How QR Codes Work",
    "url": "https://www.scienceabc.com/innovation/whats-qr-code-how-its-different-from-barcode",
-   "status": 200,
+   "status": 403,
    "final_url": "https://www.scienceabc.com/innovation/whats-qr-code-how-its-different-from-barcode",
-   "canonical": "https://www.scienceabc.com/innovation/whats-qr-code-how-its-different-from-barcode",
-   "title": "What",
-   "verdict": "MISMATCH",
-   "note": "title overlap 0.00 (served title unrelated to headline)"
+   "canonical": "",
+   "title": "",
+   "verdict": "ARCHIVED_OK",
+   "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
+   "wayback": "200 20261115222621"
   },
   {
    "headline": "Why the Sky Is Blue",
@@ -1539,7 +1540,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20261208124142"
+   "wayback": "200 20261215133839"
   },
   {
    "headline": "What Is Dark Matter?",
@@ -1576,8 +1577,8 @@
    "url": "https://www.interaction-design.org/literature/topics/design-principles",
    "status": 200,
    "final_url": "https://ixdf.org/literature/topics/design-principles",
-   "canonical": "https://ixdf.org/literature/topics/design-principles",
-   "title": "What are the Principles of Design? \u2014 updated 2026",
+   "canonical": "https://ixdf.org/literature/topics/design-principles?page=4",
+   "title": "What are the Principles of Design? \u2014 updated 2026 - Page 4",
    "verdict": "REDIRECT",
    "note": "final URL differs from requested"
   },
@@ -1600,7 +1601,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20260126222450"
+   "wayback": "200 20261211081256"
   },
   {
    "headline": "Supply and Demand",
@@ -1611,7 +1612,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20261201072557"
+   "wayback": "200 20261211132530"
   },
   {
    "headline": "Prisoner's Dilemma",
@@ -1707,7 +1708,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20261115222622"
+   "wayback": "200 20261214115048"
   },
   {
    "headline": "United Nations: What It Does",
@@ -1728,7 +1729,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20250805154454"
+   "wayback": "200 20261211145643"
   },
   {
    "headline": "Economies of Scale",
@@ -1739,7 +1740,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20261126154756"
+   "wayback": "200 20261210093209"
   },
   {
    "headline": "Competitive Advantage",
@@ -1854,7 +1855,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20261129112823"
+   "wayback": "200 20261214131702"
   },
   {
    "headline": "History of Vaccines",
@@ -1875,7 +1876,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20260415215127"
+   "wayback": "200 20261211163634"
   },
   {
    "headline": "The Marketing Mix (4 Ps)",
@@ -1886,7 +1887,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20251027052117"
+   "wayback": "200 20261210013030"
   },
   {
    "headline": "What Is a Startup?",
@@ -1897,7 +1898,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20261106160902"
+   "wayback": "200 20261210092831"
   },
   {
    "headline": "Why Some Products Become Popular",
@@ -1962,7 +1963,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20260529012227"
+   "wayback": "200 20261213033650"
   },
   {
    "headline": "Leadership Styles Explained",
@@ -2740,7 +2741,7 @@
    "title": "",
    "verdict": "ARCHIVED_OK",
    "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20260415215127"
+   "wayback": "200 20261211163634"
   },
   {
    "headline": "The 17th-Century Language that Divided Everything in the Universe into 40 Categories",
@@ -2989,12 +2990,13 @@
   {
    "headline": "Languages of science",
    "url": "https://en.wikipedia.org/wiki/Languages_of_science",
-   "status": 200,
+   "status": 429,
    "final_url": "https://en.wikipedia.org/wiki/Languages_of_science",
-   "canonical": "https://en.wikipedia.org/wiki/Languages_of_science",
-   "title": "Languages of science - Wikipedia",
-   "verdict": "OK",
-   "note": "title overlap 1.00"
+   "canonical": "",
+   "title": "",
+   "verdict": "ARCHIVED_OK",
+   "note": "HTTP 429 (site blocks us; Internet Archive holds a 200 capture)",
+   "wayback": "200 20261115222629"
   },
   {
    "headline": "Science Explained",
@@ -3119,12 +3121,13 @@
   {
    "headline": "How tardigrades protect their DNA to defy death",
    "url": "https://www.sciencenews.org/article/tardigrades-dna-damage-radiation-death",
-   "status": 200,
+   "status": 403,
    "final_url": "https://www.sciencenews.org/article/tardigrades-dna-damage-radiation-death",
-   "canonical": "https://www.sciencenews.org/article/tardigrades-dna-damage-radiation-death",
-   "title": "How tardigrades protect their DNA to defy death",
-   "verdict": "OK",
-   "note": "title overlap 1.00"
+   "canonical": "",
+   "title": "",
+   "verdict": "ARCHIVED_OK",
+   "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
+   "wayback": "200 20261115222717"
   },
   {
    "headline": "How Do Fireflies Glow? Mystery Solved After 60 Years",
@@ -3375,12 +3378,13 @@
   {
    "headline": "How Harry Beck revolutionised the Tube map",
    "url": "https://www.londonmuseum.org.uk/collections/london-stories/harry-beck-revolutionised-tube-map/",
-   "status": 200,
+   "status": 403,
    "final_url": "https://www.londonmuseum.org.uk/collections/london-stories/harry-beck-revolutionised-tube-map/",
-   "canonical": "/collections/london-stories/harry-beck-revolutionised-tube-map/",
-   "title": "How Harry Beck revolutionised the Tube map",
-   "verdict": "MISMATCH",
-   "note": "page canonical differs from requested"
+   "canonical": "",
+   "title": "",
+   "verdict": "ARCHIVED_OK",
+   "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
+   "wayback": "200 20261115222632"
   },
   {
    "headline": "Discover the origins of everyday emoji",
@@ -3397,10 +3401,10 @@
    "url": "https://99percentinvisible.org/episode/vexillonaire/transcript/",
    "status": 200,
    "final_url": "https://99percentinvisible.org/episode/vexillonaire/transcript/",
-   "canonical": "https://99percentinvisible.org/episode/vexillonaire/",
-   "title": "Vexillonaire - 99% Invisible",
+   "canonical": "",
+   "title": "One moment, please...",
    "verdict": "MISMATCH",
-   "note": "page canonical differs from requested"
+   "note": "title overlap 0.00 (served title unrelated to headline)"
   },
   {
    "headline": "A Language Based Only On Whistles",
@@ -3527,12 +3531,12 @@
   {
    "headline": "The Whisky War: A Tale of Peaceful Resolution over Hans Island",
    "url": "https://arcticportal.org/ap-library/news/3585-the-whisky-war-a-tale-of-peaceful-resolution-over-hans-island",
-   "status": 200,
-   "final_url": "https://arcticportal.org/news-events/news/3585-the-whisky-war-a-tale-of-peaceful-resolution-over-hans-island",
-   "canonical": "https%3A%2F%2Farcticportal.org%2Fnews-events%2Fnews%2F3585-the-whisky-war-a-tale-of-peaceful-resolution-over-hans-island",
-   "title": "The Whisky War: A Tale of Peaceful Resolution over Hans Island - Arctic Portal - The Arctic Gateway",
-   "verdict": "REDIRECT",
-   "note": "final URL differs from requested"
+   "status": null,
+   "final_url": "",
+   "canonical": "",
+   "title": "",
+   "verdict": "DEAD",
+   "note": "network error: ConnectTimeout: HTTPSConnectionPool(host='arcticportal.org', port=443): Max retries exceeded with url: /ap-library/news/3585-the-whisky-"
   },
   {
    "headline": "Why teen brains need later school start time",
@@ -3608,11 +3612,11 @@
    "headline": "Darvaza Gas Crater",
    "url": "https://geology.com/oil-and-gas/darvaza-gas-crater",
    "status": 200,
-   "final_url": "https://geology.com/oil-and-gas/darvaza-gas-crater/",
-   "canonical": "https://geology.com/oil-and-gas/darvaza-gas-crater/",
-   "title": "Darvaza Gas Crater - The Door To Hell",
-   "verdict": "OK",
-   "note": "title overlap 1.00"
+   "final_url": "https://geology.com/oil-and-gas/darvaza-gas-crater",
+   "canonical": "",
+   "title": "One moment, please...",
+   "verdict": "MISMATCH",
+   "note": "title overlap 0.00 (served title unrelated to headline)"
   },
   {
    "headline": "Danakil Depression",
@@ -3637,13 +3641,12 @@
   {
    "headline": "The History Of Cheating In Chess",
    "url": "https://www.chess.com/article/view/chess-cheating-history",
-   "status": 403,
+   "status": 200,
    "final_url": "https://www.chess.com/article/view/chess-cheating-history",
-   "canonical": "",
-   "title": "",
-   "verdict": "ARCHIVED_OK",
-   "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
-   "wayback": "200 20261115222635"
+   "canonical": "https://www.chess.com/article/view/chess-cheating-history",
+   "title": "The History Of Cheating In Chess",
+   "verdict": "OK",
+   "note": "title overlap 1.00"
   },
   {
    "headline": "The Longest Game",
@@ -3748,22 +3751,23 @@
   {
    "headline": "Here's how NASA's Ingenuity helicopter has spent 1 year on Mars",
    "url": "https://www.sciencenews.org/article/ingenuity-helicopter-mars-nasa-flight-1-year-anniversary",
-   "status": 200,
+   "status": 403,
    "final_url": "https://www.sciencenews.org/article/ingenuity-helicopter-mars-nasa-flight-1-year-anniversary",
-   "canonical": "https://www.sciencenews.org/article/ingenuity-helicopter-mars-nasa-flight-1-year-anniversary",
-   "title": "Here\u2019s how NASA\u2019s Ingenuity helicopter has spent 1 year on Mars",
-   "verdict": "OK",
-   "note": "title overlap 1.00"
+   "canonical": "",
+   "title": "",
+   "verdict": "ARCHIVED_OK",
+   "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
+   "wayback": "200 20261115222647"
   },
   {
    "headline": "Apollo 11's 1202 alarm explained",
    "url": "https://www.discovermagazine.com/the-sciences/apollo-11s-1202-alarm-explained",
-   "status": 202,
-   "final_url": "https://www.discovermagazine.com/the-sciences/apollo-11s-1202-alarm-explained",
-   "canonical": "",
-   "title": "",
-   "verdict": "OK",
-   "note": "title overlap 0.00"
+   "status": 200,
+   "final_url": "https://www.discovermagazine.com/apollo-11s-1202-alarm-explained-185",
+   "canonical": "https://www.discovermagazine.com/apollo-11s-1202-alarm-explained-185",
+   "title": "Apollo 11's \"1202 Alarm\" Explained",
+   "verdict": "REDIRECT",
+   "note": "final URL differs from requested"
   },
   {
    "headline": "Scientists uncover secret of Roberto Carlos goal",
@@ -3778,12 +3782,12 @@
   {
    "headline": "Remembering Bikila's 1960 Olympic marathon victory",
    "url": "https://worldathletics.org/news/heritage/abebe-bikila-1960-olympic-marathon-victory",
-   "status": 200,
-   "final_url": "https://worldathletics.org/news/heritage/abebe-bikila-1960-olympic-marathon-victory",
-   "canonical": "https://worldathletics.org/news/heritage/abebe-bikila-1960-olympic-marathon-victory",
-   "title": "Remembering Bikila\u2019s 1960 Olympic marathon victory on its 60th anniversary | HERITAGE | World Athletics",
-   "verdict": "OK",
-   "note": "title overlap 1.00"
+   "status": 404,
+   "final_url": "https://www.worldathletics.org/en/news/heritage/abebe-bikila-1960-olympic-marathon-victory",
+   "canonical": "",
+   "title": "",
+   "verdict": "DEAD",
+   "note": "HTTP 404"
   },
   {
    "headline": "Longest match ever finally ends with Isner victory",
@@ -3831,10 +3835,10 @@
    "url": "https://www.paisleyheritage.org.uk/post/the-paisley-snail-unveiling-the-case-that-shaped-modern-negligence-law",
    "status": 200,
    "final_url": "https://www.paisleyheritage.org.uk/post/the-paisley-snail-unveiling-the-case-that-shaped-modern-negligence-law",
-   "canonical": "https://www.paisleyheritage.org.uk/post/the-paisley-snail-unveiling-the-case-that-shaped-modern-negligence-law",
-   "title": "The Paisley Snail: Unveiling the Case that Shaped Modern Negligence Law",
-   "verdict": "OK",
-   "note": "title overlap 1.00"
+   "canonical": "",
+   "title": "One moment, please...",
+   "verdict": "MISMATCH",
+   "note": "title overlap 0.00 (served title unrelated to headline)"
   },
   {
    "headline": "Ibn Sina, Biruni, and the Lost Enlightenment",
@@ -3870,22 +3874,22 @@
   {
    "headline": "We need to talk: researchers learn the language of cells",
    "url": "https://discovermagazine.com/health/we-need-to-talk-researchers-learn-the-language-of-cells",
-   "status": 202,
-   "final_url": "https://www.discovermagazine.com/health/we-need-to-talk-researchers-learn-the-language-of-cells",
-   "canonical": "",
-   "title": "",
-   "verdict": "OK",
-   "note": "title overlap 0.00"
+   "status": 200,
+   "final_url": "https://www.discovermagazine.com/we-need-to-talk-researchers-learn-the-language-of-cells-28115",
+   "canonical": "https://www.discovermagazine.com/we-need-to-talk-researchers-learn-the-language-of-cells-28115",
+   "title": "We Need to Talk: Researchers Learn the Language of Cells",
+   "verdict": "REDIRECT",
+   "note": "final URL differs from requested"
   },
   {
    "headline": "Why does the music from our teens stay with us forever?",
    "url": "https://discovermagazine.com/mind/why-does-the-music-from-our-teens-stay-with-us-forever",
-   "status": 202,
-   "final_url": "https://www.discovermagazine.com/mind/why-does-the-music-from-our-teens-stay-with-us-forever",
-   "canonical": "",
-   "title": "",
-   "verdict": "OK",
-   "note": "title overlap 0.00"
+   "status": 200,
+   "final_url": "https://www.discovermagazine.com/why-does-the-music-from-our-teens-stay-with-us-forever-42450",
+   "canonical": "https://www.discovermagazine.com/why-does-the-music-from-our-teens-stay-with-us-forever-42450",
+   "title": "Why Does the Music From Our Teens Stay With Us Forever?",
+   "verdict": "REDIRECT",
+   "note": "final URL differs from requested"
   },
   {
    "headline": "German scientists debunk 200-year-old theory on why ice is slippery",
@@ -4122,12 +4126,12 @@
   {
    "headline": "How Taneli Armanto Created Nokia's Iconic Snake Game",
    "url": "https://www.snakegame.net/blog-posts/nokia-snake-creator-taneli-armanto",
-   "status": 200,
-   "final_url": "https://www.snakegame.net/blog-posts/nokia-snake-creator-taneli-armanto",
-   "canonical": "https://www.snakegame.net/blog-posts/nokia-snake-creator-taneli-armanto",
-   "title": "How Taneli Armanto Created Nokia\u2019s Iconic Snake Game",
-   "verdict": "OK",
-   "note": "title overlap 1.00"
+   "status": null,
+   "final_url": "",
+   "canonical": "",
+   "title": "",
+   "verdict": "DEAD",
+   "note": "network error: ConnectionError: HTTPSConnectionPool(host='www.snakegame.net', port=443): Max retries exceeded with url: /blog-posts/nokia-snake-creator-"
   },
   {
    "headline": "AIs are better gamers than us, but that's OK",
@@ -4144,10 +4148,10 @@
    "url": "https://99percentinvisible.org/episode/barcodes/",
    "status": 200,
    "final_url": "https://99percentinvisible.org/episode/barcodes/",
-   "canonical": "https://99percentinvisible.org/episode/barcodes/",
-   "title": "Barcodes - 99% Invisible",
-   "verdict": "OK",
-   "note": "title overlap 1.00"
+   "canonical": "",
+   "title": "One moment, please...",
+   "verdict": "MISMATCH",
+   "note": "title overlap 0.00 (served title unrelated to headline)"
   },
   {
    "headline": "The NASA blunder that cost the agency a pricey Mars-worthy spacecraft",
@@ -4553,12 +4557,13 @@
   {
    "headline": "Bats wearing tiny mics reveal how the fliers avoid rush hour collisions",
    "url": "https://www.sciencenews.org/article/bats-wearing-mics-collisions",
-   "status": 200,
+   "status": 403,
    "final_url": "https://www.sciencenews.org/article/bats-wearing-mics-collisions",
-   "canonical": "https://www.sciencenews.org/article/bats-wearing-mics-collisions",
-   "title": "Bats wearing tiny mics reveal how the fliers avoid rush hour collisions",
-   "verdict": "OK",
-   "note": "title overlap 1.00"
+   "canonical": "",
+   "title": "",
+   "verdict": "ARCHIVED_OK",
+   "note": "HTTP 403 (site blocks us; Internet Archive holds a 200 capture)",
+   "wayback": "200 20261115222603"
   },
   {
    "headline": "Spaghetti breakthrough",
