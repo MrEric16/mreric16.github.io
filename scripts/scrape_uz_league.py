@@ -49,8 +49,11 @@ def guard_against_empty_scrape(field, new_value):
     if field == "fixtures":
         # Drop carried-over fixtures that have already been played (they appear in results),
         # otherwise a finished match lingers as "upcoming" forever once the season ends.
-        played = {(r.get("home"), r.get("away"), r.get("raw_time")) for r in (_PREVIOUS_OUTPUT.get("results") or [])}
-        previous = [f for f in previous if (f.get("home"), f.get("away"), f.get("raw_time")) not in played]
+        # Results can carry an "\nAET"/"\nPen" suffix on raw_time, so compare the first line only.
+        def key(m):
+            return (m.get("home"), m.get("away"), (m.get("raw_time") or "").split("\n")[0])
+        played = {key(r) for r in (_PREVIOUS_OUTPUT.get("results") or [])}
+        previous = [f for f in previous if key(f) not in played]
         if not previous:
             return new_value
     if previous:
