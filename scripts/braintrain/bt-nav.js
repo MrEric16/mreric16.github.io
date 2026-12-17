@@ -5,7 +5,7 @@
     'bt-reading.html':['Study','braintrain.html#study'], 'bt-listening.html':['Study','braintrain.html#study'],
     'bt-speaking.html':['Study','braintrain.html#study'], 'bt-amendments.html':['Study','braintrain.html#study'],
     'bt-writing-hub.html':['Study','braintrain.html#study'], 'bt-languages.html':['Study','braintrain.html#study'],
-    'bt-grammar.html':['Grammar','braintrain.html#grammar-hub'],
+    'bt-grammar.html':['Grammar','braintrain.html#grammar-hub'], 'bt-telling-time.html':['Grammar','braintrain.html#grammar-hub'],
     'bt-vocabulary.html':['Vocabulary','braintrain.html#vocab-hub'], 'bt-collocations.html':['Vocabulary','braintrain.html#vocab-hub'],
     'bt-wordforms.html':['Vocabulary','braintrain.html#vocab-hub'],
     'bt-connections.html':['Play','braintrain.html#play'], 'bt-spellingbee.html':['Play','braintrain.html#play'], 'bt-globe.html':['Play','braintrain.html#play'],

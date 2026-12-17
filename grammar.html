@@ -857,11 +857,11 @@ function showTopics(findQ, findIds){
     var cont = document.getElementById('ggCont');
     if(best && cont) cont.innerHTML = '<a class="gg-cont" href="#' + best.t.id + '/' + best.l.key + '"><b>Continue</b><span>' + escapeHtml(best.t.name) + ' \u00b7 ' + best.l.label + ' \u00b7 ' + ggFilled(best.s) + '/' + GG_PER_SET + '</span></a>';
     var st = ggTileStyle();
-    grid.innerHTML = ix.topics.map(function(t, ti){ return { t:t, ti:ti }; }).filter(function(x){ return !x.t.parent && !(x.t.href && /braintrain/i.test(location.hostname)); }).map(function(x){
+    grid.innerHTML = ix.topics.map(function(t, ti){ return { t:t, ti:ti }; }).filter(function(x){ return !x.t.parent; }).map(function(x){
       var t = x.t, ti = x.ti, busy = false;
       var kids = ix.topics.filter(function(k){ return k.parent === t.id; });
       [t].concat(kids).forEach(function(tt){ GG_LEVELS.forEach(function(l){ var s = ggLoad(tt.id, l.key); if(s && !s.checked && ggFilled(s) > 0) busy = true; }); });
-      return '<a class="sport-hub-tile gg-tile" href="' + (t.href ? t.href : '#' + t.id) + '" data-id="' + t.id + '" data-kids="' + kids.map(function(k){ return k.id; }).join(',') + '" data-name="' + escapeHtml((t.name + ' ' + kids.map(function(k){ return k.name; }).join(' ')).toLowerCase()) + '" data-no="' + (ti + 1) + '" data-nos="' + kids.map(function(k){ return ix.topics.indexOf(k) + 1; }).join(',') + '"' + st.tint + '>' +
+      return '<a class="sport-hub-tile gg-tile" href="' + (t.href ? (/bt-grammar/.test(location.pathname) ? 'bt-' : '') + t.href : '#' + t.id) + '" data-id="' + t.id + '" data-kids="' + kids.map(function(k){ return k.id; }).join(',') + '" data-name="' + escapeHtml((t.name + ' ' + kids.map(function(k){ return k.name; }).join(' ')).toLowerCase()) + '" data-no="' + (ti + 1) + '" data-nos="' + kids.map(function(k){ return ix.topics.indexOf(k) + 1; }).join(',') + '"' + st.tint + '>' +
         '<span class="name"><span class="gg-no">' + (ti + 1) + '</span>' + escapeHtml(t.name) + (busy ? ' <span class="gg-dot" title="In progress"></span>' : '') + '</span></a>';
     }).join('') + '<div class="empty-card" id="ggNone" style="grid-column:1/-1;display:none;">No topic matches.</div>';
     var applyQ = function(){

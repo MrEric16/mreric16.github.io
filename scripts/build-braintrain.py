@@ -8,7 +8,7 @@ R = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(R)
 SD = os.path.join(R, 'scripts', 'braintrain')
 TMP = os.environ.get('SD_TMP', '/tmp/sd-build'); os.makedirs(TMP, exist_ok=True)
-PAGES = ['grammar','vocabulary','book','collocations','wordforms','reading','listening','speaking','languages','writing-hub','writing','writing-band9','writing-models','amendments','connections','spellingbee','globe']
+PAGES = ['grammar','telling-time','vocabulary','book','collocations','wordforms','reading','listening','speaking','languages','writing-hub','writing','writing-band9','writing-models','amendments','connections','spellingbee','globe']
 GAME_PAGES = ['connections','spellingbee','globe']
 OUT = os.environ.get('BT_OUT', '/tmp/bt-build/site'); os.makedirs(OUT, exist_ok=True)
 def out_name(n): return 'bt-%s.html' % n
