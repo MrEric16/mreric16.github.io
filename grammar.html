@@ -861,13 +861,13 @@ function showTopics(findQ, findIds){
       var t = x.t, ti = x.ti, busy = false;
       var kids = ix.topics.filter(function(k){ return k.parent === t.id; });
       [t].concat(kids).forEach(function(tt){ GG_LEVELS.forEach(function(l){ var s = ggLoad(tt.id, l.key); if(s && !s.checked && ggFilled(s) > 0) busy = true; }); });
-      return '<a class="sport-hub-tile gg-tile" href="' + (t.href ? t.href : '#' + t.id) + '" data-id="' + t.id + '" data-kids="' + kids.map(function(k){ return k.id; }).join(',') + '" data-name="' + escapeHtml((t.name + ' ' + kids.map(function(k){ return k.name; }).join(' ')).toLowerCase()) + '" data-no="' + (ti + 1) + '"' + st.tint + '>' +
+      return '<a class="sport-hub-tile gg-tile" href="' + (t.href ? t.href : '#' + t.id) + '" data-id="' + t.id + '" data-kids="' + kids.map(function(k){ return k.id; }).join(',') + '" data-name="' + escapeHtml((t.name + ' ' + kids.map(function(k){ return k.name; }).join(' ')).toLowerCase()) + '" data-no="' + (ti + 1) + '" data-nos="' + kids.map(function(k){ return ix.topics.indexOf(k) + 1; }).join(',') + '"' + st.tint + '>' +
         '<span class="name"><span class="gg-no">' + (ti + 1) + '</span>' + escapeHtml(t.name) + (busy ? ' <span class="gg-dot" title="In progress"></span>' : '') + '</span></a>';
     }).join('') + '<div class="empty-card" id="ggNone" style="grid-column:1/-1;display:none;">No topic matches.</div>';
     var applyQ = function(){
       var words = input.value.trim().toLowerCase().replace(/#/g, ' ').split(/\s+/).filter(Boolean), shown = 0;
       Array.prototype.forEach.call(grid.querySelectorAll('.gg-tile'), function(a){
-        var ok = words.every(function(w){ return /^\d+$/.test(w) ? (a.dataset.no === w || a.dataset.name.indexOf(w) !== -1) : (a.dataset.name.indexOf(w) !== -1 || (w.length > 3 && /s$/.test(w) && a.dataset.name.indexOf(w.slice(0, -1)) !== -1)); });
+        var ok = words.every(function(w){ return /^\d+$/.test(w) ? (a.dataset.no === w || (a.dataset.nos || '').split(',').indexOf(w) !== -1 || a.dataset.name.indexOf(w) !== -1) : (a.dataset.name.indexOf(w) !== -1 || (w.length > 3 && /s$/.test(w) && a.dataset.name.indexOf(w.slice(0, -1)) !== -1)); });
         a.style.display = ok ? '' : 'none'; if(ok) shown++;
       });
       document.getElementById('ggNone').style.display = shown ? 'none' : '';
