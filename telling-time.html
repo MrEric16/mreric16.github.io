@@ -441,7 +441,7 @@ function ggLockNow(why){
   document.addEventListener('keyup', function(e){
     var k = e.code || e.key; if(touch || !e.isTrusted || !box(e) || down[k] == null) return;
     holds.push(e.timeStamp - down[k]); delete down[k]; if(holds.length > 6) holds.shift();
-    if(holds.length === 6 && holds.every(function(h){ return h < 8; })) ggLockNow('keys released instantly');
+    /* hold-time rule removed: fast keyboards gave false locks */
   }, true);
   // text that arrives with no key press at all (computers only)
   document.addEventListener('beforeinput', function(e){
@@ -453,7 +453,7 @@ function ggLockNow(why){
     var t = box(e); if(!t || !e.isTrusted) return;
     var now = e.timeStamp; starts = starts.filter(function(x){ return now - x[1] < 6000; });
     if(starts.some(function(x){ return x[0] === t; })) return;
-    starts.push([t, now]); if(starts.length >= 6) ggLockNow('answers entered too quickly');
+    starts.push([t, now]); if(starts.length >= 9) ggLockNow('answers entered too quickly');
   }, true);
 })();
 
