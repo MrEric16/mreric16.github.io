@@ -524,11 +524,11 @@ function ggGuard(inp, accept){
     if(grew){
       g.ts.push(now); if(g.ts.length > 10) g.ts.shift();
       var iv = []; for(var i = 1; i < g.ts.length; i++) iv.push(g.ts[i] - g.ts[i - 1]);
-      var fast = 0; for(var j = iv.length - 1; j >= 0 && iv[j] < 22; j--) fast++;
-      var robot = fast >= 3;
-      if(!robot && iv.length >= 6){ var m6 = iv.slice(-6).reduce(function(a, b){ return a + b; }, 0) / 6; if(m6 < 45) robot = true; }
-      if(!robot && iv.length >= 8){ var mean = iv.reduce(function(a, b){ return a + b; }, 0) / iv.length, sd = Math.sqrt(iv.reduce(function(a, b){ return a + (b - mean) * (b - mean); }, 0) / iv.length); if(sd < 5 && mean < 250) robot = true; }
-      if(robot){ e.stopImmediatePropagation(); wipe('That was typed too fast to be a person. Type it yourself.'); ggLockNow('typed too fast'); return; }
+      var fast = 0; for(var j = iv.length - 1; j >= 0 && iv[j] < 12; j--) fast++;
+      var robot = fast >= 5;
+      if(!robot && iv.length >= 6){ var m6 = iv.slice(-6).reduce(function(a, b){ return a + b; }, 0) / 6; if(m6 < 20) robot = true; }
+      if(!robot && iv.length >= 8){ var mean = iv.reduce(function(a, b){ return a + b; }, 0) / iv.length, sd = Math.sqrt(iv.reduce(function(a, b){ return a + (b - mean) * (b - mean); }, 0) / iv.length); if(sd < 2.5 && mean < 120) robot = true; }
+      if(robot){ e.stopImmediatePropagation(); wipe('Type it yourself, please.'); try{ var FL = JSON.parse(localStorage.getItem('ggFlag') || '[]'); FL.push({ d: Date.now(), w: 'typed too fast (no lock)', p: String(location.hash).slice(1, 50) }); localStorage.setItem('ggFlag', JSON.stringify(FL.slice(-30))); }catch(_){} return; }
     }
     g.sh = inp.value; g.key = 0;
   }, true);
