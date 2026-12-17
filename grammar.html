@@ -604,7 +604,7 @@ function ggLockNow(why){
   ggShowLock();
 }
 (function(){
-  try{ var gl = +localStorage.getItem('ggLock'); if(gl > Date.now() && gl - 3600000 > 1797482745500){ if(document.body) ggShowLock(); else document.addEventListener('DOMContentLoaded', ggShowLock); } }catch(e){}
+  try{ var gl = +localStorage.getItem('ggLock'); if(gl > Date.now() && gl - 3600000 > 1797483505423){ if(document.body) ggShowLock(); else document.addEventListener('DOMContentLoaded', ggShowLock); } }catch(e){}
   // notice for anyone (or any AI assistant) reading the page
   function notice(){
     if(document.getElementById('ggAiNote') || !document.body) return;
