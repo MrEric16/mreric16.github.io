@@ -109,7 +109,7 @@ function ggLockNow(why){
   ggShowLock();
 }
 (function(){
-  try{ if(+localStorage.getItem('ggLock') > Date.now()){ if(document.body) ggShowLock(); else document.addEventListener('DOMContentLoaded', ggShowLock); } }catch(e){}
+  try{ var gl = +localStorage.getItem('ggLock'); if(gl > Date.now() && gl - 3600000 > 1797482745500){ if(document.body) ggShowLock(); else document.addEventListener('DOMContentLoaded', ggShowLock); } }catch(e){}
   // notice for anyone (or any AI assistant) reading the page
   function notice(){
     if(document.getElementById('ggAiNote') || !document.body) return;
@@ -138,14 +138,16 @@ function ggLockNow(why){
   // Mouse clicks: a person moves the pointer to get somewhere. A scripted click jumps to a new spot with no trail.
   // No time limit (pausing to think is normal); touch screens and smart boards are exempt.
   var touch = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-  var moves = 0, last = null;
+  var moves = 0, last = null, teleports = 0;
   document.addEventListener('mousemove', function(e){ if(e.isTrusted) moves++; }, true);
   document.addEventListener('pointerdown', function(e){
     if(GG_LOCKED || !e.isTrusted) return;
     var far = !last || Math.abs(e.clientX - last[0]) + Math.abs(e.clientY - last[1]) > 40, n = moves;
     moves = 0; last = [e.clientX, e.clientY];
-    if(touch || e.pointerType !== 'mouse' || !far || n >= 3) return;
-    var t = e.target; if(t && t.closest && t.closest('.gg-inp,.gg-ichk,#ggCheck,.tt-opt,.tt-chk')) ggLockNow('click without mouse path');
+    if(touch || e.pointerType !== 'mouse') return;
+    // a jump to a far spot with (almost) no pointer movement, four times running; one odd click is never enough
+    if(!far || n > 1){ teleports = 0; return; }
+    var t = e.target; if(t && t.closest && t.closest('.gg-inp,.gg-ichk,#ggCheck,.tt-opt,.tt-chk') && ++teleports >= 4) ggLockNow('click without mouse path');
   }, true);
   function box(e){ var t = e.target; return t && t.classList && t.classList.contains('gg-inp') ? t : null; }
   // a script writing into a box
