@@ -29,13 +29,12 @@
 [scrape]   'Персональная выставка «Я в тебя влюблён»': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Новогодний фестиваль на улице Тараса Шевченко': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Новогодние празднества на гастрономических улицах': no dates found in window (no schedule/date-range parsed) -- kept 0 events
-[scrape]   'Праздничное представление «Новогодний маскарад»': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Узбекистан привезет Заамин на Венецианскую биеннале 2027 года': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Бухарская биеннале 2027 объявила тему второго сезона и первых участников': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'В Ташкенте проходит выставка «Кто мы?», посвященная 30-летию работы Британского совета': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   '«По женской линии»: в пространстве Zanmakon открылась выставка Робии Кадыровой': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Бесплатно в музей: в Узбекистане стартовала Неделя музеев': no dates found in window (no schedule/date-range parsed) -- kept 0 events
-[scrape] calendar detail pass complete: 172 events kept from 94 pages checked
+[scrape] calendar detail pass complete: 174 events kept from 94 pages checked
 [scrape] calendar detail pass drops: {'checked': 94, 'no_title': 0, 'excluded_or_banned': 19}
 [scrape] special-tracked: FAILED to fetch or failed content check for https://www.afisha.uz/ru/cinema/2026/07/16/kinoprazdnik-v-sredu
 [scrape] iticket.uz cat=concert: 0 events kept
@@ -46,6 +45,6 @@
 [scrape] eventbrite.com: 0 events found (dates NOT yet parsed -- see note in script)
 [scrape]   DEDUP: 0 target entries survived Pass 1
 [scrape]   DEDUP: 0 target entries survived Pass 2 (final)
-[scrape] TOTAL before dedup: 172  |  after dedup: 131
+[scrape] TOTAL before dedup: 174  |  after dedup: 133
 [scrape] Wrote data/events-tashkent.json
 [scrape] translation cache: 454 titles
