@@ -100,10 +100,10 @@
           var rr = +remote.ggReset || 0, seen = +rawGet('ggResetSeen') || 0;
           if(rr > seen){
             var gone = [];
-            for(var gi = 0; gi < ls.length; gi++){ var gk = ls.key(gi); if(/^ggs_/.test(gk)) gone.push(gk); }
+            for(var gi = 0; gi < ls.length; gi++){ var gk = ls.key(gi); if(/^(ggs_|tt2_)/.test(gk)) gone.push(gk); }
             gone.forEach(function(gk){ rawRemove(gk); });
             rawSet('ggResetSeen', String(rr));
-            if(gone.length) setTimeout(function(){ if(/grammar\.html/.test(location.pathname)) location.reload(); }, 300);
+            if(gone.length) setTimeout(function(){ if(/(grammar|telling-time)\.html/.test(location.pathname)) location.reload(); }, 300);
           }
           Object.keys(remote).forEach(function(k){
             if(!isSynced(k)) return;
