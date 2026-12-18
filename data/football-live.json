@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T20:23:54.859442Z",
+  "generatedAt": "2026-12-18T20:39:01.873899Z",
   "standings": {
     "PL": [
       {
@@ -604,7 +604,7 @@
         "w": 11,
         "d": 4,
         "l": 1,
-        "gf": 45,
+        "gf": 46,
         "ga": 24,
         "pts": 37
       },
@@ -735,7 +735,7 @@
         "d": 1,
         "l": 11,
         "gf": 14,
-        "ga": 30,
+        "ga": 31,
         "pts": 13
       },
       {
@@ -2921,8 +2921,8 @@
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             }
           },
           "competition": {
@@ -3682,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-18T19:45:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 16,
           "homeTeam": {
             "id": 5890,
@@ -3695,11 +3695,11 @@
             "shortName": "Inter"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
-              "away": 2
+              "home": null,
+              "away": null
             },
             "halfTime": {
               "home": null,
@@ -4007,15 +4007,15 @@
             "shortName": "Lazio"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 6
             },
             "halfTime": {
-              "home": 0,
-              "away": 2
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -4450,6 +4450,37 @@
             "halfTime": {
               "home": 1,
               "away": 0
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-06T14:00:00Z",
+          "status": "FINISHED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 110,
+            "name": "SS Lazio",
+            "shortName": "Lazio"
+          },
+          "awayTeam": {
+            "id": 102,
+            "name": "Atalanta BC",
+            "shortName": "Atalanta"
+          },
+          "score": {
+            "winner": "DRAW",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 2,
+              "away": 2
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 2
             }
           },
           "competition": {
