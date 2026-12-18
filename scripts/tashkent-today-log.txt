@@ -1,4 +1,5 @@
 rates cross-check vs open.er-api.com ok, worst 0.11% (EUR 0.11%, GBP 0.04%, RUB 0.08%, AED 0.01%, KZT 0.08%, CNY 0.10%, KGS 0.01%)
 rates ok via direct 18.12.2026
 air ok
-prayer FAIL 500 Server Error: Internal Server Error for url: https://api.aladhan.com/v1/calendarByCity/2026/12?city=Tashkent&country
+prayer ok 62 days
+prayer cross-check unavailable: 502 Server Error: Bad Gateway for url: https://islomapi.uz/api/present/day?regio
