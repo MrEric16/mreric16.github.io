@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T18:07:40.801562Z",
+  "generatedAt": "2026-12-18T18:22:56.226013Z",
   "standings": {
     "PL": [
       {
@@ -591,12 +591,12 @@
       {
         "name": "Lazio",
         "pld": 16,
-        "w": 12,
-        "d": 4,
+        "w": 13,
+        "d": 3,
         "l": 0,
-        "gf": 34,
+        "gf": 36,
         "ga": 13,
-        "pts": 40
+        "pts": 42
       },
       {
         "name": "Inter",
@@ -642,11 +642,11 @@
         "name": "Frosinone",
         "pld": 16,
         "w": 8,
-        "d": 4,
-        "l": 4,
+        "d": 3,
+        "l": 5,
         "gf": 35,
-        "ga": 26,
-        "pts": 28
+        "ga": 28,
+        "pts": 27
       },
       {
         "name": "Juventus",
@@ -3682,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-18T17:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 470,
@@ -3695,15 +3695,15 @@
             "shortName": "Lazio"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 2
             }
           },
           "competition": {
