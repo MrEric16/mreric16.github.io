@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T21:24:29.095757Z",
+  "generatedAt": "2026-12-18T21:39:38.626416Z",
   "standings": {
     "PL": [
       {
@@ -604,7 +604,7 @@
         "w": 11,
         "d": 4,
         "l": 1,
-        "gf": 47,
+        "gf": 48,
         "ga": 25,
         "pts": 37
       },
@@ -735,7 +735,7 @@
         "d": 1,
         "l": 11,
         "gf": 15,
-        "ga": 32,
+        "ga": 33,
         "pts": 13
       },
       {
@@ -3675,73 +3675,11 @@
             "name": "Bundesliga"
           },
           "venue": null
-        },
-        {
-          "utcDate": "2026-12-05T14:30:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "homeTeam": {
-            "id": 721,
-            "name": "RB Leipzig",
-            "shortName": "RB Leipzig"
-          },
-          "awayTeam": {
-            "id": 15,
-            "name": "1. FSV Mainz 05",
-            "shortName": "Mainz"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 3
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Bundesliga"
-          },
-          "venue": null
         }
       ]
     },
     "SA": {
       "fixtures": [
-        {
-          "utcDate": "2026-12-18T19:45:00Z",
-          "status": "IN_PLAY",
-          "matchday": 16,
-          "homeTeam": {
-            "id": 5890,
-            "name": "US Lecce",
-            "shortName": "Lecce"
-          },
-          "awayTeam": {
-            "id": 108,
-            "name": "FC Internazionale Milano",
-            "shortName": "Inter"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 4
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 3
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
         {
           "utcDate": "2026-12-19T14:00:00Z",
           "status": "TIMED",
@@ -4020,9 +3958,71 @@
             "name": "Serie A"
           },
           "venue": null
+        },
+        {
+          "utcDate": "2027-01-02T14:00:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "homeTeam": {
+            "id": 586,
+            "name": "Torino FC",
+            "shortName": "Torino"
+          },
+          "awayTeam": {
+            "id": 454,
+            "name": "Venezia FC",
+            "shortName": "Venezia FC"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
         }
       ],
       "results": [
+        {
+          "utcDate": "2026-12-18T19:45:00Z",
+          "status": "FINISHED",
+          "matchday": 16,
+          "homeTeam": {
+            "id": 5890,
+            "name": "US Lecce",
+            "shortName": "Lecce"
+          },
+          "awayTeam": {
+            "id": 108,
+            "name": "FC Internazionale Milano",
+            "shortName": "Inter"
+          },
+          "score": {
+            "winner": "AWAY_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 5
+            },
+            "halfTime": {
+              "home": 0,
+              "away": 3
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-12-18T17:30:00Z",
           "status": "FINISHED",
