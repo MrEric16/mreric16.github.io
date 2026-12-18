@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T19:23:25.257447Z",
+  "generatedAt": "2026-12-18T19:38:48.789189Z",
   "standings": {
     "PL": [
       {
@@ -427,6 +427,16 @@
         "pts": 28
       },
       {
+        "name": "Bayern",
+        "pld": 14,
+        "w": 7,
+        "d": 6,
+        "l": 1,
+        "gf": 32,
+        "ga": 13,
+        "pts": 27
+      },
+      {
         "name": "Freiburg",
         "pld": 13,
         "w": 8,
@@ -435,16 +445,6 @@
         "gf": 28,
         "ga": 14,
         "pts": 27
-      },
-      {
-        "name": "Bayern",
-        "pld": 13,
-        "w": 7,
-        "d": 5,
-        "l": 1,
-        "gf": 32,
-        "ga": 13,
-        "pts": 26
       },
       {
         "name": "RB Leipzig",
@@ -457,6 +457,16 @@
         "pts": 22
       },
       {
+        "name": "Bremen",
+        "pld": 14,
+        "w": 5,
+        "d": 5,
+        "l": 4,
+        "gf": 25,
+        "ga": 23,
+        "pts": 20
+      },
+      {
         "name": "Frankfurt",
         "pld": 13,
         "w": 5,
@@ -465,16 +475,6 @@
         "gf": 22,
         "ga": 25,
         "pts": 20
-      },
-      {
-        "name": "Bremen",
-        "pld": 13,
-        "w": 5,
-        "d": 4,
-        "l": 4,
-        "gf": 25,
-        "ga": 23,
-        "pts": 19
       },
       {
         "name": "Elversberg",
@@ -2901,7 +2901,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-18T19:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 14,
           "homeTeam": {
             "id": 5,
@@ -2914,11 +2914,11 @@
             "shortName": "Bremen"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -4007,15 +4007,15 @@
             "shortName": "Lazio"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 6
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 2
             }
           },
           "competition": {
@@ -4450,37 +4450,6 @@
             "halfTime": {
               "home": 1,
               "away": 0
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-06T14:00:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 110,
-            "name": "SS Lazio",
-            "shortName": "Lazio"
-          },
-          "awayTeam": {
-            "id": 102,
-            "name": "Atalanta BC",
-            "shortName": "Atalanta"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 2
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 2
             }
           },
           "competition": {
@@ -7314,18 +7283,18 @@
     },
     "bayern": {
       "nextFixture": {
-        "utcDate": "2026-12-18T19:30:00Z",
+        "utcDate": "2027-01-09T17:30:00Z",
         "status": "TIMED",
-        "matchday": 14,
+        "matchday": 15,
         "homeTeam": {
+          "id": 18,
+          "name": "Borussia Mönchengladbach",
+          "shortName": "M'gladbach"
+        },
+        "awayTeam": {
           "id": 5,
           "name": "FC Bayern München",
           "shortName": "Bayern"
-        },
-        "awayTeam": {
-          "id": 12,
-          "name": "SV Werder Bremen",
-          "shortName": "Bremen"
         },
         "score": {
           "winner": null,
