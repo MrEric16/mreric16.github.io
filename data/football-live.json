@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T13:32:08.168723Z",
+  "generatedAt": "2026-12-19T13:47:04.024879Z",
   "standings": {
     "PL": [
       {
@@ -33,16 +33,6 @@
         "pts": 27
       },
       {
-        "name": "Brentford",
-        "pld": 16,
-        "w": 6,
-        "d": 8,
-        "l": 2,
-        "gf": 29,
-        "ga": 14,
-        "pts": 26
-      },
-      {
         "name": "Liverpool",
         "pld": 15,
         "w": 7,
@@ -51,6 +41,26 @@
         "gf": 21,
         "ga": 15,
         "pts": 26
+      },
+      {
+        "name": "Brentford",
+        "pld": 16,
+        "w": 6,
+        "d": 7,
+        "l": 3,
+        "gf": 29,
+        "ga": 15,
+        "pts": 25
+      },
+      {
+        "name": "Newcastle",
+        "pld": 16,
+        "w": 7,
+        "d": 4,
+        "l": 5,
+        "gf": 23,
+        "ga": 21,
+        "pts": 25
       },
       {
         "name": "Hull City",
@@ -80,16 +90,6 @@
         "l": 6,
         "gf": 30,
         "ga": 27,
-        "pts": 23
-      },
-      {
-        "name": "Newcastle",
-        "pld": 16,
-        "w": 6,
-        "d": 5,
-        "l": 5,
-        "gf": 22,
-        "ga": 21,
         "pts": 23
       },
       {
@@ -250,7 +250,7 @@
         "w": 8,
         "d": 5,
         "l": 4,
-        "gf": 29,
+        "gf": 30,
         "ga": 23,
         "pts": 29
       },
@@ -301,7 +301,7 @@
         "d": 3,
         "l": 8,
         "gf": 25,
-        "ga": 37,
+        "ga": 38,
         "pts": 21
       },
       {
@@ -1352,11 +1352,11 @@
             "shortName": "Newcastle"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 1,
-              "away": 1
+              "away": 3
             },
             "halfTime": {
               "home": 1,
@@ -2136,7 +2136,7 @@
             "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 1,
+              "home": 2,
               "away": 0
             },
             "halfTime": {
