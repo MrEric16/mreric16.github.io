@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:48:30.129862Z",
+  "generatedAt": "2026-12-19T17:03:39.709628Z",
   "standings": {
     "PL": [
       {
@@ -19,7 +19,7 @@
         "d": 4,
         "l": 3,
         "gf": 32,
-        "ga": 20,
+        "ga": 21,
         "pts": 31
       },
       {
@@ -30,6 +30,16 @@
         "l": 4,
         "gf": 28,
         "ga": 11,
+        "pts": 27
+      },
+      {
+        "name": "Leeds United",
+        "pld": 16,
+        "w": 7,
+        "d": 6,
+        "l": 3,
+        "gf": 22,
+        "ga": 12,
         "pts": 27
       },
       {
@@ -53,16 +63,6 @@
         "pts": 25
       },
       {
-        "name": "Leeds United",
-        "pld": 16,
-        "w": 6,
-        "d": 7,
-        "l": 3,
-        "gf": 19,
-        "ga": 12,
-        "pts": 25
-      },
-      {
         "name": "Newcastle",
         "pld": 16,
         "w": 7,
@@ -73,22 +73,12 @@
         "pts": 25
       },
       {
-        "name": "Bournemouth",
-        "pld": 16,
-        "w": 7,
-        "d": 4,
-        "l": 5,
-        "gf": 22,
-        "ga": 21,
-        "pts": 25
-      },
-      {
         "name": "Hull City",
         "pld": 16,
         "w": 6,
         "d": 6,
         "l": 4,
-        "gf": 21,
+        "gf": 22,
         "ga": 16,
         "pts": 24
       },
@@ -100,6 +90,16 @@
         "l": 6,
         "gf": 30,
         "ga": 27,
+        "pts": 23
+      },
+      {
+        "name": "Bournemouth",
+        "pld": 16,
+        "w": 6,
+        "d": 5,
+        "l": 5,
+        "gf": 22,
+        "ga": 22,
         "pts": 23
       },
       {
@@ -133,6 +133,16 @@
         "pts": 18
       },
       {
+        "name": "Coventry City",
+        "pld": 16,
+        "w": 5,
+        "d": 1,
+        "l": 10,
+        "gf": 17,
+        "ga": 34,
+        "pts": 16
+      },
+      {
         "name": "Nottingham",
         "pld": 15,
         "w": 3,
@@ -143,24 +153,14 @@
         "pts": 15
       },
       {
-        "name": "Coventry City",
-        "pld": 16,
-        "w": 5,
-        "d": 0,
-        "l": 11,
-        "gf": 16,
-        "ga": 34,
-        "pts": 15
-      },
-      {
         "name": "Fulham",
         "pld": 16,
         "w": 2,
-        "d": 8,
-        "l": 6,
+        "d": 7,
+        "l": 7,
         "gf": 15,
-        "ga": 20,
-        "pts": 14
+        "ga": 23,
+        "pts": 13
       },
       {
         "name": "Sunderland",
@@ -610,13 +610,13 @@
       },
       {
         "name": "Milan",
-        "pld": 15,
+        "pld": 16,
         "w": 10,
-        "d": 4,
+        "d": 5,
         "l": 1,
         "gf": 31,
         "ga": 15,
-        "pts": 34
+        "pts": 35
       },
       {
         "name": "Roma",
@@ -630,13 +630,13 @@
       },
       {
         "name": "Como 1907",
-        "pld": 15,
+        "pld": 16,
         "w": 10,
-        "d": 2,
+        "d": 3,
         "l": 3,
         "gf": 25,
         "ga": 13,
-        "pts": 32
+        "pts": 33
       },
       {
         "name": "Frosinone",
@@ -1338,99 +1338,6 @@
     "PL": {
       "fixtures": [
         {
-          "utcDate": "2026-12-19T15:00:00Z",
-          "status": "IN_PLAY",
-          "matchday": 16,
-          "homeTeam": {
-            "id": 341,
-            "name": "Leeds United FC",
-            "shortName": "Leeds United"
-          },
-          "awayTeam": {
-            "id": 63,
-            "name": "Fulham FC",
-            "shortName": "Fulham"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 0
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-19T15:00:00Z",
-          "status": "IN_PLAY",
-          "matchday": 16,
-          "homeTeam": {
-            "id": 65,
-            "name": "Manchester City FC",
-            "shortName": "Man City"
-          },
-          "awayTeam": {
-            "id": 322,
-            "name": "Hull City AFC",
-            "shortName": "Hull City"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 0
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-19T15:00:00Z",
-          "status": "IN_PLAY",
-          "matchday": 16,
-          "homeTeam": {
-            "id": 1044,
-            "name": "AFC Bournemouth",
-            "shortName": "Bournemouth"
-          },
-          "awayTeam": {
-            "id": 1076,
-            "name": "Coventry City FC",
-            "shortName": "Coventry City"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 0
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
           "utcDate": "2026-12-19T17:30:00Z",
           "status": "TIMED",
           "matchday": 16,
@@ -1646,9 +1553,195 @@
             "name": "Premier League"
           },
           "venue": null
+        },
+        {
+          "utcDate": "2026-12-26T15:00:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "homeTeam": {
+            "id": 62,
+            "name": "Everton FC",
+            "shortName": "Everton"
+          },
+          "awayTeam": {
+            "id": 71,
+            "name": "Sunderland AFC",
+            "shortName": "Sunderland"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-26T15:00:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "homeTeam": {
+            "id": 63,
+            "name": "Fulham FC",
+            "shortName": "Fulham"
+          },
+          "awayTeam": {
+            "id": 397,
+            "name": "Brighton & Hove Albion FC",
+            "shortName": "Brighton Hove"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-26T15:00:00Z",
+          "status": "TIMED",
+          "matchday": 17,
+          "homeTeam": {
+            "id": 73,
+            "name": "Tottenham Hotspur FC",
+            "shortName": "Tottenham"
+          },
+          "awayTeam": {
+            "id": 1044,
+            "name": "AFC Bournemouth",
+            "shortName": "Bournemouth"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
         }
       ],
       "results": [
+        {
+          "utcDate": "2026-12-19T15:00:00Z",
+          "status": "FINISHED",
+          "matchday": 16,
+          "homeTeam": {
+            "id": 1044,
+            "name": "AFC Bournemouth",
+            "shortName": "Bournemouth"
+          },
+          "awayTeam": {
+            "id": 1076,
+            "name": "Coventry City FC",
+            "shortName": "Coventry City"
+          },
+          "score": {
+            "winner": "DRAW",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-19T15:00:00Z",
+          "status": "FINISHED",
+          "matchday": 16,
+          "homeTeam": {
+            "id": 341,
+            "name": "Leeds United FC",
+            "shortName": "Leeds United"
+          },
+          "awayTeam": {
+            "id": 63,
+            "name": "Fulham FC",
+            "shortName": "Fulham"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 3,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 0,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-19T15:00:00Z",
+          "status": "FINISHED",
+          "matchday": 16,
+          "homeTeam": {
+            "id": 65,
+            "name": "Manchester City FC",
+            "shortName": "Man City"
+          },
+          "awayTeam": {
+            "id": 322,
+            "name": "Hull City AFC",
+            "shortName": "Hull City"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 2,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-12-19T12:30:00Z",
           "status": "FINISHED",
@@ -2075,37 +2168,6 @@
             },
             "halfTime": {
               "home": 1,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-05T20:00:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 402,
-            "name": "Brentford FC",
-            "shortName": "Brentford"
-          },
-          "awayTeam": {
-            "id": 65,
-            "name": "Manchester City FC",
-            "shortName": "Man City"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 0,
               "away": 1
             }
           },
@@ -3350,15 +3412,15 @@
             "shortName": "Bremen"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             }
           },
           "competition": {
@@ -3669,37 +3731,6 @@
             "halfTime": {
               "home": 3,
               "away": 0
-            }
-          },
-          "competition": {
-            "name": "Bundesliga"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-06T14:30:00Z",
-          "status": "FINISHED",
-          "matchday": 12,
-          "homeTeam": {
-            "id": 6,
-            "name": "FC Schalke 04",
-            "shortName": "Schalke"
-          },
-          "awayTeam": {
-            "id": 4,
-            "name": "Borussia Dortmund",
-            "shortName": "Dortmund"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 0,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 1
             }
           },
           "competition": {
@@ -4038,15 +4069,15 @@
             "shortName": "Parma"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 4,
               "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             }
           },
           "competition": {
@@ -4481,37 +4512,6 @@
             "halfTime": {
               "home": 0,
               "away": 1
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-06T19:45:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 98,
-            "name": "AC Milan",
-            "shortName": "Milan"
-          },
-          "awayTeam": {
-            "id": 112,
-            "name": "Parma Calcio 1913",
-            "shortName": "Parma"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 0
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 0
             }
           },
           "competition": {
@@ -7056,29 +7056,29 @@
         "venue": null
       },
       "lastResult": {
-        "utcDate": "2026-12-12T17:30:00Z",
+        "utcDate": "2026-12-19T15:00:00Z",
         "status": "FINISHED",
-        "matchday": 15,
+        "matchday": 16,
         "homeTeam": {
           "id": 65,
           "name": "Manchester City FC",
           "shortName": "Man City"
         },
         "awayTeam": {
-          "id": 61,
-          "name": "Chelsea FC",
-          "shortName": "Chelsea"
+          "id": 322,
+          "name": "Hull City AFC",
+          "shortName": "Hull City"
         },
         "score": {
-          "winner": "DRAW",
+          "winner": "HOME_TEAM",
           "duration": "REGULAR",
           "fullTime": {
-            "home": 3,
-            "away": 3
+            "home": 2,
+            "away": 1
           },
           "halfTime": {
-            "home": 0,
-            "away": 1
+            "home": 1,
+            "away": 0
           }
         },
         "competition": {
