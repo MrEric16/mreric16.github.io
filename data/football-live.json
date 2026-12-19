@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T14:02:15.526999Z",
+  "generatedAt": "2026-12-19T14:17:19.767280Z",
   "standings": {
     "PL": [
       {
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-19T12:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 402,
@@ -1352,15 +1352,15 @@
             "shortName": "Newcastle"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 4
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
@@ -3682,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-19T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 471,
@@ -3695,11 +3695,11 @@
             "shortName": "Parma"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
