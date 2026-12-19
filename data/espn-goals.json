@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T16:50:42.896405Z",
+ "generatedAt": "2026-12-19T17:21:00.061391Z",
  "results": [
   {
    "url": "espn:401879203",
@@ -39,6 +39,88 @@
    "complete": true
   },
   {
+   "url": "espn:401878740",
+   "date": "2026-12-19",
+   "utc": "2026-12-19T15:00Z",
+   "home": "Bournemouth",
+   "away": "Coventry City",
+   "htHome": 1,
+   "htAway": 0,
+   "ftHome": 1,
+   "ftAway": 1,
+   "homeGoals": [
+    {
+     "scorer": "A. Silva",
+     "minute": "45+1"
+    }
+   ],
+   "awayGoals": [
+    {
+     "scorer": "T. Sakamoto",
+     "minute": 89
+    }
+   ],
+   "competition": "PL",
+   "complete": true
+  },
+  {
+   "url": "espn:401879201",
+   "date": "2026-12-19",
+   "utc": "2026-12-19T15:00Z",
+   "home": "Leeds United",
+   "away": "Fulham",
+   "htHome": 0,
+   "htAway": 0,
+   "ftHome": 3,
+   "ftAway": 0,
+   "homeGoals": [
+    {
+     "scorer": "D. Calvert-Lewin",
+     "minute": 78
+    },
+    {
+     "scorer": "D. James",
+     "minute": 86
+    },
+    {
+     "scorer": "D. Calvert-Lewin",
+     "minute": "90+2"
+    }
+   ],
+   "awayGoals": [],
+   "competition": "PL",
+   "complete": true
+  },
+  {
+   "url": "espn:401879199",
+   "date": "2026-12-19",
+   "utc": "2026-12-19T15:00Z",
+   "home": "Man City",
+   "away": "Hull City",
+   "htHome": 1,
+   "htAway": 0,
+   "ftHome": 2,
+   "ftAway": 1,
+   "homeGoals": [
+    {
+     "scorer": "E. Haaland",
+     "minute": 42
+    },
+    {
+     "scorer": "E. Haaland",
+     "minute": 76
+    }
+   ],
+   "awayGoals": [
+    {
+     "scorer": "I. Ansah",
+     "minute": 86
+    }
+   ],
+   "competition": "PL",
+   "complete": true
+  },
+  {
    "url": "espn:401882758",
    "date": "2026-12-19",
    "utc": "2026-12-19T13:00Z",
@@ -67,6 +149,30 @@
     }
    ],
    "awayGoals": [],
+   "competition": "PD",
+   "complete": true
+  },
+  {
+   "url": "espn:401882757",
+   "date": "2026-12-19",
+   "utc": "2026-12-19T15:15Z",
+   "home": "Valencia",
+   "away": "Espanyol",
+   "htHome": 0,
+   "htAway": 2,
+   "ftHome": 0,
+   "ftAway": 2,
+   "homeGoals": [],
+   "awayGoals": [
+    {
+     "scorer": "R. Fernández",
+     "minute": 9
+    },
+    {
+     "scorer": "Copete (og)",
+     "minute": "45+1"
+    }
+   ],
    "competition": "PD",
    "complete": true
   },
