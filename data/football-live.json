@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T13:01:52.337270Z",
+  "generatedAt": "2026-12-19T13:17:00.143976Z",
   "standings": {
     "PL": [
       {
@@ -11,16 +11,6 @@
         "gf": 25,
         "ga": 12,
         "pts": 34
-      },
-      {
-        "name": "Brentford",
-        "pld": 16,
-        "w": 7,
-        "d": 7,
-        "l": 2,
-        "gf": 29,
-        "ga": 13,
-        "pts": 28
       },
       {
         "name": "Man City",
@@ -41,6 +31,16 @@
         "gf": 28,
         "ga": 11,
         "pts": 27
+      },
+      {
+        "name": "Brentford",
+        "pld": 16,
+        "w": 6,
+        "d": 8,
+        "l": 2,
+        "gf": 29,
+        "ga": 14,
+        "pts": 26
       },
       {
         "name": "Liverpool",
@@ -83,6 +83,16 @@
         "pts": 23
       },
       {
+        "name": "Newcastle",
+        "pld": 16,
+        "w": 6,
+        "d": 5,
+        "l": 5,
+        "gf": 22,
+        "ga": 21,
+        "pts": 23
+      },
+      {
         "name": "Aston Villa",
         "pld": 15,
         "w": 5,
@@ -98,16 +108,6 @@
         "w": 6,
         "d": 4,
         "l": 5,
-        "gf": 21,
-        "ga": 21,
-        "pts": 22
-      },
-      {
-        "name": "Newcastle",
-        "pld": 16,
-        "w": 6,
-        "d": 4,
-        "l": 6,
         "gf": 21,
         "ga": 21,
         "pts": 22
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-19T12:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 402,
@@ -1352,11 +1352,11 @@
             "shortName": "Newcastle"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             },
             "halfTime": {
               "home": null,
@@ -2120,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-19T13:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 559,
@@ -2133,11 +2133,11 @@
             "shortName": "Santander"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
