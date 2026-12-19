@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T20:05:01.095578Z",
+  "generatedAt": "2026-12-19T20:20:11.635711Z",
   "standings": {
     "PL": [
       {
@@ -207,12 +207,12 @@
       {
         "name": "Barça",
         "pld": 18,
-        "w": 16,
-        "d": 1,
+        "w": 17,
+        "d": 0,
         "l": 1,
-        "gf": 68,
+        "gf": 70,
         "ga": 18,
-        "pts": 49
+        "pts": 51
       },
       {
         "name": "Real Madrid",
@@ -268,11 +268,11 @@
         "name": "Real Sociedad",
         "pld": 18,
         "w": 8,
-        "d": 2,
-        "l": 8,
+        "d": 1,
+        "l": 9,
         "gf": 28,
-        "ga": 34,
-        "pts": 26
+        "ga": 36,
+        "pts": 25
       },
       {
         "name": "Athletic",
@@ -622,11 +622,11 @@
         "name": "Roma",
         "pld": 16,
         "w": 10,
-        "d": 4,
-        "l": 2,
+        "d": 3,
+        "l": 3,
         "gf": 41,
-        "ga": 14,
-        "pts": 34
+        "ga": 15,
+        "pts": 33
       },
       {
         "name": "Como 1907",
@@ -639,6 +639,16 @@
         "pts": 33
       },
       {
+        "name": "Juventus",
+        "pld": 16,
+        "w": 8,
+        "d": 3,
+        "l": 5,
+        "gf": 25,
+        "ga": 17,
+        "pts": 27
+      },
+      {
         "name": "Frosinone",
         "pld": 16,
         "w": 8,
@@ -647,16 +657,6 @@
         "gf": 37,
         "ga": 32,
         "pts": 27
-      },
-      {
-        "name": "Juventus",
-        "pld": 16,
-        "w": 7,
-        "d": 4,
-        "l": 5,
-        "gf": 24,
-        "ga": 17,
-        "pts": 25
       },
       {
         "name": "Bologna",
@@ -2120,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-19T20:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 81,
@@ -2133,11 +2133,11 @@
             "shortName": "Real Sociedad"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -3695,11 +3695,11 @@
             "shortName": "Juventus"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": null,
