@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T13:17:00.143976Z",
+  "generatedAt": "2026-12-19T13:32:08.168723Z",
   "standings": {
     "PL": [
       {
@@ -247,12 +247,12 @@
       {
         "name": "Sevilla FC",
         "pld": 17,
-        "w": 7,
-        "d": 6,
+        "w": 8,
+        "d": 5,
         "l": 4,
-        "gf": 28,
+        "gf": 29,
         "ga": 23,
-        "pts": 27
+        "pts": 29
       },
       {
         "name": "Real Sociedad",
@@ -285,16 +285,6 @@
         "pts": 24
       },
       {
-        "name": "Santander",
-        "pld": 17,
-        "w": 6,
-        "d": 4,
-        "l": 7,
-        "gf": 25,
-        "ga": 36,
-        "pts": 22
-      },
-      {
         "name": "Alavés",
         "pld": 16,
         "w": 5,
@@ -302,6 +292,16 @@
         "l": 5,
         "gf": 25,
         "ga": 24,
+        "pts": 21
+      },
+      {
+        "name": "Santander",
+        "pld": 17,
+        "w": 6,
+        "d": 3,
+        "l": 8,
+        "gf": 25,
+        "ga": 37,
         "pts": 21
       },
       {
@@ -1359,8 +1359,8 @@
               "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
@@ -2133,10 +2133,10 @@
             "shortName": "Santander"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "halfTime": {
