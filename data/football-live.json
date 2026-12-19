@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T16:03:10.965171Z",
+  "generatedAt": "2026-12-19T16:18:18.580936Z",
   "standings": {
     "PL": [
       {
@@ -285,6 +285,16 @@
         "pts": 24
       },
       {
+        "name": "Espanyol",
+        "pld": 17,
+        "w": 5,
+        "d": 6,
+        "l": 6,
+        "gf": 19,
+        "ga": 17,
+        "pts": 21
+      },
+      {
         "name": "Alavés",
         "pld": 16,
         "w": 5,
@@ -292,16 +302,6 @@
         "l": 5,
         "gf": 25,
         "ga": 24,
-        "pts": 21
-      },
-      {
-        "name": "Espanyol",
-        "pld": 17,
-        "w": 5,
-        "d": 6,
-        "l": 6,
-        "gf": 18,
-        "ga": 17,
         "pts": 21
       },
       {
@@ -351,7 +351,7 @@
         "d": 5,
         "l": 8,
         "gf": 15,
-        "ga": 24,
+        "ga": 25,
         "pts": 17
       },
       {
@@ -462,7 +462,7 @@
         "w": 6,
         "d": 3,
         "l": 5,
-        "gf": 33,
+        "gf": 34,
         "ga": 26,
         "pts": 21
       },
@@ -553,7 +553,7 @@
         "d": 4,
         "l": 7,
         "gf": 18,
-        "ga": 23,
+        "ga": 24,
         "pts": 13
       },
       {
@@ -2120,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-19T15:15:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 95,
@@ -2133,15 +2133,15 @@
             "shortName": "Espanyol"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 2
             }
           },
           "competition": {
@@ -2445,15 +2445,15 @@
             "shortName": "Santander"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 4,
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 0
             }
           },
           "competition": {
@@ -2894,20 +2894,24 @@
             "name": "Primera Division"
           },
           "venue": null
-        },
+        }
+      ]
+    },
+    "BL1": {
+      "fixtures": [
         {
-          "utcDate": "2026-12-06T15:15:00Z",
-          "status": "FINISHED",
-          "matchday": 15,
+          "utcDate": "2026-12-19T14:30:00Z",
+          "status": "IN_PLAY",
+          "matchday": 14,
           "homeTeam": {
-            "id": 77,
-            "name": "Athletic Club",
-            "shortName": "Athletic"
+            "id": 719,
+            "name": "SV 07 Elversberg",
+            "shortName": "Elversberg"
           },
           "awayTeam": {
-            "id": 86,
-            "name": "Real Madrid CF",
-            "shortName": "Real Madrid"
+            "id": 7,
+            "name": "Hamburger SV",
+            "shortName": "HSV"
           },
           "score": {
             "winner": "DRAW",
@@ -2922,48 +2926,13 @@
             }
           },
           "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
-        }
-      ]
-    },
-    "BL1": {
-      "fixtures": [
-        {
-          "utcDate": "2026-12-19T14:30:00Z",
-          "status": "TIMED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 719,
-            "name": "SV 07 Elversberg",
-            "shortName": "Elversberg"
-          },
-          "awayTeam": {
-            "id": 7,
-            "name": "Hamburger SV",
-            "shortName": "HSV"
-          },
-          "score": {
-            "winner": null,
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": null,
-              "away": null
-            },
-            "halfTime": {
-              "home": null,
-              "away": null
-            }
-          },
-          "competition": {
             "name": "Bundesliga"
           },
           "venue": null
         },
         {
           "utcDate": "2026-12-19T14:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 14,
           "homeTeam": {
             "id": 3,
@@ -2976,15 +2945,15 @@
             "shortName": "Frankfurt"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             }
           },
           "competition": {
@@ -2994,7 +2963,7 @@
         },
         {
           "utcDate": "2026-12-19T14:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 14,
           "homeTeam": {
             "id": 15,
@@ -3007,15 +2976,15 @@
             "shortName": "1. FC Köln"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 1
             }
           },
           "competition": {
@@ -3025,7 +2994,7 @@
         },
         {
           "utcDate": "2026-12-19T14:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 14,
           "homeTeam": {
             "id": 16,
@@ -3038,15 +3007,15 @@
             "shortName": "SC Paderborn"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 3,
+              "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             }
           },
           "competition": {
@@ -4038,15 +4007,15 @@
             "shortName": "Parma"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 4,
               "away": 1
             },
             "halfTime": {
-              "home": 0,
-              "away": 1
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -4481,6 +4450,37 @@
             "halfTime": {
               "home": 0,
               "away": 1
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-06T19:45:00Z",
+          "status": "FINISHED",
+          "matchday": 14,
+          "homeTeam": {
+            "id": 98,
+            "name": "AC Milan",
+            "shortName": "Milan"
+          },
+          "awayTeam": {
+            "id": 112,
+            "name": "Parma Calcio 1913",
+            "shortName": "Parma"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 1,
+              "away": 0
+            },
+            "halfTime": {
+              "home": 0,
+              "away": 0
             }
           },
           "competition": {
