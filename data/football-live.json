@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T19:49:44.743320Z",
+  "generatedAt": "2026-12-19T20:05:01.095578Z",
   "standings": {
     "PL": [
       {
@@ -206,13 +206,13 @@
     "PD": [
       {
         "name": "Barça",
-        "pld": 17,
+        "pld": 18,
         "w": 16,
-        "d": 0,
+        "d": 1,
         "l": 1,
         "gf": 68,
         "ga": 18,
-        "pts": 48
+        "pts": 49
       },
       {
         "name": "Real Madrid",
@@ -266,13 +266,13 @@
       },
       {
         "name": "Real Sociedad",
-        "pld": 17,
+        "pld": 18,
         "w": 8,
-        "d": 1,
+        "d": 2,
         "l": 8,
         "gf": 28,
         "ga": 34,
-        "pts": 25
+        "pts": 26
       },
       {
         "name": "Athletic",
@@ -2445,15 +2445,15 @@
             "shortName": "Villarreal"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 1,
               "away": 3
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 3
             }
           },
           "competition": {
@@ -2476,15 +2476,15 @@
             "shortName": "Espanyol"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
               "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 2
             }
           },
           "competition": {
@@ -2507,15 +2507,15 @@
             "shortName": "Santander"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 4,
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 0
             }
           },
           "competition": {
@@ -2888,99 +2888,6 @@
             "halfTime": {
               "home": 2,
               "away": 1
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-06T20:00:00Z",
-          "status": "FINISHED",
-          "matchday": 15,
-          "homeTeam": {
-            "id": 78,
-            "name": "Club Atlético de Madrid",
-            "shortName": "Atleti"
-          },
-          "awayTeam": {
-            "id": 90,
-            "name": "Real Betis Balompié",
-            "shortName": "Real Betis"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 5,
-              "away": 6
-            },
-            "halfTime": {
-              "home": 2,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-06T17:30:00Z",
-          "status": "FINISHED",
-          "matchday": 15,
-          "homeTeam": {
-            "id": 82,
-            "name": "Getafe CF",
-            "shortName": "Getafe"
-          },
-          "awayTeam": {
-            "id": 95,
-            "name": "Valencia CF",
-            "shortName": "Valencia"
-          },
-          "score": {
-            "winner": "AWAY_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 0,
-              "away": 3
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-06T15:15:00Z",
-          "status": "FINISHED",
-          "matchday": 15,
-          "homeTeam": {
-            "id": 77,
-            "name": "Athletic Club",
-            "shortName": "Athletic"
-          },
-          "awayTeam": {
-            "id": 86,
-            "name": "Real Madrid CF",
-            "shortName": "Real Madrid"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 0
             }
           },
           "competition": {
@@ -3775,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-19T19:45:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 100,
@@ -3788,11 +3695,11 @@
             "shortName": "Juventus"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -7248,18 +7155,18 @@
     },
     "barcelona": {
       "nextFixture": {
-        "utcDate": "2026-12-19T20:00:00Z",
+        "utcDate": "2027-01-02T20:00:00Z",
         "status": "TIMED",
-        "matchday": 17,
+        "matchday": 18,
         "homeTeam": {
+          "id": 80,
+          "name": "RCD Espanyol de Barcelona",
+          "shortName": "Espanyol"
+        },
+        "awayTeam": {
           "id": 81,
           "name": "FC Barcelona",
           "shortName": "Barça"
-        },
-        "awayTeam": {
-          "id": 92,
-          "name": "Real Sociedad de Fútbol",
-          "shortName": "Real Sociedad"
         },
         "score": {
           "winner": null,
