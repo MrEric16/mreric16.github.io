@@ -1,17 +1,17 @@
 {
-  "generatedAt": "2026-12-19T16:34:17.820443+00:00",
+  "generatedAt": "2026-12-19T16:49:48.277969+00:00",
   "standings": [
     {
       "team": "CSKA",
       "played": 53,
-      "won": 35,
+      "won": 36,
       "otWon": 21,
       "soWon": 1,
       "soLost": 3,
       "otLost": 1,
       "lost": 0,
-      "gf": 110,
-      "points": 118
+      "gf": 111,
+      "points": 120
     },
     {
       "team": "Lokomotiv",
@@ -122,6 +122,18 @@
       "points": 111
     },
     {
+      "team": "Dinamo Mn",
+      "played": 41,
+      "won": 36,
+      "otWon": 14,
+      "soWon": 2,
+      "soLost": 1,
+      "otLost": 3,
+      "lost": 0,
+      "gf": 90,
+      "points": 108
+    },
+    {
       "team": "Salavat Yulaev",
       "played": 41,
       "won": 36,
@@ -156,18 +168,6 @@
       "lost": 0,
       "gf": 94,
       "points": 101
-    },
-    {
-      "team": "Dinamo Mn",
-      "played": 39,
-      "won": 35,
-      "otWon": 13,
-      "soWon": 2,
-      "soLost": 1,
-      "otLost": 3,
-      "lost": 0,
-      "gf": 88,
-      "points": 104
     },
     {
       "team": "Barys",
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Dynamo Minsk",
-      "away": "CSKA",
-      "start": "2026-12-19T19:10:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Metallurg Mg",
       "away": "Avtomobilist",
@@ -2381,6 +2375,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Dynamo Minsk",
+      "away": "CSKA",
+      "start": "2026-12-19T19:10:00+05:00",
+      "homeScore": 2,
+      "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Dragons",
       "away": "Spartak",
