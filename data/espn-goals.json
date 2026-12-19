@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-19T19:21:42.288633Z",
+ "generatedAt": "2026-12-19T19:51:58.525235Z",
  "results": [
   {
    "url": "espn:401879203",
@@ -121,6 +121,35 @@
    "complete": true
   },
   {
+   "url": "espn:401879200",
+   "date": "2026-12-19",
+   "utc": "2026-12-19T17:30Z",
+   "home": "Liverpool",
+   "away": "Tottenham",
+   "htHome": 1,
+   "htAway": 0,
+   "ftHome": 2,
+   "ftAway": 1,
+   "homeGoals": [
+    {
+     "scorer": "C. Gakpo",
+     "minute": 37
+    },
+    {
+     "scorer": "C. Gakpo",
+     "minute": 83
+    }
+   ],
+   "awayGoals": [
+    {
+     "scorer": "J. Maddison",
+     "minute": 55
+    }
+   ],
+   "competition": "PL",
+   "complete": true
+  },
+  {
    "url": "espn:401882758",
    "date": "2026-12-19",
    "utc": "2026-12-19T13:00Z",
@@ -171,6 +200,39 @@
     {
      "scorer": "Copete (og)",
      "minute": "45+1"
+    }
+   ],
+   "competition": "PD",
+   "complete": true
+  },
+  {
+   "url": "espn:401882760",
+   "date": "2026-12-19",
+   "utc": "2026-12-19T17:30Z",
+   "home": "Osasuna",
+   "away": "Villarreal",
+   "htHome": 1,
+   "htAway": 3,
+   "ftHome": 1,
+   "ftAway": 3,
+   "homeGoals": [
+    {
+     "scorer": "A. Oroz",
+     "minute": 5
+    }
+   ],
+   "awayGoals": [
+    {
+     "scorer": "C. Romero",
+     "minute": 8
+    },
+    {
+     "scorer": "G. Mikautadze",
+     "minute": 31
+    },
+    {
+     "scorer": "G. Mikautadze",
+     "minute": 35
     }
    ],
    "competition": "PD",
@@ -305,6 +367,30 @@
      "minute": 49
     }
    ],
+   "competition": "BL1",
+   "complete": true
+  },
+  {
+   "url": "espn:401884699",
+   "date": "2026-12-19",
+   "utc": "2026-12-19T17:30Z",
+   "home": "RB Leipzig",
+   "away": "Dortmund",
+   "htHome": 1,
+   "htAway": 0,
+   "ftHome": 2,
+   "ftAway": 0,
+   "homeGoals": [
+    {
+     "scorer": "C. Nkunku",
+     "minute": 10
+    },
+    {
+     "scorer": "C. Nkunku",
+     "minute": 81
+    }
+   ],
+   "awayGoals": [],
    "competition": "BL1",
    "complete": true
   },
