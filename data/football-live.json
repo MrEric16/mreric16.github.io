@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-19T13:47:04.024879Z",
+  "generatedAt": "2026-12-19T14:02:15.526999Z",
   "standings": {
     "PL": [
       {
@@ -49,7 +49,7 @@
         "d": 7,
         "l": 3,
         "gf": 29,
-        "ga": 15,
+        "ga": 17,
         "pts": 25
       },
       {
@@ -58,7 +58,7 @@
         "w": 7,
         "d": 4,
         "l": 5,
-        "gf": 23,
+        "gf": 25,
         "ga": 21,
         "pts": 25
       },
@@ -729,6 +729,16 @@
         "pts": 16
       },
       {
+        "name": "Sassuolo",
+        "pld": 16,
+        "w": 3,
+        "d": 4,
+        "l": 9,
+        "gf": 18,
+        "ga": 33,
+        "pts": 13
+      },
+      {
         "name": "Lecce",
         "pld": 16,
         "w": 4,
@@ -749,24 +759,14 @@
         "pts": 12
       },
       {
-        "name": "Sassuolo",
-        "pld": 15,
+        "name": "Parma",
+        "pld": 16,
         "w": 3,
         "d": 3,
-        "l": 9,
-        "gf": 18,
-        "ga": 33,
-        "pts": 12
-      },
-      {
-        "name": "Parma",
-        "pld": 15,
-        "w": 3,
-        "d": 2,
         "l": 10,
         "gf": 11,
         "ga": 26,
-        "pts": 11
+        "pts": 12
       },
       {
         "name": "Venezia FC",
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-19T12:30:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 16,
           "homeTeam": {
             "id": 402,
@@ -1352,15 +1352,15 @@
             "shortName": "Newcastle"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 1,
-              "away": 3
+              "home": null,
+              "away": null
             },
             "halfTime": {
-              "home": 1,
-              "away": 1
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2140,8 +2140,8 @@
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 0
             }
           },
           "competition": {
