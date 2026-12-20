@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T17:29:36.217602Z",
+  "generatedAt": "2026-12-20T17:44:55.283019Z",
   "standings": {
     "PL": [
       {
@@ -8,7 +8,7 @@
         "w": 11,
         "d": 4,
         "l": 1,
-        "gf": 27,
+        "gf": 28,
         "ga": 13,
         "pts": 37
       },
@@ -199,7 +199,7 @@
         "d": 5,
         "l": 9,
         "gf": 20,
-        "ga": 34,
+        "ga": 35,
         "pts": 11
       }
     ],
@@ -285,6 +285,16 @@
         "pts": 24
       },
       {
+        "name": "Alavés",
+        "pld": 17,
+        "w": 5,
+        "d": 7,
+        "l": 5,
+        "gf": 25,
+        "ga": 24,
+        "pts": 22
+      },
+      {
         "name": "Espanyol",
         "pld": 17,
         "w": 5,
@@ -292,16 +302,6 @@
         "l": 6,
         "gf": 19,
         "ga": 17,
-        "pts": 21
-      },
-      {
-        "name": "Alavés",
-        "pld": 16,
-        "w": 5,
-        "d": 6,
-        "l": 5,
-        "gf": 25,
-        "ga": 24,
         "pts": 21
       },
       {
@@ -366,33 +366,33 @@
       },
       {
         "name": "Levante",
-        "pld": 16,
+        "pld": 17,
         "w": 2,
-        "d": 7,
+        "d": 8,
         "l": 7,
         "gf": 22,
         "ga": 30,
-        "pts": 13
+        "pts": 14
       },
       {
         "name": "Getafe",
-        "pld": 16,
+        "pld": 17,
         "w": 3,
-        "d": 4,
+        "d": 5,
         "l": 9,
         "gf": 8,
         "ga": 26,
-        "pts": 13
+        "pts": 14
       },
       {
         "name": "Elche",
-        "pld": 16,
+        "pld": 17,
         "w": 2,
-        "d": 6,
+        "d": 7,
         "l": 8,
         "gf": 17,
         "ga": 26,
-        "pts": 12
+        "pts": 13
       },
       {
         "name": "Málaga",
@@ -1355,7 +1355,7 @@
             "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 2,
+              "home": 3,
               "away": 1
             },
             "halfTime": {
@@ -2120,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-20T17:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 82,
@@ -2133,11 +2133,11 @@
             "shortName": "Levante"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -2151,7 +2151,7 @@
         },
         {
           "utcDate": "2026-12-20T17:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 263,
@@ -2164,11 +2164,11 @@
             "shortName": "Elche"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
