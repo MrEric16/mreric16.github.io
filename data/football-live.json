@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T11:26:41.850038Z",
+  "generatedAt": "2026-12-20T11:42:11.329015Z",
   "standings": {
     "PL": [
       {
@@ -660,13 +660,13 @@
       },
       {
         "name": "Bologna",
-        "pld": 15,
+        "pld": 16,
         "w": 6,
-        "d": 4,
+        "d": 5,
         "l": 5,
         "gf": 19,
         "ga": 17,
-        "pts": 22
+        "pts": 23
       },
       {
         "name": "Atalanta",
@@ -739,6 +739,16 @@
         "pts": 15
       },
       {
+        "name": "Fiorentina",
+        "pld": 16,
+        "w": 3,
+        "d": 4,
+        "l": 9,
+        "gf": 20,
+        "ga": 31,
+        "pts": 13
+      },
+      {
         "name": "Lecce",
         "pld": 16,
         "w": 4,
@@ -747,16 +757,6 @@
         "gf": 15,
         "ga": 33,
         "pts": 13
-      },
-      {
-        "name": "Fiorentina",
-        "pld": 15,
-        "w": 3,
-        "d": 3,
-        "l": 9,
-        "gf": 20,
-        "ga": 31,
-        "pts": 12
       },
       {
         "name": "Venezia FC",
@@ -3682,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-20T11:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 99,
@@ -3695,11 +3695,11 @@
             "shortName": "Bologna"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
