@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T03:23:02.207471Z",
+  "generatedAt": "2026-12-20T03:38:12.636255Z",
   "standings": {
     "PL": [
       {
@@ -4007,15 +4007,15 @@
             "shortName": "Juventus"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
               "away": 3
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 2
             }
           },
           "competition": {
@@ -4038,15 +4038,15 @@
             "shortName": "Como 1907"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
               "home": 1,
               "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             }
           },
           "competition": {
@@ -4069,15 +4069,15 @@
             "shortName": "Parma"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 4,
               "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             }
           },
           "competition": {
@@ -4450,99 +4450,6 @@
             "halfTime": {
               "home": 1,
               "away": 2
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-07T19:45:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 99,
-            "name": "ACF Fiorentina",
-            "shortName": "Fiorentina"
-          },
-          "awayTeam": {
-            "id": 104,
-            "name": "Cagliari Calcio",
-            "shortName": "Cagliari"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 3,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 2,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-07T17:30:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 454,
-            "name": "Venezia FC",
-            "shortName": "Venezia FC"
-          },
-          "awayTeam": {
-            "id": 471,
-            "name": "US Sassuolo Calcio",
-            "shortName": "Sassuolo"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-06T19:45:00Z",
-          "status": "FINISHED",
-          "matchday": 14,
-          "homeTeam": {
-            "id": 98,
-            "name": "AC Milan",
-            "shortName": "Milan"
-          },
-          "awayTeam": {
-            "id": 112,
-            "name": "Parma Calcio 1913",
-            "shortName": "Parma"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 1,
-              "away": 0
-            },
-            "halfTime": {
-              "home": 0,
-              "away": 0
             }
           },
           "competition": {
@@ -6991,7 +6898,37 @@
       }
     },
     "chelsea": {
-      "nextFixture": null,
+      "nextFixture": {
+        "utcDate": "2026-12-21T20:00:00Z",
+        "status": "TIMED",
+        "matchday": 16,
+        "homeTeam": {
+          "id": 61,
+          "name": "Chelsea FC",
+          "shortName": "Chelsea"
+        },
+        "awayTeam": {
+          "id": 58,
+          "name": "Aston Villa FC",
+          "shortName": "Aston Villa"
+        },
+        "score": {
+          "winner": null,
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": null,
+            "away": null
+          },
+          "halfTime": {
+            "home": null,
+            "away": null
+          }
+        },
+        "competition": {
+          "name": "Premier League"
+        },
+        "venue": null
+      },
       "lastResult": {
         "utcDate": "2026-12-12T17:30:00Z",
         "status": "FINISHED",

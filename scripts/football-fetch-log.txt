@@ -20,11 +20,6 @@
 [football-fetch] arsenalFinishedMatches: OK (15 matches)
 [football-fetch] clubFixtures[man_utd] (team id 66): OK
 [football-fetch] clubFixtures[liverpool] (team id 64): OK
-[football-fetch] 429 rate-limited, waiting 15s before retry (attempt 1/3)
-[football-fetch] 429 rate-limited, waiting 15s before retry (attempt 2/3)
-[football-fetch] 429 rate-limited, waiting 15s before retry (attempt 3/3)
-[football-fetch] clubFixtures[chelsea].nextFixture: FAILED (429 Client Error:  for url: https://api.football-data.org/v4/teams/61/matches?status=SCHEDULED&limit=1)
-[football-fetch] 429 rate-limited, waiting 15s before retry (attempt 1/3)
 [football-fetch] clubFixtures[chelsea] (team id 61): OK
 [football-fetch] clubFixtures[man_city] (team id 65): OK
 [football-fetch] clubFixtures[tottenham] (team id 73): OK
@@ -32,5 +27,5 @@
 [football-fetch] clubFixtures[barcelona] (team id 81): OK
 [football-fetch] clubFixtures[psg] (team id 524): OK
 [football-fetch] clubFixtures[bayern] (team id 5): OK
-[football-fetch] Wrote data/football-live.json (164.2 KB)
+[football-fetch] Wrote data/football-live.json (164.9 KB)
 [football-fetch] Wrote data/football-full.json (692.6 KB)
