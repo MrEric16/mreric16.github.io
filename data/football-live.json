@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T12:57:42.752025Z",
+  "generatedAt": "2026-12-20T13:12:29.799298Z",
   "standings": {
     "PL": [
       {
@@ -336,12 +336,12 @@
       },
       {
         "name": "Rayo Vallecano",
-        "pld": 16,
+        "pld": 17,
         "w": 5,
         "d": 3,
-        "l": 8,
+        "l": 9,
         "gf": 18,
-        "ga": 30,
+        "ga": 31,
         "pts": 18
       },
       {
@@ -396,13 +396,13 @@
       },
       {
         "name": "Málaga",
-        "pld": 16,
-        "w": 0,
+        "pld": 17,
+        "w": 1,
         "d": 5,
         "l": 11,
-        "gf": 13,
+        "gf": 14,
         "ga": 40,
-        "pts": 5
+        "pts": 8
       }
     ],
     "BL1": [
@@ -661,12 +661,12 @@
       {
         "name": "Bologna",
         "pld": 16,
-        "w": 6,
-        "d": 5,
+        "w": 7,
+        "d": 4,
         "l": 5,
-        "gf": 20,
+        "gf": 21,
         "ga": 18,
-        "pts": 23
+        "pts": 25
       },
       {
         "name": "Atalanta",
@@ -739,16 +739,6 @@
         "pts": 15
       },
       {
-        "name": "Fiorentina",
-        "pld": 16,
-        "w": 3,
-        "d": 4,
-        "l": 9,
-        "gf": 21,
-        "ga": 32,
-        "pts": 13
-      },
-      {
         "name": "Lecce",
         "pld": 16,
         "w": 4,
@@ -757,6 +747,16 @@
         "gf": 15,
         "ga": 33,
         "pts": 13
+      },
+      {
+        "name": "Fiorentina",
+        "pld": 16,
+        "w": 3,
+        "d": 3,
+        "l": 10,
+        "gf": 21,
+        "ga": 33,
+        "pts": 12
       },
       {
         "name": "Venezia FC",
@@ -2120,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-20T13:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 87,
@@ -2133,11 +2133,11 @@
             "shortName": "Málaga"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             },
             "halfTime": {
               "home": null,
@@ -3695,11 +3695,11 @@
             "shortName": "Bologna"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 1,
-              "away": 1
+              "away": 2
             },
             "halfTime": {
               "home": 1,
