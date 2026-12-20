@@ -1,12 +1,7 @@
 [goal-scraper] Run started.
 [goal-scraper] [PL] Found 8 finished-match links
-[goal-scraper] WARNING: Crystal Palace scored 2 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/sunderland-vs-crystal-palace/BYz44LPNDtQe-nNOJb4Cv
-[goal-scraper] [PL] SCORER PARSE FAILED 3 times, giving up and committing WITH INCOMPLETE SCORER DATA (page structure likely changed) for Sunderland 2-2 Crystal Palace: https://www.goal.com/en/match/sunderland-vs-crystal-palace/BYz44LPNDtQe-nNOJb4Cv
-[goal-scraper] [PL] Added: Sunderland 2-2 Crystal Palace
-[goal-scraper] WARNING: Brighton And Hove Albion scored 4 but only 3 scorer(s) were parsed for https://www.goal.com/en/match/brighton-and-hove-albion-vs-ipswich-town/xVGT7D4C_Y6l30cJGFf44
-[goal-scraper] [PL] SCORER PARSE FAILED 3 times, giving up and committing WITH INCOMPLETE SCORER DATA (page structure likely changed) for Brighton And Hove Albion 4-0 Ipswich Town: https://www.goal.com/en/match/brighton-and-hove-albion-vs-ipswich-town/xVGT7D4C_Y6l30cJGFf44
-[goal-scraper] [PL] Added: Brighton And Hove Albion 4-0 Ipswich Town
-[goal-scraper] [PD] Found 5 finished-match links
+[goal-scraper] [PD] Found 6 finished-match links
+[goal-scraper] [PD] Added: Celta Vigo 0-2 Atletico Madrid
 [goal-scraper] [BL1] Found 7 finished-match links
 [goal-scraper] [SA] Found 8 finished-match links
 [goal-scraper] [FL1] Found 0 finished-match links
@@ -67,6 +62,7 @@
 [goal-scraper] WARNING: Bayern Munich scored 6 but only 4 scorer(s) were parsed for https://www.goal.com/en/match/bayern-munich-vs-rb-leipzig/X86zsz2J-34byaI_FqRJw
 [goal-scraper] [bayern-munich] Skipping stale match (older than 45 days): Bayern Munich vs Rb Leipzig on 2026-10-17
 [goal-scraper] [bayern-munich] Skipping stale match (older than 45 days): Bayern Munich vs Arsenal on 2026-10-21
+[goal-scraper] [bayern-munich] Added: Hamburger Sv 0-0 Bayern Munich
 [goal-scraper] [inter-milan] Found 29 finished-match links
 [goal-scraper] WARNING: Inter scored 2 but only 1 scorer(s) were parsed for https://www.goal.com/en/match/karlsruher-sc-vs-inter/v8Q_K4o99OLnuoY4LlHbn
 [goal-scraper] [inter-milan] Skipping stale match (older than 45 days): Karlsruher Sc vs Inter on 2026-07-26
@@ -127,10 +123,6 @@
 [goal-scraper] [marseille] Skipping stale match (older than 45 days): Marseille vs Olympiacos on 2026-10-15
 [goal-scraper] [marseille] Skipping stale match (older than 45 days): Angers vs Marseille on 2026-10-18
 [goal-scraper] [marseille] Skipping stale match (older than 45 days): Sturm Graz vs Marseille on 2026-10-22
-[goal-scraper] [marseille] Added: Marseille 1-0 Levski Sofia
-[goal-scraper] WARNING: Marseille scored 5 but only 4 scorer(s) were parsed for https://www.goal.com/en/match/castanet-us-vs-marseille/VflWxKpP-8ZynGpHFoGK2
-[goal-scraper] [marseille] SCORER PARSE FAILED 3 times, giving up and committing WITH INCOMPLETE SCORER DATA (page structure likely changed) for Castanet Us 0-5 Marseille: https://www.goal.com/en/match/castanet-us-vs-marseille/VflWxKpP-8ZynGpHFoGK2
-[goal-scraper] [marseille] Added: Castanet Us 0-5 Marseille
 [goal-scraper] [dortmund] Found 30 finished-match links
 [goal-scraper] [dortmund] Skipping stale match (older than 45 days): Oberhausen vs Borussia Dortmund on 2026-07-18
 [goal-scraper] [dortmund] Skipping stale match (older than 45 days): Fortuna Duesseldorf vs Borussia Dortmund on 2026-07-25
@@ -139,7 +131,6 @@
 [goal-scraper] [dortmund] Skipping stale match (older than 45 days): Arsenal vs Borussia Dortmund on 2026-08-09
 [goal-scraper] [dortmund] Skipping stale match (older than 45 days): Borussia Dortmund vs Roma on 2026-08-15
 [goal-scraper] [dortmund] Skipping stale match (older than 45 days): Borussia Dortmund vs Hamburger Sv on 2026-08-29
-[goal-scraper] [dortmund] Added: Hoffenheim 2-3 Borussia Dortmund
 [goal-scraper] [dortmund] Skipping stale match (older than 45 days): Borussia Dortmund vs Werder Bremen on 2026-10-09
 [goal-scraper] [dortmund] Skipping stale match (older than 45 days): Bodoe Glimt vs Borussia Dortmund on 2026-10-14
 [goal-scraper] [dortmund] Skipping stale match (older than 45 days): Union Berlin vs Borussia Dortmund on 2026-10-17
@@ -177,8 +168,7 @@
 [goal-scraper] [juventus] Skipping stale match (older than 45 days): Celta Vigo vs Juventus on 2026-10-15
 [goal-scraper] [juventus] Skipping stale match (older than 45 days): Juventus vs Lazio on 2026-10-18
 [goal-scraper] [juventus] Skipping stale match (older than 45 days): Juventus vs Rennes on 2026-10-22
-[goal-scraper] [juventus] Added: Juventus 4-1 Omonia Nicosia
 [goal-scraper] [arsenal-friendlies] Found 1 finished-match links
-[goal-scraper] TOTAL new results added this run: 6
+[goal-scraper] TOTAL new results added this run: 2
 [goal-scraper] Matches still awaiting a clean scorer parse (not yet committed): ['https://www.goal.com/en/match/slavia-prague-vs-lens/8tl536s9YeGCuVkrI5O7Y', 'https://www.goal.com/en/match/rennes-vs-auxerre/mrXeYVYV4qVm1todbHugv', 'https://www.goal.com/en/match/atalanta-vs-venezia/D6SItOz3__eVw7lzXZiUb', 'https://www.goal.com/en/match/lask-vs-liverpool/SA2Ap_qyrRuYa-BsWEfUD', 'https://www.goal.com/en/match/aston-villa-vs-fenerbahce/j71KODI3KJUFm7RV67bNo', 'https://www.goal.com/en/match/monza-vs-cagliari/-VOvvOVTEln5FokA87RUr', 'https://www.goal.com/en/match/parma-calcio-1913-vs-torino/xYOYBIdruGCkq7QDFovuK', 'https://www.goal.com/en/match/como-vs-manchester-united/vW89Y-GHAwsfeP6Z8UcX9', 'https://www.goal.com/en/match/lille-vs-galatasaray/c7Eb4s-qgwokd3PDDjo7v', 'https://www.goal.com/en/match/levante-vs-athletic-bilbao/pvx6upy1SQWmrnGgH2FLy', 'https://www.goal.com/en/match/sporting-cp-vs-lask/ZPXSGPMonJRjQ_z3hUXrI', 'https://www.goal.com/en/match/frosinone-vs-lecce/8B1mqGavmRU4YdGGbzdeR', 'https://www.goal.com/en/match/sassuolo-vs-fiorentina/HnJ0bvgsUasA_NBcHKlX3', 'https://www.goal.com/en/match/lens-vs-como/F7i74dCLsNCctObWukKfL', 'https://www.goal.com/en/match/viking-vs-sabah-fk/a5xaUNSM4EHSkupE7PA5S', 'https://www.goal.com/en/match/augsburg-vs-mainz-05/MIWvJPsfrqCn0yu1O5E4D', 'https://www.goal.com/en/match/werder-bremen-vs-hamburger-sv/JBLhzQ1vcfRItSMBEbxFH', 'https://www.goal.com/en/match/sunderland-vs-tottenham-hotspur/6biMTFxUR2DofJdiQJN08', 'https://www.goal.com/en/match/toulouse-vs-rennes/OwhRjp8_O5U0slCJSMeIW', 'https://www.goal.com/en/match/newcastle-united-vs-manchester-united/sc-whh_FGRWAJrBH4ge32', 'https://www.goal.com/en/match/elversberg-vs-vfb-stuttgart/FRxyfLgAKvucppv1qPVwx', 'https://www.goal.com/en/match/rennes-vs-brest/p2301CXbxZxM2Lh_9-Yvc', 'https://www.goal.com/en/match/sevilla-vs-malaga/zIclSM9HFL234weoLsjVG', 'https://www.goal.com/en/match/venezia-vs-sassuolo/z1WgJyLMzwA1KXepYESFr', 'https://www.goal.com/en/match/fiorentina-vs-cagliari/Tlwsbk_yYNvtoY_OQie68']
 [goal-scraper] Wrote data/goal-results.json
