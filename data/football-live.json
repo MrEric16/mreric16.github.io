@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T14:28:25.410231Z",
+  "generatedAt": "2026-12-20T14:43:32.808019Z",
   "standings": {
     "PL": [
       {
@@ -23,6 +23,16 @@
         "pts": 31
       },
       {
+        "name": "Brighton Hove",
+        "pld": 16,
+        "w": 9,
+        "d": 3,
+        "l": 4,
+        "gf": 29,
+        "ga": 11,
+        "pts": 30
+      },
+      {
         "name": "Liverpool",
         "pld": 16,
         "w": 8,
@@ -31,16 +41,6 @@
         "gf": 23,
         "ga": 16,
         "pts": 29
-      },
-      {
-        "name": "Brighton Hove",
-        "pld": 16,
-        "w": 8,
-        "d": 4,
-        "l": 4,
-        "gf": 28,
-        "ga": 11,
-        "pts": 28
       },
       {
         "name": "Leeds United",
@@ -123,24 +123,24 @@
         "pts": 20
       },
       {
-        "name": "Nottingham",
-        "pld": 16,
-        "w": 4,
-        "d": 6,
-        "l": 6,
-        "gf": 16,
-        "ga": 20,
-        "pts": 18
-      },
-      {
         "name": "Everton",
         "pld": 16,
         "w": 4,
-        "d": 6,
-        "l": 6,
+        "d": 7,
+        "l": 5,
         "gf": 17,
-        "ga": 22,
-        "pts": 18
+        "ga": 21,
+        "pts": 19
+      },
+      {
+        "name": "Nottingham",
+        "pld": 16,
+        "w": 3,
+        "d": 7,
+        "l": 6,
+        "gf": 15,
+        "ga": 20,
+        "pts": 16
       },
       {
         "name": "Coventry City",
@@ -186,11 +186,11 @@
         "name": "Ipswich Town",
         "pld": 16,
         "w": 3,
-        "d": 4,
-        "l": 9,
+        "d": 3,
+        "l": 10,
         "gf": 18,
-        "ga": 31,
-        "pts": 13
+        "ga": 32,
+        "pts": 12
       },
       {
         "name": "Man United",
@@ -438,13 +438,13 @@
       },
       {
         "name": "Freiburg",
-        "pld": 13,
+        "pld": 14,
         "w": 8,
-        "d": 3,
+        "d": 4,
         "l": 2,
         "gf": 28,
         "ga": 14,
-        "pts": 27
+        "pts": 28
       },
       {
         "name": "RB Leipzig",
@@ -497,6 +497,16 @@
         "pts": 19
       },
       {
+        "name": "Stuttgart",
+        "pld": 14,
+        "w": 5,
+        "d": 3,
+        "l": 6,
+        "gf": 21,
+        "ga": 23,
+        "pts": 18
+      },
+      {
         "name": "1. FC Köln",
         "pld": 14,
         "w": 4,
@@ -504,16 +514,6 @@
         "l": 5,
         "gf": 22,
         "ga": 20,
-        "pts": 17
-      },
-      {
-        "name": "Stuttgart",
-        "pld": 13,
-        "w": 5,
-        "d": 2,
-        "l": 6,
-        "gf": 21,
-        "ga": 23,
         "pts": 17
       },
       {
@@ -689,24 +689,14 @@
         "pts": 20
       },
       {
-        "name": "Cagliari",
-        "pld": 16,
-        "w": 5,
-        "d": 3,
-        "l": 8,
-        "gf": 11,
-        "ga": 21,
-        "pts": 18
-      },
-      {
         "name": "Torino",
         "pld": 16,
-        "w": 4,
-        "d": 5,
+        "w": 5,
+        "d": 4,
         "l": 7,
-        "gf": 21,
+        "gf": 22,
         "ga": 25,
-        "pts": 17
+        "pts": 19
       },
       {
         "name": "Monza",
@@ -714,8 +704,8 @@
         "w": 5,
         "d": 2,
         "l": 9,
-        "gf": 24,
-        "ga": 30,
+        "gf": 25,
+        "ga": 31,
         "pts": 17
       },
       {
@@ -726,6 +716,16 @@
         "l": 8,
         "gf": 15,
         "ga": 25,
+        "pts": 17
+      },
+      {
+        "name": "Cagliari",
+        "pld": 16,
+        "w": 5,
+        "d": 2,
+        "l": 9,
+        "gf": 11,
+        "ga": 22,
         "pts": 17
       },
       {
@@ -764,8 +764,8 @@
         "w": 3,
         "d": 3,
         "l": 10,
-        "gf": 10,
-        "ga": 26,
+        "gf": 11,
+        "ga": 27,
         "pts": 12
       },
       {
@@ -1352,10 +1352,10 @@
             "shortName": "Ipswich Town"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "halfTime": {
@@ -2901,7 +2901,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-20T14:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 14,
           "homeTeam": {
             "id": 17,
@@ -2914,11 +2914,11 @@
             "shortName": "Stuttgart"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -3695,10 +3695,10 @@
             "shortName": "Cagliari"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "halfTime": {
@@ -3726,11 +3726,11 @@
             "shortName": "Monza"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
               "home": 1,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": null,
