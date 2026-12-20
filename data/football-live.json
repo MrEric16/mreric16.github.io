@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T13:58:27.415431Z",
+  "generatedAt": "2026-12-20T14:13:19.942600Z",
   "standings": {
     "PL": [
       {
@@ -34,13 +34,13 @@
       },
       {
         "name": "Brighton Hove",
-        "pld": 15,
+        "pld": 16,
         "w": 8,
-        "d": 3,
+        "d": 4,
         "l": 4,
         "gf": 28,
         "ga": 11,
-        "pts": 27
+        "pts": 28
       },
       {
         "name": "Leeds United",
@@ -124,13 +124,23 @@
       },
       {
         "name": "Everton",
-        "pld": 15,
+        "pld": 16,
         "w": 4,
-        "d": 6,
+        "d": 7,
         "l": 5,
         "gf": 17,
         "ga": 21,
-        "pts": 18
+        "pts": 19
+      },
+      {
+        "name": "Nottingham",
+        "pld": 16,
+        "w": 3,
+        "d": 7,
+        "l": 6,
+        "gf": 15,
+        "ga": 20,
+        "pts": 16
       },
       {
         "name": "Coventry City",
@@ -143,14 +153,14 @@
         "pts": 16
       },
       {
-        "name": "Nottingham",
-        "pld": 15,
+        "name": "Sunderland",
+        "pld": 16,
         "w": 3,
-        "d": 6,
-        "l": 6,
-        "gf": 15,
-        "ga": 20,
-        "pts": 15
+        "d": 5,
+        "l": 8,
+        "gf": 12,
+        "ga": 23,
+        "pts": 14
       },
       {
         "name": "Fulham",
@@ -163,23 +173,23 @@
         "pts": 13
       },
       {
-        "name": "Sunderland",
-        "pld": 15,
+        "name": "Ipswich Town",
+        "pld": 16,
         "w": 3,
         "d": 4,
-        "l": 8,
-        "gf": 12,
-        "ga": 23,
-        "pts": 13
-      },
-      {
-        "name": "Ipswich Town",
-        "pld": 15,
-        "w": 3,
-        "d": 3,
         "l": 9,
         "gf": 18,
         "ga": 31,
+        "pts": 13
+      },
+      {
+        "name": "Crystal Palace",
+        "pld": 16,
+        "w": 3,
+        "d": 3,
+        "l": 10,
+        "gf": 20,
+        "ga": 36,
         "pts": 12
       },
       {
@@ -190,16 +200,6 @@
         "l": 8,
         "gf": 19,
         "ga": 32,
-        "pts": 11
-      },
-      {
-        "name": "Crystal Palace",
-        "pld": 15,
-        "w": 3,
-        "d": 2,
-        "l": 10,
-        "gf": 20,
-        "ga": 36,
         "pts": 11
       }
     ],
@@ -689,6 +689,36 @@
         "pts": 20
       },
       {
+        "name": "Cagliari",
+        "pld": 16,
+        "w": 5,
+        "d": 3,
+        "l": 8,
+        "gf": 11,
+        "ga": 21,
+        "pts": 18
+      },
+      {
+        "name": "Torino",
+        "pld": 16,
+        "w": 4,
+        "d": 5,
+        "l": 7,
+        "gf": 21,
+        "ga": 25,
+        "pts": 17
+      },
+      {
+        "name": "Monza",
+        "pld": 16,
+        "w": 5,
+        "d": 2,
+        "l": 9,
+        "gf": 24,
+        "ga": 30,
+        "pts": 17
+      },
+      {
         "name": "Genoa",
         "pld": 15,
         "w": 5,
@@ -697,36 +727,6 @@
         "gf": 15,
         "ga": 25,
         "pts": 17
-      },
-      {
-        "name": "Cagliari",
-        "pld": 15,
-        "w": 5,
-        "d": 2,
-        "l": 8,
-        "gf": 11,
-        "ga": 21,
-        "pts": 17
-      },
-      {
-        "name": "Torino",
-        "pld": 15,
-        "w": 4,
-        "d": 4,
-        "l": 7,
-        "gf": 21,
-        "ga": 25,
-        "pts": 16
-      },
-      {
-        "name": "Monza",
-        "pld": 15,
-        "w": 5,
-        "d": 1,
-        "l": 9,
-        "gf": 24,
-        "ga": 30,
-        "pts": 16
       },
       {
         "name": "Sassuolo",
@@ -760,13 +760,13 @@
       },
       {
         "name": "Venezia FC",
-        "pld": 15,
+        "pld": 16,
         "w": 3,
-        "d": 2,
+        "d": 3,
         "l": 10,
         "gf": 10,
         "ga": 26,
-        "pts": 11
+        "pts": 12
       },
       {
         "name": "Parma",
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-20T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 397,
@@ -1352,11 +1352,11 @@
             "shortName": "Ipswich Town"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1370,7 +1370,7 @@
         },
         {
           "utcDate": "2026-12-20T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 351,
@@ -1383,11 +1383,11 @@
             "shortName": "Everton"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1401,7 +1401,7 @@
         },
         {
           "utcDate": "2026-12-20T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 71,
@@ -1414,11 +1414,11 @@
             "shortName": "Crystal Palace"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -2120,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-20T13:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 87,
@@ -2133,15 +2133,15 @@
             "shortName": "Málaga"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
@@ -3682,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-20T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 586,
@@ -3695,11 +3695,11 @@
             "shortName": "Cagliari"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -3713,7 +3713,7 @@
         },
         {
           "utcDate": "2026-12-20T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 454,
@@ -3726,11 +3726,11 @@
             "shortName": "Monza"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
