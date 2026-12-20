@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T19:45:41.379905Z",
+  "generatedAt": "2026-12-20T20:00:48.616763Z",
   "standings": {
     "PL": [
       {
@@ -216,13 +216,13 @@
       },
       {
         "name": "Real Madrid",
-        "pld": 17,
+        "pld": 18,
         "w": 13,
-        "d": 1,
+        "d": 2,
         "l": 3,
         "gf": 44,
         "ga": 14,
-        "pts": 40
+        "pts": 41
       },
       {
         "name": "Atleti",
@@ -326,13 +326,13 @@
       },
       {
         "name": "Deportivo",
-        "pld": 16,
+        "pld": 17,
         "w": 4,
-        "d": 7,
+        "d": 8,
         "l": 5,
         "gf": 20,
         "ga": 24,
-        "pts": 19
+        "pts": 20
       },
       {
         "name": "Osasuna",
@@ -669,24 +669,24 @@
         "pts": 25
       },
       {
-        "name": "Atalanta",
-        "pld": 15,
-        "w": 6,
-        "d": 4,
-        "l": 5,
-        "gf": 28,
-        "ga": 27,
-        "pts": 22
-      },
-      {
         "name": "Napoli",
-        "pld": 15,
-        "w": 5,
+        "pld": 16,
+        "w": 6,
         "d": 5,
         "l": 5,
-        "gf": 20,
+        "gf": 21,
         "ga": 16,
-        "pts": 20
+        "pts": 23
+      },
+      {
+        "name": "Atalanta",
+        "pld": 16,
+        "w": 6,
+        "d": 4,
+        "l": 6,
+        "gf": 28,
+        "ga": 28,
+        "pts": 22
       },
       {
         "name": "Torino",
@@ -3682,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-20T19:45:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 102,
@@ -3695,11 +3695,11 @@
             "shortName": "Napoli"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -7091,18 +7091,18 @@
     },
     "real_madrid": {
       "nextFixture": {
-        "utcDate": "2026-12-20T20:00:00Z",
+        "utcDate": "2027-01-03T15:15:00Z",
         "status": "TIMED",
-        "matchday": 17,
+        "matchday": 18,
         "homeTeam": {
-          "id": 560,
-          "name": "RC Deportivo La Coruña",
-          "shortName": "Deportivo"
-        },
-        "awayTeam": {
           "id": 86,
           "name": "Real Madrid CF",
           "shortName": "Real Madrid"
+        },
+        "awayTeam": {
+          "id": 82,
+          "name": "Getafe CF",
+          "shortName": "Getafe"
         },
         "score": {
           "winner": null,
