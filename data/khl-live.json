@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T16:14:50.246924+00:00",
+  "generatedAt": "2026-12-20T16:30:25.696525+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -50,6 +50,18 @@
       "points": 114
     },
     {
+      "team": "Severstal",
+      "played": 46,
+      "won": 38,
+      "otWon": 17,
+      "soWon": 2,
+      "soLost": 3,
+      "otLost": 1,
+      "lost": 0,
+      "gf": 99,
+      "points": 118
+    },
+    {
       "team": "Avangard",
       "played": 46,
       "won": 35,
@@ -96,18 +108,6 @@
       "lost": 0,
       "gf": 85,
       "points": 112
-    },
-    {
-      "team": "Severstal",
-      "played": 44,
-      "won": 37,
-      "otWon": 17,
-      "soWon": 1,
-      "soLost": 3,
-      "otLost": 1,
-      "lost": 0,
-      "gf": 93,
-      "points": 114
     },
     {
       "team": "Traktor",
@@ -182,6 +182,18 @@
       "points": 109
     },
     {
+      "team": "SKA",
+      "played": 37,
+      "won": 36,
+      "otWon": 13,
+      "soWon": 3,
+      "soLost": 1,
+      "otLost": 0,
+      "lost": 0,
+      "gf": 112,
+      "points": 105
+    },
+    {
       "team": "Ak Bars",
       "played": 37,
       "won": 37,
@@ -192,18 +204,6 @@
       "lost": 0,
       "gf": 87,
       "points": 109
-    },
-    {
-      "team": "SKA",
-      "played": 36,
-      "won": 35,
-      "otWon": 13,
-      "soWon": 3,
-      "soLost": 1,
-      "otLost": 0,
-      "lost": 0,
-      "gf": 107,
-      "points": 103
     },
     {
       "team": "Dragons",
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Severstal",
-      "away": "SKA",
-      "start": "2026-12-20T19:00:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Sibir",
       "away": "Admiral",
@@ -2363,6 +2357,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Severstal",
+      "away": "SKA",
+      "start": "2026-12-20T19:00:00+05:00",
+      "homeScore": 6,
+      "awayScore": 5,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Metallurg Mg",
       "away": "Avtomobilist",
