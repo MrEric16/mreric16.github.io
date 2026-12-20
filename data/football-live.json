@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T14:13:19.942600Z",
+  "generatedAt": "2026-12-20T14:28:25.410231Z",
   "standings": {
     "PL": [
       {
@@ -123,24 +123,24 @@
         "pts": 20
       },
       {
+        "name": "Nottingham",
+        "pld": 16,
+        "w": 4,
+        "d": 6,
+        "l": 6,
+        "gf": 16,
+        "ga": 20,
+        "pts": 18
+      },
+      {
         "name": "Everton",
         "pld": 16,
         "w": 4,
-        "d": 7,
-        "l": 5,
-        "gf": 17,
-        "ga": 21,
-        "pts": 19
-      },
-      {
-        "name": "Nottingham",
-        "pld": 16,
-        "w": 3,
-        "d": 7,
+        "d": 6,
         "l": 6,
-        "gf": 15,
-        "ga": 20,
-        "pts": 16
+        "gf": 17,
+        "ga": 22,
+        "pts": 18
       },
       {
         "name": "Coventry City",
@@ -153,13 +153,13 @@
         "pts": 16
       },
       {
-        "name": "Sunderland",
+        "name": "Crystal Palace",
         "pld": 16,
-        "w": 3,
-        "d": 5,
-        "l": 8,
-        "gf": 12,
-        "ga": 23,
+        "w": 4,
+        "d": 2,
+        "l": 10,
+        "gf": 21,
+        "ga": 36,
         "pts": 14
       },
       {
@@ -173,6 +173,16 @@
         "pts": 13
       },
       {
+        "name": "Sunderland",
+        "pld": 16,
+        "w": 3,
+        "d": 4,
+        "l": 9,
+        "gf": 12,
+        "ga": 24,
+        "pts": 13
+      },
+      {
         "name": "Ipswich Town",
         "pld": 16,
         "w": 3,
@@ -181,16 +191,6 @@
         "gf": 18,
         "ga": 31,
         "pts": 13
-      },
-      {
-        "name": "Crystal Palace",
-        "pld": 16,
-        "w": 3,
-        "d": 3,
-        "l": 10,
-        "gf": 20,
-        "ga": 36,
-        "pts": 12
       },
       {
         "name": "Man United",
@@ -305,6 +305,16 @@
         "pts": 21
       },
       {
+        "name": "Rayo Vallecano",
+        "pld": 17,
+        "w": 6,
+        "d": 3,
+        "l": 8,
+        "gf": 21,
+        "ga": 31,
+        "pts": 21
+      },
+      {
         "name": "Santander",
         "pld": 17,
         "w": 6,
@@ -322,16 +332,6 @@
         "l": 5,
         "gf": 20,
         "ga": 24,
-        "pts": 19
-      },
-      {
-        "name": "Rayo Vallecano",
-        "pld": 17,
-        "w": 5,
-        "d": 4,
-        "l": 8,
-        "gf": 19,
-        "ga": 31,
         "pts": 19
       },
       {
@@ -398,11 +398,11 @@
         "name": "Málaga",
         "pld": 17,
         "w": 0,
-        "d": 6,
-        "l": 11,
+        "d": 5,
+        "l": 12,
         "gf": 14,
-        "ga": 41,
-        "pts": 6
+        "ga": 43,
+        "pts": 5
       }
     ],
     "BL1": [
@@ -1383,10 +1383,10 @@
             "shortName": "Everton"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "halfTime": {
@@ -1414,11 +1414,11 @@
             "shortName": "Crystal Palace"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": null,
@@ -2133,10 +2133,10 @@
             "shortName": "Málaga"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 1,
+              "home": 3,
               "away": 1
             },
             "halfTime": {
@@ -3726,10 +3726,10 @@
             "shortName": "Monza"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "halfTime": {
