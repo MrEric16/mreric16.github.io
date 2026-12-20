@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T13:13:16.323921+00:00",
+  "generatedAt": "2026-12-20T13:28:48.764183+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -74,6 +74,18 @@
       "points": 119
     },
     {
+      "team": "Neftekhimik",
+      "played": 45,
+      "won": 38,
+      "otWon": 16,
+      "soWon": 2,
+      "soLost": 1,
+      "otLost": 2,
+      "lost": 0,
+      "gf": 104,
+      "points": 115
+    },
+    {
       "team": "Dynamo Msk",
       "played": 45,
       "won": 37,
@@ -108,18 +120,6 @@
       "lost": 0,
       "gf": 100,
       "points": 113
-    },
-    {
-      "team": "Neftekhimik",
-      "played": 43,
-      "won": 37,
-      "otWon": 15,
-      "soWon": 2,
-      "soLost": 1,
-      "otLost": 2,
-      "lost": 0,
-      "gf": 101,
-      "points": 111
     },
     {
       "team": "Dinamo Mn",
@@ -256,14 +256,14 @@
     {
       "team": "Lada",
       "played": 19,
-      "won": 36,
+      "won": 37,
       "otWon": 4,
       "soWon": 2,
       "soLost": 1,
       "otLost": 1,
       "lost": 0,
-      "gf": 56,
-      "points": 86
+      "gf": 58,
+      "points": 88
     }
   ],
   "fixtures": [
@@ -271,12 +271,6 @@
       "home": "Metallurg Mg",
       "away": "Avtomobilist",
       "start": "2026-12-20T16:30:00+05:00",
-      "tbc": false
-    },
-    {
-      "home": "Lada",
-      "away": "Neftekhimik",
-      "start": "2026-12-20T18:00:00+05:00",
       "tbc": false
     },
     {
@@ -2375,6 +2369,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Lada",
+      "away": "Neftekhimik",
+      "start": "2026-12-20T18:00:00+05:00",
+      "homeScore": 2,
+      "awayScore": 3,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Dynamo Minsk",
       "away": "CSKA",
