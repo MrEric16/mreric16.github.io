@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T13:43:53.059954+00:00",
+  "generatedAt": "2026-12-20T13:59:00.824682+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -28,14 +28,14 @@
     {
       "team": "Metallurg Mg",
       "played": 50,
-      "won": 36,
+      "won": 37,
       "otWon": 18,
       "soWon": 4,
       "soLost": 1,
       "otLost": 2,
       "lost": 0,
-      "gf": 127,
-      "points": 119
+      "gf": 129,
+      "points": 121
     },
     {
       "team": "Torpedo",
@@ -122,6 +122,18 @@
       "points": 113
     },
     {
+      "team": "Avtomobilist",
+      "played": 42,
+      "won": 35,
+      "otWon": 16,
+      "soWon": 0,
+      "soLost": 3,
+      "otLost": 0,
+      "lost": 0,
+      "gf": 100,
+      "points": 105
+    },
+    {
       "team": "Dinamo Mn",
       "played": 41,
       "won": 36,
@@ -156,18 +168,6 @@
       "lost": 0,
       "gf": 75,
       "points": 109
-    },
-    {
-      "team": "Avtomobilist",
-      "played": 40,
-      "won": 34,
-      "otWon": 15,
-      "soWon": 0,
-      "soLost": 3,
-      "otLost": 0,
-      "lost": 0,
-      "gf": 94,
-      "points": 101
     },
     {
       "team": "Barys",
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Metallurg Mg",
-      "away": "Avtomobilist",
-      "start": "2026-12-20T16:30:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Severstal",
       "away": "SKA",
@@ -2369,6 +2363,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Metallurg Mg",
+      "away": "Avtomobilist",
+      "start": "2026-12-20T16:30:00+05:00",
+      "homeScore": 2,
+      "awayScore": 6,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Lada",
       "away": "Neftekhimik",
