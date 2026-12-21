@@ -4,7 +4,7 @@ in-app player injected, plus a small lab panel (replay splash, simulate before/i
 index.html is never modified. The Sindarov tile is stripped from the copy so the two do not fight."""
 import pathlib, re
 root = pathlib.Path(__file__).resolve().parent.parent
-VIDEO_ID = '3Uo0JAUWijM'   # placeholder until the real video is uploaded
+VIDEO_ID = '-hg9gFHRgAM'   # placeholder until the real video is uploaded
 s = (root / 'index.html').read_text(encoding='utf-8')
 s = re.sub(r'<script>\n/\* Sindarov tribute card.*?</script>\n', '', s, flags=re.S)
 block = (root / 'scripts' / 'greet' / 'block.html').read_text(encoding='utf-8').replace('__VIDEO_ID__', VIDEO_ID)
