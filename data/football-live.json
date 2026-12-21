@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T21:29:01.979215Z",
+  "generatedAt": "2026-12-21T21:43:55.218064Z",
   "standings": {
     "PL": [
       {
@@ -238,11 +238,11 @@
         "name": "Real Betis",
         "pld": 17,
         "w": 9,
-        "d": 5,
-        "l": 3,
+        "d": 4,
+        "l": 4,
         "gf": 29,
-        "ga": 24,
-        "pts": 32
+        "ga": 25,
+        "pts": 31
       },
       {
         "name": "Sevilla FC",
@@ -255,6 +255,16 @@
         "pts": 29
       },
       {
+        "name": "Athletic",
+        "pld": 17,
+        "w": 7,
+        "d": 6,
+        "l": 4,
+        "gf": 28,
+        "ga": 18,
+        "pts": 27
+      },
+      {
         "name": "Villarreal",
         "pld": 17,
         "w": 8,
@@ -263,16 +273,6 @@
         "gf": 29,
         "ga": 21,
         "pts": 27
-      },
-      {
-        "name": "Athletic",
-        "pld": 17,
-        "w": 6,
-        "d": 7,
-        "l": 4,
-        "gf": 27,
-        "ga": 18,
-        "pts": 25
       },
       {
         "name": "Real Sociedad",
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-21T20:00:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 16,
           "homeTeam": {
             "id": 61,
@@ -1352,15 +1352,15 @@
             "shortName": "Aston Villa"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 1,
-              "away": 2
+              "home": null,
+              "away": null
             },
             "halfTime": {
-              "home": 0,
-              "away": 2
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2133,10 +2133,10 @@
             "shortName": "Real Betis"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 1,
+              "home": 2,
               "away": 1
             },
             "halfTime": {
