@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T20:13:14.771015Z",
+  "generatedAt": "2026-12-21T20:28:26.352091Z",
   "standings": {
     "PL": [
       {
@@ -63,6 +63,16 @@
         "pts": 25
       },
       {
+        "name": "Aston Villa",
+        "pld": 16,
+        "w": 6,
+        "d": 7,
+        "l": 3,
+        "gf": 28,
+        "ga": 23,
+        "pts": 25
+      },
+      {
         "name": "Newcastle",
         "pld": 16,
         "w": 7,
@@ -86,20 +96,10 @@
         "name": "Chelsea",
         "pld": 16,
         "w": 7,
-        "d": 3,
-        "l": 6,
+        "d": 2,
+        "l": 7,
         "gf": 30,
-        "ga": 27,
-        "pts": 24
-      },
-      {
-        "name": "Aston Villa",
-        "pld": 16,
-        "w": 5,
-        "d": 8,
-        "l": 3,
-        "gf": 27,
-        "ga": 23,
+        "ga": 28,
         "pts": 23
       },
       {
@@ -237,12 +237,12 @@
       {
         "name": "Real Betis",
         "pld": 17,
-        "w": 9,
-        "d": 5,
+        "w": 10,
+        "d": 4,
         "l": 3,
-        "gf": 28,
+        "gf": 29,
         "ga": 23,
-        "pts": 32
+        "pts": 34
       },
       {
         "name": "Sevilla FC",
@@ -265,16 +265,6 @@
         "pts": 27
       },
       {
-        "name": "Athletic",
-        "pld": 17,
-        "w": 6,
-        "d": 7,
-        "l": 4,
-        "gf": 26,
-        "ga": 17,
-        "pts": 25
-      },
-      {
         "name": "Real Sociedad",
         "pld": 18,
         "w": 8,
@@ -283,6 +273,16 @@
         "gf": 28,
         "ga": 37,
         "pts": 25
+      },
+      {
+        "name": "Athletic",
+        "pld": 17,
+        "w": 6,
+        "d": 6,
+        "l": 5,
+        "gf": 26,
+        "ga": 18,
+        "pts": 24
       },
       {
         "name": "Alavés",
@@ -1352,11 +1352,11 @@
             "shortName": "Aston Villa"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": null,
@@ -2133,11 +2133,11 @@
             "shortName": "Real Betis"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": null,
