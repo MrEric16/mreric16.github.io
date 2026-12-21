@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T19:58:09.094670Z",
+  "generatedAt": "2026-12-21T20:13:14.771015Z",
   "standings": {
     "PL": [
       {
@@ -84,12 +84,22 @@
       },
       {
         "name": "Chelsea",
-        "pld": 15,
+        "pld": 16,
         "w": 7,
-        "d": 2,
+        "d": 3,
         "l": 6,
         "gf": 30,
         "ga": 27,
+        "pts": 24
+      },
+      {
+        "name": "Aston Villa",
+        "pld": 16,
+        "w": 5,
+        "d": 8,
+        "l": 3,
+        "gf": 27,
+        "ga": 23,
         "pts": 23
       },
       {
@@ -101,16 +111,6 @@
         "gf": 22,
         "ga": 22,
         "pts": 23
-      },
-      {
-        "name": "Aston Villa",
-        "pld": 15,
-        "w": 5,
-        "d": 7,
-        "l": 3,
-        "gf": 27,
-        "ga": 23,
-        "pts": 22
       },
       {
         "name": "Tottenham",
@@ -236,13 +236,13 @@
       },
       {
         "name": "Real Betis",
-        "pld": 16,
+        "pld": 17,
         "w": 9,
-        "d": 4,
+        "d": 5,
         "l": 3,
         "gf": 28,
         "ga": 23,
-        "pts": 31
+        "pts": 32
       },
       {
         "name": "Sevilla FC",
@@ -265,6 +265,16 @@
         "pts": 27
       },
       {
+        "name": "Athletic",
+        "pld": 17,
+        "w": 6,
+        "d": 7,
+        "l": 4,
+        "gf": 26,
+        "ga": 17,
+        "pts": 25
+      },
+      {
         "name": "Real Sociedad",
         "pld": 18,
         "w": 8,
@@ -273,16 +283,6 @@
         "gf": 28,
         "ga": 37,
         "pts": 25
-      },
-      {
-        "name": "Athletic",
-        "pld": 16,
-        "w": 6,
-        "d": 6,
-        "l": 4,
-        "gf": 26,
-        "ga": 17,
-        "pts": 24
       },
       {
         "name": "Alavés",
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-21T20:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 16,
           "homeTeam": {
             "id": 61,
@@ -1352,11 +1352,11 @@
             "shortName": "Aston Villa"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -2120,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-21T20:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 77,
@@ -2133,11 +2133,11 @@
             "shortName": "Real Betis"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -6899,18 +6899,18 @@
     },
     "chelsea": {
       "nextFixture": {
-        "utcDate": "2026-12-21T20:00:00Z",
+        "utcDate": "2026-12-27T14:00:00Z",
         "status": "TIMED",
-        "matchday": 16,
+        "matchday": 17,
         "homeTeam": {
+          "id": 1076,
+          "name": "Coventry City FC",
+          "shortName": "Coventry City"
+        },
+        "awayTeam": {
           "id": 61,
           "name": "Chelsea FC",
           "shortName": "Chelsea"
-        },
-        "awayTeam": {
-          "id": 58,
-          "name": "Aston Villa FC",
-          "shortName": "Aston Villa"
         },
         "score": {
           "winner": null,
