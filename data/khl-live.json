@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T19:11:30.334985+00:00",
+  "generatedAt": "2026-12-22T19:26:17.124682+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -50,6 +50,18 @@
       "points": 118
     },
     {
+      "team": "Dynamo Msk",
+      "played": 47,
+      "won": 38,
+      "otWon": 14,
+      "soWon": 3,
+      "soLost": 4,
+      "otLost": 2,
+      "lost": 0,
+      "gf": 87,
+      "points": 116
+    },
+    {
       "team": "Severstal",
       "played": 46,
       "won": 38,
@@ -76,14 +88,14 @@
     {
       "team": "Spartak",
       "played": 45,
-      "won": 38,
+      "won": 39,
       "otWon": 19,
       "soWon": 0,
       "soLost": 1,
       "otLost": 4,
       "lost": 0,
-      "gf": 98,
-      "points": 119
+      "gf": 99,
+      "points": 121
     },
     {
       "team": "Neftekhimik",
@@ -96,18 +108,6 @@
       "lost": 0,
       "gf": 104,
       "points": 115
-    },
-    {
-      "team": "Dynamo Msk",
-      "played": 45,
-      "won": 37,
-      "otWon": 13,
-      "soWon": 3,
-      "soLost": 4,
-      "otLost": 2,
-      "lost": 0,
-      "gf": 85,
-      "points": 112
     },
     {
       "team": "Traktor",
@@ -267,18 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Torpedo",
-      "away": "SKA",
-      "start": "2026-12-22T21:30:00+05:00",
-      "tbc": false
-    },
-    {
-      "home": "Spartak",
-      "away": "Dynamo Msk",
-      "start": "2026-12-22T21:46:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Sibir",
       "away": "Admiral",
@@ -2333,6 +2321,24 @@
     }
   ],
   "results": [
+    {
+      "home": "Spartak",
+      "away": "Dynamo Msk",
+      "start": "2026-12-22T21:46:00+05:00",
+      "homeScore": 1,
+      "awayScore": 2,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Torpedo",
+      "away": "SKA",
+      "start": "2026-12-22T21:30:00+05:00",
+      "homeScore": 6,
+      "awayScore": 4,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "CSKA",
       "away": "Avtomobilist",
