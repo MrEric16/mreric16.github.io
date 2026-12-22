@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-22T00:45:25.763522Z",
+  "generatedAt": "2026-12-22T01:00:38.168681Z",
   "standings": {
     "PL": [
       {
@@ -1664,15 +1664,15 @@
             "shortName": "Aston Villa"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
               "away": 2
             },
             "halfTime": {
-              "home": 0,
-              "away": 2
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2107,6 +2107,37 @@
             "halfTime": {
               "home": 1,
               "away": 0
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-13T14:00:00Z",
+          "status": "FINISHED",
+          "matchday": 15,
+          "homeTeam": {
+            "id": 57,
+            "name": "Arsenal FC",
+            "shortName": "Arsenal"
+          },
+          "awayTeam": {
+            "id": 1044,
+            "name": "AFC Bournemouth",
+            "shortName": "Bournemouth"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 4,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
