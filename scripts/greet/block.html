@@ -1,8 +1,8 @@
 <!--GREET-START-->
 <script>
-/* Greeting video: opening splash + permanent in-app player. Window (Tashkent): 26 Dec 2026 23:59 -> 10 Jan 2027 23:59. */
+/* Greeting video: opening splash + permanent in-app player. Window (Tashkent): 23 Dec 2026 23:00 -> 10 Jan 2027 23:59. */
 (function(){
-  var CFG = { id: '__VIDEO_ID__', start: Date.parse('2026-12-26T23:59:00+05:00'), end: Date.parse('2027-01-10T23:59:59+05:00') };
+  var CFG = { id: '__VIDEO_ID__', start: Date.parse('2026-12-23T23:00:00+05:00'), end: Date.parse('2027-01-10T23:59:59+05:00') };
   var LAB = !!window.GREET_LAB, qs = new URLSearchParams(location.search);
   if(LAB && qs.get('v')) CFG.id = qs.get('v');
   function now(){
@@ -17,7 +17,7 @@
   var css = document.createElement('style');
   css.textContent =
     '#greetSplash{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:18px 14px calc(18px + env(safe-area-inset-bottom));box-sizing:border-box;color:#fff;font-family:inherit;text-align:center;'
-    + 'background:url(xmas/wall-aurora.svg) top/100% 55% no-repeat,url(xmas/wall-garland.svg) top/auto 30vh repeat-x,url(xmas/wall-night.svg) 0 0/auto 62vh,#0A1838;opacity:0;transition:opacity .45s}'
+    + 'background:url(greet/wall-aurora.svg) top/100% 55% no-repeat,url(greet/wall-garland.svg) top/auto 30vh repeat-x,url(greet/wall-night.svg) 0 0/auto 62vh,#0A1838;opacity:0;transition:opacity .45s}'
     + '#greetSplash.in{opacity:1}'
     + '#greetSplash .k{font-size:clamp(11px,2.6vw,14px);letter-spacing:.2em;text-transform:uppercase;color:#E9CF72;font-weight:700}'
     + '#greetSplash h1{margin:0;font-size:clamp(24px,6vw,44px);line-height:1.1;font-weight:800;text-shadow:0 2px 14px rgba(0,0,0,.5)}'
