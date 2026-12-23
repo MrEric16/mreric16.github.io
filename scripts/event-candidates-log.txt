@@ -1,8 +1,73 @@
-[event-candidates] 131 already published, 0 already pending review
-[event-candidates] NASA scheduled-events page: captured 267635 chars
+[event-candidates] 131 already published, 2 already pending review
+[event-candidates] NASA scheduled-events page: captured 268330 chars
 [event-candidates] NASA scheduled-events page: found 2 distinct /scheduled-video/ link(s)
 [event-candidates] NASA scheduled-events page: found 2 candidate(s), 0 card(s) with an unparseable date
-[event-candidates] NGA page: captured 45141 chars
+[event-candidates] NGA page: captured 45129 chars
 [event-candidates] NGA page: found 2 h2/h3 headings to check
 [event-candidates] NGA page: checked 0 dated headings, found 0 explicitly-virtual/online candidate(s)
-[event-candidates] done: queued 2 new candidate(s) for review
+[event-feeds]   0  ok                                                           Stanford
+[event-feeds]   3  ok                                                           Cornell
+[event-feeds]   2  ok                                                           MIT
+[event-feeds]   0  ok                                                           Wake Forest
+[event-feeds]   1  ok                                                           UC San Diego
+[event-feeds]   1  ok                                                           Oregon
+[event-feeds]   0  ok                                                           Boston College
+[event-feeds]   4  ok                                                           Archaeological Institute of America
+[event-feeds]   0  ok                                                           SETI Institute events
+[event-feeds]   1  ok                                                           AIA virtual lectures
+[event-feeds]   0  ok                                                           CERN events
+[event-feeds]   0  ok                                                           Perimeter public lectures
+[event-feeds]   0  ok                                                           Royal Society
+[event-feeds]   0  ok                                                           Planetary Society events
+[event-feeds]   0  ok                                                           Gresham College lectures
+[event-feeds]   0  ok                                                           RMG online
+[event-feeds]   0  ok                                                           Smithsonian Associates
+[event-feeds]   0  ok                                                           TED events
+[event-feeds]   0  ok                                                           NOAA education
+[event-feeds]   0  ok                                                           NSF events
+[event-feeds]   0  ok                                                           Raspberry Pi events
+[event-feeds]   0  ok                                                           Code.org
+[event-feeds]   0  ok                                                           Museum of Science Boston
+[event-feeds]   0  ok                                                           US Archives
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.uconn.edu/api/2/ev UConn
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.nyu.edu/api/2/even NYU
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.tulane.edu/api/2/e Tulane
+[event-feeds]   0  ok                                                           Rochester
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.wustl.edu', port=443): Max retries ex WashU
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.uci.edu', port=443): Max retries exce UC Irvine
+[event-feeds]   0  ok                                                           UC Riverside
+[event-feeds]   0  ERR ConnectTimeout HTTPSConnectionPool(host='events.ucsf.edu', port=443): Max retries exc UCSF
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.ucmerced.edu/api/2 UC Merced
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://calendar.tamu.edu/api/2/e Texas A&M
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.ncsu.edu', port=443): Max retries exc NC State
+[event-feeds]   0  ok                                                           UMass Amherst
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.brandeis.edu', port=443): Max retries Brandeis
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.bowdoin.edu', port=443): Max retries  Bowdoin
+[event-feeds]   0  ERR HTTPError 403 Client Error: Forbidden for url: https://events.williams.edu/api/2 Williams
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.amherst.edu', port=443): Max retries  Amherst
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.swarthmore.edu', port=443): Max retri Swarthmore
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.oberlin.edu', port=443): Max retries  Oberlin
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.pomona.edu', port=443): Max retries e Pomona
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.caltech.edu/api/2/ Caltech
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.drexel.edu/api/2/e Drexel
+[event-feeds]   0  ERR JSONDecodeError Expecting value: line 1 column 1 (char 0) George Mason
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://calendar.umd.edu/api/2/ev Univ of Maryland
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.virginia.edu', port=443): Max retries UVA
+[event-feeds]   0  ok                                                           Purdue
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.iu.edu/api/2/event Indiana
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='calendar.illinois.edu', port=443): Max retri Illinois
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.osu.edu', port=443): Max retries exce Ohio State
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.pitt.edu', port=443): Max retries exc Pitt
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.cmu.edu/api/2/even CMU
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.georgetown.edu/api Georgetown
+[event-feeds]   0  ERR JSONDecodeError Expecting value: line 1 column 1 (char 0) Boston University
+[event-feeds]   0  ERR SSLError HTTPSConnectionPool(host='events.ed.ac.uk', port=443): Max retries exc Univ of Edinburgh
+[event-feeds]   0  ERR ConnectTimeout HTTPSConnectionPool(host='events.utoronto.ca', port=443): Max retries  Univ of Toronto
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.mcgill.ca', port=443): Max retries ex McGill
+[event-feeds]   0  ERR JSONDecodeError Expecting value: line 1 column 1 (char 0) ANU
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.unsw.edu.au/api/2/ UNSW
+[event-feeds]   0  ERR ConnectTimeout HTTPSConnectionPool(host='events.sydney.edu.au', port=443): Max retrie Univ of Sydney
+[event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.unimelb.edu.au/api Univ of Melbourne
+[event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.monash.edu', port=443): Max retries e Monash
+[event-feeds] feeds: 12 candidate(s) from 64 source(s), 28 responding
+[event-candidates] done: queued 11 new candidate(s) for review
