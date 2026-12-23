@@ -52,7 +52,8 @@ EVENTS_VIRTUAL_PATH = "data/events-virtual.json"
 # expects to see "this month"'s events: from anywhere after the 18th or so of a month,
 # 12 days can't even reach the end of THAT month, let alone into the next one. 45 days
 # comfortably covers "the rest of this month plus next month" from any starting date.
-WINDOW_DAYS = 45
+WINDOW_DAYS = 90
+MAX_NEW_PER_RUN = 40  # keeps the review queue a steady daily trickle, never a flood
 
 
 def log(msg):
@@ -146,7 +147,13 @@ def fetch_nga_candidates():
 
 
 def fetch_all_candidates():
-    return fetch_nasa_candidates() + fetch_nga_candidates()
+    out = fetch_nasa_candidates() + fetch_nga_candidates()
+    try:
+        from event_feeds import fetch_feed_candidates  # university/museum/society feeds, see scripts/event_sources.json
+        out += fetch_feed_candidates()
+    except Exception as e:
+        log(f"feed sources failed as a whole (NASA/NGA results are kept): {type(e).__name__}: {e}")
+    return out
 
 
 MONTHS = {
@@ -381,7 +388,11 @@ def main():
     all_candidates = fetch_all_candidates()
 
     queued = 0
+    all_candidates.sort(key=lambda c: c["start_date"])
     for c in all_candidates:
+        if queued >= MAX_NEW_PER_RUN:
+            log(f"hit the per-run cap of {MAX_NEW_PER_RUN}; the rest wait for tomorrow's run")
+            break
         try:
             c_date = datetime.strptime(c["start_date"], "%Y-%m-%d").replace(tzinfo=timezone.utc)
         except Exception:

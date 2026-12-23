@@ -60,6 +60,8 @@ NEG_AUDIENCE_RE = re.compile(
     r"open access|publication|publish\w*|author rights|repository|citation|compliance|intellectual property|\bip\b|funder|funding|grants?|"
     r"mindful\w*|meditat\w*|sleep|glucose|eating|habit\w*|craving\w*|glp|eye care|lactation|wellness|self-worth|resume|internship|"
     r"career fair|job search|networking|startup|founder|enterprise|perusall|office hours|drop-in|advising|support group|class meets|no classes|"
+    r"healthy|physical activity|parenting|workplace|neurodivers\w*|resolution\w*|future self|online student|label|harassment|behaviou?r|goal\w*|"
+    r"leadership|productivity|budget\w*|social impact|bonds|standards for engineers|yelling|vision board|cybersecurity|equine|veterinar\w*|hangover|"
     r"quarter|semester|term begins|first day|last day|commencement|graduation|alumni|continuing education|certificate)\b", re.I)
 EVENT_TYPE_RE = re.compile(r"\b(lecture|talk|seminar|webinar|live ?stream\w*|livestream|panel|conversation|q ?& ?a|colloquium|symposium|"
                            r"lunch ?& ?learn|public|discussion|tour|class|course|workshop|show|screening|reading|recital|concert|launch|coverage|"
