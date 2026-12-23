@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:26:07.563799+00:00",
+  "generatedAt": "2026-12-23T18:38:02.264634+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -110,6 +110,18 @@
       "points": 121
     },
     {
+      "team": "Dinamo Mn",
+      "played": 45,
+      "won": 38,
+      "otWon": 16,
+      "soWon": 2,
+      "soLost": 1,
+      "otLost": 3,
+      "lost": 0,
+      "gf": 100,
+      "points": 116
+    },
+    {
       "team": "Neftekhimik",
       "played": 45,
       "won": 38,
@@ -120,18 +132,6 @@
       "lost": 0,
       "gf": 104,
       "points": 115
-    },
-    {
-      "team": "Dinamo Mn",
-      "played": 43,
-      "won": 37,
-      "otWon": 15,
-      "soWon": 2,
-      "soLost": 1,
-      "otLost": 3,
-      "lost": 0,
-      "gf": 95,
-      "points": 112
     },
     {
       "team": "Avtomobilist",
@@ -244,14 +244,14 @@
     {
       "team": "HC Sochi",
       "played": 24,
-      "won": 38,
+      "won": 39,
       "otWon": 8,
       "soWon": 3,
       "soLost": 0,
       "otLost": 0,
       "lost": 0,
-      "gf": 66,
-      "points": 98
+      "gf": 67,
+      "points": 100
     },
     {
       "team": "Lada",
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Severstal",
-      "away": "Avangard",
-      "start": "2026-12-23T21:00:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Dynamo Minsk",
       "away": "HC Sochi",
@@ -2303,6 +2297,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Severstal",
+      "away": "Avangard",
+      "start": "2026-12-23T21:00:00+05:00",
+      "homeScore": 2,
+      "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Metallurg Mg",
       "away": "Traktor",
