@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T16:06:28.925773+00:00",
+  "generatedAt": "2026-12-23T16:21:48.186224+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -28,14 +28,14 @@
     {
       "team": "Metallurg Mg",
       "played": 50,
-      "won": 37,
+      "won": 38,
       "otWon": 18,
       "soWon": 4,
       "soLost": 1,
       "otLost": 2,
       "lost": 0,
-      "gf": 129,
-      "points": 121
+      "gf": 133,
+      "points": 123
     },
     {
       "team": "Torpedo",
@@ -74,6 +74,18 @@
       "points": 118
     },
     {
+      "team": "Traktor",
+      "played": 46,
+      "won": 38,
+      "otWon": 15,
+      "soWon": 3,
+      "soLost": 2,
+      "otLost": 3,
+      "lost": 0,
+      "gf": 106,
+      "points": 117
+    },
+    {
       "team": "Avangard",
       "played": 46,
       "won": 35,
@@ -108,18 +120,6 @@
       "lost": 0,
       "gf": 104,
       "points": 115
-    },
-    {
-      "team": "Traktor",
-      "played": 44,
-      "won": 37,
-      "otWon": 14,
-      "soWon": 3,
-      "soLost": 2,
-      "otLost": 3,
-      "lost": 0,
-      "gf": 100,
-      "points": 113
     },
     {
       "team": "Dinamo Mn",
@@ -170,16 +170,28 @@
       "points": 109
     },
     {
+      "team": "Ak Bars",
+      "played": 39,
+      "won": 38,
+      "otWon": 12,
+      "soWon": 4,
+      "soLost": 2,
+      "otLost": 3,
+      "lost": 0,
+      "gf": 89,
+      "points": 113
+    },
+    {
       "team": "Barys",
       "played": 37,
-      "won": 37,
+      "won": 38,
       "otWon": 16,
       "soWon": 1,
       "soLost": 1,
       "otLost": 0,
       "lost": 0,
       "gf": 113,
-      "points": 109
+      "points": 111
     },
     {
       "team": "SKA",
@@ -192,18 +204,6 @@
       "lost": 0,
       "gf": 116,
       "points": 107
-    },
-    {
-      "team": "Ak Bars",
-      "played": 37,
-      "won": 37,
-      "otWon": 11,
-      "soWon": 4,
-      "soLost": 2,
-      "otLost": 3,
-      "lost": 0,
-      "gf": 87,
-      "points": 109
     },
     {
       "team": "Dragons",
@@ -268,18 +268,6 @@
   ],
   "fixtures": [
     {
-      "home": "Barys",
-      "away": "Ak Bars",
-      "start": "2026-12-23T19:00:00+05:00",
-      "tbc": false
-    },
-    {
-      "home": "Metallurg Mg",
-      "away": "Traktor",
-      "start": "2026-12-23T19:00:00+05:00",
-      "tbc": false
-    },
-    {
       "home": "Severstal",
       "away": "Avangard",
       "start": "2026-12-23T21:00:00+05:00",
@@ -304,14 +292,14 @@
       "tbc": false
     },
     {
-      "home": "Lokomotiv",
-      "away": "CSKA",
+      "home": "Dragons",
+      "away": "Dynamo Msk",
       "start": "2026-12-24T21:00:00+05:00",
       "tbc": false
     },
     {
-      "home": "Dragons",
-      "away": "Dynamo Msk",
+      "home": "Lokomotiv",
+      "away": "CSKA",
       "start": "2026-12-24T21:00:00+05:00",
       "tbc": false
     },
@@ -2316,6 +2304,24 @@
   ],
   "results": [
     {
+      "home": "Metallurg Mg",
+      "away": "Traktor",
+      "start": "2026-12-23T19:00:00+05:00",
+      "homeScore": 4,
+      "awayScore": 6,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Barys",
+      "away": "Ak Bars",
+      "start": "2026-12-23T19:00:00+05:00",
+      "homeScore": 0,
+      "awayScore": 2,
+      "finished": true,
+      "tbc": false
+    },
+    {
       "home": "Sibir",
       "away": "Admiral",
       "start": "2026-12-23T17:30:00+05:00",
@@ -2334,20 +2340,20 @@
       "tbc": false
     },
     {
-      "home": "CSKA",
-      "away": "Avtomobilist",
-      "start": "2026-12-22T21:30:00+05:00",
-      "homeScore": 1,
-      "awayScore": 0,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "Torpedo",
       "away": "SKA",
       "start": "2026-12-22T21:30:00+05:00",
       "homeScore": 6,
       "awayScore": 4,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "CSKA",
+      "away": "Avtomobilist",
+      "start": "2026-12-22T21:30:00+05:00",
+      "homeScore": 1,
+      "awayScore": 0,
       "finished": true,
       "tbc": false
     },
