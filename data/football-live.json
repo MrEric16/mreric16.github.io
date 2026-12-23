@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T09:47:30.613433Z",
+  "generatedAt": "2026-12-23T10:02:35.352996Z",
   "standings": {
     "PL": [
       {
@@ -7282,7 +7282,37 @@
       }
     },
     "bayern": {
-      "nextFixture": null,
+      "nextFixture": {
+        "utcDate": "2027-01-09T17:30:00Z",
+        "status": "TIMED",
+        "matchday": 15,
+        "homeTeam": {
+          "id": 18,
+          "name": "Borussia Mönchengladbach",
+          "shortName": "M'gladbach"
+        },
+        "awayTeam": {
+          "id": 5,
+          "name": "FC Bayern München",
+          "shortName": "Bayern"
+        },
+        "score": {
+          "winner": null,
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": null,
+            "away": null
+          },
+          "halfTime": {
+            "home": null,
+            "away": null
+          }
+        },
+        "competition": {
+          "name": "Bundesliga"
+        },
+        "venue": null
+      },
       "lastResult": {
         "utcDate": "2026-12-18T19:30:00Z",
         "status": "FINISHED",
