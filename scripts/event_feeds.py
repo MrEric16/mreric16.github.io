@@ -52,6 +52,20 @@ BLOCK_RE = re.compile(
     r"israel|palestin\w*|gaza|ukraine|russia\w*|china\b|taiwan|iran\b|kashmir|"
     r"racism|racial|slavery|colonial\w*|reparations|protest\w*|activis\w*|union\b)\b", re.I)
 
+# Audience fit: Mr Eric's students are Grade 10-11 in Tashkent. University calendars are full of
+# admin dates, grad-school info sessions and researcher training -- reject those by title/description.
+NEG_AUDIENCE_RE = re.compile(
+    r"\b(deadline|info(?:rmation)? session|application\w*|apply|masterclass|enrol\w*|registration|closure|holiday|housing|conferral|add/drop|"
+    r"mba|m\.?eng|master'?s|graduate|phd|postgrad\w*|degree|thesis|faculty|researchers?|iap\b|data bites|data management|reproducible|"
+    r"open access|publication|publish\w*|author rights|repository|citation|compliance|intellectual property|\bip\b|funder|funding|grants?|"
+    r"mindful\w*|meditat\w*|sleep|glucose|eating|habit\w*|craving\w*|glp|eye care|lactation|wellness|self-worth|resume|internship|"
+    r"career fair|job search|networking|startup|founder|enterprise|perusall|office hours|drop-in|advising|support group|class meets|no classes|"
+    r"quarter|semester|term begins|first day|last day|commencement|graduation|alumni|continuing education|certificate)\b", re.I)
+EVENT_TYPE_RE = re.compile(r"\b(lecture|talk|seminar|webinar|live ?stream\w*|livestream|panel|conversation|q ?& ?a|colloquium|symposium|"
+                           r"lunch ?& ?learn|public|discussion|tour|class|course|workshop|show|screening|reading|recital|concert|launch|coverage|"
+                           r"competition|contest|olympiad|hackathon|open day|astro live|night sky|stargaz\w*)\b", re.I)
+TEEN_CAREERS_RE = re.compile(r"\b(open day|undergraduate|high school|school students?|summer school|olympiad|competition|contest|essay|scholarship)\b", re.I)
+
 CATEGORY_RULES = [
     ("space", r"astro\w*|space|nasa|planet\w*|moon|lunar|telescope|cosmos|cosmolog\w*|galax\w*|rocket|satellite|mars\b|solar system|eclipse|exoplanet|orbit"),
     ("science", r"physic\w*|chemi\w*|biolog\w*|ecolog\w*|climate|ocean\w*|geolog\w*|volcan\w*|earth science|neuro\w*|genetic\w*|quantum|energy|science|laborator\w*|species|wildlife|marine"),
@@ -121,6 +135,13 @@ def make_candidate(title, org, desc, start, url, source, text_extra="", online_f
         return None
     if BLOCK_RE.search(blob) or INTERNAL_RE.search(blob):
         return None
+    if NEG_AUDIENCE_RE.search(f"{title} {desc[:300]}"):
+        return None
+    cat = category_for(blob)
+    if cat == "learning" or not EVENT_TYPE_RE.search(blob):
+        return None
+    if cat == "careers" and not TEEN_CAREERS_RE.search(blob):
+        return None
     if online_flag is False:
         return None
     if online_flag is None and not ONLINE_RE.search(blob):
@@ -146,7 +167,7 @@ def make_candidate(title, org, desc, start, url, source, text_extra="", online_f
         "description": (desc[:420] + note).strip(),
         "start_date": start_date,
         "time_text": time_text,
-        "category": category_for(blob),
+        "category": cat,
         "url": url,
         "source": source,
     }
@@ -329,14 +350,31 @@ def fetch_feed_candidates(verbose=True):
     now = datetime.now(timezone.utc)
     end = now + timedelta(days=WINDOW_DAYS)
     all_c, report = [], []
-    for src in sources:
+
+    def run(src):
         fn = ADAPTERS.get(src["type"])
         try:
-            res = fn(src, now, end)
-            report.append((len(res), "ok", src["name"]))
-            all_c += res
+            return src, fn(src, now, end), "ok"
         except Exception as e:
-            report.append((0, f"ERR {type(e).__name__} {str(e)[:70]}", src["name"]))
+            return src, [], f"ERR {type(e).__name__} {str(e)[:70]}"
+
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor(8) as ex:
+        results = list(ex.map(run, sources))
+    seen_urls, stems = set(), {}
+    for src, res, st in results:
+        kept = 0
+        for c in res:
+            stem = re.sub(r"[\d\W_]+", " ", c["title"].lower()).strip()[:40]
+            if c["url"] in seen_urls or stems.get(stem, 0) >= 2:
+                continue  # same event twice, or the 3rd+ instance of a repeating series
+            if kept >= src.get("max_per_run", 15):
+                continue
+            seen_urls.add(c["url"])
+            stems[stem] = stems.get(stem, 0) + 1
+            all_c.append(c)
+            kept += 1
+        report.append((kept, st, src["name"]))
     if verbose:
         for n, st, name in report:
             log(f"{n:3d}  {st:<60} {name}")
