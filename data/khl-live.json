@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T14:51:34.781550+00:00",
+  "generatedAt": "2026-12-23T15:05:59.634066+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -219,27 +219,27 @@
     },
     {
       "team": "Sibir",
-      "played": 32,
-      "won": 37,
+      "played": 34,
+      "won": 38,
       "otWon": 13,
-      "soWon": 0,
+      "soWon": 1,
       "soLost": 1,
       "otLost": 2,
       "lost": 0,
-      "gf": 84,
-      "points": 103
+      "gf": 86,
+      "points": 107
     },
     {
       "team": "Admiral",
-      "played": 31,
-      "won": 36,
+      "played": 32,
+      "won": 37,
       "otWon": 10,
       "soWon": 2,
       "soLost": 1,
       "otLost": 4,
       "lost": 0,
-      "gf": 89,
-      "points": 101
+      "gf": 90,
+      "points": 103
     },
     {
       "team": "HC Sochi",
@@ -268,20 +268,14 @@
   ],
   "fixtures": [
     {
-      "home": "Sibir",
-      "away": "Admiral",
-      "start": "2026-12-23T17:30:00+05:00",
+      "home": "Barys",
+      "away": "Ak Bars",
+      "start": "2026-12-23T19:00:00+05:00",
       "tbc": false
     },
     {
       "home": "Metallurg Mg",
       "away": "Traktor",
-      "start": "2026-12-23T19:00:00+05:00",
-      "tbc": false
-    },
-    {
-      "home": "Barys",
-      "away": "Ak Bars",
       "start": "2026-12-23T19:00:00+05:00",
       "tbc": false
     },
@@ -2322,6 +2316,15 @@
   ],
   "results": [
     {
+      "home": "Sibir",
+      "away": "Admiral",
+      "start": "2026-12-23T17:30:00+05:00",
+      "homeScore": 2,
+      "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
+    {
       "home": "Spartak",
       "away": "Dynamo Msk",
       "start": "2026-12-22T21:46:00+05:00",
@@ -2479,8 +2482,17 @@
       "tbc": false
     },
     {
-      "home": "Torpedo",
-      "away": "CSKA",
+      "home": "HC Sochi",
+      "away": "Lokomotiv",
+      "start": "2026-12-17T21:30:00+05:00",
+      "homeScore": 1,
+      "awayScore": 3,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Dragons",
+      "away": "Spartak",
       "start": "2026-12-17T21:30:00+05:00",
       "homeScore": 3,
       "awayScore": 0,
@@ -2497,20 +2509,11 @@
       "tbc": false
     },
     {
-      "home": "Dragons",
-      "away": "Spartak",
+      "home": "Torpedo",
+      "away": "CSKA",
       "start": "2026-12-17T21:30:00+05:00",
       "homeScore": 3,
       "awayScore": 0,
-      "finished": true,
-      "tbc": false
-    },
-    {
-      "home": "HC Sochi",
-      "away": "Lokomotiv",
-      "start": "2026-12-17T21:30:00+05:00",
-      "homeScore": 1,
-      "awayScore": 3,
       "finished": true,
       "tbc": false
     },
@@ -2570,15 +2573,6 @@
       "tbc": false
     },
     {
-      "home": "Dragons",
-      "away": "Lokomotiv",
-      "start": "2026-12-15T21:30:00+05:00",
-      "homeScore": 2,
-      "awayScore": 4,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "HC Sochi",
       "away": "Metallurg Mg",
       "start": "2026-12-15T21:30:00+05:00",
@@ -2593,6 +2587,15 @@
       "start": "2026-12-15T21:30:00+05:00",
       "homeScore": 3,
       "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Dragons",
+      "away": "Lokomotiv",
+      "start": "2026-12-15T21:30:00+05:00",
+      "homeScore": 2,
+      "awayScore": 4,
       "finished": true,
       "tbc": false
     },
@@ -2642,20 +2645,20 @@
       "tbc": false
     },
     {
-      "home": "Ak Bars",
-      "away": "Dynamo Msk",
-      "start": "2026-12-06T19:00:00+05:00",
-      "homeScore": 0,
-      "awayScore": 1,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "Dragons",
       "away": "Admiral",
       "start": "2026-12-06T19:00:00+05:00",
       "homeScore": 2,
       "awayScore": 5,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Ak Bars",
+      "away": "Dynamo Msk",
+      "start": "2026-12-06T19:00:00+05:00",
+      "homeScore": 0,
+      "awayScore": 1,
       "finished": true,
       "tbc": false
     },
@@ -2715,6 +2718,15 @@
       "tbc": false
     },
     {
+      "home": "Torpedo",
+      "away": "Admiral",
+      "start": "2026-12-04T21:30:00+05:00",
+      "homeScore": 2,
+      "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
+    {
       "home": "Dynamo Minsk",
       "away": "Dynamo Msk",
       "start": "2026-12-04T21:30:00+05:00",
@@ -2724,11 +2736,11 @@
       "tbc": false
     },
     {
-      "home": "Torpedo",
-      "away": "Admiral",
-      "start": "2026-12-04T21:30:00+05:00",
-      "homeScore": 2,
-      "awayScore": 1,
+      "home": "Lokomotiv",
+      "away": "Severstal",
+      "start": "2026-12-04T21:00:00+05:00",
+      "homeScore": 3,
+      "awayScore": 5,
       "finished": true,
       "tbc": false
     },
@@ -2740,15 +2752,6 @@
       "awayScore": 2,
       "finished": true,
       "shootout": true,
-      "tbc": false
-    },
-    {
-      "home": "Lokomotiv",
-      "away": "Severstal",
-      "start": "2026-12-04T21:00:00+05:00",
-      "homeScore": 3,
-      "awayScore": 5,
-      "finished": true,
       "tbc": false
     },
     {
@@ -2926,20 +2929,20 @@
       "tbc": false
     },
     {
-      "home": "Neftekhimik",
-      "away": "Barys",
-      "start": "2026-11-29T16:00:00+05:00",
-      "homeScore": 4,
-      "awayScore": 2,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "SKA",
       "away": "Salavat Yulaev",
       "start": "2026-11-29T16:00:00+05:00",
       "homeScore": 6,
       "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Neftekhimik",
+      "away": "Barys",
+      "start": "2026-11-29T16:00:00+05:00",
+      "homeScore": 4,
+      "awayScore": 2,
       "finished": true,
       "tbc": false
     },
@@ -3008,15 +3011,6 @@
       "tbc": false
     },
     {
-      "home": "Spartak",
-      "away": "CSKA",
-      "start": "2026-11-26T21:30:00+05:00",
-      "homeScore": 1,
-      "awayScore": 5,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "HC Sochi",
       "away": "Neftekhimik",
       "start": "2026-11-26T21:30:00+05:00",
@@ -3027,13 +3021,12 @@
       "tbc": false
     },
     {
-      "home": "Traktor",
-      "away": "Avtomobilist",
-      "start": "2026-11-26T19:00:00+05:00",
-      "homeScore": 3,
-      "awayScore": 2,
+      "home": "Spartak",
+      "away": "CSKA",
+      "start": "2026-11-26T21:30:00+05:00",
+      "homeScore": 1,
+      "awayScore": 5,
       "finished": true,
-      "ot": true,
       "tbc": false
     },
     {
@@ -3042,6 +3035,16 @@
       "start": "2026-11-26T19:00:00+05:00",
       "homeScore": 3,
       "awayScore": 4,
+      "finished": true,
+      "ot": true,
+      "tbc": false
+    },
+    {
+      "home": "Traktor",
+      "away": "Avtomobilist",
+      "start": "2026-11-26T19:00:00+05:00",
+      "homeScore": 3,
+      "awayScore": 2,
       "finished": true,
       "ot": true,
       "tbc": false
@@ -3220,15 +3223,6 @@
       "tbc": false
     },
     {
-      "home": "Torpedo",
-      "away": "Lokomotiv",
-      "start": "2026-11-20T21:00:00+05:00",
-      "homeScore": 1,
-      "awayScore": 3,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "Severstal",
       "away": "Amur",
       "start": "2026-11-20T21:00:00+05:00",
@@ -3236,6 +3230,15 @@
       "awayScore": 2,
       "finished": true,
       "shootout": true,
+      "tbc": false
+    },
+    {
+      "home": "Torpedo",
+      "away": "Lokomotiv",
+      "start": "2026-11-20T21:00:00+05:00",
+      "homeScore": 1,
+      "awayScore": 3,
+      "finished": true,
       "tbc": false
     },
     {
@@ -3286,6 +3289,15 @@
       "tbc": false
     },
     {
+      "home": "CSKA",
+      "away": "Lokomotiv",
+      "start": "2026-11-18T21:30:00+05:00",
+      "homeScore": 4,
+      "awayScore": 2,
+      "finished": true,
+      "tbc": false
+    },
+    {
       "home": "Dragons",
       "away": "Amur",
       "start": "2026-11-18T21:30:00+05:00",
@@ -3293,15 +3305,6 @@
       "awayScore": 3,
       "finished": true,
       "shootout": true,
-      "tbc": false
-    },
-    {
-      "home": "CSKA",
-      "away": "Lokomotiv",
-      "start": "2026-11-18T21:30:00+05:00",
-      "homeScore": 4,
-      "awayScore": 2,
-      "finished": true,
       "tbc": false
     },
     {
@@ -3407,20 +3410,20 @@
       "tbc": false
     },
     {
-      "home": "Torpedo",
-      "away": "Dynamo Minsk",
-      "start": "2026-11-15T19:00:00+05:00",
-      "homeScore": 1,
-      "awayScore": 0,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "SKA",
       "away": "Traktor",
       "start": "2026-11-15T19:00:00+05:00",
       "homeScore": 1,
       "awayScore": 5,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Torpedo",
+      "away": "Dynamo Minsk",
+      "start": "2026-11-15T19:00:00+05:00",
+      "homeScore": 1,
+      "awayScore": 0,
       "finished": true,
       "tbc": false
     },
@@ -3443,20 +3446,20 @@
       "tbc": false
     },
     {
-      "home": "Lokomotiv",
-      "away": "Dragons",
-      "start": "2026-11-14T19:00:00+05:00",
-      "homeScore": 5,
-      "awayScore": 0,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "HC Sochi",
       "away": "Amur",
       "start": "2026-11-14T19:00:00+05:00",
       "homeScore": 0,
       "awayScore": 2,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Lokomotiv",
+      "away": "Dragons",
+      "start": "2026-11-14T19:00:00+05:00",
+      "homeScore": 5,
+      "awayScore": 0,
       "finished": true,
       "tbc": false
     },
@@ -3497,6 +3500,15 @@
       "tbc": false
     },
     {
+      "home": "Torpedo",
+      "away": "Lada",
+      "start": "2026-11-13T21:00:00+05:00",
+      "homeScore": 3,
+      "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
+    {
       "home": "Severstal",
       "away": "Traktor",
       "start": "2026-11-13T21:00:00+05:00",
@@ -3504,15 +3516,6 @@
       "awayScore": 3,
       "finished": true,
       "shootout": true,
-      "tbc": false
-    },
-    {
-      "home": "Torpedo",
-      "away": "Lada",
-      "start": "2026-11-13T21:00:00+05:00",
-      "homeScore": 3,
-      "awayScore": 1,
-      "finished": true,
       "tbc": false
     },
     {
@@ -3534,20 +3537,20 @@
       "tbc": false
     },
     {
-      "home": "Avtomobilist",
-      "away": "Dragons",
-      "start": "2026-11-12T19:00:00+05:00",
-      "homeScore": 4,
-      "awayScore": 2,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "Salavat Yulaev",
       "away": "Ak Bars",
       "start": "2026-11-12T19:00:00+05:00",
       "homeScore": 1,
       "awayScore": 4,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Avtomobilist",
+      "away": "Dragons",
+      "start": "2026-11-12T19:00:00+05:00",
+      "homeScore": 4,
+      "awayScore": 2,
       "finished": true,
       "tbc": false
     },
@@ -3731,15 +3734,6 @@
       "tbc": false
     },
     {
-      "home": "Traktor",
-      "away": "Ak Bars",
-      "start": "2026-11-06T19:00:00+05:00",
-      "homeScore": 5,
-      "awayScore": 3,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "Salavat Yulaev",
       "away": "Avtomobilist",
       "start": "2026-11-06T19:00:00+05:00",
@@ -3747,6 +3741,15 @@
       "awayScore": 2,
       "finished": true,
       "ot": true,
+      "tbc": false
+    },
+    {
+      "home": "Traktor",
+      "away": "Ak Bars",
+      "start": "2026-11-06T19:00:00+05:00",
+      "homeScore": 5,
+      "awayScore": 3,
+      "finished": true,
       "tbc": false
     },
     {
@@ -3768,20 +3771,20 @@
       "tbc": false
     },
     {
-      "home": "HC Sochi",
-      "away": "Severstal",
-      "start": "2026-11-05T21:30:00+05:00",
-      "homeScore": 1,
-      "awayScore": 4,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "Dragons",
       "away": "Dynamo Msk",
       "start": "2026-11-05T21:30:00+05:00",
       "homeScore": 2,
       "awayScore": 3,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "HC Sochi",
+      "away": "Severstal",
+      "start": "2026-11-05T21:30:00+05:00",
+      "homeScore": 1,
+      "awayScore": 4,
       "finished": true,
       "tbc": false
     },
@@ -3904,20 +3907,20 @@
       "tbc": false
     },
     {
-      "home": "Torpedo",
-      "away": "Spartak",
-      "start": "2026-11-01T19:00:00+05:00",
-      "homeScore": 3,
-      "awayScore": 1,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "Dragons",
       "away": "Salavat Yulaev",
       "start": "2026-11-01T19:00:00+05:00",
       "homeScore": 3,
       "awayScore": 2,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Torpedo",
+      "away": "Spartak",
+      "start": "2026-11-01T19:00:00+05:00",
+      "homeScore": 3,
+      "awayScore": 1,
       "finished": true,
       "tbc": false
     },
@@ -3987,20 +3990,20 @@
       "tbc": false
     },
     {
-      "home": "Severstal",
-      "away": "Spartak",
-      "start": "2026-10-30T21:00:00+05:00",
-      "homeScore": 1,
-      "awayScore": 5,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "Ak Bars",
       "away": "Amur",
       "start": "2026-10-30T21:00:00+05:00",
       "homeScore": 3,
       "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "Severstal",
+      "away": "Spartak",
+      "start": "2026-10-30T21:00:00+05:00",
+      "homeScore": 1,
+      "awayScore": 5,
       "finished": true,
       "tbc": false
     },
@@ -4062,19 +4065,19 @@
       "tbc": false
     },
     {
-      "home": "Dynamo Msk",
-      "away": "Amur",
+      "home": "CSKA",
+      "away": "Traktor",
       "start": "2026-10-28T21:30:00+05:00",
-      "homeScore": 2,
+      "homeScore": 5,
       "awayScore": 1,
       "finished": true,
       "tbc": false
     },
     {
-      "home": "CSKA",
-      "away": "Traktor",
+      "home": "Dynamo Msk",
+      "away": "Amur",
       "start": "2026-10-28T21:30:00+05:00",
-      "homeScore": 5,
+      "homeScore": 2,
       "awayScore": 1,
       "finished": true,
       "tbc": false
@@ -4145,15 +4148,6 @@
       "tbc": false
     },
     {
-      "home": "Avtomobilist",
-      "away": "Barys",
-      "start": "2026-10-26T19:00:00+05:00",
-      "homeScore": 4,
-      "awayScore": 1,
-      "finished": true,
-      "tbc": false
-    },
-    {
       "home": "Traktor",
       "away": "Sibir",
       "start": "2026-10-26T19:00:00+05:00",
@@ -4163,11 +4157,20 @@
       "tbc": false
     },
     {
-      "home": "Lokomotiv",
-      "away": "Severstal",
+      "home": "Avtomobilist",
+      "away": "Barys",
+      "start": "2026-10-26T19:00:00+05:00",
+      "homeScore": 4,
+      "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
+    {
+      "home": "SKA",
+      "away": "CSKA",
       "start": "2026-10-25T19:00:00+05:00",
       "homeScore": 1,
-      "awayScore": 0,
+      "awayScore": 3,
       "finished": true,
       "tbc": false
     },
@@ -4182,11 +4185,11 @@
       "tbc": false
     },
     {
-      "home": "SKA",
-      "away": "CSKA",
+      "home": "Lokomotiv",
+      "away": "Severstal",
       "start": "2026-10-25T19:00:00+05:00",
       "homeScore": 1,
-      "awayScore": 3,
+      "awayScore": 0,
       "finished": true,
       "tbc": false
     },
@@ -4265,6 +4268,15 @@
       "tbc": false
     },
     {
+      "home": "Avtomobilist",
+      "away": "CSKA",
+      "start": "2026-10-23T19:00:00+05:00",
+      "homeScore": 5,
+      "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
+    {
       "home": "Traktor",
       "away": "Ak Bars",
       "start": "2026-10-23T19:00:00+05:00",
@@ -4274,11 +4286,11 @@
       "tbc": false
     },
     {
-      "home": "Avtomobilist",
-      "away": "CSKA",
-      "start": "2026-10-23T19:00:00+05:00",
-      "homeScore": 5,
-      "awayScore": 1,
+      "home": "SKA",
+      "away": "Sibir",
+      "start": "2026-10-22T21:30:00+05:00",
+      "homeScore": 6,
+      "awayScore": 3,
       "finished": true,
       "tbc": false
     },
@@ -4290,15 +4302,6 @@
       "awayScore": 2,
       "finished": true,
       "ot": true,
-      "tbc": false
-    },
-    {
-      "home": "SKA",
-      "away": "Sibir",
-      "start": "2026-10-22T21:30:00+05:00",
-      "homeScore": 6,
-      "awayScore": 3,
-      "finished": true,
       "tbc": false
     },
     {
@@ -4507,6 +4510,15 @@
       "tbc": false
     },
     {
+      "home": "Torpedo",
+      "away": "Dynamo Msk",
+      "start": "2026-10-16T21:00:00+05:00",
+      "homeScore": 5,
+      "awayScore": 4,
+      "finished": true,
+      "tbc": false
+    },
+    {
       "home": "Neftekhimik",
       "away": "Traktor",
       "start": "2026-10-16T21:00:00+05:00",
@@ -4514,15 +4526,6 @@
       "awayScore": 2,
       "finished": true,
       "ot": true,
-      "tbc": false
-    },
-    {
-      "home": "Torpedo",
-      "away": "Dynamo Msk",
-      "start": "2026-10-16T21:00:00+05:00",
-      "homeScore": 5,
-      "awayScore": 4,
-      "finished": true,
       "tbc": false
     },
     {
