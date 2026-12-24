@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T19:05:39.563921+00:00",
+  "generatedAt": "2026-12-24T19:20:45.199796+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -50,6 +50,18 @@
       "points": 118
     },
     {
+      "team": "Dynamo Msk",
+      "played": 49,
+      "won": 39,
+      "otWon": 14,
+      "soWon": 3,
+      "soLost": 5,
+      "otLost": 2,
+      "lost": 0,
+      "gf": 91,
+      "points": 119
+    },
+    {
       "team": "Severstal",
       "played": 48,
       "won": 39,
@@ -72,18 +84,6 @@
       "lost": 0,
       "gf": 106,
       "points": 119
-    },
-    {
-      "team": "Dynamo Msk",
-      "played": 47,
-      "won": 38,
-      "otWon": 14,
-      "soWon": 3,
-      "soLost": 4,
-      "otLost": 2,
-      "lost": 0,
-      "gf": 87,
-      "points": 116
     },
     {
       "team": "Avangard",
@@ -207,15 +207,15 @@
     },
     {
       "team": "Dragons",
-      "played": 35,
-      "won": 35,
+      "played": 36,
+      "won": 36,
       "otWon": 12,
       "soWon": 3,
       "soLost": 1,
-      "otLost": 1,
+      "otLost": 2,
       "lost": 0,
-      "gf": 91,
-      "points": 102
+      "gf": 94,
+      "points": 105
     },
     {
       "team": "Sibir",
@@ -267,18 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Dragons",
-      "away": "Dynamo Msk",
-      "start": "2026-12-24T21:30:00+05:00",
-      "tbc": false
-    },
-    {
-      "home": "Lokomotiv",
-      "away": "CSKA",
-      "start": "2026-12-24T21:30:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Amur",
       "away": "Admiral",
@@ -2279,6 +2267,26 @@
     }
   ],
   "results": [
+    {
+      "home": "Dragons",
+      "away": "Dynamo Msk",
+      "start": "2026-12-24T21:30:00+05:00",
+      "homeScore": 3,
+      "awayScore": 4,
+      "finished": true,
+      "shootout": true,
+      "tbc": false
+    },
+    {
+      "home": "Lokomotiv",
+      "away": "CSKA",
+      "start": "2026-12-24T21:30:00+05:00",
+      "homeScore": 2,
+      "awayScore": 3,
+      "finished": true,
+      "shootout": true,
+      "tbc": false
+    },
     {
       "home": "Lada",
       "away": "Avtomobilist",
