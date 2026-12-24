@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T17:21:53.815866+00:00",
+  "generatedAt": "2026-12-24T17:37:04.706546+00:00",
   "teams": [
     "Al Jazira Club",
     "Al Ain FC",
@@ -40,6 +40,17 @@
       "points": 24
     },
     {
+      "team": "Al Ain FC",
+      "played": 11,
+      "won": 7,
+      "drawn": 2,
+      "lost": 2,
+      "gf": 21,
+      "ga": 11,
+      "gd": 10,
+      "points": 23
+    },
+    {
       "team": "Shabab Al Ahli Club",
       "played": 10,
       "won": 7,
@@ -52,23 +63,12 @@
     },
     {
       "team": "Sharjah FC",
-      "played": 10,
+      "played": 11,
       "won": 6,
       "drawn": 2,
-      "lost": 2,
-      "gf": 21,
-      "ga": 11,
-      "gd": 10,
-      "points": 20
-    },
-    {
-      "team": "Al Ain FC",
-      "played": 10,
-      "won": 6,
-      "drawn": 2,
-      "lost": 2,
-      "gf": 19,
-      "ga": 10,
+      "lost": 3,
+      "gf": 22,
+      "ga": 13,
       "gd": 9,
       "points": 20
     },
@@ -183,12 +183,6 @@
       "home": "Shabab Al Ahli Club",
       "away": "Al Wahda",
       "start": "2026-12-25T17:40:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "Sharjah FC",
-      "away": "Al Ain FC",
-      "start": "2026-12-26T17:40:00+05:00",
       "tbc": true
     },
     {
@@ -1105,6 +1099,14 @@
       "start": "2026-12-24T17:50:00+05:00",
       "homeScore": 3,
       "awayScore": 1,
+      "finished": true
+    },
+    {
+      "home": "Sharjah FC",
+      "away": "Al Ain FC",
+      "start": "2026-12-24T20:35:00+05:00",
+      "homeScore": 1,
+      "awayScore": 2,
       "finished": true
     }
   ],
