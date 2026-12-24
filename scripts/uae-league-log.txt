@@ -10,6 +10,7 @@
 [uae-tsdb] TheSportsDB returned nothing; file untouched
 TSDB_FALLBACK_FAILED
 [uae-365] results: paging={"previousPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866893&direction=-1", "nextPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866881&direction=1"}
+[uae-365]   game Al Nasr Dubai 3.0-1.0 Khor Fakkan 2026-12-24T17:50:00+05:00 st=4/Ended
 [uae-365]   game Ajman Club 2.0-2.0 Al Wasl 2026-12-23T20:35:00+05:00 st=4/Ended
 [uae-365]   game Kalba 1.0-1.0 Baniyas 2026-12-23T17:50:00+05:00 st=4/Ended
 [uae-365]   game Hatta Club 1.0-0.0 Dubai United 2026-12-23T17:50:00+05:00 st=4/Ended
@@ -105,8 +106,8 @@ TSDB_FALLBACK_FAILED
 [uae-365]   game Jazira Abu Dhabi 4.0-1.0 Baniyas 2026-05-16T20:30:00+05:00 st=4/Ended
 [uae-365]   game Al Ain 4.0-0.0 Dibba Al Fujairah 2026-05-16T20:30:00+05:00 st=4/Ended
 [uae-365]   game Shabab Al Ahly 1.0-1.0 Al Bataeh 2026-05-16T20:30:00+05:00 st=4/Ended
-[uae-365] results: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=95
-[uae-365]   sample: {"startTime": "2026-12-23T20:35:00+05:00", "statusGroup": 4, "statusText": "Ended", "shortStatusText": "Ended"} home=Ajman Club 2.0 away=Al Wasl 2.0
+[uae-365] results: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=96
+[uae-365]   sample: {"startTime": "2026-12-24T17:50:00+05:00", "statusGroup": 4, "statusText": "Ended", "shortStatusText": "Ended"} home=Al Nasr Dubai 3.0 away=Khor Fakkan 1.0
 [uae-tsdb] UNMAPPED team name: 'Dibba Al Fujairah'
 [uae-tsdb] UNMAPPED team name: 'Al Bataeh'
 [uae-tsdb] UNMAPPED team name: 'Al Bataeh'
@@ -132,5 +133,6 @@ TSDB_FALLBACK_FAILED
 [uae-365]   game Hatta Club -1.0--1.0 Shabab Al Ahly 2027-01-03T21:00:00+05:00 st=2/Sched.
 [uae-365] fixtures: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=16
 [uae-365]   sample: {"startTime": "2026-12-24T20:35:00+05:00", "statusGroup": 2, "statusText": "Scheduled", "shortStatusText": "Sched."} home=Sharjah SC -1.0 away=Al Ain -1.0
+[uae-365] NEW RESULT Al Nasr SC 3-1 Khor Fakkan Club 2026-12-24T17:50:00+05:00
 [uae-365] verified current
-[uae-365] wrote data/uae-league-live.json: 74 results, 50 fixtures, 0 new
+[uae-365] wrote data/uae-league-live.json: 75 results, 49 fixtures, 1 new
