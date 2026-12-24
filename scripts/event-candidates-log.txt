@@ -1,8 +1,8 @@
-[event-candidates] 131 already published, 18 already pending review
-[event-candidates] NASA scheduled-events page: captured 267642 chars
+[event-candidates] 149 already published, 0 already pending review
+[event-candidates] NASA scheduled-events page: captured 269871 chars
 [event-candidates] NASA scheduled-events page: found 2 distinct /scheduled-video/ link(s)
 [event-candidates] NASA scheduled-events page: found 2 candidate(s), 0 card(s) with an unparseable date
-[event-candidates] NGA page: captured 45131 chars
+[event-candidates] NGA page: captured 45121 chars
 [event-candidates] NGA page: found 2 h2/h3 headings to check
 [event-candidates] NGA page: checked 0 dated headings, found 0 explicitly-virtual/online candidate(s)
 [event-feeds]   0  ok                                                           Stanford
@@ -10,7 +10,7 @@
 [event-feeds]   2  ok                                                           MIT
 [event-feeds]   0  ok                                                           Wake Forest
 [event-feeds]   1  ok                                                           UC San Diego
-[event-feeds]   0  ERR HTTPError 503 Server Error: Service Unavailable for url: https://calendar.uorego Oregon
+[event-feeds]   1  ok                                                           Oregon
 [event-feeds]   0  ok                                                           Boston College
 [event-feeds]   4  ok                                                           Archaeological Institute of America
 [event-feeds]   0  ok                                                           SETI Institute events
@@ -53,7 +53,7 @@
 [event-feeds]   0  ERR JSONDecodeError Expecting value: line 1 column 1 (char 0) George Mason
 [event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://calendar.umd.edu/api/2/ev Univ of Maryland
 [event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.virginia.edu', port=443): Max retries UVA
-[event-feeds]   0  ok                                                           Purdue
+[event-feeds]   2  ok                                                           Purdue
 [event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.iu.edu/api/2/event Indiana
 [event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='calendar.illinois.edu', port=443): Max retri Illinois
 [event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.osu.edu', port=443): Max retries exce Ohio State
@@ -69,5 +69,5 @@
 [event-feeds]   0  ERR ConnectTimeout HTTPSConnectionPool(host='events.sydney.edu.au', port=443): Max retrie Univ of Sydney
 [event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.unimelb.edu.au/api Univ of Melbourne
 [event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.monash.edu', port=443): Max retries e Monash
-[event-feeds] feeds: 11 candidate(s) from 64 source(s), 27 responding
-[event-candidates] done: queued 0 new candidate(s) for review
+[event-feeds] feeds: 14 candidate(s) from 64 source(s), 28 responding
+[event-candidates] done: queued 2 new candidate(s) for review
