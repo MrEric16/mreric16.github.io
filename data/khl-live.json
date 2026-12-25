@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T16:45:17.864926+00:00",
+  "generatedAt": "2026-12-25T17:00:39.647994+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -86,6 +86,18 @@
       "points": 122
     },
     {
+      "team": "Traktor",
+      "played": 48,
+      "won": 39,
+      "otWon": 16,
+      "soWon": 3,
+      "soLost": 2,
+      "otLost": 3,
+      "lost": 0,
+      "gf": 111,
+      "points": 121
+    },
+    {
       "team": "Neftekhimik",
       "played": 47,
       "won": 39,
@@ -96,18 +108,6 @@
       "lost": 0,
       "gf": 106,
       "points": 119
-    },
-    {
-      "team": "Traktor",
-      "played": 46,
-      "won": 38,
-      "otWon": 15,
-      "soWon": 3,
-      "soLost": 2,
-      "otLost": 3,
-      "lost": 0,
-      "gf": 106,
-      "points": 117
     },
     {
       "team": "Spartak",
@@ -184,14 +184,14 @@
     {
       "team": "Barys",
       "played": 37,
-      "won": 38,
+      "won": 39,
       "otWon": 16,
       "soWon": 1,
       "soLost": 1,
       "otLost": 0,
       "lost": 0,
-      "gf": 113,
-      "points": 111
+      "gf": 115,
+      "points": 113
     },
     {
       "team": "SKA",
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Barys",
-      "away": "Traktor",
-      "start": "2026-12-25T19:30:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Neftekhimik",
       "away": "Ak Bars",
@@ -2255,6 +2249,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Barys",
+      "away": "Traktor",
+      "start": "2026-12-25T19:30:00+05:00",
+      "homeScore": 2,
+      "awayScore": 5,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Metallurg Mg",
       "away": "Avangard",
