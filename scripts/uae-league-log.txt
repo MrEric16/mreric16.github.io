@@ -117,7 +117,7 @@ TSDB_FALLBACK_FAILED
 [uae-tsdb] UNMAPPED team name: 'Dibba Al Fujairah'
 [uae-tsdb] UNMAPPED team name: 'Al Bataeh'
 [uae-365] fixtures: paging={"previousPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866883&direction=-1", "nextPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866879&direction=1"}
-[uae-365]   game Shabab Al Ahly -1.0--1.0 Al-Wahda 2026-12-25T20:35:00+05:00 st=2/Sched.
+[uae-365]   game Shabab Al Ahly 0.0-0.0 Al-Wahda 2026-12-25T20:35:00+05:00 st=3/1st Half
 [uae-365]   game Sharjah SC -1.0--1.0 Al Nasr Dubai 2026-12-29T17:55:00+05:00 st=2/Sched.
 [uae-365]   game Dubai United -1.0--1.0 Khor Fakkan 2026-12-29T17:55:00+05:00 st=2/Sched.
 [uae-365]   game Al Ain -1.0--1.0 Ajman Club 2026-12-29T20:45:00+05:00 st=2/Sched.
@@ -132,7 +132,6 @@ TSDB_FALLBACK_FAILED
 [uae-365]   game Al-Wahda -1.0--1.0 Jazira Abu Dhabi 2027-01-03T21:00:00+05:00 st=2/Sched.
 [uae-365]   game Hatta Club -1.0--1.0 Shabab Al Ahly 2027-01-03T21:00:00+05:00 st=2/Sched.
 [uae-365] fixtures: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=14
-[uae-365]   sample: {"startTime": "2026-12-25T20:35:00+05:00", "statusGroup": 2, "statusText": "Scheduled", "shortStatusText": "Sched."} home=Shabab Al Ahly -1.0 away=Al-Wahda -1.0
-[uae-365] NEW RESULT Al Jazira Club 2-0 Al Dhafra 2026-12-25T17:50:00+05:00
-[uae-365] verified current
-[uae-365] wrote data/uae-league-live.json: 77 results, 47 fixtures, 1 new
+[uae-365]   sample: {"startTime": "2026-12-25T20:35:00+05:00", "statusGroup": 3, "statusText": "1st Half", "shortStatusText": "1st Half"} home=Shabab Al Ahly 0.0 away=Al-Wahda 0.0
+[uae-365] 1 fixture(s) overdue with no result; NOT advancing generatedAt
+[uae-365] wrote data/uae-league-live.json: 77 results, 47 fixtures, 0 new
