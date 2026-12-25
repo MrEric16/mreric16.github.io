@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T15:31:59.326651+00:00",
+  "generatedAt": "2026-12-25T17:32:55.149612+00:00",
   "teams": [
     "Al Jazira Club",
     "Al Ain FC",
@@ -52,13 +52,13 @@
     },
     {
       "team": "Shabab Al Ahli Club",
-      "played": 10,
+      "played": 11,
       "won": 7,
       "drawn": 1,
-      "lost": 2,
-      "gf": 19,
-      "ga": 9,
-      "gd": 10,
+      "lost": 3,
+      "gf": 20,
+      "ga": 11,
+      "gd": 9,
       "points": 22
     },
     {
@@ -71,6 +71,17 @@
       "ga": 13,
       "gd": 9,
       "points": 20
+    },
+    {
+      "team": "Al Wahda",
+      "played": 11,
+      "won": 5,
+      "drawn": 2,
+      "lost": 4,
+      "gf": 13,
+      "ga": 13,
+      "gd": 0,
+      "points": 17
     },
     {
       "team": "Ajman Club",
@@ -92,17 +103,6 @@
       "gf": 16,
       "ga": 13,
       "gd": 3,
-      "points": 14
-    },
-    {
-      "team": "Al Wahda",
-      "played": 10,
-      "won": 4,
-      "drawn": 2,
-      "lost": 4,
-      "gf": 11,
-      "ga": 12,
-      "gd": -1,
       "points": 14
     },
     {
@@ -173,12 +173,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Shabab Al Ahli Club",
-      "away": "Al Wahda",
-      "start": "2026-12-25T17:40:00+05:00",
-      "tbc": true
-    },
     {
       "home": "Hatta Club",
       "away": "Shabab Al Ahli Club",
@@ -1109,6 +1103,14 @@
       "start": "2026-12-25T17:50:00+05:00",
       "homeScore": 2,
       "awayScore": 0,
+      "finished": true
+    },
+    {
+      "home": "Shabab Al Ahli Club",
+      "away": "Al Wahda",
+      "start": "2026-12-25T20:35:00+05:00",
+      "homeScore": 1,
+      "awayScore": 2,
       "finished": true
     }
   ],
