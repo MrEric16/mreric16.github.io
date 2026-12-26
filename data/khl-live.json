@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T15:10:38.842551+00:00",
+  "generatedAt": "2026-12-26T15:26:11.667054+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -40,14 +40,14 @@
     {
       "team": "Torpedo",
       "played": 49,
-      "won": 37,
+      "won": 38,
       "otWon": 20,
       "soWon": 0,
       "soLost": 3,
       "otLost": 1,
       "lost": 0,
-      "gf": 99,
-      "points": 118
+      "gf": 101,
+      "points": 120
     },
     {
       "team": "Dynamo Msk",
@@ -255,24 +255,18 @@
     },
     {
       "team": "Lada",
-      "played": 19,
-      "won": 38,
-      "otWon": 4,
+      "played": 21,
+      "won": 39,
+      "otWon": 5,
       "soWon": 2,
       "soLost": 1,
       "otLost": 1,
       "lost": 0,
-      "gf": 59,
-      "points": 90
+      "gf": 62,
+      "points": 94
     }
   ],
   "fixtures": [
-    {
-      "home": "Lada",
-      "away": "Torpedo",
-      "start": "2026-12-26T18:00:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Lokomotiv",
       "away": "Spartak",
@@ -2237,6 +2231,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Lada",
+      "away": "Torpedo",
+      "start": "2026-12-26T18:00:00+05:00",
+      "homeScore": 3,
+      "awayScore": 2,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Salavat Yulaev",
       "away": "Avtomobilist",
