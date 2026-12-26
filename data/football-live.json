@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T12:23:27.782690Z",
+  "generatedAt": "2026-12-26T12:38:31.064787Z",
   "standings": {
     "PL": [
       {
@@ -44,13 +44,23 @@
       },
       {
         "name": "Leeds United",
-        "pld": 16,
+        "pld": 17,
         "w": 7,
-        "d": 6,
+        "d": 7,
         "l": 3,
         "gf": 22,
         "ga": 12,
-        "pts": 27
+        "pts": 28
+      },
+      {
+        "name": "Aston Villa",
+        "pld": 17,
+        "w": 6,
+        "d": 8,
+        "l": 3,
+        "gf": 29,
+        "ga": 23,
+        "pts": 26
       },
       {
         "name": "Brentford",
@@ -60,16 +70,6 @@
         "l": 3,
         "gf": 29,
         "ga": 17,
-        "pts": 25
-      },
-      {
-        "name": "Aston Villa",
-        "pld": 16,
-        "w": 6,
-        "d": 7,
-        "l": 3,
-        "gf": 29,
-        "ga": 23,
         "pts": 25
       },
       {
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-26T12:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 58,
@@ -1352,11 +1352,11 @@
             "shortName": "Leeds United"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
