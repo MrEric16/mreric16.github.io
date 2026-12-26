@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T19:57:03.303579Z",
+  "generatedAt": "2026-12-26T20:12:08.616530Z",
   "standings": {
     "PL": [
       {
@@ -24,13 +24,13 @@
       },
       {
         "name": "Man City",
-        "pld": 16,
+        "pld": 17,
         "w": 9,
-        "d": 4,
+        "d": 5,
         "l": 3,
         "gf": 32,
         "ga": 21,
-        "pts": 31
+        "pts": 32
       },
       {
         "name": "Liverpool",
@@ -73,6 +73,16 @@
         "pts": 26
       },
       {
+        "name": "Newcastle",
+        "pld": 17,
+        "w": 7,
+        "d": 5,
+        "l": 5,
+        "gf": 25,
+        "ga": 21,
+        "pts": 26
+      },
+      {
         "name": "Hull City",
         "pld": 17,
         "w": 6,
@@ -80,16 +90,6 @@
         "l": 4,
         "gf": 23,
         "ga": 17,
-        "pts": 25
-      },
-      {
-        "name": "Newcastle",
-        "pld": 16,
-        "w": 7,
-        "d": 4,
-        "l": 5,
-        "gf": 25,
-        "ga": 21,
         "pts": 25
       },
       {
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-26T20:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 67,
@@ -1352,11 +1352,11 @@
             "shortName": "Man City"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -6963,13 +6963,13 @@
     },
     "man_city": {
       "nextFixture": {
-        "utcDate": "2026-12-26T20:00:00Z",
+        "utcDate": "2026-12-29T20:15:00Z",
         "status": "TIMED",
-        "matchday": 17,
+        "matchday": 18,
         "homeTeam": {
-          "id": 67,
-          "name": "Newcastle United FC",
-          "shortName": "Newcastle"
+          "id": 62,
+          "name": "Everton FC",
+          "shortName": "Everton"
         },
         "awayTeam": {
           "id": 65,
