@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T15:40:53.224865+00:00",
+  "generatedAt": "2026-12-26T15:56:00.316499+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -16,14 +16,14 @@
     {
       "team": "Lokomotiv",
       "played": 53,
-      "won": 37,
+      "won": 38,
       "otWon": 23,
       "soWon": 2,
       "soLost": 0,
       "otLost": 3,
       "lost": 0,
       "gf": 102,
-      "points": 127
+      "points": 129
     },
     {
       "team": "Metallurg Mg",
@@ -98,6 +98,18 @@
       "points": 121
     },
     {
+      "team": "Spartak",
+      "played": 47,
+      "won": 40,
+      "otWon": 20,
+      "soWon": 0,
+      "soLost": 1,
+      "otLost": 4,
+      "lost": 0,
+      "gf": 103,
+      "points": 125
+    },
+    {
       "team": "Neftekhimik",
       "played": 47,
       "won": 40,
@@ -107,18 +119,6 @@
       "otLost": 2,
       "lost": 0,
       "gf": 108,
-      "points": 121
-    },
-    {
-      "team": "Spartak",
-      "played": 45,
-      "won": 39,
-      "otWon": 19,
-      "soWon": 0,
-      "soLost": 1,
-      "otLost": 4,
-      "lost": 0,
-      "gf": 99,
       "points": 121
     },
     {
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Lokomotiv",
-      "away": "Spartak",
-      "start": "2026-12-26T18:30:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Severstal",
       "away": "CSKA",
@@ -2231,6 +2225,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Lokomotiv",
+      "away": "Spartak",
+      "start": "2026-12-26T18:30:00+05:00",
+      "homeScore": 0,
+      "awayScore": 4,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Lada",
       "away": "Torpedo",
