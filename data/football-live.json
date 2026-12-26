@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T15:40:12.947214Z",
+  "generatedAt": "2026-12-26T15:55:08.780375Z",
   "standings": {
     "PL": [
       {
@@ -123,16 +123,6 @@
         "pts": 23
       },
       {
-        "name": "Everton",
-        "pld": 17,
-        "w": 4,
-        "d": 7,
-        "l": 6,
-        "gf": 18,
-        "ga": 23,
-        "pts": 19
-      },
-      {
         "name": "Nottingham",
         "pld": 16,
         "w": 4,
@@ -143,6 +133,26 @@
         "pts": 18
       },
       {
+        "name": "Everton",
+        "pld": 17,
+        "w": 4,
+        "d": 6,
+        "l": 7,
+        "gf": 18,
+        "ga": 24,
+        "pts": 18
+      },
+      {
+        "name": "Sunderland",
+        "pld": 17,
+        "w": 4,
+        "d": 5,
+        "l": 8,
+        "gf": 15,
+        "ga": 25,
+        "pts": 17
+      },
+      {
         "name": "Coventry City",
         "pld": 16,
         "w": 5,
@@ -151,16 +161,6 @@
         "gf": 17,
         "ga": 34,
         "pts": 16
-      },
-      {
-        "name": "Sunderland",
-        "pld": 17,
-        "w": 3,
-        "d": 6,
-        "l": 8,
-        "gf": 14,
-        "ga": 25,
-        "pts": 15
       },
       {
         "name": "Fulham",
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-26T15:00:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 17,
           "homeTeam": {
             "id": 62,
@@ -1352,11 +1352,11 @@
             "shortName": "Sunderland"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
-              "away": 0
+              "home": null,
+              "away": null
             },
             "halfTime": {
               "home": null,
@@ -1370,7 +1370,7 @@
         },
         {
           "utcDate": "2026-12-26T15:00:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 17,
           "homeTeam": {
             "id": 63,
@@ -1383,11 +1383,11 @@
             "shortName": "Brighton Hove"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
-              "away": 1
+              "home": null,
+              "away": null
             },
             "halfTime": {
               "home": null,
@@ -1401,7 +1401,7 @@
         },
         {
           "utcDate": "2026-12-26T15:00:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 17,
           "homeTeam": {
             "id": 73,
@@ -1414,11 +1414,11 @@
             "shortName": "Bournemouth"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 1,
-              "away": 0
+              "home": null,
+              "away": null
             },
             "halfTime": {
               "home": null,
@@ -1432,7 +1432,7 @@
         },
         {
           "utcDate": "2026-12-26T15:00:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 17,
           "homeTeam": {
             "id": 349,
@@ -1445,11 +1445,11 @@
             "shortName": "Brentford"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
-              "away": 0
+              "home": null,
+              "away": null
             },
             "halfTime": {
               "home": null,
@@ -1664,15 +1664,15 @@
             "shortName": "Leeds United"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 0
             },
             "halfTime": {
-              "home": 2,
-              "away": 0
+              "home": null,
+              "away": null
             }
           },
           "competition": {
@@ -2107,6 +2107,37 @@
             "halfTime": {
               "home": 1,
               "away": 1
+            }
+          },
+          "competition": {
+            "name": "Premier League"
+          },
+          "venue": null
+        },
+        {
+          "utcDate": "2026-12-13T14:00:00Z",
+          "status": "FINISHED",
+          "matchday": 15,
+          "homeTeam": {
+            "id": 397,
+            "name": "Brighton & Hove Albion FC",
+            "shortName": "Brighton Hove"
+          },
+          "awayTeam": {
+            "id": 62,
+            "name": "Everton FC",
+            "shortName": "Everton"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 2,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 0
             }
           },
           "competition": {
