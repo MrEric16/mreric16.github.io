@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T15:09:49.182252Z",
+  "generatedAt": "2026-12-26T15:24:57.661399Z",
   "standings": {
     "PL": [
       {
@@ -15,12 +15,12 @@
       {
         "name": "Brighton Hove",
         "pld": 17,
-        "w": 9,
-        "d": 4,
+        "w": 10,
+        "d": 3,
         "l": 4,
-        "gf": 32,
+        "gf": 33,
         "ga": 11,
-        "pts": 31
+        "pts": 33
       },
       {
         "name": "Man City",
@@ -93,16 +93,6 @@
         "pts": 24
       },
       {
-        "name": "Bournemouth",
-        "pld": 17,
-        "w": 6,
-        "d": 6,
-        "l": 5,
-        "gf": 22,
-        "ga": 22,
-        "pts": 24
-      },
-      {
         "name": "Chelsea",
         "pld": 16,
         "w": 7,
@@ -115,12 +105,22 @@
       {
         "name": "Tottenham",
         "pld": 17,
-        "w": 5,
-        "d": 6,
+        "w": 6,
+        "d": 5,
         "l": 6,
-        "gf": 17,
+        "gf": 18,
         "ga": 17,
-        "pts": 21
+        "pts": 23
+      },
+      {
+        "name": "Bournemouth",
+        "pld": 17,
+        "w": 6,
+        "d": 5,
+        "l": 6,
+        "gf": 22,
+        "ga": 23,
+        "pts": 23
       },
       {
         "name": "Everton",
@@ -166,11 +166,11 @@
         "name": "Fulham",
         "pld": 17,
         "w": 2,
-        "d": 8,
-        "l": 7,
+        "d": 7,
+        "l": 8,
         "gf": 15,
-        "ga": 23,
-        "pts": 14
+        "ga": 24,
+        "pts": 13
       },
       {
         "name": "Ipswich Town",
@@ -1383,11 +1383,11 @@
             "shortName": "Brighton Hove"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": null,
@@ -1414,10 +1414,10 @@
             "shortName": "Bournemouth"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 0
             },
             "halfTime": {
