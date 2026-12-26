@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:55:02.665792+00:00",
+  "generatedAt": "2026-12-26T14:10:06.837266+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -122,6 +122,18 @@
       "points": 121
     },
     {
+      "team": "Avtomobilist",
+      "played": 45,
+      "won": 38,
+      "otWon": 17,
+      "soWon": 0,
+      "soLost": 3,
+      "otLost": 1,
+      "lost": 0,
+      "gf": 105,
+      "points": 114
+    },
+    {
       "team": "Dinamo Mn",
       "played": 45,
       "won": 38,
@@ -134,16 +146,16 @@
       "points": 116
     },
     {
-      "team": "Avtomobilist",
+      "team": "Salavat Yulaev",
       "played": 44,
-      "won": 37,
-      "otWon": 17,
-      "soWon": 0,
+      "won": 39,
+      "otWon": 13,
+      "soWon": 4,
       "soLost": 3,
-      "otLost": 0,
+      "otLost": 1,
       "lost": 0,
-      "gf": 103,
-      "points": 111
+      "gf": 113,
+      "points": 116
     },
     {
       "team": "Amur",
@@ -155,18 +167,6 @@
       "otLost": 3,
       "lost": 0,
       "gf": 77,
-      "points": 113
-    },
-    {
-      "team": "Salavat Yulaev",
-      "played": 42,
-      "won": 38,
-      "otWon": 13,
-      "soWon": 4,
-      "soLost": 2,
-      "otLost": 1,
-      "lost": 0,
-      "gf": 110,
       "points": 113
     },
     {
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Salavat Yulaev",
-      "away": "Avtomobilist",
-      "start": "2026-12-26T16:30:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Lada",
       "away": "Torpedo",
@@ -418,6 +412,12 @@
       "tbc": false
     },
     {
+      "home": "Ak Bars",
+      "away": "Avtomobilist",
+      "start": "2027-01-03T19:00:00+05:00",
+      "tbc": false
+    },
+    {
       "home": "Torpedo",
       "away": "Lada",
       "start": "2027-01-03T19:00:00+05:00",
@@ -430,9 +430,9 @@
       "tbc": false
     },
     {
-      "home": "Ak Bars",
-      "away": "Avtomobilist",
-      "start": "2027-01-03T19:00:00+05:00",
+      "home": "Neftekhimik",
+      "away": "Salavat Yulaev",
+      "start": "2027-01-04T16:00:00+05:00",
       "tbc": false
     },
     {
@@ -442,20 +442,14 @@
       "tbc": false
     },
     {
-      "home": "Neftekhimik",
-      "away": "Salavat Yulaev",
-      "start": "2027-01-04T16:00:00+05:00",
+      "home": "SKA",
+      "away": "Spartak",
+      "start": "2027-01-04T19:00:00+05:00",
       "tbc": false
     },
     {
       "home": "Lokomotiv",
       "away": "Admiral",
-      "start": "2027-01-04T19:00:00+05:00",
-      "tbc": false
-    },
-    {
-      "home": "SKA",
-      "away": "Spartak",
       "start": "2027-01-04T19:00:00+05:00",
       "tbc": false
     },
@@ -2243,6 +2237,16 @@
     }
   ],
   "results": [
+    {
+      "home": "Salavat Yulaev",
+      "away": "Avtomobilist",
+      "start": "2026-12-26T16:30:00+05:00",
+      "homeScore": 3,
+      "awayScore": 2,
+      "finished": true,
+      "shootout": true,
+      "tbc": false
+    },
     {
       "home": "Neftekhimik",
       "away": "Ak Bars",
