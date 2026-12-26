@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T20:12:08.616530Z",
+  "generatedAt": "2026-12-26T20:27:33.283316Z",
   "standings": {
     "PL": [
       {
@@ -13,6 +13,16 @@
         "pts": 37
       },
       {
+        "name": "Man City",
+        "pld": 17,
+        "w": 10,
+        "d": 4,
+        "l": 3,
+        "gf": 33,
+        "ga": 21,
+        "pts": 34
+      },
+      {
         "name": "Brighton Hove",
         "pld": 17,
         "w": 10,
@@ -21,16 +31,6 @@
         "gf": 36,
         "ga": 11,
         "pts": 33
-      },
-      {
-        "name": "Man City",
-        "pld": 17,
-        "w": 9,
-        "d": 5,
-        "l": 3,
-        "gf": 32,
-        "ga": 21,
-        "pts": 32
       },
       {
         "name": "Liverpool",
@@ -73,16 +73,6 @@
         "pts": 26
       },
       {
-        "name": "Newcastle",
-        "pld": 17,
-        "w": 7,
-        "d": 5,
-        "l": 5,
-        "gf": 25,
-        "ga": 21,
-        "pts": 26
-      },
-      {
         "name": "Hull City",
         "pld": 17,
         "w": 6,
@@ -90,6 +80,16 @@
         "l": 4,
         "gf": 23,
         "ga": 17,
+        "pts": 25
+      },
+      {
+        "name": "Newcastle",
+        "pld": 17,
+        "w": 7,
+        "d": 4,
+        "l": 6,
+        "gf": 25,
+        "ga": 22,
         "pts": 25
       },
       {
@@ -1352,11 +1352,11 @@
             "shortName": "Man City"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": null,
