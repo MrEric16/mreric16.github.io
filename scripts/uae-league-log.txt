@@ -10,6 +10,7 @@
 [uae-tsdb] TheSportsDB returned nothing; file untouched
 TSDB_FALLBACK_FAILED
 [uae-365] results: paging={"previousPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866893&direction=-1", "nextPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866883&direction=1"}
+[uae-365] results older page failed: The read operation timed out
 [uae-365]   game Shabab Al Ahly 1.0-2.0 Al-Wahda 2026-12-25T20:35:00+05:00 st=4/Ended
 [uae-365]   game Jazira Abu Dhabi 2.0-0.0 Al Dhafra 2026-12-25T17:50:00+05:00 st=4/Ended
 [uae-365]   game Sharjah SC 1.0-2.0 Al Ain 2026-12-24T20:35:00+05:00 st=4/Ended
@@ -88,35 +89,8 @@ TSDB_FALLBACK_FAILED
 [uae-365]   game Al Ain 2.0-0.0 Khor Fakkan 2026-08-22T21:35:00+05:00 st=4/Ended
 [uae-365]   game Baniyas 2.0-3.0 Dubai United 2026-08-23T19:00:00+05:00 st=4/Ended
 [uae-365]   game Sharjah SC 0.0-2.0 Jazira Abu Dhabi 2026-08-23T21:35:00+05:00 st=4/Ended
-[uae-365]   game Ajman Club 1.0-1.0 Jazira Abu Dhabi 2026-05-05T19:05:00+05:00 st=4/Ended
-[uae-365]   game Baniyas 2.0-2.0 Al Dhafra 2026-05-05T21:45:00+05:00 st=4/Ended
-[uae-365]   game Dibba Al Fujairah 2.0-1.0 Al Bataeh 2026-05-05T21:45:00+05:00 st=4/Ended
-[uae-365]   game Kalba 0.0-0.0 Khor Fakkan 2026-05-05T21:45:00+05:00 st=4/Ended
-[uae-365]   game Al-Wahda 2.0-3.0 Al Wasl 2026-05-06T19:05:00+05:00 st=4/Ended
-[uae-365]   game Shabab Al Ahly 2.0-1.0 Al Nasr Dubai 2026-05-06T21:45:00+05:00 st=4/Ended
-[uae-365]   game Sharjah SC 0.0-5.0 Al Ain 2026-05-06T21:45:00+05:00 st=4/Ended
-[uae-365]   game Al Ain 5.0-0.0 Al Dhafra 2026-05-10T20:25:00+05:00 st=4/Ended
-[uae-365]   game Baniyas 2.0-2.0 Shabab Al Ahly 2026-05-10T20:25:00+05:00 st=4/Ended
-[uae-365]   game Al Bataeh 0.0-0.0 Sharjah SC 2026-05-10T20:25:00+05:00 st=4/Ended
-[uae-365]   game Dibba Al Fujairah 0.0-2.0 Ajman Club 2026-05-10T20:25:00+05:00 st=4/Ended
-[uae-365]   game Al Nasr Dubai 2.0-1.0 Kalba 2026-05-11T19:10:00+05:00 st=4/Ended
-[uae-365]   game Jazira Abu Dhabi 1.0-2.0 Al Wasl 2026-05-11T21:45:00+05:00 st=4/Ended
-[uae-365]   game Khor Fakkan 1.0-1.0 Al-Wahda 2026-05-11T21:45:00+05:00 st=4/Ended
-[uae-365]   game Sharjah SC 3.0-1.0 Khor Fakkan 2026-05-15T19:10:00+05:00 st=4/Ended
-[uae-365]   game Ajman Club 2.0-2.0 Al Nasr Dubai 2026-05-15T19:10:00+05:00 st=4/Ended
-[uae-365]   game Al Wasl 2.0-1.0 Kalba 2026-05-15T21:45:00+05:00 st=4/Ended
-[uae-365]   game Al Dhafra 1.0-0.0 Al-Wahda 2026-05-16T20:30:00+05:00 st=4/Ended
-[uae-365]   game Jazira Abu Dhabi 4.0-1.0 Baniyas 2026-05-16T20:30:00+05:00 st=4/Ended
-[uae-365]   game Al Ain 4.0-0.0 Dibba Al Fujairah 2026-05-16T20:30:00+05:00 st=4/Ended
-[uae-365]   game Shabab Al Ahly 1.0-1.0 Al Bataeh 2026-05-16T20:30:00+05:00 st=4/Ended
-[uae-365] results: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=99
+[uae-365] results: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=78
 [uae-365]   sample: {"startTime": "2026-12-25T20:35:00+05:00", "statusGroup": 4, "statusText": "Ended", "shortStatusText": "Ended"} home=Shabab Al Ahly 1.0 away=Al-Wahda 2.0
-[uae-tsdb] UNMAPPED team name: 'Dibba Al Fujairah'
-[uae-tsdb] UNMAPPED team name: 'Al Bataeh'
-[uae-tsdb] UNMAPPED team name: 'Al Bataeh'
-[uae-tsdb] UNMAPPED team name: 'Dibba Al Fujairah'
-[uae-tsdb] UNMAPPED team name: 'Dibba Al Fujairah'
-[uae-tsdb] UNMAPPED team name: 'Al Bataeh'
 [uae-365] fixtures: paging={"previousPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866916&direction=-1", "nextPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866879&direction=1"}
 [uae-365]   game Sharjah SC -1.0--1.0 Al Nasr Dubai 2026-12-29T17:55:00+05:00 st=2/Sched.
 [uae-365]   game Dubai United -1.0--1.0 Khor Fakkan 2026-12-29T17:55:00+05:00 st=2/Sched.
