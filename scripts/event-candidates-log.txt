@@ -1,8 +1,8 @@
 [event-candidates] 151 already published, 0 already pending review
-[event-candidates] NASA scheduled-events page: captured 265668 chars
+[event-candidates] NASA scheduled-events page: captured 265780 chars
 [event-candidates] NASA scheduled-events page: found 1 distinct /scheduled-video/ link(s)
 [event-candidates] NASA scheduled-events page: found 1 candidate(s), 0 card(s) with an unparseable date
-[event-candidates] NGA page: captured 45134 chars
+[event-candidates] NGA page: captured 45131 chars
 [event-candidates] NGA page: found 2 h2/h3 headings to check
 [event-candidates] NGA page: checked 0 dated headings, found 0 explicitly-virtual/online candidate(s)
 [event-feeds]   0  ok                                                           Stanford
@@ -70,4 +70,4 @@
 [event-feeds]   0  ERR HTTPError 404 Client Error: Not Found for url: https://events.unimelb.edu.au/api Univ of Melbourne
 [event-feeds]   0  ERR ConnectionError HTTPSConnectionPool(host='events.monash.edu', port=443): Max retries e Monash
 [event-feeds] feeds: 14 candidate(s) from 64 source(s), 28 responding
-[event-candidates] done: queued 0 new candidate(s) for review
+[event-candidates] done: queued 1 new candidate(s) for review
