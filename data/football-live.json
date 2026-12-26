@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T13:54:20.795215Z",
+  "generatedAt": "2026-12-26T14:09:24.135366Z",
   "standings": {
     "PL": [
       {
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-26T12:30:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 17,
           "homeTeam": {
             "id": 58,
@@ -1352,15 +1352,15 @@
             "shortName": "Leeds United"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 2,
-              "away": 0
+              "home": null,
+              "away": null
             },
             "halfTime": {
-              "home": 2,
-              "away": 0
+              "home": null,
+              "away": null
             }
           },
           "competition": {
