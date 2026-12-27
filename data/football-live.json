@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T17:36:33.211420Z",
+  "generatedAt": "2026-12-27T17:51:39.890648Z",
   "standings": {
     "PL": [
       {
@@ -126,11 +126,11 @@
         "name": "Nottingham",
         "pld": 17,
         "w": 4,
-        "d": 7,
-        "l": 6,
+        "d": 6,
+        "l": 7,
         "gf": 17,
-        "ga": 21,
-        "pts": 19
+        "ga": 23,
+        "pts": 18
       },
       {
         "name": "Everton",
@@ -163,6 +163,16 @@
         "pts": 16
       },
       {
+        "name": "Man United",
+        "pld": 17,
+        "w": 3,
+        "d": 5,
+        "l": 9,
+        "gf": 23,
+        "ga": 35,
+        "pts": 14
+      },
+      {
         "name": "Fulham",
         "pld": 17,
         "w": 2,
@@ -181,16 +191,6 @@
         "gf": 18,
         "ga": 35,
         "pts": 13
-      },
-      {
-        "name": "Man United",
-        "pld": 17,
-        "w": 2,
-        "d": 6,
-        "l": 9,
-        "gf": 21,
-        "ga": 35,
-        "pts": 12
       },
       {
         "name": "Crystal Palace",
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-27T16:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 66,
@@ -1352,15 +1352,15 @@
             "shortName": "Nottingham"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             }
           },
           "competition": {
@@ -1664,15 +1664,15 @@
             "shortName": "Chelsea"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 1,
               "away": 3
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             }
           },
           "competition": {
@@ -2106,37 +2106,6 @@
             },
             "halfTime": {
               "home": 0,
-              "away": 0
-            }
-          },
-          "competition": {
-            "name": "Premier League"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-19T15:00:00Z",
-          "status": "FINISHED",
-          "matchday": 16,
-          "homeTeam": {
-            "id": 65,
-            "name": "Manchester City FC",
-            "shortName": "Man City"
-          },
-          "awayTeam": {
-            "id": 322,
-            "name": "Hull City AFC",
-            "shortName": "Hull City"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 1,
               "away": 0
             }
           },
