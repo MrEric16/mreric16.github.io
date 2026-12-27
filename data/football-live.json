@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-27T20:22:51.323423Z",
+  "generatedAt": "2026-12-27T20:37:47.468781Z",
   "standings": {
     "PL": [
       {
         "name": "Arsenal",
         "pld": 17,
-        "w": 11,
-        "d": 5,
+        "w": 12,
+        "d": 4,
         "l": 1,
-        "gf": 28,
+        "gf": 29,
         "ga": 14,
-        "pts": 38
+        "pts": 40
       },
       {
         "name": "Man City",
@@ -183,16 +183,6 @@
         "pts": 13
       },
       {
-        "name": "Crystal Palace",
-        "pld": 17,
-        "w": 3,
-        "d": 4,
-        "l": 10,
-        "gf": 22,
-        "ga": 38,
-        "pts": 13
-      },
-      {
         "name": "Ipswich Town",
         "pld": 17,
         "w": 3,
@@ -201,6 +191,16 @@
         "gf": 18,
         "ga": 35,
         "pts": 13
+      },
+      {
+        "name": "Crystal Palace",
+        "pld": 17,
+        "w": 3,
+        "d": 3,
+        "l": 11,
+        "gf": 22,
+        "ga": 39,
+        "pts": 12
       }
     ],
     "PD": [
@@ -1352,11 +1352,11 @@
             "shortName": "Arsenal"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": 0,
