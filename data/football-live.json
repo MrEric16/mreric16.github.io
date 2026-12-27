@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T14:05:00.078417Z",
+  "generatedAt": "2026-12-27T14:14:59.634666Z",
   "standings": {
     "PL": [
       {
@@ -73,6 +73,16 @@
         "pts": 26
       },
       {
+        "name": "Chelsea",
+        "pld": 17,
+        "w": 8,
+        "d": 2,
+        "l": 7,
+        "gf": 31,
+        "ga": 29,
+        "pts": 26
+      },
+      {
         "name": "Hull City",
         "pld": 17,
         "w": 6,
@@ -91,16 +101,6 @@
         "gf": 26,
         "ga": 23,
         "pts": 25
-      },
-      {
-        "name": "Chelsea",
-        "pld": 17,
-        "w": 7,
-        "d": 3,
-        "l": 7,
-        "gf": 30,
-        "ga": 29,
-        "pts": 24
       },
       {
         "name": "Tottenham",
@@ -156,11 +156,11 @@
         "name": "Coventry City",
         "pld": 17,
         "w": 5,
-        "d": 2,
-        "l": 10,
+        "d": 1,
+        "l": 11,
         "gf": 17,
-        "ga": 34,
-        "pts": 17
+        "ga": 35,
+        "pts": 16
       },
       {
         "name": "Fulham",
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-27T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 1076,
@@ -1352,11 +1352,11 @@
             "shortName": "Chelsea"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             },
             "halfTime": {
               "home": null,
