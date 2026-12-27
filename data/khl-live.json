@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T13:20:24.256820+00:00",
+  "generatedAt": "2026-12-27T13:35:32.543692+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -50,6 +50,18 @@
       "points": 126
     },
     {
+      "team": "Traktor",
+      "played": 50,
+      "won": 40,
+      "otWon": 17,
+      "soWon": 3,
+      "soLost": 2,
+      "otLost": 3,
+      "lost": 0,
+      "gf": 115,
+      "points": 125
+    },
+    {
       "team": "Torpedo",
       "played": 49,
       "won": 38,
@@ -86,18 +98,6 @@
       "points": 116
     },
     {
-      "team": "Traktor",
-      "played": 48,
-      "won": 39,
-      "otWon": 16,
-      "soWon": 3,
-      "soLost": 2,
-      "otLost": 3,
-      "lost": 0,
-      "gf": 111,
-      "points": 121
-    },
-    {
       "team": "Spartak",
       "played": 47,
       "won": 40,
@@ -112,14 +112,14 @@
     {
       "team": "Neftekhimik",
       "played": 47,
-      "won": 40,
+      "won": 41,
       "otWon": 16,
       "soWon": 3,
       "soLost": 1,
       "otLost": 2,
       "lost": 0,
-      "gf": 108,
-      "points": 121
+      "gf": 109,
+      "points": 123
     },
     {
       "team": "Avtomobilist",
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Traktor",
-      "away": "Neftekhimik",
-      "start": "2026-12-27T16:00:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Avangard",
       "away": "Dynamo Msk",
@@ -2219,6 +2213,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Traktor",
+      "away": "Neftekhimik",
+      "start": "2026-12-27T16:00:00+05:00",
+      "homeScore": 4,
+      "awayScore": 1,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Severstal",
       "away": "CSKA",
