@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-27T18:52:17.687817Z",
+  "generatedAt": "2026-12-27T19:07:07.449689Z",
   "standings": {
     "PL": [
       {
         "name": "Arsenal",
-        "pld": 16,
+        "pld": 17,
         "w": 11,
-        "d": 4,
+        "d": 5,
         "l": 1,
         "gf": 28,
         "ga": 14,
-        "pts": 37
+        "pts": 38
       },
       {
         "name": "Man City",
@@ -183,6 +183,16 @@
         "pts": 13
       },
       {
+        "name": "Crystal Palace",
+        "pld": 17,
+        "w": 3,
+        "d": 4,
+        "l": 10,
+        "gf": 22,
+        "ga": 38,
+        "pts": 13
+      },
+      {
         "name": "Ipswich Town",
         "pld": 17,
         "w": 3,
@@ -191,16 +201,6 @@
         "gf": 18,
         "ga": 35,
         "pts": 13
-      },
-      {
-        "name": "Crystal Palace",
-        "pld": 16,
-        "w": 3,
-        "d": 3,
-        "l": 10,
-        "gf": 22,
-        "ga": 38,
-        "pts": 12
       }
     ],
     "PD": [
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-27T19:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 354,
@@ -1352,11 +1352,11 @@
             "shortName": "Arsenal"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -6271,13 +6271,13 @@
     }
   },
   "arsenalNextFixture": {
-    "utcDate": "2026-12-27T19:00:00Z",
+    "utcDate": "2026-12-30T19:30:00Z",
     "status": "TIMED",
-    "matchday": 17,
+    "matchday": 18,
     "homeTeam": {
-      "id": 354,
-      "name": "Crystal Palace FC",
-      "shortName": "Crystal Palace"
+      "id": 63,
+      "name": "Fulham FC",
+      "shortName": "Fulham"
     },
     "awayTeam": {
       "id": 57,
