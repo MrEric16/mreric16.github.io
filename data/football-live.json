@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T16:20:52.683114Z",
+  "generatedAt": "2026-12-27T16:36:08.128038Z",
   "standings": {
     "PL": [
       {
@@ -124,13 +124,13 @@
       },
       {
         "name": "Nottingham",
-        "pld": 16,
+        "pld": 17,
         "w": 4,
-        "d": 6,
+        "d": 7,
         "l": 6,
         "gf": 17,
         "ga": 21,
-        "pts": 18
+        "pts": 19
       },
       {
         "name": "Everton",
@@ -183,6 +183,16 @@
         "pts": 13
       },
       {
+        "name": "Man United",
+        "pld": 17,
+        "w": 2,
+        "d": 6,
+        "l": 9,
+        "gf": 21,
+        "ga": 35,
+        "pts": 12
+      },
+      {
         "name": "Crystal Palace",
         "pld": 16,
         "w": 3,
@@ -191,16 +201,6 @@
         "gf": 22,
         "ga": 38,
         "pts": 12
-      },
-      {
-        "name": "Man United",
-        "pld": 16,
-        "w": 2,
-        "d": 5,
-        "l": 9,
-        "gf": 21,
-        "ga": 35,
-        "pts": 11
       }
     ],
     "PD": [
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-27T16:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 66,
@@ -1352,11 +1352,11 @@
             "shortName": "Nottingham"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -6771,18 +6771,18 @@
   "clubFixtures": {
     "man_utd": {
       "nextFixture": {
-        "utcDate": "2026-12-27T16:30:00Z",
+        "utcDate": "2026-12-30T19:30:00Z",
         "status": "TIMED",
-        "matchday": 17,
+        "matchday": 18,
         "homeTeam": {
           "id": 66,
           "name": "Manchester United FC",
           "shortName": "Man United"
         },
         "awayTeam": {
-          "id": 351,
-          "name": "Nottingham Forest FC",
-          "shortName": "Nottingham"
+          "id": 71,
+          "name": "Sunderland AFC",
+          "shortName": "Sunderland"
         },
         "score": {
           "winner": null,
