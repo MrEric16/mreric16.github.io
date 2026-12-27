@@ -1,5 +1,5 @@
-rates cross-check vs open.er-api.com ok, worst 0.93% (EUR 0.03%, GBP 0.10%, RUB 0.15%, AED 0.01%, KZT 0.93%, CNY 0.14%, KGS 0.03%)
-rates ok via direct 26.12.2026
+rates FAIL direct 502 Server Error: Bad Gateway for url: https://cbu.uz/en/arkhiv-kursov-valyut/json/
+rates FAIL direct ru 502 Server Error: Bad Gateway for url: https://cbu.uz/ru/arkhiv-kursov-valyut/json/
 air ok
 prayer ok 62 days
 prayer cross-check unavailable: 502 Server Error: Bad Gateway for url: https://islomapi.uz/api/present/day?regio
