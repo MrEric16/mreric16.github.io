@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T14:20:01.172487Z",
+  "generatedAt": "2026-12-27T14:48:08.691349Z",
   "standings": {
     "PL": [
       {
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-27T14:00:00Z",
-          "status": "IN_PLAY",
+          "status": "TIMED",
           "matchday": 17,
           "homeTeam": {
             "id": 1076,
@@ -1352,11 +1352,11 @@
             "shortName": "Chelsea"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": null,
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
-              "away": 1
+              "home": null,
+              "away": null
             },
             "halfTime": {
               "home": null,
