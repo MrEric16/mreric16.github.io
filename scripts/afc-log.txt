@@ -1,7 +1,7 @@
 [afc] afc.champions schedule events: 6
 [afc] afc.champions schedule events: 2
 [afc] fail https://site.api.espn.com/apis/site/v2/sports/soccer/afc.champions/scoreboard?dates=20260829-20270824&limit=500 HTTP Error 400: Bad Request
-[afc] afc.cup schedule events: 0
+[afc] fail https://site.api.espn.com/apis/site/v2/sports/soccer/afc.cup/teams/7123/schedule <urlopen error [SSL: TLSV1_ALERT_INTERNAL_ERROR] tlsv1 alert internal error (_ssl.c:1018)>
 [afc] afc.cup schedule events: 0
 [afc] fail https://site.api.espn.com/apis/site/v2/sports/soccer/afc.cup/scoreboard?dates=20260829-20270824&limit=500 HTTP Error 400: Bad Request
 [afc] pakhtakor rows: 8 [('2026-09-14', 'Al Ahli', 1, 1, 'Pakhtakor', None, None), ('2026-10-12', 'Pakhtakor', 1, 1, 'Al Qadsiah', None, None), ('2026-10-26', 'Al-Quwa Al-Jawiya', 1, 0, 'Pakhtakor', None, None), ('2026-11-02', 'Pakhtakor', 2, 6, 'Al Nassr', None, None), ('2026-11-23', 'Al Ittihad', 2, 0, 'Pakhtakor', None, None), ('2026-12-07', 'Pakhtakor', 3, 2, 'Tractor', None, None), ('2027-02-08', 'Pakhtakor', None, None, 'Esteghlal FC', None, None), ('2027-02-15', 'Al Hilal', None, None, 'Pakhtakor', None, None)]
