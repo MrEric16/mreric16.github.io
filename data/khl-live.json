@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T16:18:18.823921+00:00",
+  "generatedAt": "2026-12-28T16:33:21.784299+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -26,6 +26,18 @@
       "points": 129
     },
     {
+      "team": "Metallurg Mg",
+      "played": 52,
+      "won": 40,
+      "otWon": 19,
+      "soWon": 4,
+      "soLost": 1,
+      "otLost": 2,
+      "lost": 0,
+      "gf": 136,
+      "points": 129
+    },
+    {
       "team": "Avangard",
       "played": 51,
       "won": 38,
@@ -36,18 +48,6 @@
       "lost": 0,
       "gf": 95,
       "points": 119
-    },
-    {
-      "team": "Metallurg Mg",
-      "played": 50,
-      "won": 39,
-      "otWon": 18,
-      "soWon": 4,
-      "soLost": 1,
-      "otLost": 2,
-      "lost": 0,
-      "gf": 134,
-      "points": 125
     },
     {
       "team": "Severstal",
@@ -148,14 +148,14 @@
     {
       "team": "Salavat Yulaev",
       "played": 44,
-      "won": 39,
+      "won": 40,
       "otWon": 13,
       "soWon": 4,
       "soLost": 3,
       "otLost": 1,
       "lost": 0,
-      "gf": 113,
-      "points": 116
+      "gf": 114,
+      "points": 118
     },
     {
       "team": "Amur",
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Salavat Yulaev",
-      "away": "Metallurg Mg",
-      "start": "2026-12-28T19:00:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Lokomotiv",
       "away": "Lada",
@@ -2189,6 +2183,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Salavat Yulaev",
+      "away": "Metallurg Mg",
+      "start": "2026-12-28T19:00:00+05:00",
+      "homeScore": 1,
+      "awayScore": 2,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Admiral",
       "away": "HC Sochi",
