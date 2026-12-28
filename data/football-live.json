@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T22:20:25.917711Z",
+  "generatedAt": "2026-12-28T22:35:31.617622Z",
   "standings": {
     "PL": [
       {
@@ -7218,7 +7218,37 @@
       }
     },
     "psg": {
-      "nextFixture": null,
+      "nextFixture": {
+        "utcDate": "2027-01-03T19:45:00Z",
+        "status": "TIMED",
+        "matchday": 15,
+        "homeTeam": {
+          "id": 546,
+          "name": "Racing Club de Lens",
+          "shortName": "RC Lens"
+        },
+        "awayTeam": {
+          "id": 524,
+          "name": "Paris Saint-Germain FC",
+          "shortName": "PSG"
+        },
+        "score": {
+          "winner": null,
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": null,
+            "away": null
+          },
+          "halfTime": {
+            "home": null,
+            "away": null
+          }
+        },
+        "competition": {
+          "name": "Ligue 1"
+        },
+        "venue": null
+      },
       "lastResult": {
         "utcDate": "2026-12-12T16:15:00Z",
         "status": "FINISHED",
