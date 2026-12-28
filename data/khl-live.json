@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T11:15:44.761651+00:00",
+  "generatedAt": "2026-12-28T11:30:54.581548+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -160,14 +160,14 @@
     {
       "team": "Amur",
       "played": 42,
-      "won": 37,
+      "won": 38,
       "otWon": 17,
       "soWon": 0,
       "soLost": 2,
       "otLost": 3,
       "lost": 0,
       "gf": 77,
-      "points": 113
+      "points": 115
     },
     {
       "team": "Ak Bars",
@@ -206,6 +206,18 @@
       "points": 113
     },
     {
+      "team": "Sibir",
+      "played": 36,
+      "won": 39,
+      "otWon": 14,
+      "soWon": 1,
+      "soLost": 1,
+      "otLost": 2,
+      "lost": 0,
+      "gf": 89,
+      "points": 111
+    },
+    {
       "team": "Dragons",
       "played": 36,
       "won": 37,
@@ -215,18 +227,6 @@
       "otLost": 2,
       "lost": 0,
       "gf": 96,
-      "points": 107
-    },
-    {
-      "team": "Sibir",
-      "played": 34,
-      "won": 38,
-      "otWon": 13,
-      "soWon": 1,
-      "soLost": 1,
-      "otLost": 2,
-      "lost": 0,
-      "gf": 86,
       "points": 107
     },
     {
@@ -267,12 +267,6 @@
     }
   ],
   "fixtures": [
-    {
-      "home": "Amur",
-      "away": "Sibir",
-      "start": "2026-12-28T14:00:00+05:00",
-      "tbc": false
-    },
     {
       "home": "Admiral",
       "away": "HC Sochi",
@@ -2201,6 +2195,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Amur",
+      "away": "Sibir",
+      "start": "2026-12-28T14:00:00+05:00",
+      "homeScore": 0,
+      "awayScore": 3,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "SKA",
       "away": "Dragons",
