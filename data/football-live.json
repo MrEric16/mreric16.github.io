@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T14:31:33.883256Z",
+  "generatedAt": "2026-12-28T14:46:38.069626Z",
   "standings": {
     "PL": [
       {
@@ -6865,7 +6865,37 @@
         },
         "venue": null
       },
-      "lastResult": null
+      "lastResult": {
+        "utcDate": "2026-12-26T17:30:00Z",
+        "status": "FINISHED",
+        "matchday": 17,
+        "homeTeam": {
+          "id": 322,
+          "name": "Hull City AFC",
+          "shortName": "Hull City"
+        },
+        "awayTeam": {
+          "id": 64,
+          "name": "Liverpool FC",
+          "shortName": "Liverpool"
+        },
+        "score": {
+          "winner": "DRAW",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 1,
+            "away": 1
+          },
+          "halfTime": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        "competition": {
+          "name": "Premier League"
+        },
+        "venue": null
+      }
     },
     "chelsea": {
       "nextFixture": {
@@ -6899,7 +6929,37 @@
         },
         "venue": null
       },
-      "lastResult": null
+      "lastResult": {
+        "utcDate": "2026-12-27T14:00:00Z",
+        "status": "FINISHED",
+        "matchday": 17,
+        "homeTeam": {
+          "id": 1076,
+          "name": "Coventry City FC",
+          "shortName": "Coventry City"
+        },
+        "awayTeam": {
+          "id": 61,
+          "name": "Chelsea FC",
+          "shortName": "Chelsea"
+        },
+        "score": {
+          "winner": "AWAY_TEAM",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 1,
+            "away": 3
+          },
+          "halfTime": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        "competition": {
+          "name": "Premier League"
+        },
+        "venue": null
+      }
     },
     "man_city": {
       "nextFixture": {
