@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T15:02:15.909637Z",
+  "generatedAt": "2026-12-28T15:16:54.192520Z",
   "standings": {
     "PL": [
       {
@@ -7154,7 +7154,37 @@
       }
     },
     "barcelona": {
-      "nextFixture": null,
+      "nextFixture": {
+        "utcDate": "2027-01-02T20:00:00Z",
+        "status": "TIMED",
+        "matchday": 18,
+        "homeTeam": {
+          "id": 80,
+          "name": "RCD Espanyol de Barcelona",
+          "shortName": "Espanyol"
+        },
+        "awayTeam": {
+          "id": 81,
+          "name": "FC Barcelona",
+          "shortName": "Barça"
+        },
+        "score": {
+          "winner": null,
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": null,
+            "away": null
+          },
+          "halfTime": {
+            "home": null,
+            "away": null
+          }
+        },
+        "competition": {
+          "name": "Primera Division"
+        },
+        "venue": null
+      },
       "lastResult": {
         "utcDate": "2026-12-19T20:00:00Z",
         "status": "FINISHED",
