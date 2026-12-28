@@ -19,7 +19,9 @@
 [football-fetch] arsenalNextFixture: OK
 [football-fetch] arsenalFinishedMatches: OK (15 matches)
 [football-fetch] clubFixtures[man_utd] (team id 66): OK
+[football-fetch] clubFixtures[liverpool].lastResult: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/teams/64/matches?status=FINISHED&limit=1)
 [football-fetch] clubFixtures[liverpool] (team id 64): OK
+[football-fetch] clubFixtures[chelsea].lastResult: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/teams/61/matches?status=FINISHED&limit=1)
 [football-fetch] clubFixtures[chelsea] (team id 61): OK
 [football-fetch] clubFixtures[man_city] (team id 65): OK
 [football-fetch] clubFixtures[tottenham] (team id 73): OK
@@ -27,5 +29,5 @@
 [football-fetch] clubFixtures[barcelona] (team id 81): OK
 [football-fetch] clubFixtures[psg] (team id 524): OK
 [football-fetch] clubFixtures[bayern] (team id 5): OK
-[football-fetch] Wrote data/football-live.json (164.9 KB)
+[football-fetch] Wrote data/football-live.json (163.6 KB)
 [football-fetch] Wrote data/football-full.json (692.5 KB)
