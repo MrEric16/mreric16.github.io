@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T20:59:24.181463Z",
+  "generatedAt": "2026-12-28T21:05:04.491800Z",
   "standings": {
     "PL": [
       {
@@ -7121,7 +7121,37 @@
         },
         "venue": null
       },
-      "lastResult": null
+      "lastResult": {
+        "utcDate": "2026-12-20T20:00:00Z",
+        "status": "FINISHED",
+        "matchday": 17,
+        "homeTeam": {
+          "id": 560,
+          "name": "RC Deportivo La Coruña",
+          "shortName": "Deportivo"
+        },
+        "awayTeam": {
+          "id": 86,
+          "name": "Real Madrid CF",
+          "shortName": "Real Madrid"
+        },
+        "score": {
+          "winner": "AWAY_TEAM",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 0,
+            "away": 3
+          },
+          "halfTime": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        "competition": {
+          "name": "Primera Division"
+        },
+        "venue": null
+      }
     },
     "barcelona": {
       "nextFixture": {
