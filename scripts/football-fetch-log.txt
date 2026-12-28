@@ -2,29 +2,26 @@
 [football-fetch] matches[PL]: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/competitions/PL/matches)
 [football-fetch] standings[PD]: raw season field = {'id': 2518, 'startDate': '2026-08-16', 'endDate': '2027-05-30', 'currentMatchday': 23, 'winner': None}
 [football-fetch] standings[PD]: OK (20 rows)
-[football-fetch] matches[PD]: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/competitions/PD/matches)
+[football-fetch] matches[PD]: OK (trimmed from 380 to 10 fixtures + 15 results)
 [football-fetch] standings[BL1]: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/competitions/BL1/standings)
 [football-fetch] matches[BL1]: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/competitions/BL1/matches)
-[football-fetch] standings[SA]: raw season field = {'id': 2494, 'startDate': '2026-08-23', 'endDate': '2027-05-30', 'currentMatchday': 17, 'winner': None}
-[football-fetch] standings[SA]: OK (20 rows)
+[football-fetch] standings[SA]: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/competitions/SA/standings)
 [football-fetch] matches[SA]: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/competitions/SA/matches)
-[football-fetch] standings[FL1]: raw season field = {'id': 2497, 'startDate': '2026-08-22', 'endDate': '2027-05-29', 'currentMatchday': 15, 'winner': None}
-[football-fetch] standings[FL1]: OK (18 rows)
+[football-fetch] standings[FL1]: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/competitions/FL1/standings)
 [football-fetch] matches[FL1]: OK (trimmed from 306 to 10 fixtures + 15 results)
 [football-fetch] standings[CL]: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/competitions/CL/standings)
-[football-fetch] matches[CL]: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/competitions/CL/matches)
+[football-fetch] matches[CL]: OK (trimmed from 144 to 18 fixtures + 15 results)
 [football-fetch] arsenalNextFixture: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/teams/57/matches?status=SCHEDULED&limit=1)
-[football-fetch] arsenalFinishedMatches: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/teams/57/matches?status=FINISHED&limit=15)
-[football-fetch] WARNING: could not resolve team id for 'man_utd' (tried ['manchester united', 'man united', 'man utd', 'manutd']) - not present in any of this run's 58 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
-[football-fetch] WARNING: could not resolve team id for 'liverpool' (tried ['liverpool']) - not present in any of this run's 58 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
-[football-fetch] WARNING: could not resolve team id for 'chelsea' (tried ['chelsea']) - not present in any of this run's 58 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
-[football-fetch] WARNING: could not resolve team id for 'man_city' (tried ['manchester city', 'man city']) - not present in any of this run's 58 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
-[football-fetch] WARNING: could not resolve team id for 'tottenham' (tried ['tottenham']) - not present in any of this run's 58 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
-[football-fetch] WARNING: could not resolve team id for 'bayern' (tried ['bayern münchen', 'bayern munich', 'fc bayern']) - not present in any of this run's 58 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
+[football-fetch] arsenalFinishedMatches: OK (15 matches)
+[football-fetch] WARNING: could not resolve team id for 'man_utd' (tried ['manchester united', 'man united', 'man utd', 'manutd']) - not present in any of this run's 20 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
+[football-fetch] WARNING: could not resolve team id for 'liverpool' (tried ['liverpool']) - not present in any of this run's 20 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
+[football-fetch] WARNING: could not resolve team id for 'chelsea' (tried ['chelsea']) - not present in any of this run's 20 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
+[football-fetch] WARNING: could not resolve team id for 'man_city' (tried ['manchester city', 'man city']) - not present in any of this run's 20 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
+[football-fetch] WARNING: could not resolve team id for 'tottenham' (tried ['tottenham']) - not present in any of this run's 20 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
+[football-fetch] WARNING: could not resolve team id for 'psg' (tried ['paris saint-germain', 'paris saint germain', 'psg']) - not present in any of this run's 20 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
+[football-fetch] WARNING: could not resolve team id for 'bayern' (tried ['bayern münchen', 'bayern munich', 'fc bayern']) - not present in any of this run's 20 known teams. Its card will show no fixture data until this resolves (e.g. once its league's standings are fetched successfully).
 [football-fetch] clubFixtures[real_madrid].nextFixture: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/teams/86/matches?status=SCHEDULED&limit=1)
 [football-fetch] clubFixtures[real_madrid] (team id 86): OK
 [football-fetch] clubFixtures[barcelona] (team id 81): OK
-[football-fetch] clubFixtures[psg].nextFixture: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/teams/524/matches?status=SCHEDULED&limit=1)
-[football-fetch] clubFixtures[psg] (team id 524): OK
-[football-fetch] Wrote data/football-live.json (31.9 KB)
-[football-fetch] Wrote data/football-full.json (110.2 KB)
+[football-fetch] Wrote data/football-live.json (79.0 KB)
+[football-fetch] Wrote data/football-full.json (305.4 KB)
