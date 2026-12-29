@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T18:30:52.840472+00:00",
+  "generatedAt": "2026-12-29T18:46:01.176767+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -196,13 +196,25 @@
     {
       "team": "SKA",
       "played": 39,
-      "won": 38,
+      "won": 39,
       "otWon": 14,
       "soWon": 3,
       "soLost": 1,
       "otLost": 0,
       "lost": 0,
-      "gf": 119,
+      "gf": 120,
+      "points": 113
+    },
+    {
+      "team": "Dragons",
+      "played": 38,
+      "won": 38,
+      "otWon": 13,
+      "soWon": 3,
+      "soLost": 1,
+      "otLost": 2,
+      "lost": 0,
+      "gf": 99,
       "points": 111
     },
     {
@@ -216,18 +228,6 @@
       "lost": 0,
       "gf": 89,
       "points": 111
-    },
-    {
-      "team": "Dragons",
-      "played": 36,
-      "won": 37,
-      "otWon": 12,
-      "soWon": 3,
-      "soLost": 1,
-      "otLost": 2,
-      "lost": 0,
-      "gf": 96,
-      "points": 107
     },
     {
       "team": "Admiral",
@@ -270,12 +270,6 @@
     {
       "home": "CSKA",
       "away": "Spartak",
-      "start": "2026-12-29T21:30:00+05:00",
-      "tbc": false
-    },
-    {
-      "home": "SKA",
-      "away": "Dragons",
       "start": "2026-12-29T21:30:00+05:00",
       "tbc": false
     },
@@ -2153,6 +2147,15 @@
     }
   ],
   "results": [
+    {
+      "home": "SKA",
+      "away": "Dragons",
+      "start": "2026-12-29T21:30:00+05:00",
+      "homeScore": 1,
+      "awayScore": 3,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Barys",
       "away": "Dynamo Msk",
