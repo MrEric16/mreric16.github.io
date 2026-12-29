@@ -208,6 +208,5 @@ TSDB_FALLBACK_FAILED
 [uae-365]   game Hatta Club -1.0--1.0 Shabab Al Ahly 2027-01-03T21:00:00+05:00 st=2/Sched.
 [uae-365] fixtures: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=10
 [uae-365]   sample: {"startTime": "2026-12-30T17:55:00+05:00", "statusGroup": 2, "statusText": "Scheduled", "shortStatusText": "Sched."} home=Al-Wahda -1.0 away=Hatta Club -1.0
-[uae-365] NEW RESULT Al Ain FC 3-0 Ajman Club 2026-12-29T20:45:00+05:00
 [uae-365] 3 fixture(s) overdue with no result; NOT advancing generatedAt
-[uae-365] wrote data/uae-league-live.json: 81 results, 43 fixtures, 1 new
+[uae-365] wrote data/uae-league-live.json: 81 results, 43 fixtures, 0 new
