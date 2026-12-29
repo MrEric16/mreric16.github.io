@@ -1,5 +1,5 @@
-rates FAIL direct HTTPSConnectionPool(host='cbu.uz', port=443): Max retries exceeded with url: /en/arkhiv-kursov-valyut/json/ (Caused by C
-rates FAIL direct ru HTTPSConnectionPool(host='cbu.uz', port=443): Max retries exceeded with url: /ru/arkhiv-kursov-valyut/json/ (Caused by C
+rates cross-check vs open.er-api.com ok, worst 0.12% (EUR 0.01%, GBP 0.01%, RUB 0.04%, AED 0.01%, KZT 0.03%, CNY 0.12%, KGS 0.02%)
+rates ok via direct 29.12.2026
 air ok
 prayer ok 62 days
 prayer cross-check unavailable: 502 Server Error: Bad Gateway for url: https://islomapi.uz/api/present/day?regio
