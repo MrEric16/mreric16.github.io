@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T07:40:03.701909Z",
+  "generatedAt": "2026-12-29T07:54:39.794531Z",
   "standings": {
     "PL": [
       {
@@ -7313,7 +7313,37 @@
         },
         "venue": null
       },
-      "lastResult": null
+      "lastResult": {
+        "utcDate": "2026-12-18T19:30:00Z",
+        "status": "FINISHED",
+        "matchday": 14,
+        "homeTeam": {
+          "id": 5,
+          "name": "FC Bayern München",
+          "shortName": "Bayern"
+        },
+        "awayTeam": {
+          "id": 12,
+          "name": "SV Werder Bremen",
+          "shortName": "Bremen"
+        },
+        "score": {
+          "winner": "HOME_TEAM",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 2,
+            "away": 0
+          },
+          "halfTime": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        "competition": {
+          "name": "Bundesliga"
+        },
+        "venue": null
+      }
     }
   }
 }
