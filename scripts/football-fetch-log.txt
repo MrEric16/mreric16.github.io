@@ -16,17 +16,16 @@
 [football-fetch] standings[CL]: raw season field = {'id': 2557, 'startDate': '2026-09-08', 'endDate': '2027-01-27', 'currentMatchday': 7, 'winner': None}
 [football-fetch] standings[CL]: OK (36 rows)
 [football-fetch] matches[CL]: OK (trimmed from 144 to 18 fixtures + 15 results)
-[football-fetch] arsenalNextFixture: OK
+[football-fetch] arsenalNextFixture: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/teams/57/matches?status=SCHEDULED&limit=1)
 [football-fetch] arsenalFinishedMatches: OK (15 matches)
 [football-fetch] clubFixtures[man_utd] (team id 66): OK
 [football-fetch] clubFixtures[liverpool] (team id 64): OK
 [football-fetch] clubFixtures[chelsea] (team id 61): OK
-[football-fetch] clubFixtures[man_city].lastResult: FAILED (500 Server Error:  for url: https://api.football-data.org/v4/teams/65/matches?status=FINISHED&limit=1)
 [football-fetch] clubFixtures[man_city] (team id 65): OK
 [football-fetch] clubFixtures[tottenham] (team id 73): OK
 [football-fetch] clubFixtures[real_madrid] (team id 86): OK
 [football-fetch] clubFixtures[barcelona] (team id 81): OK
 [football-fetch] clubFixtures[psg] (team id 524): OK
 [football-fetch] clubFixtures[bayern] (team id 5): OK
-[football-fetch] Wrote data/football-live.json (164.2 KB)
+[football-fetch] Wrote data/football-live.json (164.4 KB)
 [football-fetch] Wrote data/football-full.json (692.5 KB)
