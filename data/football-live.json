@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T19:11:35.751133Z",
+  "generatedAt": "2026-12-29T19:31:03.388180Z",
   "standings": {
     "PL": [
       {
@@ -13,6 +13,16 @@
         "pts": 38
       },
       {
+        "name": "Brighton Hove",
+        "pld": 18,
+        "w": 10,
+        "d": 4,
+        "l": 4,
+        "gf": 36,
+        "ga": 11,
+        "pts": 34
+      },
+      {
         "name": "Man City",
         "pld": 17,
         "w": 10,
@@ -21,16 +31,6 @@
         "gf": 34,
         "ga": 22,
         "pts": 34
-      },
-      {
-        "name": "Brighton Hove",
-        "pld": 17,
-        "w": 10,
-        "d": 3,
-        "l": 4,
-        "gf": 36,
-        "ga": 11,
-        "pts": 33
       },
       {
         "name": "Liverpool",
@@ -54,13 +54,13 @@
       },
       {
         "name": "Leeds United",
-        "pld": 17,
+        "pld": 18,
         "w": 7,
-        "d": 6,
+        "d": 7,
         "l": 4,
         "gf": 22,
         "ga": 14,
-        "pts": 27
+        "pts": 28
       },
       {
         "name": "Brentford",
@@ -69,6 +69,16 @@
         "d": 8,
         "l": 3,
         "gf": 29,
+        "ga": 17,
+        "pts": 26
+      },
+      {
+        "name": "Hull City",
+        "pld": 18,
+        "w": 6,
+        "d": 8,
+        "l": 4,
+        "gf": 23,
         "ga": 17,
         "pts": 26
       },
@@ -83,16 +93,6 @@
         "pts": 26
       },
       {
-        "name": "Hull City",
-        "pld": 17,
-        "w": 6,
-        "d": 7,
-        "l": 4,
-        "gf": 23,
-        "ga": 17,
-        "pts": 25
-      },
-      {
         "name": "Newcastle",
         "pld": 17,
         "w": 7,
@@ -104,13 +104,13 @@
       },
       {
         "name": "Tottenham",
-        "pld": 17,
+        "pld": 18,
         "w": 6,
-        "d": 5,
+        "d": 6,
         "l": 6,
         "gf": 18,
         "ga": 17,
-        "pts": 23
+        "pts": 24
       },
       {
         "name": "Bournemouth",
@@ -6665,18 +6665,18 @@
     },
     "tottenham": {
       "nextFixture": {
-        "utcDate": "2026-12-29T19:30:00Z",
+        "utcDate": "2027-01-03T16:30:00Z",
         "status": "TIMED",
-        "matchday": 18,
+        "matchday": 19,
         "homeTeam": {
+          "id": 65,
+          "name": "Manchester City FC",
+          "shortName": "Man City"
+        },
+        "awayTeam": {
           "id": 73,
           "name": "Tottenham Hotspur FC",
           "shortName": "Tottenham"
-        },
-        "awayTeam": {
-          "id": 397,
-          "name": "Brighton & Hove Albion FC",
-          "shortName": "Brighton Hove"
         },
         "score": {
           "winner": null,
