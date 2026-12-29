@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:07:53.561088Z",
+  "generatedAt": "2026-12-29T03:22:57.145987Z",
   "standings": {
     "PL": [
       {
@@ -7185,7 +7185,37 @@
         },
         "venue": null
       },
-      "lastResult": null
+      "lastResult": {
+        "utcDate": "2026-12-19T20:00:00Z",
+        "status": "FINISHED",
+        "matchday": 17,
+        "homeTeam": {
+          "id": 81,
+          "name": "FC Barcelona",
+          "shortName": "Barça"
+        },
+        "awayTeam": {
+          "id": 92,
+          "name": "Real Sociedad de Fútbol",
+          "shortName": "Real Sociedad"
+        },
+        "score": {
+          "winner": "HOME_TEAM",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 3,
+            "away": 0
+          },
+          "halfTime": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        "competition": {
+          "name": "Primera Division"
+        },
+        "venue": null
+      }
     },
     "psg": {
       "nextFixture": {
