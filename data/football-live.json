@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T01:21:42.804130Z",
+  "generatedAt": "2026-12-29T01:36:51.448380Z",
   "standings": {
     "PL": [
       {
@@ -6898,7 +6898,37 @@
       }
     },
     "chelsea": {
-      "nextFixture": null,
+      "nextFixture": {
+        "utcDate": "2026-12-30T20:15:00Z",
+        "status": "TIMED",
+        "matchday": 18,
+        "homeTeam": {
+          "id": 349,
+          "name": "Ipswich Town FC",
+          "shortName": "Ipswich Town"
+        },
+        "awayTeam": {
+          "id": 61,
+          "name": "Chelsea FC",
+          "shortName": "Chelsea"
+        },
+        "score": {
+          "winner": null,
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": null,
+            "away": null
+          },
+          "halfTime": {
+            "home": null,
+            "away": null
+          }
+        },
+        "competition": {
+          "name": "Premier League"
+        },
+        "venue": null
+      },
       "lastResult": {
         "utcDate": "2026-12-27T14:00:00Z",
         "status": "FINISHED",
