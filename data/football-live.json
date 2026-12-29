@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T00:51:30.766364Z",
+  "generatedAt": "2026-12-29T01:06:40.102166Z",
   "standings": {
     "PL": [
       {
@@ -7121,7 +7121,37 @@
         },
         "venue": null
       },
-      "lastResult": null
+      "lastResult": {
+        "utcDate": "2026-12-20T20:00:00Z",
+        "status": "FINISHED",
+        "matchday": 17,
+        "homeTeam": {
+          "id": 560,
+          "name": "RC Deportivo La Coruña",
+          "shortName": "Deportivo"
+        },
+        "awayTeam": {
+          "id": 86,
+          "name": "Real Madrid CF",
+          "shortName": "Real Madrid"
+        },
+        "score": {
+          "winner": "AWAY_TEAM",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 0,
+            "away": 3
+          },
+          "halfTime": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        "competition": {
+          "name": "Primera Division"
+        },
+        "venue": null
+      }
     },
     "barcelona": {
       "nextFixture": {
@@ -7155,7 +7185,37 @@
         },
         "venue": null
       },
-      "lastResult": null
+      "lastResult": {
+        "utcDate": "2026-12-19T20:00:00Z",
+        "status": "FINISHED",
+        "matchday": 17,
+        "homeTeam": {
+          "id": 81,
+          "name": "FC Barcelona",
+          "shortName": "Barça"
+        },
+        "awayTeam": {
+          "id": 92,
+          "name": "Real Sociedad de Fútbol",
+          "shortName": "Real Sociedad"
+        },
+        "score": {
+          "winner": "HOME_TEAM",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 3,
+            "away": 0
+          },
+          "halfTime": {
+            "home": 2,
+            "away": 0
+          }
+        },
+        "competition": {
+          "name": "Primera Division"
+        },
+        "venue": null
+      }
     },
     "psg": {
       "nextFixture": {
