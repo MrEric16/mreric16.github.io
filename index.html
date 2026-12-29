@@ -22,7 +22,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mr Eric's Lounge</title>
-<meta name="app-build" content="20261224092626">
+<meta name="app-build" content="20261229200731">
 <script>
   // PWA update-detection: an installed home-screen app's standalone-mode navigation
   // cache can hold an old shell far longer than the CDN's 10-minute cache -
@@ -22221,11 +22221,10 @@ function applySeasonalTheme(){
   if(active) document.body.classList.add('theme-' + active.key);
 }
 
-// Formats a Tashkent-offset ISO string ("...+05:00") for display, parsing the string components
-// directly rather than Date getters - those would show the VIEWER's own device timezone instead.
-function formatTashkentDate(isoStr){
-  // Strings already carrying a non-Tashkent offset (e.g. ESPN's "...T13:45Z") must be converted,
-  // not sliced - slicing showed Pakhtakor's 18:45 Tashkent kick-off as 13:45.
+// Kick-off times follow the VIEWER's own device timezone (a phone in Dubai shows Dubai time, one in
+// Tashkent shows Tashkent time). Source strings carry an offset (+05:00 or Z); a string with no offset is
+// Tashkent wall-clock time, so +05:00 is assumed. Date-only/TBC fixtures keep the literal Tashkent date.
+function formatTashkentDateLiteral(isoStr){
   if(/(Z|[+-]\d{2}:?\d{2})$/.test(isoStr) && !/\+05:?00$/.test(isoStr)){
     const d = new Date(isoStr);
     if(!isNaN(d)) isoStr = new Date(d.getTime() + 5*3600000).toISOString().slice(0,16);
@@ -22236,11 +22235,23 @@ function formatTashkentDate(isoStr){
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
   return `${day} ${months[month-1]}, ${hour}:${minute}`;
 }
+function formatTashkentDate(isoStr){
+  try{
+    let t = String(isoStr);
+    if(!/(Z|[+-]\d{2}:?\d{2})$/.test(t)) t += '+05:00';
+    const d = new Date(t);
+    if(isNaN(d)) return formatTashkentDateLiteral(isoStr);
+    const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    const parts = new Intl.DateTimeFormat('en-GB', { day:'numeric', month:'numeric', hour:'2-digit', minute:'2-digit', hourCycle:'h23' }).formatToParts(d);
+    const g = k => parts.find(x => x.type === k).value;
+    return `${+g('day')} ${months[+g('month')-1]}, ${g('hour')}:${g('minute')}`;
+  }catch(e){ return formatTashkentDateLiteral(isoStr); }
+}
 // A fixture whose kick-off time is not officially confirmed yet is flagged tbc:true in the data
 // (KHL / UAE / UZ feeds); show the date only - a guessed time is worse than none.
 function formatMatchWhen(m){
-  const t = formatTashkentDate(m.start);
-  return m && m.tbc ? t.replace(/,\s*\d{2}:\d{2}$/, '') + ' · time TBC' : t;
+  if(m && m.tbc) return formatTashkentDateLiteral(m.start).replace(/,\s*\d{2}:\d{2}$/, '') + ' · time TBC';
+  return formatTashkentDate(m.start);
 }
 function matchToRow(m){
   return {
@@ -44385,8 +44396,8 @@ function setCornersNoZoom(active){
       const nx = clubNextFixtureInfo(arsenal);
       if(nx && nx.start){
         const st = new Date(nx.start), ms = st - Date.now();
-        const dayKey = d => d.toLocaleDateString('en-CA', { timeZone: 'Asia/Tashkent' });
-        const kick = st.toLocaleTimeString('en-GB', { timeZone: 'Asia/Tashkent', hour: '2-digit', minute: '2-digit' });
+        const dayKey = d => d.toLocaleDateString('en-CA');
+        const kick = st.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
         if(dayKey(st) === dayKey(new Date()) && ms > -3 * 3600e3){ md = true; txt = 'MATCHDAY · ' + nx.title.replace(/\s*\(.*\)/, '') + ' · ' + kick; }
         else if(ms > 0){ const d = Math.floor(ms / 864e5), hh = Math.floor(ms % 864e5 / 36e5), mm = Math.floor(ms % 36e5 / 6e4); txt = 'NEXT · ' + nx.title.replace(/\s*\(.*\)/, '') + ' · ' + (d ? d + 'd ' + hh + 'h' : hh + 'h ' + mm + 'm'); }
       }
