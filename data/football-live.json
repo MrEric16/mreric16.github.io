@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:25:06.178238Z",
+  "generatedAt": "2026-12-29T08:40:12.034491Z",
   "standings": {
     "PL": [
       {
@@ -6898,37 +6898,7 @@
       }
     },
     "chelsea": {
-      "nextFixture": {
-        "utcDate": "2026-12-30T20:15:00Z",
-        "status": "TIMED",
-        "matchday": 18,
-        "homeTeam": {
-          "id": 349,
-          "name": "Ipswich Town FC",
-          "shortName": "Ipswich Town"
-        },
-        "awayTeam": {
-          "id": 61,
-          "name": "Chelsea FC",
-          "shortName": "Chelsea"
-        },
-        "score": {
-          "winner": null,
-          "duration": "REGULAR",
-          "fullTime": {
-            "home": null,
-            "away": null
-          },
-          "halfTime": {
-            "home": null,
-            "away": null
-          }
-        },
-        "competition": {
-          "name": "Premier League"
-        },
-        "venue": null
-      },
+      "nextFixture": null,
       "lastResult": {
         "utcDate": "2026-12-27T14:00:00Z",
         "status": "FINISHED",
@@ -7057,37 +7027,7 @@
         },
         "venue": null
       },
-      "lastResult": {
-        "utcDate": "2026-12-26T15:00:00Z",
-        "status": "FINISHED",
-        "matchday": 17,
-        "homeTeam": {
-          "id": 73,
-          "name": "Tottenham Hotspur FC",
-          "shortName": "Tottenham"
-        },
-        "awayTeam": {
-          "id": 1044,
-          "name": "AFC Bournemouth",
-          "shortName": "Bournemouth"
-        },
-        "score": {
-          "winner": "HOME_TEAM",
-          "duration": "REGULAR",
-          "fullTime": {
-            "home": 1,
-            "away": 0
-          },
-          "halfTime": {
-            "home": 1,
-            "away": 0
-          }
-        },
-        "competition": {
-          "name": "Premier League"
-        },
-        "venue": null
-      }
+      "lastResult": null
     },
     "real_madrid": {
       "nextFixture": {
