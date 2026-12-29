@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T02:52:43.939456Z",
+  "generatedAt": "2026-12-29T03:07:53.561088Z",
   "standings": {
     "PL": [
       {
@@ -6865,7 +6865,37 @@
         },
         "venue": null
       },
-      "lastResult": null
+      "lastResult": {
+        "utcDate": "2026-12-26T17:30:00Z",
+        "status": "FINISHED",
+        "matchday": 17,
+        "homeTeam": {
+          "id": 322,
+          "name": "Hull City AFC",
+          "shortName": "Hull City"
+        },
+        "awayTeam": {
+          "id": 64,
+          "name": "Liverpool FC",
+          "shortName": "Liverpool"
+        },
+        "score": {
+          "winner": "DRAW",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 1,
+            "away": 1
+          },
+          "halfTime": {
+            "home": 0,
+            "away": 1
+          }
+        },
+        "competition": {
+          "name": "Premier League"
+        },
+        "venue": null
+      }
     },
     "chelsea": {
       "nextFixture": {
@@ -7027,7 +7057,37 @@
         },
         "venue": null
       },
-      "lastResult": null
+      "lastResult": {
+        "utcDate": "2026-12-26T15:00:00Z",
+        "status": "FINISHED",
+        "matchday": 17,
+        "homeTeam": {
+          "id": 73,
+          "name": "Tottenham Hotspur FC",
+          "shortName": "Tottenham"
+        },
+        "awayTeam": {
+          "id": 1044,
+          "name": "AFC Bournemouth",
+          "shortName": "Bournemouth"
+        },
+        "score": {
+          "winner": "HOME_TEAM",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 1,
+            "away": 0
+          },
+          "halfTime": {
+            "home": 1,
+            "away": 0
+          }
+        },
+        "competition": {
+          "name": "Premier League"
+        },
+        "venue": null
+      }
     },
     "real_madrid": {
       "nextFixture": {
@@ -7125,37 +7185,7 @@
         },
         "venue": null
       },
-      "lastResult": {
-        "utcDate": "2026-12-19T20:00:00Z",
-        "status": "FINISHED",
-        "matchday": 17,
-        "homeTeam": {
-          "id": 81,
-          "name": "FC Barcelona",
-          "shortName": "Barça"
-        },
-        "awayTeam": {
-          "id": 92,
-          "name": "Real Sociedad de Fútbol",
-          "shortName": "Real Sociedad"
-        },
-        "score": {
-          "winner": "HOME_TEAM",
-          "duration": "REGULAR",
-          "fullTime": {
-            "home": 3,
-            "away": 0
-          },
-          "halfTime": {
-            "home": 2,
-            "away": 0
-          }
-        },
-        "competition": {
-          "name": "Primera Division"
-        },
-        "venue": null
-      }
+      "lastResult": null
     },
     "psg": {
       "nextFixture": {
