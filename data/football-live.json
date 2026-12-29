@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T08:09:55.420188Z",
+  "generatedAt": "2026-12-29T08:25:06.178238Z",
   "standings": {
     "PL": [
       {
@@ -6801,7 +6801,37 @@
         },
         "venue": null
       },
-      "lastResult": null
+      "lastResult": {
+        "utcDate": "2026-12-27T16:30:00Z",
+        "status": "FINISHED",
+        "matchday": 17,
+        "homeTeam": {
+          "id": 66,
+          "name": "Manchester United FC",
+          "shortName": "Man United"
+        },
+        "awayTeam": {
+          "id": 351,
+          "name": "Nottingham Forest FC",
+          "shortName": "Nottingham"
+        },
+        "score": {
+          "winner": "HOME_TEAM",
+          "duration": "REGULAR",
+          "fullTime": {
+            "home": 2,
+            "away": 0
+          },
+          "halfTime": {
+            "home": 0,
+            "away": 0
+          }
+        },
+        "competition": {
+          "name": "Premier League"
+        },
+        "venue": null
+      }
     },
     "liverpool": {
       "nextFixture": {
