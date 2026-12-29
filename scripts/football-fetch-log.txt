@@ -13,7 +13,8 @@
 [football-fetch] standings[FL1]: raw season field = {'id': 2497, 'startDate': '2026-08-22', 'endDate': '2027-05-29', 'currentMatchday': 15, 'winner': None}
 [football-fetch] standings[FL1]: OK (18 rows)
 [football-fetch] matches[FL1]: OK (trimmed from 306 to 10 fixtures + 15 results)
-[football-fetch] standings[CL]: FAILED (404 Client Error:  for url: https://api.football-data.org/v4/competitions/CL/standings)
+[football-fetch] standings[CL]: raw season field = {'id': 2557, 'startDate': '2026-09-08', 'endDate': '2027-01-27', 'currentMatchday': 7, 'winner': None}
+[football-fetch] standings[CL]: OK (0 rows)
 [football-fetch] matches[CL]: OK (trimmed from 144 to 18 fixtures + 15 results)
 [football-fetch] arsenalNextFixture: OK
 [football-fetch] arsenalFinishedMatches: OK (15 matches)
@@ -22,12 +23,9 @@
 [football-fetch] clubFixtures[chelsea] (team id 61): OK
 [football-fetch] clubFixtures[man_city] (team id 65): OK
 [football-fetch] clubFixtures[tottenham] (team id 73): OK
-[football-fetch] clubFixtures[real_madrid].nextFixture: FAILED (HTTPSConnectionPool(host='api.football-data.org', port=443): Read timed out. (read timeout=20))
-[football-fetch] clubFixtures[real_madrid].lastResult: FAILED (HTTPSConnectionPool(host='api.football-data.org', port=443): Read timed out. (read timeout=20))
 [football-fetch] clubFixtures[real_madrid] (team id 86): OK
-[football-fetch] clubFixtures[barcelona].lastResult: FAILED (HTTPSConnectionPool(host='api.football-data.org', port=443): Read timed out. (read timeout=20))
 [football-fetch] clubFixtures[barcelona] (team id 81): OK
 [football-fetch] clubFixtures[psg] (team id 524): OK
 [football-fetch] clubFixtures[bayern] (team id 5): OK
-[football-fetch] Wrote data/football-live.json (157.1 KB)
+[football-fetch] Wrote data/football-live.json (159.2 KB)
 [football-fetch] Wrote data/football-full.json (692.4 KB)
