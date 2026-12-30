@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T21:44:02.225936Z",
+  "generatedAt": "2026-12-30T21:59:01.582208Z",
   "standings": {
     "PL": [
       {
@@ -33,13 +33,13 @@
         "pts": 34
       },
       {
-        "name": "Aston Villa",
+        "name": "Liverpool",
         "pld": 18,
         "w": 8,
         "d": 7,
         "l": 3,
-        "gf": 33,
-        "ga": 24,
+        "gf": 26,
+        "ga": 19,
         "pts": 31
       },
       {
@@ -53,16 +53,6 @@
         "pts": 30
       },
       {
-        "name": "Liverpool",
-        "pld": 18,
-        "w": 8,
-        "d": 6,
-        "l": 4,
-        "gf": 25,
-        "ga": 19,
-        "pts": 30
-      },
-      {
         "name": "Brentford",
         "pld": 18,
         "w": 7,
@@ -70,6 +60,16 @@
         "l": 3,
         "gf": 32,
         "ga": 18,
+        "pts": 29
+      },
+      {
+        "name": "Aston Villa",
+        "pld": 18,
+        "w": 7,
+        "d": 8,
+        "l": 3,
+        "gf": 33,
+        "ga": 25,
         "pts": 29
       },
       {
@@ -1352,11 +1352,11 @@
             "shortName": "Liverpool"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
-              "away": 1
+              "away": 3
             },
             "halfTime": {
               "home": 2,
@@ -1387,7 +1387,7 @@
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 2
+              "away": 3
             },
             "halfTime": {
               "home": 0,
