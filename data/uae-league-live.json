@@ -63,25 +63,36 @@
     },
     {
       "team": "Shabab Al Ahli Club",
-      "played": 11,
+      "played": 12,
       "won": 7,
       "drawn": 1,
-      "lost": 3,
-      "gf": 20,
-      "ga": 11,
-      "gd": 9,
+      "lost": 4,
+      "gf": 22,
+      "ga": 14,
+      "gd": 8,
       "points": 22
     },
     {
       "team": "Al Wahda",
-      "played": 11,
-      "won": 5,
+      "played": 12,
+      "won": 6,
       "drawn": 2,
       "lost": 4,
-      "gf": 13,
+      "gf": 15,
       "ga": 13,
-      "gd": 0,
-      "points": 17
+      "gd": 2,
+      "points": 20
+    },
+    {
+      "team": "Ittihad Kalba FC",
+      "played": 12,
+      "won": 4,
+      "drawn": 3,
+      "lost": 5,
+      "gf": 18,
+      "ga": 24,
+      "gd": -6,
+      "points": 15
     },
     {
       "team": "Ajman Club",
@@ -104,17 +115,6 @@
       "ga": 17,
       "gd": -1,
       "points": 14
-    },
-    {
-      "team": "Ittihad Kalba FC",
-      "played": 11,
-      "won": 3,
-      "drawn": 3,
-      "lost": 5,
-      "gf": 15,
-      "ga": 22,
-      "gd": -7,
-      "points": 12
     },
     {
       "team": "Khor Fakkan Club",
@@ -162,13 +162,13 @@
     },
     {
       "team": "Hatta Club",
-      "played": 11,
+      "played": 12,
       "won": 3,
       "drawn": 0,
-      "lost": 8,
+      "lost": 9,
       "gf": 10,
-      "ga": 22,
-      "gd": -12,
+      "ga": 24,
+      "gd": -14,
       "points": 9
     }
   ],
@@ -201,18 +201,6 @@
       "home": "United FC",
       "away": "Al Ain FC",
       "start": "2026-12-30T14:55:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "Al Wahda",
-      "away": "Hatta Club",
-      "start": "2026-12-30T17:55:00+05:00",
-      "tbc": true
-    },
-    {
-      "home": "Shabab Al Ahli Club",
-      "away": "Ittihad Kalba FC",
-      "start": "2026-12-30T17:55:00+05:00",
       "tbc": true
     },
     {
@@ -1118,6 +1106,22 @@
       "start": "2026-12-29T20:45:00+05:00",
       "homeScore": 3,
       "awayScore": 0,
+      "finished": true
+    },
+    {
+      "home": "Al Wahda",
+      "away": "Hatta Club",
+      "start": "2026-12-30T17:55:00+05:00",
+      "homeScore": 2,
+      "awayScore": 0,
+      "finished": true
+    },
+    {
+      "home": "Shabab Al Ahli Club",
+      "away": "Ittihad Kalba FC",
+      "start": "2026-12-30T17:55:00+05:00",
+      "homeScore": 2,
+      "awayScore": 3,
       "finished": true
     }
   ],
