@@ -6,7 +6,7 @@
 [scrape] calendar 2027-01-02: 8 new event URLs discovered
 [scrape] calendar 2027-01-03: 2 new event URLs discovered
 [scrape] calendar 2027-01-04: 4 new event URLs discovered
-[scrape] calendar 2027-01-05: 2 new event URLs discovered
+[scrape] calendar 2027-01-05: 3 new event URLs discovered
 [scrape] calendar 2027-01-06: 2 new event URLs discovered
 [scrape] calendar 2027-01-07: 2 new event URLs discovered
 [scrape] calendar 2027-01-08: 5 new event URLs discovered
@@ -14,7 +14,7 @@
 [scrape] exhibitions listing page (supplementary): 8 new event URLs discovered, 19 total exhibition links seen on page
 [scrape]   TARGET CHECK 'our-heritage': NOT FOUND in any href on the rendered page
 [scrape]   TARGET CHECK 'photo-chronicle-xx': NOT FOUND in any href on the rendered page
-[scrape] calendar discovery complete: 103 unique event URLs to check
+[scrape] calendar discovery complete: 104 unique event URLs to check
 [scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/29/midnight2912 title='Вечеринки в Midnight' title_hits=[] text_hits=[]
 [scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/15/quadro title='Новогодние выступления в QUADRO' title_hits=[] text_hits=["'dj-сет' ...', ведущим, дедом морозом, снегурочкой и\\xa0dj-сетами\\n.\\nрасписание (live vocal):\\n18\\xa0'"]
 [scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/14/new-year-corporate title='Новогодние корпоративы и праздничные вечера в ресторане «Коттедж»' title_hits=[] text_hits=[]
@@ -42,8 +42,8 @@
 [scrape]   'В Ташкенте проходит выставка «Кто мы?», посвященная 30-летию работы Британского совета': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   '«По женской линии»: в пространстве Zanmakon открылась выставка Робии Кадыровой': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Бесплатно в музей: в Узбекистане стартовала Неделя музеев': no dates found in window (no schedule/date-range parsed) -- kept 0 events
-[scrape] calendar detail pass complete: 254 events kept from 103 pages checked
-[scrape] calendar detail pass drops: {'checked': 103, 'no_title': 0, 'excluded_or_banned': 22}
+[scrape] calendar detail pass complete: 255 events kept from 104 pages checked
+[scrape] calendar detail pass drops: {'checked': 104, 'no_title': 0, 'excluded_or_banned': 22}
 [scrape] special-tracked: FAILED to fetch or failed content check for https://www.afisha.uz/ru/cinema/2026/07/16/kinoprazdnik-v-sredu
 [scrape] iticket.uz cat=concert: 0 events kept
 [scrape] iticket.uz cat=theatre: 0 events kept
@@ -53,6 +53,6 @@
 [scrape] eventbrite.com: 0 events found (dates NOT yet parsed -- see note in script)
 [scrape]   DEDUP: 0 target entries survived Pass 1
 [scrape]   DEDUP: 0 target entries survived Pass 2 (final)
-[scrape] TOTAL before dedup: 254  |  after dedup: 166
+[scrape] TOTAL before dedup: 255  |  after dedup: 167
 [scrape] Wrote data/events-tashkent.json
-[scrape] translation cache: 547 titles
+[scrape] translation cache: 548 titles
