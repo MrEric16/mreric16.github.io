@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:58:00.608543Z",
+  "generatedAt": "2026-12-30T20:13:09.265251Z",
   "standings": {
     "PL": [
       {
@@ -53,16 +53,6 @@
         "pts": 30
       },
       {
-        "name": "Brentford",
-        "pld": 18,
-        "w": 7,
-        "d": 8,
-        "l": 3,
-        "gf": 30,
-        "ga": 17,
-        "pts": 29
-      },
-      {
         "name": "Aston Villa",
         "pld": 17,
         "w": 7,
@@ -78,9 +68,19 @@
         "w": 8,
         "d": 4,
         "l": 6,
-        "gf": 27,
+        "gf": 28,
         "ga": 23,
         "pts": 28
+      },
+      {
+        "name": "Brentford",
+        "pld": 18,
+        "w": 6,
+        "d": 9,
+        "l": 3,
+        "gf": 30,
+        "ga": 18,
+        "pts": 27
       },
       {
         "name": "Chelsea",
@@ -139,7 +139,7 @@
         "d": 6,
         "l": 8,
         "gf": 17,
-        "ga": 24,
+        "ga": 25,
         "pts": 18
       },
       {
@@ -166,11 +166,11 @@
         "name": "Coventry City",
         "pld": 18,
         "w": 5,
-        "d": 1,
-        "l": 12,
-        "gf": 18,
+        "d": 2,
+        "l": 11,
+        "gf": 19,
         "ga": 38,
-        "pts": 16
+        "pts": 17
       },
       {
         "name": "Fulham",
@@ -1383,10 +1383,10 @@
             "shortName": "Brentford"
           },
           "score": {
-            "winner": "AWAY_TEAM",
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 1,
               "away": 1
             },
             "halfTime": {
@@ -6899,18 +6899,18 @@
     },
     "chelsea": {
       "nextFixture": {
-        "utcDate": "2026-12-30T20:15:00Z",
+        "utcDate": "2027-01-03T14:00:00Z",
         "status": "TIMED",
-        "matchday": 18,
+        "matchday": 19,
         "homeTeam": {
-          "id": 349,
-          "name": "Ipswich Town FC",
-          "shortName": "Ipswich Town"
-        },
-        "awayTeam": {
           "id": 61,
           "name": "Chelsea FC",
           "shortName": "Chelsea"
+        },
+        "awayTeam": {
+          "id": 67,
+          "name": "Newcastle United FC",
+          "shortName": "Newcastle"
         },
         "score": {
           "winner": null,
