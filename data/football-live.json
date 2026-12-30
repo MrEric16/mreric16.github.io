@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-30T20:13:09.265251Z",
+  "generatedAt": "2026-12-30T20:28:26.608439Z",
   "standings": {
     "PL": [
       {
         "name": "Arsenal",
         "pld": 18,
-        "w": 11,
-        "d": 6,
+        "w": 12,
+        "d": 5,
         "l": 1,
-        "gf": 30,
+        "gf": 31,
         "ga": 16,
-        "pts": 39
+        "pts": 41
       },
       {
         "name": "Man City",
@@ -33,6 +33,16 @@
         "pts": 34
       },
       {
+        "name": "Liverpool",
+        "pld": 18,
+        "w": 8,
+        "d": 7,
+        "l": 3,
+        "gf": 24,
+        "ga": 17,
+        "pts": 31
+      },
+      {
         "name": "Leeds United",
         "pld": 18,
         "w": 8,
@@ -43,24 +53,24 @@
         "pts": 30
       },
       {
-        "name": "Liverpool",
-        "pld": 17,
-        "w": 8,
-        "d": 6,
+        "name": "Brentford",
+        "pld": 18,
+        "w": 7,
+        "d": 8,
         "l": 3,
-        "gf": 24,
-        "ga": 17,
-        "pts": 30
+        "gf": 31,
+        "ga": 18,
+        "pts": 29
       },
       {
         "name": "Aston Villa",
-        "pld": 17,
+        "pld": 18,
         "w": 7,
-        "d": 7,
+        "d": 8,
         "l": 3,
         "gf": 31,
         "ga": 23,
-        "pts": 28
+        "pts": 29
       },
       {
         "name": "Newcastle",
@@ -73,24 +83,14 @@
         "pts": 28
       },
       {
-        "name": "Brentford",
-        "pld": 18,
-        "w": 6,
-        "d": 9,
-        "l": 3,
-        "gf": 30,
-        "ga": 18,
-        "pts": 27
-      },
-      {
         "name": "Chelsea",
-        "pld": 17,
+        "pld": 18,
         "w": 8,
-        "d": 2,
+        "d": 3,
         "l": 7,
         "gf": 33,
         "ga": 30,
-        "pts": 26
+        "pts": 27
       },
       {
         "name": "Hull City",
@@ -166,21 +166,11 @@
         "name": "Coventry City",
         "pld": 18,
         "w": 5,
-        "d": 2,
-        "l": 11,
+        "d": 1,
+        "l": 12,
         "gf": 19,
-        "ga": 38,
-        "pts": 17
-      },
-      {
-        "name": "Fulham",
-        "pld": 18,
-        "w": 2,
-        "d": 8,
-        "l": 8,
-        "gf": 16,
-        "ga": 28,
-        "pts": 14
+        "ga": 39,
+        "pts": 16
       },
       {
         "name": "Crystal Palace",
@@ -194,12 +184,22 @@
       },
       {
         "name": "Ipswich Town",
-        "pld": 17,
+        "pld": 18,
         "w": 3,
-        "d": 4,
+        "d": 5,
         "l": 10,
         "gf": 18,
         "ga": 35,
+        "pts": 14
+      },
+      {
+        "name": "Fulham",
+        "pld": 18,
+        "w": 2,
+        "d": 7,
+        "l": 9,
+        "gf": 16,
+        "ga": 29,
         "pts": 13
       }
     ],
@@ -1352,15 +1352,15 @@
             "shortName": "Arsenal"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 1,
-              "away": 1
+              "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 2
             }
           },
           "competition": {
@@ -1383,15 +1383,15 @@
             "shortName": "Brentford"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 1,
-              "away": 1
+              "away": 2
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 2
             }
           },
           "competition": {
@@ -1421,8 +1421,8 @@
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 0
             }
           },
           "competition": {
@@ -1452,8 +1452,8 @@
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             }
           },
           "competition": {
@@ -1483,8 +1483,8 @@
               "away": 0
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             }
           },
           "competition": {
@@ -1494,7 +1494,7 @@
         },
         {
           "utcDate": "2026-12-30T20:15:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "homeTeam": {
             "id": 58,
@@ -1507,11 +1507,11 @@
             "shortName": "Liverpool"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1525,7 +1525,7 @@
         },
         {
           "utcDate": "2026-12-30T20:15:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "homeTeam": {
             "id": 349,
@@ -1538,11 +1538,11 @@
             "shortName": "Chelsea"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -6835,18 +6835,18 @@
     },
     "liverpool": {
       "nextFixture": {
-        "utcDate": "2026-12-30T20:15:00Z",
+        "utcDate": "2027-01-02T15:00:00Z",
         "status": "TIMED",
-        "matchday": 18,
+        "matchday": 19,
         "homeTeam": {
-          "id": 58,
-          "name": "Aston Villa FC",
-          "shortName": "Aston Villa"
-        },
-        "awayTeam": {
           "id": 64,
           "name": "Liverpool FC",
           "shortName": "Liverpool"
+        },
+        "awayTeam": {
+          "id": 1076,
+          "name": "Coventry City FC",
+          "shortName": "Coventry City"
         },
         "score": {
           "winner": null,
