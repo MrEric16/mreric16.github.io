@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T20:58:26.592611Z",
+  "generatedAt": "2026-12-30T21:13:55.364576Z",
   "standings": {
     "PL": [
       {
@@ -39,7 +39,7 @@
         "d": 7,
         "l": 3,
         "gf": 33,
-        "ga": 23,
+        "ga": 24,
         "pts": 31
       },
       {
@@ -58,7 +58,7 @@
         "w": 8,
         "d": 6,
         "l": 4,
-        "gf": 24,
+        "gf": 25,
         "ga": 19,
         "pts": 30
       },
@@ -73,24 +73,34 @@
         "pts": 29
       },
       {
-        "name": "Newcastle",
-        "pld": 18,
-        "w": 8,
-        "d": 4,
-        "l": 6,
-        "gf": 28,
-        "ga": 24,
-        "pts": 28
-      },
-      {
         "name": "Chelsea",
         "pld": 18,
-        "w": 8,
-        "d": 3,
+        "w": 9,
+        "d": 2,
         "l": 7,
-        "gf": 33,
+        "gf": 34,
         "ga": 30,
-        "pts": 27
+        "pts": 29
+      },
+      {
+        "name": "Newcastle",
+        "pld": 18,
+        "w": 7,
+        "d": 5,
+        "l": 6,
+        "gf": 28,
+        "ga": 25,
+        "pts": 26
+      },
+      {
+        "name": "Bournemouth",
+        "pld": 18,
+        "w": 7,
+        "d": 5,
+        "l": 6,
+        "gf": 23,
+        "ga": 23,
+        "pts": 26
       },
       {
         "name": "Hull City",
@@ -113,14 +123,14 @@
         "pts": 24
       },
       {
-        "name": "Bournemouth",
+        "name": "Nottingham",
         "pld": 18,
-        "w": 6,
-        "d": 6,
-        "l": 6,
-        "gf": 22,
-        "ga": 23,
-        "pts": 24
+        "w": 4,
+        "d": 7,
+        "l": 7,
+        "gf": 19,
+        "ga": 25,
+        "pts": 19
       },
       {
         "name": "Everton",
@@ -133,14 +143,14 @@
         "pts": 19
       },
       {
-        "name": "Nottingham",
+        "name": "Man United",
         "pld": 18,
         "w": 4,
-        "d": 6,
-        "l": 8,
-        "gf": 18,
-        "ga": 25,
-        "pts": 18
+        "d": 5,
+        "l": 9,
+        "gf": 25,
+        "ga": 35,
+        "pts": 17
       },
       {
         "name": "Sunderland",
@@ -149,17 +159,7 @@
         "d": 5,
         "l": 9,
         "gf": 16,
-        "ga": 26,
-        "pts": 17
-      },
-      {
-        "name": "Man United",
-        "pld": 18,
-        "w": 4,
-        "d": 5,
-        "l": 9,
-        "gf": 24,
-        "ga": 35,
+        "ga": 27,
         "pts": 17
       },
       {
@@ -173,26 +173,6 @@
         "pts": 16
       },
       {
-        "name": "Crystal Palace",
-        "pld": 18,
-        "w": 3,
-        "d": 5,
-        "l": 10,
-        "gf": 23,
-        "ga": 39,
-        "pts": 14
-      },
-      {
-        "name": "Ipswich Town",
-        "pld": 18,
-        "w": 3,
-        "d": 5,
-        "l": 10,
-        "gf": 18,
-        "ga": 35,
-        "pts": 14
-      },
-      {
         "name": "Fulham",
         "pld": 18,
         "w": 2,
@@ -200,6 +180,26 @@
         "l": 9,
         "gf": 16,
         "ga": 29,
+        "pts": 13
+      },
+      {
+        "name": "Crystal Palace",
+        "pld": 18,
+        "w": 3,
+        "d": 4,
+        "l": 11,
+        "gf": 23,
+        "ga": 40,
+        "pts": 13
+      },
+      {
+        "name": "Ipswich Town",
+        "pld": 18,
+        "w": 3,
+        "d": 4,
+        "l": 11,
+        "gf": 18,
+        "ga": 36,
         "pts": 13
       }
     ],
@@ -1448,7 +1448,7 @@
             "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 1,
+              "home": 2,
               "away": 0
             },
             "halfTime": {
@@ -1476,11 +1476,11 @@
             "shortName": "Bournemouth"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": 0,
@@ -1538,15 +1538,15 @@
             "shortName": "Chelsea"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 0,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             }
           },
           "competition": {
