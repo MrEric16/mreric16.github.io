@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T11:39:12.769865+00:00",
+  "generatedAt": "2026-12-30T11:54:36.533398+00:00",
   "standings": [
     {
       "team": "CSKA",
@@ -206,6 +206,18 @@
       "points": 113
     },
     {
+      "team": "Sibir",
+      "played": 38,
+      "won": 40,
+      "otWon": 15,
+      "soWon": 1,
+      "soLost": 1,
+      "otLost": 2,
+      "lost": 0,
+      "gf": 92,
+      "points": 115
+    },
+    {
       "team": "Dragons",
       "played": 38,
       "won": 38,
@@ -218,28 +230,16 @@
       "points": 111
     },
     {
-      "team": "Sibir",
-      "played": 36,
-      "won": 39,
-      "otWon": 14,
-      "soWon": 1,
-      "soLost": 1,
-      "otLost": 2,
-      "lost": 0,
-      "gf": 89,
-      "points": 111
-    },
-    {
       "team": "Admiral",
       "played": 34,
-      "won": 39,
+      "won": 40,
       "otWon": 11,
       "soWon": 2,
       "soLost": 1,
       "otLost": 4,
       "lost": 0,
-      "gf": 93,
-      "points": 109
+      "gf": 94,
+      "points": 111
     },
     {
       "team": "HC Sochi",
@@ -268,26 +268,20 @@
   ],
   "fixtures": [
     {
-      "home": "Admiral",
-      "away": "Sibir",
-      "start": "2026-12-30T14:30:00+05:00",
-      "tbc": false
-    },
-    {
       "home": "Avtomobilist",
       "away": "Metallurg Mg",
       "start": "2026-12-30T19:00:00+05:00",
       "tbc": false
     },
     {
-      "home": "Lokomotiv",
-      "away": "Ak Bars",
+      "home": "Torpedo",
+      "away": "Severstal",
       "start": "2026-12-30T21:30:00+05:00",
       "tbc": false
     },
     {
-      "home": "Torpedo",
-      "away": "Severstal",
+      "home": "Lokomotiv",
+      "away": "Ak Bars",
       "start": "2026-12-30T21:30:00+05:00",
       "tbc": false
     },
@@ -2135,6 +2129,15 @@
     }
   ],
   "results": [
+    {
+      "home": "Admiral",
+      "away": "Sibir",
+      "start": "2026-12-30T14:30:00+05:00",
+      "homeScore": 1,
+      "awayScore": 3,
+      "finished": true,
+      "tbc": false
+    },
     {
       "home": "Amur",
       "away": "HC Sochi",
