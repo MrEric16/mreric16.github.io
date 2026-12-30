@@ -10,7 +10,7 @@
 [uae-tsdb] TheSportsDB returned nothing; file untouched
 TSDB_FALLBACK_FAILED
 [uae-365] results: paging={"previousPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866886&direction=-1", "nextPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866917&direction=1"}
-[uae-365]   game Jazira Abu Dhabi 4.0-1.0 Baniyas 2026-12-30T20:45:00+05:00 st=4/Just Ended
+[uae-365]   game Jazira Abu Dhabi 4.0-1.0 Baniyas 2026-12-30T20:45:00+05:00 st=4/Ended
 [uae-365]   game Al-Wahda 2.0-0.0 Hatta Club 2026-12-30T17:55:00+05:00 st=4/Ended
 [uae-365]   game Shabab Al Ahly 2.0-3.0 Kalba 2026-12-30T17:55:00+05:00 st=4/Ended
 [uae-365]   game Al Ain 3.0-0.0 Ajman Club 2026-12-29T20:45:00+05:00 st=4/Ended
@@ -116,7 +116,7 @@ TSDB_FALLBACK_FAILED
 [uae-365]   game Al Ain 4.0-0.0 Dibba Al Fujairah 2026-05-16T20:30:00+05:00 st=4/Ended
 [uae-365]   game Shabab Al Ahly 1.0-1.0 Al Bataeh 2026-05-16T20:30:00+05:00 st=4/Ended
 [uae-365] results: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=105
-[uae-365]   sample: {"startTime": "2026-12-30T20:45:00+05:00", "statusGroup": 4, "statusText": "Just Ended", "shortStatusText": "Just Ended"} home=Jazira Abu Dhabi 4.0 away=Baniyas 1.0
+[uae-365]   sample: {"startTime": "2026-12-30T20:45:00+05:00", "statusGroup": 4, "statusText": "Ended", "shortStatusText": "Ended"} home=Jazira Abu Dhabi 4.0 away=Baniyas 1.0
 [uae-tsdb] UNMAPPED team name: 'Dibba Al Fujairah'
 [uae-tsdb] UNMAPPED team name: 'Al Bataeh'
 [uae-tsdb] UNMAPPED team name: 'Al Bataeh'
