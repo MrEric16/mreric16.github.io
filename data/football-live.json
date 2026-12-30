@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T19:42:56.815240Z",
+  "generatedAt": "2026-12-30T19:58:00.608543Z",
   "standings": {
     "PL": [
       {
@@ -8,8 +8,8 @@
         "w": 11,
         "d": 6,
         "l": 1,
-        "gf": 29,
-        "ga": 15,
+        "gf": 30,
+        "ga": 16,
         "pts": 39
       },
       {
@@ -73,6 +73,16 @@
         "pts": 28
       },
       {
+        "name": "Newcastle",
+        "pld": 18,
+        "w": 8,
+        "d": 4,
+        "l": 6,
+        "gf": 27,
+        "ga": 23,
+        "pts": 28
+      },
+      {
         "name": "Chelsea",
         "pld": 17,
         "w": 8,
@@ -80,16 +90,6 @@
         "l": 7,
         "gf": 33,
         "ga": 30,
-        "pts": 26
-      },
-      {
-        "name": "Newcastle",
-        "pld": 18,
-        "w": 7,
-        "d": 5,
-        "l": 6,
-        "gf": 26,
-        "ga": 23,
         "pts": 26
       },
       {
@@ -123,16 +123,6 @@
         "pts": 24
       },
       {
-        "name": "Nottingham",
-        "pld": 18,
-        "w": 4,
-        "d": 7,
-        "l": 7,
-        "gf": 17,
-        "ga": 23,
-        "pts": 19
-      },
-      {
         "name": "Everton",
         "pld": 18,
         "w": 4,
@@ -141,6 +131,16 @@
         "gf": 18,
         "ga": 25,
         "pts": 19
+      },
+      {
+        "name": "Nottingham",
+        "pld": 18,
+        "w": 4,
+        "d": 6,
+        "l": 8,
+        "gf": 17,
+        "ga": 24,
+        "pts": 18
       },
       {
         "name": "Sunderland",
@@ -178,8 +178,8 @@
         "w": 2,
         "d": 8,
         "l": 8,
-        "gf": 15,
-        "ga": 27,
+        "gf": 16,
+        "ga": 28,
         "pts": 14
       },
       {
@@ -1355,8 +1355,8 @@
             "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
-              "away": 0
+              "home": 1,
+              "away": 1
             },
             "halfTime": {
               "home": null,
@@ -1414,10 +1414,10 @@
             "shortName": "Nottingham"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 0,
+              "home": 2,
               "away": 0
             },
             "halfTime": {
