@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-30T19:27:53.255402Z",
+  "generatedAt": "2026-12-30T19:42:56.815240Z",
   "standings": {
     "PL": [
       {
         "name": "Arsenal",
-        "pld": 17,
+        "pld": 18,
         "w": 11,
-        "d": 5,
+        "d": 6,
         "l": 1,
         "gf": 29,
         "ga": 15,
-        "pts": 38
+        "pts": 39
       },
       {
         "name": "Man City",
@@ -53,6 +53,16 @@
         "pts": 30
       },
       {
+        "name": "Brentford",
+        "pld": 18,
+        "w": 7,
+        "d": 8,
+        "l": 3,
+        "gf": 30,
+        "ga": 17,
+        "pts": 29
+      },
+      {
         "name": "Aston Villa",
         "pld": 17,
         "w": 7,
@@ -61,16 +71,6 @@
         "gf": 31,
         "ga": 23,
         "pts": 28
-      },
-      {
-        "name": "Brentford",
-        "pld": 17,
-        "w": 6,
-        "d": 8,
-        "l": 3,
-        "gf": 29,
-        "ga": 17,
-        "pts": 26
       },
       {
         "name": "Chelsea",
@@ -84,13 +84,13 @@
       },
       {
         "name": "Newcastle",
-        "pld": 17,
+        "pld": 18,
         "w": 7,
-        "d": 4,
+        "d": 5,
         "l": 6,
         "gf": 26,
         "ga": 23,
-        "pts": 25
+        "pts": 26
       },
       {
         "name": "Hull City",
@@ -114,13 +114,23 @@
       },
       {
         "name": "Bournemouth",
-        "pld": 17,
+        "pld": 18,
         "w": 6,
-        "d": 5,
+        "d": 6,
         "l": 6,
         "gf": 22,
         "ga": 23,
-        "pts": 23
+        "pts": 24
+      },
+      {
+        "name": "Nottingham",
+        "pld": 18,
+        "w": 4,
+        "d": 7,
+        "l": 7,
+        "gf": 17,
+        "ga": 23,
+        "pts": 19
       },
       {
         "name": "Everton",
@@ -133,64 +143,54 @@
         "pts": 19
       },
       {
-        "name": "Nottingham",
-        "pld": 17,
-        "w": 4,
-        "d": 6,
-        "l": 7,
-        "gf": 17,
-        "ga": 23,
-        "pts": 18
-      },
-      {
         "name": "Sunderland",
-        "pld": 17,
+        "pld": 18,
         "w": 4,
         "d": 5,
-        "l": 8,
+        "l": 9,
         "gf": 16,
-        "ga": 25,
+        "ga": 26,
+        "pts": 17
+      },
+      {
+        "name": "Man United",
+        "pld": 18,
+        "w": 4,
+        "d": 5,
+        "l": 9,
+        "gf": 24,
+        "ga": 35,
         "pts": 17
       },
       {
         "name": "Coventry City",
-        "pld": 17,
+        "pld": 18,
         "w": 5,
         "d": 1,
-        "l": 11,
+        "l": 12,
         "gf": 18,
-        "ga": 37,
+        "ga": 38,
         "pts": 16
       },
       {
-        "name": "Man United",
-        "pld": 17,
-        "w": 3,
-        "d": 5,
-        "l": 9,
-        "gf": 23,
-        "ga": 35,
-        "pts": 14
-      },
-      {
         "name": "Fulham",
-        "pld": 17,
+        "pld": 18,
         "w": 2,
-        "d": 7,
+        "d": 8,
         "l": 8,
         "gf": 15,
         "ga": 27,
-        "pts": 13
+        "pts": 14
       },
       {
         "name": "Crystal Palace",
-        "pld": 17,
+        "pld": 18,
         "w": 3,
-        "d": 4,
+        "d": 5,
         "l": 10,
         "gf": 23,
         "ga": 39,
-        "pts": 13
+        "pts": 14
       },
       {
         "name": "Ipswich Town",
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2026-12-30T19:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "homeTeam": {
             "id": 63,
@@ -1352,11 +1352,11 @@
             "shortName": "Arsenal"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1370,7 +1370,7 @@
         },
         {
           "utcDate": "2026-12-30T19:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "homeTeam": {
             "id": 1076,
@@ -1383,11 +1383,11 @@
             "shortName": "Brentford"
           },
           "score": {
-            "winner": null,
+            "winner": "AWAY_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 1
             },
             "halfTime": {
               "home": null,
@@ -1401,7 +1401,7 @@
         },
         {
           "utcDate": "2026-12-30T19:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "homeTeam": {
             "id": 67,
@@ -1414,11 +1414,11 @@
             "shortName": "Nottingham"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1432,7 +1432,7 @@
         },
         {
           "utcDate": "2026-12-30T19:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "homeTeam": {
             "id": 66,
@@ -1445,11 +1445,11 @@
             "shortName": "Sunderland"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1463,7 +1463,7 @@
         },
         {
           "utcDate": "2026-12-30T19:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "homeTeam": {
             "id": 354,
@@ -1476,11 +1476,11 @@
             "shortName": "Bournemouth"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -6271,18 +6271,18 @@
     }
   },
   "arsenalNextFixture": {
-    "utcDate": "2026-12-30T19:30:00Z",
+    "utcDate": "2027-01-02T15:00:00Z",
     "status": "TIMED",
-    "matchday": 18,
+    "matchday": 19,
     "homeTeam": {
-      "id": 63,
-      "name": "Fulham FC",
-      "shortName": "Fulham"
-    },
-    "awayTeam": {
       "id": 57,
       "name": "Arsenal FC",
       "shortName": "Arsenal"
+    },
+    "awayTeam": {
+      "id": 349,
+      "name": "Ipswich Town FC",
+      "shortName": "Ipswich Town"
     },
     "score": {
       "winner": null,
@@ -6771,18 +6771,18 @@
   "clubFixtures": {
     "man_utd": {
       "nextFixture": {
-        "utcDate": "2026-12-30T19:30:00Z",
+        "utcDate": "2027-01-02T12:30:00Z",
         "status": "TIMED",
-        "matchday": 18,
+        "matchday": 19,
         "homeTeam": {
+          "id": 397,
+          "name": "Brighton & Hove Albion FC",
+          "shortName": "Brighton Hove"
+        },
+        "awayTeam": {
           "id": 66,
           "name": "Manchester United FC",
           "shortName": "Man United"
-        },
-        "awayTeam": {
-          "id": 71,
-          "name": "Sunderland AFC",
-          "shortName": "Sunderland"
         },
         "score": {
           "winner": null,
