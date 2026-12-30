@@ -161,6 +161,5 @@ TSDB_FALLBACK_FAILED
 [uae-365]   game Ajman Club -1.0--1.0 Al Ain 2027-02-21T22:15:00+05:00 st=2/Sched.
 [uae-365] fixtures: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=35
 [uae-365]   sample: {"startTime": "2027-01-02T17:55:00+05:00", "statusGroup": 2, "statusText": "Scheduled", "shortStatusText": "Sched."} home=Al Dhafra -1.0 away=Ajman Club -1.0
-[uae-365] NEW RESULT Al Jazira Club 4-1 Baniyas SC 2026-12-30T20:45:00+05:00
 [uae-365] 5 fixture(s) overdue with no result; NOT advancing generatedAt
-[uae-365] wrote data/uae-league-live.json: 84 results, 40 fixtures, 1 new
+[uae-365] wrote data/uae-league-live.json: 84 results, 40 fixtures, 0 new
