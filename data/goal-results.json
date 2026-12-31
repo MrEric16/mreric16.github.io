@@ -1,28 +1,6 @@
 {
-  "generatedAt": "2026-12-31T02:01:32.087655Z",
+  "generatedAt": "2026-12-31T02:05:15.277098Z",
   "results": [
-    {
-      "url": "https://www.goal.com/en/match/lecce-vs-juventus/e7cHtVoAb-2FZQqOvCJ_T",
-      "date": "2026-10-25",
-      "home": "Lecce",
-      "away": "Juventus",
-      "htHome": 0,
-      "htAway": 2,
-      "ftHome": 0,
-      "ftAway": 2,
-      "homeGoals": [],
-      "awayGoals": [
-        {
-          "scorer": "W. McKennie",
-          "minute": 29
-        },
-        {
-          "scorer": "D. Luiz",
-          "minute": 41
-        }
-      ],
-      "competition": "juventus"
-    },
     {
       "url": "https://www.goal.com/en/match/roma-vs-monza/yvKoMgzmySdzT0VnoViNA",
       "date": "2026-11-29",
@@ -7891,6 +7869,29 @@
         }
       ],
       "competition": "inter-milan"
+    },
+    {
+      "url": "https://www.goal.com/en/match/marseille-vs-paris-fc/mU8lJYkkbtdxRQtTw_Ln_",
+      "date": null,
+      "home": "Marseille",
+      "away": "Paris Fc",
+      "htHome": 1,
+      "htAway": 2,
+      "ftHome": 2,
+      "ftAway": 3,
+      "homeGoals": [
+        {
+          "scorer": "A. Gouiri",
+          "minute": 8
+        }
+      ],
+      "awayGoals": [
+        {
+          "scorer": "L. Sinayoko",
+          "minute": 1
+        }
+      ],
+      "competition": "marseille"
     }
   ],
   "scorerParseRetryCounts": {
@@ -7918,7 +7919,6 @@
     "https://www.goal.com/en/match/rennes-vs-brest/p2301CXbxZxM2Lh_9-Yvc": 1,
     "https://www.goal.com/en/match/sevilla-vs-malaga/zIclSM9HFL234weoLsjVG": 1,
     "https://www.goal.com/en/match/venezia-vs-sassuolo/z1WgJyLMzwA1KXepYESFr": 1,
-    "https://www.goal.com/en/match/fiorentina-vs-cagliari/Tlwsbk_yYNvtoY_OQie68": 1,
-    "https://www.goal.com/en/match/marseille-vs-paris-fc/mU8lJYkkbtdxRQtTw_Ln_": 2
+    "https://www.goal.com/en/match/fiorentina-vs-cagliari/Tlwsbk_yYNvtoY_OQie68": 1
   }
 }
