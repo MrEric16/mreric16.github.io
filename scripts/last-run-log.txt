@@ -1,7 +1,6 @@
-[scrape] Run started. Today (Tashkent): 2026-12-31  Window end: 2027-01-14
+[scrape] Run started. Today (Tashkent): 2027-01-01  Window end: 2027-01-15
 [scrape] NOTE: switched from per-category listing pages to afisha.uz's calendar view (one real day at a time, via Playwright) -- the old approach could only ever see whatever was on the current front page of each category, missing anything pushed down by newer posts. The calendar view asks for each specific date directly instead.
-[scrape] calendar 2026-12-31: 43 new event URLs discovered
-[scrape] calendar 2027-01-01: 11 new event URLs discovered
+[scrape] calendar 2027-01-01: 38 new event URLs discovered
 [scrape] calendar 2027-01-02: 13 new event URLs discovered
 [scrape] calendar 2027-01-03: 4 new event URLs discovered
 [scrape] calendar 2027-01-04: 5 new event URLs discovered
@@ -10,16 +9,17 @@
 [scrape] calendar 2027-01-07: 4 new event URLs discovered
 [scrape] calendar 2027-01-08: 5 new event URLs discovered
 [scrape] calendar 2027-01-09: 4 new event URLs discovered
-[scrape] exhibitions listing: EXCLUDED '/ru/exhibitions/2026/12/04/prujinki' on link text 'Выставка Серика Куттимуратова «Пружинки. Случаи»\n5 декабря – 1 февраля 2027\nkino'
-[scrape] exhibitions listing page (supplementary): 8 new event URLs discovered, 19 total exhibition links seen on page
+[scrape] calendar 2027-01-10: 3 new event URLs discovered
+[scrape] exhibitions listing: EXCLUDED '/ru/exhibitions/2026/12/04/prujinki' on link text 'Выставка Серика Куттимуратова «Пружинки. Случаи»\n5 декабря 2026 – 1 февраля\nkino'
+[scrape] exhibitions listing page (supplementary): 9 new event URLs discovered, 19 total exhibition links seen on page
 [scrape]   TARGET CHECK 'our-heritage': NOT FOUND in any href on the rendered page
 [scrape]   TARGET CHECK 'photo-chronicle-xx': NOT FOUND in any href on the rendered page
-[scrape] calendar discovery complete: 103 unique event URLs to check
-[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/31/azurny3112 title='Новогодняя ночь в Azur Terrace Garden' title_hits=[] text_hits=[]
-[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/31/plovistanny title='Новогодняя вечеринка Plovistan' title_hits=[] text_hits=[]
-[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/29/beldersoy-resort title='Новогодняя ночь' title_hits=[] text_hits=[]
-[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/24/salama3112 title='Новогодняя ночь в Salama' title_hits=[] text_hits=[]
-[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/24/gost3112 title='Новогодняя ночь «по ГОСТу»' title_hits=[] text_hits=[]
+[scrape] calendar discovery complete: 91 unique event URLs to check
+[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/31/azurpohmel title='«Похмел Party» в Azur Terrace Garden' title_hits=[] text_hits=[]
+[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/31/khanpohmel title='«Похмел Party» в Khan Chapan' title_hits=[] text_hits=[]
+[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/31/hangover0101 title='Вечеринка Hangover Party' title_hits=[] text_hits=[]
+[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/29/midnight2912 title='Вечеринки в Midnight' title_hits=[] text_hits=[]
+[scrape]   DROP DIAG https://www.afisha.uz/ru/restaurants/2026/12/23/gate-ny title='Новогодняя ночь в Gate' title_hits=[] text_hits=[]
 [scrape]   'Выставка «Параллели»': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Выставка «В свете Прованса и импрессионизма»': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Персональная выставка Аси Lucky «Я в тебя влюблён»': no dates found in window (no schedule/date-range parsed) -- kept 0 events
@@ -37,15 +37,15 @@
 [scrape]   'Новогодний фестиваль на улице Тараса Шевченко': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Новогодние празднества на гастрономических улицах': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Новогодние вечера в Nebesa Boutique Hotel': no dates found in window (no schedule/date-range parsed) -- kept 0 events
-[scrape]   'Зимний городской лагерь London School': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Выставка CAEx Food & Horeca 2027': no dates found in window (no schedule/date-range parsed) -- kept 0 events
+[scrape]   'Выставка CAEx Mebel & Décor 2027': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Узбекистан привезет Заамин на Венецианскую биеннале 2027 года': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Бухарская биеннале 2027 объявила тему второго сезона и первых участников': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'В Ташкенте проходит выставка «Кто мы?», посвященная 30-летию работы Британского совета': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   '«По женской линии»: в пространстве Zanmakon открылась выставка Робии Кадыровой': no dates found in window (no schedule/date-range parsed) -- kept 0 events
 [scrape]   'Бесплатно в музей: в Узбекистане стартовала Неделя музеев': no dates found in window (no schedule/date-range parsed) -- kept 0 events
-[scrape] calendar detail pass complete: 219 events kept from 103 pages checked
-[scrape] calendar detail pass drops: {'checked': 103, 'no_title': 0, 'excluded_or_banned': 25}
+[scrape] calendar detail pass complete: 206 events kept from 91 pages checked
+[scrape] calendar detail pass drops: {'checked': 91, 'no_title': 0, 'excluded_or_banned': 17}
 [scrape] special-tracked: FAILED to fetch or failed content check for https://www.afisha.uz/ru/cinema/2026/07/16/kinoprazdnik-v-sredu
 [scrape] iticket.uz cat=concert: 0 events kept
 [scrape] iticket.uz cat=theatre: 0 events kept
@@ -55,6 +55,6 @@
 [scrape] eventbrite.com: 0 events found (dates NOT yet parsed -- see note in script)
 [scrape]   DEDUP: 0 target entries survived Pass 1
 [scrape]   DEDUP: 0 target entries survived Pass 2 (final)
-[scrape] TOTAL before dedup: 219  |  after dedup: 152
+[scrape] TOTAL before dedup: 206  |  after dedup: 143
 [scrape] Wrote data/events-tashkent.json
-[scrape] translation cache: 555 titles
+[scrape] translation cache: 556 titles
