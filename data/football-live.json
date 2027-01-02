@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T13:27:51.770634Z",
+  "generatedAt": "2027-01-02T13:43:03.654181Z",
   "standings": {
     "PL": [
       {
@@ -15,12 +15,12 @@
       {
         "name": "Brighton Hove",
         "pld": 19,
-        "w": 11,
-        "d": 4,
+        "w": 10,
+        "d": 5,
         "l": 4,
-        "gf": 38,
-        "ga": 12,
-        "pts": 37
+        "gf": 39,
+        "ga": 14,
+        "pts": 35
       },
       {
         "name": "Man City",
@@ -146,11 +146,11 @@
         "name": "Man United",
         "pld": 19,
         "w": 4,
-        "d": 5,
-        "l": 10,
-        "gf": 25,
-        "ga": 36,
-        "pts": 17
+        "d": 6,
+        "l": 9,
+        "gf": 27,
+        "ga": 37,
+        "pts": 18
       },
       {
         "name": "Sunderland",
@@ -227,12 +227,12 @@
       {
         "name": "Atleti",
         "pld": 19,
-        "w": 12,
-        "d": 3,
+        "w": 13,
+        "d": 2,
         "l": 4,
-        "gf": 39,
+        "gf": 40,
         "ga": 22,
-        "pts": 39
+        "pts": 41
       },
       {
         "name": "Real Betis",
@@ -295,16 +295,6 @@
         "pts": 24
       },
       {
-        "name": "Rayo Vallecano",
-        "pld": 18,
-        "w": 6,
-        "d": 4,
-        "l": 8,
-        "gf": 21,
-        "ga": 32,
-        "pts": 22
-      },
-      {
         "name": "Espanyol",
         "pld": 17,
         "w": 5,
@@ -312,6 +302,16 @@
         "l": 6,
         "gf": 19,
         "ga": 17,
+        "pts": 21
+      },
+      {
+        "name": "Rayo Vallecano",
+        "pld": 18,
+        "w": 6,
+        "d": 3,
+        "l": 9,
+        "gf": 21,
+        "ga": 33,
         "pts": 21
       },
       {
@@ -1352,11 +1352,11 @@
             "shortName": "Man United"
           },
           "score": {
-            "winner": "HOME_TEAM",
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
               "home": 1,
-              "away": 0
+              "away": 1
             },
             "halfTime": {
               "home": 1,
@@ -3681,37 +3681,6 @@
     "SA": {
       "fixtures": [
         {
-          "utcDate": "2027-01-02T11:30:00Z",
-          "status": "IN_PLAY",
-          "matchday": 17,
-          "homeTeam": {
-            "id": 104,
-            "name": "Cagliari Calcio",
-            "shortName": "Cagliari"
-          },
-          "awayTeam": {
-            "id": 107,
-            "name": "Genoa CFC",
-            "shortName": "Genoa"
-          },
-          "score": {
-            "winner": "HOME_TEAM",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 1
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 1
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
           "utcDate": "2027-01-02T14:00:00Z",
           "status": "TIMED",
           "matchday": 17,
@@ -3989,9 +3958,71 @@
             "name": "Serie A"
           },
           "venue": null
+        },
+        {
+          "utcDate": "2027-01-05T17:30:00Z",
+          "status": "TIMED",
+          "matchday": 18,
+          "homeTeam": {
+            "id": 107,
+            "name": "Genoa CFC",
+            "shortName": "Genoa"
+          },
+          "awayTeam": {
+            "id": 5911,
+            "name": "AC Monza",
+            "shortName": "Monza"
+          },
+          "score": {
+            "winner": null,
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": null,
+              "away": null
+            },
+            "halfTime": {
+              "home": null,
+              "away": null
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
         }
       ],
       "results": [
+        {
+          "utcDate": "2027-01-02T11:30:00Z",
+          "status": "FINISHED",
+          "matchday": 17,
+          "homeTeam": {
+            "id": 104,
+            "name": "Cagliari Calcio",
+            "shortName": "Cagliari"
+          },
+          "awayTeam": {
+            "id": 107,
+            "name": "Genoa CFC",
+            "shortName": "Genoa"
+          },
+          "score": {
+            "winner": "HOME_TEAM",
+            "duration": "REGULAR",
+            "fullTime": {
+              "home": 2,
+              "away": 1
+            },
+            "halfTime": {
+              "home": 1,
+              "away": 1
+            }
+          },
+          "competition": {
+            "name": "Serie A"
+          },
+          "venue": null
+        },
         {
           "utcDate": "2026-12-20T19:45:00Z",
           "status": "FINISHED",
@@ -4419,37 +4450,6 @@
             "halfTime": {
               "home": 1,
               "away": 0
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-13T14:00:00Z",
-          "status": "FINISHED",
-          "matchday": 15,
-          "homeTeam": {
-            "id": 108,
-            "name": "FC Internazionale Milano",
-            "shortName": "Inter"
-          },
-          "awayTeam": {
-            "id": 586,
-            "name": "Torino FC",
-            "shortName": "Torino"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 3,
-              "away": 3
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 2
             }
           },
           "competition": {
