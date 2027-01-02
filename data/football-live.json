@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T12:57:42.156639Z",
+  "generatedAt": "2027-01-02T13:12:47.268736Z",
   "standings": {
     "PL": [
       {
@@ -226,13 +226,13 @@
       },
       {
         "name": "Atleti",
-        "pld": 18,
+        "pld": 19,
         "w": 12,
-        "d": 2,
+        "d": 3,
         "l": 4,
         "gf": 39,
         "ga": 22,
-        "pts": 38
+        "pts": 39
       },
       {
         "name": "Real Betis",
@@ -295,6 +295,16 @@
         "pts": 24
       },
       {
+        "name": "Rayo Vallecano",
+        "pld": 18,
+        "w": 6,
+        "d": 4,
+        "l": 8,
+        "gf": 21,
+        "ga": 32,
+        "pts": 22
+      },
+      {
         "name": "Espanyol",
         "pld": 17,
         "w": 5,
@@ -302,16 +312,6 @@
         "l": 6,
         "gf": 19,
         "ga": 17,
-        "pts": 21
-      },
-      {
-        "name": "Rayo Vallecano",
-        "pld": 17,
-        "w": 6,
-        "d": 3,
-        "l": 8,
-        "gf": 21,
-        "ga": 32,
         "pts": 21
       },
       {
@@ -2120,7 +2120,7 @@
       "fixtures": [
         {
           "utcDate": "2027-01-02T13:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 18,
           "homeTeam": {
             "id": 87,
@@ -2133,11 +2133,11 @@
             "shortName": "Atleti"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
