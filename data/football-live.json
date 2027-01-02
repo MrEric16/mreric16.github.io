@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T13:58:07.500215Z",
+  "generatedAt": "2027-01-02T14:13:14.343192Z",
   "standings": {
     "PL": [
       {
@@ -15,12 +15,12 @@
       {
         "name": "Brighton Hove",
         "pld": 19,
-        "w": 10,
-        "d": 5,
+        "w": 11,
+        "d": 4,
         "l": 4,
-        "gf": 39,
+        "gf": 40,
         "ga": 14,
-        "pts": 35
+        "pts": 37
       },
       {
         "name": "Man City",
@@ -146,11 +146,11 @@
         "name": "Man United",
         "pld": 19,
         "w": 4,
-        "d": 6,
-        "l": 9,
+        "d": 5,
+        "l": 10,
         "gf": 27,
-        "ga": 37,
-        "pts": 18
+        "ga": 38,
+        "pts": 17
       },
       {
         "name": "Sunderland",
@@ -590,12 +590,12 @@
     "SA": [
       {
         "name": "Lazio",
-        "pld": 16,
+        "pld": 17,
         "w": 13,
         "d": 3,
-        "l": 0,
+        "l": 1,
         "gf": 40,
-        "ga": 15,
+        "ga": 16,
         "pts": 42
       },
       {
@@ -679,6 +679,16 @@
         "pts": 23
       },
       {
+        "name": "Torino",
+        "pld": 17,
+        "w": 6,
+        "d": 4,
+        "l": 7,
+        "gf": 23,
+        "ga": 25,
+        "pts": 22
+      },
+      {
         "name": "Napoli",
         "pld": 16,
         "w": 5,
@@ -697,16 +707,6 @@
         "gf": 13,
         "ga": 23,
         "pts": 20
-      },
-      {
-        "name": "Torino",
-        "pld": 16,
-        "w": 5,
-        "d": 4,
-        "l": 7,
-        "gf": 22,
-        "ga": 25,
-        "pts": 19
       },
       {
         "name": "Monza",
@@ -729,6 +729,16 @@
         "pts": 17
       },
       {
+        "name": "Fiorentina",
+        "pld": 17,
+        "w": 4,
+        "d": 3,
+        "l": 10,
+        "gf": 22,
+        "ga": 34,
+        "pts": 15
+      },
+      {
         "name": "Sassuolo",
         "pld": 16,
         "w": 4,
@@ -749,16 +759,6 @@
         "pts": 13
       },
       {
-        "name": "Fiorentina",
-        "pld": 16,
-        "w": 3,
-        "d": 3,
-        "l": 10,
-        "gf": 21,
-        "ga": 34,
-        "pts": 12
-      },
-      {
         "name": "Udinese",
         "pld": 16,
         "w": 3,
@@ -769,16 +769,6 @@
         "pts": 12
       },
       {
-        "name": "Venezia FC",
-        "pld": 16,
-        "w": 3,
-        "d": 2,
-        "l": 11,
-        "gf": 11,
-        "ga": 28,
-        "pts": 11
-      },
-      {
         "name": "Parma",
         "pld": 16,
         "w": 3,
@@ -786,6 +776,16 @@
         "l": 11,
         "gf": 12,
         "ga": 30,
+        "pts": 11
+      },
+      {
+        "name": "Venezia FC",
+        "pld": 17,
+        "w": 3,
+        "d": 2,
+        "l": 12,
+        "gf": 11,
+        "ga": 29,
         "pts": 11
       }
     ],
@@ -1352,10 +1352,10 @@
             "shortName": "Man United"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 2,
+              "home": 3,
               "away": 2
             },
             "halfTime": {
@@ -3682,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2027-01-02T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 586,
@@ -3695,11 +3695,11 @@
             "shortName": "Venezia FC"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -3713,7 +3713,7 @@
         },
         {
           "utcDate": "2027-01-02T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 99,
@@ -3726,11 +3726,11 @@
             "shortName": "Lazio"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
