@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T12:27:26.038790Z",
+  "generatedAt": "2027-01-02T12:42:40.171381Z",
   "standings": {
     "PL": [
       {
@@ -13,6 +13,16 @@
         "pts": 41
       },
       {
+        "name": "Brighton Hove",
+        "pld": 19,
+        "w": 11,
+        "d": 4,
+        "l": 4,
+        "gf": 38,
+        "ga": 12,
+        "pts": 37
+      },
+      {
         "name": "Man City",
         "pld": 18,
         "w": 10,
@@ -21,16 +31,6 @@
         "gf": 34,
         "ga": 22,
         "pts": 35
-      },
-      {
-        "name": "Brighton Hove",
-        "pld": 18,
-        "w": 10,
-        "d": 4,
-        "l": 4,
-        "gf": 37,
-        "ga": 12,
-        "pts": 34
       },
       {
         "name": "Leeds United",
@@ -144,12 +144,12 @@
       },
       {
         "name": "Man United",
-        "pld": 18,
+        "pld": 19,
         "w": 4,
         "d": 5,
-        "l": 9,
+        "l": 10,
         "gf": 25,
-        "ga": 35,
+        "ga": 36,
         "pts": 17
       },
       {
@@ -689,6 +689,16 @@
         "pts": 21
       },
       {
+        "name": "Cagliari",
+        "pld": 17,
+        "w": 6,
+        "d": 2,
+        "l": 9,
+        "gf": 13,
+        "ga": 23,
+        "pts": 20
+      },
+      {
         "name": "Torino",
         "pld": 16,
         "w": 5,
@@ -709,24 +719,14 @@
         "pts": 19
       },
       {
-        "name": "Cagliari",
-        "pld": 17,
-        "w": 5,
-        "d": 3,
-        "l": 9,
-        "gf": 12,
-        "ga": 23,
-        "pts": 18
-      },
-      {
         "name": "Genoa",
         "pld": 17,
         "w": 5,
-        "d": 3,
-        "l": 9,
+        "d": 2,
+        "l": 10,
         "gf": 16,
-        "ga": 28,
-        "pts": 18
+        "ga": 29,
+        "pts": 17
       },
       {
         "name": "Sassuolo",
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2027-01-02T12:30:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 19,
           "homeTeam": {
             "id": 397,
@@ -1352,11 +1352,11 @@
             "shortName": "Man United"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -3695,10 +3695,10 @@
             "shortName": "Genoa"
           },
           "score": {
-            "winner": "DRAW",
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": 1,
+              "home": 2,
               "away": 1
             },
             "halfTime": {
@@ -6771,18 +6771,18 @@
   "clubFixtures": {
     "man_utd": {
       "nextFixture": {
-        "utcDate": "2027-01-02T12:30:00Z",
+        "utcDate": "2027-01-07T20:00:00Z",
         "status": "TIMED",
-        "matchday": 19,
+        "matchday": 20,
         "homeTeam": {
-          "id": 397,
-          "name": "Brighton & Hove Albion FC",
-          "shortName": "Brighton Hove"
-        },
-        "awayTeam": {
           "id": 66,
           "name": "Manchester United FC",
           "shortName": "Man United"
+        },
+        "awayTeam": {
+          "id": 67,
+          "name": "Newcastle United FC",
+          "shortName": "Newcastle"
         },
         "score": {
           "winner": null,
