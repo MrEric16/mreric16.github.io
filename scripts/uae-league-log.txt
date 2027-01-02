@@ -124,8 +124,8 @@ TSDB_FALLBACK_FAILED
 [uae-tsdb] UNMAPPED team name: 'Dibba Al Fujairah'
 [uae-tsdb] UNMAPPED team name: 'Al Bataeh'
 [uae-365] fixtures: paging={"previousPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4866875&direction=-1", "nextPage": "/web/games/?langId=1&timezoneId=32&userCountryId=8&apptype=5&competitions=549&games=1&aftergame=4890878&direction=1"}
-[uae-365]   game Al Dhafra -1.0--1.0 Ajman Club 2027-01-02T17:55:00+05:00 st=2/Sched.
-[uae-365]   game Dubai United -1.0--1.0 Al Ain 2027-01-02T17:55:00+05:00 st=2/Sched.
+[uae-365]   game Al Dhafra 1.0-0.0 Ajman Club 2027-01-02T17:55:00+05:00 st=3/1st Half
+[uae-365]   game Dubai United 0.0-1.0 Al Ain 2027-01-02T17:55:00+05:00 st=3/1st Half
 [uae-365]   game Al Wasl -1.0--1.0 Al Nasr Dubai 2027-01-02T20:45:00+05:00 st=2/Sched.
 [uae-365]   game Baniyas -1.0--1.0 Sharjah SC 2027-01-03T17:55:00+05:00 st=2/Sched.
 [uae-365]   game Khor Fakkan -1.0--1.0 Kalba 2027-01-03T17:55:00+05:00 st=2/Sched.
@@ -160,6 +160,6 @@ TSDB_FALLBACK_FAILED
 [uae-365]   game Al-Wahda -1.0--1.0 Khor Fakkan 2027-02-21T22:15:00+05:00 st=2/Sched.
 [uae-365]   game Ajman Club -1.0--1.0 Al Ain 2027-02-21T22:15:00+05:00 st=2/Sched.
 [uae-365] fixtures: keys=['lastUpdateId', 'requestedUpdateId', 'ttl', 'paging', 'summary', 'roundFilters', 'sports', 'countries'] games=35
-[uae-365]   sample: {"startTime": "2027-01-02T17:55:00+05:00", "statusGroup": 2, "statusText": "Scheduled", "shortStatusText": "Sched."} home=Al Dhafra -1.0 away=Ajman Club -1.0
+[uae-365]   sample: {"startTime": "2027-01-02T17:55:00+05:00", "statusGroup": 3, "statusText": "1st Half", "shortStatusText": "1st Half"} home=Al Dhafra 1.0 away=Ajman Club 0.0
 [uae-365] 5 fixture(s) overdue with no result; NOT advancing generatedAt
 [uae-365] wrote data/uae-league-live.json: 84 results, 40 fixtures, 0 new
