@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2027-01-02T14:58:33.778418Z",
+  "generatedAt": "2027-01-02T15:13:47.384719Z",
   "standings": {
     "PL": [
       {
         "name": "Arsenal",
-        "pld": 18,
+        "pld": 19,
         "w": 12,
-        "d": 5,
+        "d": 6,
         "l": 1,
         "gf": 31,
         "ga": 16,
-        "pts": 41
+        "pts": 42
       },
       {
         "name": "Brighton Hove",
@@ -33,6 +33,16 @@
         "pts": 35
       },
       {
+        "name": "Liverpool",
+        "pld": 19,
+        "w": 9,
+        "d": 7,
+        "l": 3,
+        "gf": 29,
+        "ga": 19,
+        "pts": 34
+      },
+      {
         "name": "Leeds United",
         "pld": 19,
         "w": 9,
@@ -43,23 +53,13 @@
         "pts": 33
       },
       {
-        "name": "Liverpool",
-        "pld": 18,
-        "w": 9,
-        "d": 6,
-        "l": 3,
-        "gf": 29,
-        "ga": 19,
-        "pts": 33
-      },
-      {
         "name": "Brentford",
-        "pld": 18,
+        "pld": 19,
         "w": 7,
         "d": 8,
-        "l": 3,
+        "l": 4,
         "gf": 32,
-        "ga": 18,
+        "ga": 19,
         "pts": 29
       },
       {
@@ -104,13 +104,13 @@
       },
       {
         "name": "Hull City",
-        "pld": 18,
+        "pld": 19,
         "w": 6,
-        "d": 7,
+        "d": 8,
         "l": 5,
         "gf": 23,
         "ga": 22,
-        "pts": 25
+        "pts": 26
       },
       {
         "name": "Tottenham",
@@ -124,13 +124,13 @@
       },
       {
         "name": "Nottingham",
-        "pld": 18,
+        "pld": 19,
         "w": 4,
-        "d": 7,
+        "d": 8,
         "l": 7,
         "gf": 19,
         "ga": 25,
-        "pts": 19
+        "pts": 20
       },
       {
         "name": "Everton",
@@ -144,13 +144,13 @@
       },
       {
         "name": "Sunderland",
-        "pld": 18,
+        "pld": 19,
         "w": 4,
-        "d": 5,
+        "d": 6,
         "l": 9,
         "gf": 16,
         "ga": 27,
-        "pts": 17
+        "pts": 18
       },
       {
         "name": "Man United",
@@ -164,43 +164,43 @@
       },
       {
         "name": "Coventry City",
-        "pld": 18,
+        "pld": 19,
         "w": 5,
-        "d": 1,
+        "d": 2,
         "l": 12,
         "gf": 19,
         "ga": 40,
+        "pts": 17
+      },
+      {
+        "name": "Crystal Palace",
+        "pld": 19,
+        "w": 4,
+        "d": 4,
+        "l": 11,
+        "gf": 24,
+        "ga": 41,
         "pts": 16
       },
       {
         "name": "Fulham",
-        "pld": 18,
+        "pld": 19,
         "w": 2,
-        "d": 7,
+        "d": 8,
         "l": 9,
         "gf": 16,
         "ga": 29,
-        "pts": 13
-      },
-      {
-        "name": "Crystal Palace",
-        "pld": 18,
-        "w": 3,
-        "d": 4,
-        "l": 11,
-        "gf": 23,
-        "ga": 41,
-        "pts": 13
+        "pts": 14
       },
       {
         "name": "Ipswich Town",
-        "pld": 18,
+        "pld": 19,
         "w": 3,
-        "d": 4,
+        "d": 5,
         "l": 11,
         "gf": 18,
         "ga": 39,
-        "pts": 13
+        "pts": 14
       }
     ],
     "PD": [
@@ -1339,7 +1339,7 @@
       "fixtures": [
         {
           "utcDate": "2027-01-02T15:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 19,
           "homeTeam": {
             "id": 402,
@@ -1352,11 +1352,11 @@
             "shortName": "Crystal Palace"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1370,7 +1370,7 @@
         },
         {
           "utcDate": "2027-01-02T15:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 19,
           "homeTeam": {
             "id": 57,
@@ -1383,11 +1383,11 @@
             "shortName": "Ipswich Town"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1401,7 +1401,7 @@
         },
         {
           "utcDate": "2027-01-02T15:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 19,
           "homeTeam": {
             "id": 71,
@@ -1414,11 +1414,11 @@
             "shortName": "Hull City"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1432,7 +1432,7 @@
         },
         {
           "utcDate": "2027-01-02T15:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 19,
           "homeTeam": {
             "id": 64,
@@ -1445,11 +1445,11 @@
             "shortName": "Coventry City"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -1463,7 +1463,7 @@
         },
         {
           "utcDate": "2027-01-02T15:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 19,
           "homeTeam": {
             "id": 351,
@@ -1476,11 +1476,11 @@
             "shortName": "Fulham"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 0,
+              "away": 0
             },
             "halfTime": {
               "home": null,
@@ -2894,37 +2894,6 @@
             "name": "Primera Division"
           },
           "venue": null
-        },
-        {
-          "utcDate": "2026-12-13T13:00:00Z",
-          "status": "FINISHED",
-          "matchday": 16,
-          "homeTeam": {
-            "id": 78,
-            "name": "Club Atlético de Madrid",
-            "shortName": "Atleti"
-          },
-          "awayTeam": {
-            "id": 95,
-            "name": "Valencia CF",
-            "shortName": "Valencia"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 2,
-              "away": 2
-            },
-            "halfTime": {
-              "home": 2,
-              "away": 2
-            }
-          },
-          "competition": {
-            "name": "Primera Division"
-          },
-          "venue": null
         }
       ]
     },
@@ -3713,7 +3682,7 @@
       "fixtures": [
         {
           "utcDate": "2027-01-02T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 586,
@@ -3726,15 +3695,15 @@
             "shortName": "Venezia FC"
           },
           "score": {
-            "winner": null,
+            "winner": "DRAW",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
@@ -3744,7 +3713,7 @@
         },
         {
           "utcDate": "2027-01-02T14:00:00Z",
-          "status": "TIMED",
+          "status": "IN_PLAY",
           "matchday": 17,
           "homeTeam": {
             "id": 99,
@@ -3757,15 +3726,15 @@
             "shortName": "Lazio"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 2,
+              "away": 1
             }
           },
           "competition": {
@@ -4038,15 +4007,15 @@
             "shortName": "Genoa"
           },
           "score": {
-            "winner": null,
+            "winner": "HOME_TEAM",
             "duration": "REGULAR",
             "fullTime": {
               "home": 2,
               "away": 1
             },
             "halfTime": {
-              "home": null,
-              "away": null
+              "home": 1,
+              "away": 1
             }
           },
           "competition": {
@@ -4481,37 +4450,6 @@
             "halfTime": {
               "home": 1,
               "away": 0
-            }
-          },
-          "competition": {
-            "name": "Serie A"
-          },
-          "venue": null
-        },
-        {
-          "utcDate": "2026-12-13T14:00:00Z",
-          "status": "FINISHED",
-          "matchday": 15,
-          "homeTeam": {
-            "id": 108,
-            "name": "FC Internazionale Milano",
-            "shortName": "Inter"
-          },
-          "awayTeam": {
-            "id": 586,
-            "name": "Torino FC",
-            "shortName": "Torino"
-          },
-          "score": {
-            "winner": "DRAW",
-            "duration": "REGULAR",
-            "fullTime": {
-              "home": 3,
-              "away": 3
-            },
-            "halfTime": {
-              "home": 1,
-              "away": 2
             }
           },
           "competition": {
@@ -6333,18 +6271,18 @@
     }
   },
   "arsenalNextFixture": {
-    "utcDate": "2027-01-02T15:00:00Z",
+    "utcDate": "2027-01-05T19:30:00Z",
     "status": "TIMED",
-    "matchday": 19,
+    "matchday": 20,
     "homeTeam": {
       "id": 57,
       "name": "Arsenal FC",
       "shortName": "Arsenal"
     },
     "awayTeam": {
-      "id": 349,
-      "name": "Ipswich Town FC",
-      "shortName": "Ipswich Town"
+      "id": 402,
+      "name": "Brentford FC",
+      "shortName": "Brentford"
     },
     "score": {
       "winner": null,
@@ -6864,25 +6802,25 @@
         "venue": null
       },
       "lastResult": {
-        "utcDate": "2027-01-02T12:30:00Z",
+        "utcDate": "2026-12-30T19:30:00Z",
         "status": "FINISHED",
-        "matchday": 19,
+        "matchday": 18,
         "homeTeam": {
-          "id": 397,
-          "name": "Brighton & Hove Albion FC",
-          "shortName": "Brighton Hove"
-        },
-        "awayTeam": {
           "id": 66,
           "name": "Manchester United FC",
           "shortName": "Man United"
+        },
+        "awayTeam": {
+          "id": 71,
+          "name": "Sunderland AFC",
+          "shortName": "Sunderland"
         },
         "score": {
           "winner": "HOME_TEAM",
           "duration": "REGULAR",
           "fullTime": {
-            "home": 4,
-            "away": 2
+            "home": 2,
+            "away": 0
           },
           "halfTime": {
             "home": 1,
@@ -6897,18 +6835,18 @@
     },
     "liverpool": {
       "nextFixture": {
-        "utcDate": "2027-01-02T15:00:00Z",
+        "utcDate": "2027-01-05T20:15:00Z",
         "status": "TIMED",
-        "matchday": 19,
+        "matchday": 20,
         "homeTeam": {
+          "id": 71,
+          "name": "Sunderland AFC",
+          "shortName": "Sunderland"
+        },
+        "awayTeam": {
           "id": 64,
           "name": "Liverpool FC",
           "shortName": "Liverpool"
-        },
-        "awayTeam": {
-          "id": 1076,
-          "name": "Coventry City FC",
-          "shortName": "Coventry City"
         },
         "score": {
           "winner": null,
